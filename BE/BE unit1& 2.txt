@@ -1,0 +1,35 @@
+Important Questions of unit-1
+1.	Explain the V-I characteristics of p-n junction diode.
+2.	Define forward static and dynamic resistances of diode.
+3.	The reverse saturation current of a silicon diode is 10uA. Calculate the diode current for the forward bias voltage of 0.6V at room temperature.
+4.	Write the applications of diode.
+5.	Draw and explain the circuit diagram of half wave rectifier. Find ripple factor and efficiency.
+6.	Describe the working of full wave rectifier and derive the parameters
+a)	Ripple factor b) Efficiency c) TUF d) % regulation e) PIV
+7.	Draw the circuit diagram of a center tapped full wave rectifier circuit and explain its working.
+8.	With neat circuit diagram explain the operation of bridge full wave rectifier and sketch the wave forms.
+9.	Compare half wave rectifier with full wave rectifier.
+10.	Advantages and disadvantages of all three rectifiers.
+11.	Explain the operation of a capacitor filter with full wave rectifier.
+12.	Distinguish between Zener breakdown and avalanche breakdown mechanism in reverse biased PN junctions.
+13.	Write short notes on Zener diode as voltage regulator
+14.	Write short notes on breakdown mechanisms.
+15.	Explain how a Zener diode acts as voltage regulator.
+16.	What are the differences between rectifier and regulator?
+17.	Explain the construction of CRT.
+18.	Draw the block diagram of CRO and explain.
+19.	Explain the applications of CRO.
+
+Important Questions of unit-2
+              1.Justify the name transistor for BJT?
+               2.The current gain of a transistor in CE mode is 49. Calculate its common base current gain. Also, find the base current when emitter current is 3 mA? 
+3.A transistor has α = 0.98. if the emitter current of transistor is 1mA. Determine base current and β?
+4.Draw the circuit of CE Transistor configuration. Explain its input and output characteristics?
+5.How transistor acts as an amplifier in common emitter configuration?
+6.Compare CE, CB, CC configurations ?
+7.Draw the circuit of CB Transistor configuration. Explain its input and output characteristics?
+8.Draw the circuit of CC Transistor configuration. Explain its input and output characteristics?
+9.Why BJT transistor is current controlled device?
+10.What are the modes of transistor?
+11.What are the biasing conditions for transistor in active region?
+12.Relation between α, β, ϒ?
