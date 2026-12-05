@@ -1,0 +1,1403 @@
+I can't attach a downloadable file in this chat, so the full notes are below. Tap the copy button on this message and save the text as `DSA_Java_Notes.md`.
+
+---
+
+# DSA in Java: Study Notes and Code
+
+## How to Use These Notes
+
+- **Pace:** about 3–4 days per section. Day 1: read the notes and type the "Learn" code yourself. Days 2–4: two problems a day. That's roughly 6–7 weeks for all 11 sections.
+- **For every problem:** read it, try 2 examples by hand, think of brute force, then optimize. Code it, dry-run it, and state Time/Space.
+- **The 25-minute rule:** if you're stuck for 25 minutes, read only the **Idea** line, close the notes, and code it yourself.
+- **Revision:** re-solve any problem you struggled with after 3 days and again after 7 days.
+- **LeetCode tip:** on LeetCode, write only the method inside `class Solution`. LeetCode already defines `ListNode` and `TreeNode`, so don't paste those.
+- Every file starts with `import java.util.*;`
+
+---
+
+## 1. ArrayList
+
+### Key Notes
+- It's a resizable array: `List<Integer> list = new ArrayList<>();`
+- It stores objects only, so use `Integer`, not `int`. Java converts between them automatically (autoboxing).
+- `get`/`set` are O(1). `add` at the end is O(1). `add(index)`, `remove`, and `contains` are O(n).
+- ⚠️ `list.remove(1)` removes **index 1**. `list.remove(Integer.valueOf(1))` removes **value 1**.
+- ⚠️ Never remove items inside a for-each loop, or you get a `ConcurrentModificationException`. Loop backward or use `removeIf`.
+
+### Learn: Basic Operations
+```java
+import java.util.*;
+
+public class ArrayListBasics {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>();
+        list.add(5);                            // [5]
+        list.add(2);                            // [5, 2]
+        list.add(8);                            // [5, 2, 8]
+        list.add(1, 9);                         // insert at index 1 → [5, 9, 2, 8]
+
+        System.out.println(list.get(0));        // 5
+        list.set(0, 7);                         // [7, 9, 2, 8]
+        list.remove(1);                         // removes INDEX 1 → [7, 2, 8]
+        list.remove(Integer.valueOf(8));        // removes VALUE 8 → [7, 2]
+        System.out.println(list.size());        // 2
+        System.out.println(list.contains(2));   // true
+
+        list.addAll(List.of(4, 1, 6));          // [7, 2, 4, 1, 6]
+        Collections.sort(list);                 // [1, 2, 4, 6, 7]
+        list.sort(Collections.reverseOrder());  // [7, 6, 4, 2, 1]
+        System.out.println(list);
+    }
+}
+```
+
+### Sum, Max and Min
+```java
+static void sumMaxMin(List<Integer> list) {
+    int sum = 0, max = Integer.MIN_VALUE, min = Integer.MAX_VALUE;
+    for (int x : list) {
+        sum += x;
+        max = Math.max(max, x);
+        min = Math.min(min, x);
+    }
+    System.out.println("Sum=" + sum + " Max=" + max + " Min=" + min);
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+### Reverse a List (without Collections.reverse)
+**Idea:** Use two pointers. Swap the first and last elements, then move both pointers inward.
+```java
+static void reverse(List<Integer> list) {
+    int i = 0, j = list.size() - 1;
+    while (i < j) {
+        int temp = list.get(i);
+        list.set(i, list.get(j));
+        list.set(j, temp);
+        i++;
+        j--;
+    }
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+### Remove All Even Numbers
+**Idea:** Loop **backward**. Removing an item shifts the later items left, so a forward loop skips elements.
+```java
+static void removeEvens(List<Integer> list) {
+    for (int i = list.size() - 1; i >= 0; i--) {
+        if (list.get(i) % 2 == 0) list.remove(i);   // i is int → removes by index
+    }
+}
+// One-liner (O(n)): list.removeIf(x -> x % 2 == 0);
+```
+**Time:** O(n²) worst case for the loop, O(n) for `removeIf` · **Space:** O(1)
+
+### Remove Duplicates (keep original order)
+**Idea:** A `HashSet` remembers what you've seen. `set.add()` returns `false` if the item is already there.
+```java
+static List<Integer> removeDuplicates(List<Integer> list) {
+    Set<Integer> seen = new HashSet<>();
+    List<Integer> result = new ArrayList<>();
+    for (int x : list) {
+        if (seen.add(x)) result.add(x);
+    }
+    return result;
+}
+// Shortcut: new ArrayList<>(new LinkedHashSet<>(list));
+```
+**Time:** O(n) · **Space:** O(n)
+
+### Second Largest Number
+**Idea:** Track `first` and `second` in one pass. When a new maximum appears, the old maximum becomes second.
+```java
+static int secondLargest(List<Integer> list) {
+    int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+    for (int x : list) {
+        if (x > first) {
+            second = first;
+            first = x;
+        } else if (x > second && x != first) {
+            second = x;
+        }
+    }
+    return second;   // if still MIN_VALUE → no second largest (e.g., [5, 5])
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+---
+
+## 2. HashMap and HashSet
+
+### Key Notes
+- `HashMap<K, V>` stores key → value pairs. `put`, `get`, and `containsKey` are **O(1) on average**.
+- Keys are unique, and putting the same key again overwrites the value. A HashMap has **no order**. `LinkedHashMap` keeps insertion order, and `TreeMap` keeps keys sorted.
+- `HashSet` stores unique elements only, with O(1) `add`, `contains`, and `remove`.
+- `get` returns `null` for a missing key, so use `getOrDefault`.
+- ⭐ **Frequency pattern:** `map.put(x, map.getOrDefault(x, 0) + 1);`
+- ⚠️ Compare `Integer` values from a map with `.equals()`, not `==`. The `==` check fails for values outside -128 to 127.
+
+### Learn: Basic Operations
+```java
+Map<String, Integer> marks = new HashMap<>();
+marks.put("Ravi", 85);
+marks.put("Anu", 92);
+marks.put("Ravi", 90);                              // overwrites → Ravi = 90
+System.out.println(marks.get("Anu"));               // 92
+System.out.println(marks.get("Sam"));               // null
+System.out.println(marks.getOrDefault("Sam", 0));   // 0
+System.out.println(marks.containsKey("Ravi"));      // true
+
+for (String name : marks.keySet())                  // loop over keys
+    System.out.println(name + " -> " + marks.get(name));
+
+for (Map.Entry<String, Integer> e : marks.entrySet())  // loop over key+value (faster)
+    System.out.println(e.getKey() + " = " + e.getValue());
+
+marks.remove("Anu");
+
+Set<Integer> set = new HashSet<>();
+set.add(3);
+set.add(3);                          // duplicate ignored
+System.out.println(set.contains(3)); // true
+System.out.println(set.size());      // 1
+```
+
+### Count Characters in "banana"
+```java
+static void countChars(String s) {
+    Map<Character, Integer> freq = new LinkedHashMap<>();   // keeps first-seen order
+    for (char c : s.toCharArray()) {
+        freq.put(c, freq.getOrDefault(c, 0) + 1);
+    }
+    System.out.println(freq);   // {b=1, a=3, n=2}
+}
+// For lowercase letters only, int[26] is faster: count[c - 'a']++;
+```
+**Time:** O(n) · **Space:** O(k), where k is the number of distinct characters
+
+### First Repeated Number
+**Idea:** Return the first number whose repeat appears earliest. Example: `[3, 5, 1, 5, 3]` → `5`.
+```java
+static int firstRepeated(int[] nums) {
+    Set<Integer> seen = new HashSet<>();
+    for (int x : nums) {
+        if (!seen.add(x)) return x;   // add() returned false → already seen
+    }
+    return -1;
+}
+```
+> **Variant:** for "the first element that repeats anywhere," the answer for `[3, 5, 1, 5, 3]` is `3`. Count frequencies first, then scan the array again and return the first element with count > 1.
+
+**Time:** O(n) · **Space:** O(n)
+
+### LC 1: Two Sum ✅
+**Idea:** For each number, check whether `target - num` was already seen. Store value → index.
+```java
+public int[] twoSum(int[] nums, int target) {
+    Map<Integer, Integer> indexOf = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+        int need = target - nums[i];
+        if (indexOf.containsKey(need)) return new int[]{indexOf.get(need), i};
+        indexOf.put(nums[i], i);
+    }
+    return new int[0];
+}
+```
+**Time:** O(n) · **Space:** O(n)
+
+### LC 242: Valid Anagram
+**Idea:** Two strings are anagrams if they have the same letter counts. Add 1 for each letter in `s`, subtract 1 for each letter in `t`, and check that every count ends at zero.
+```java
+public boolean isAnagram(String s, String t) {
+    if (s.length() != t.length()) return false;
+    int[] count = new int[26];
+    for (int i = 0; i < s.length(); i++) {
+        count[s.charAt(i) - 'a']++;
+        count[t.charAt(i) - 'a']--;
+    }
+    for (int c : count) if (c != 0) return false;
+    return true;
+}
+// Follow-up (Unicode characters): use HashMap<Character, Integer> instead of int[26]
+```
+**Time:** O(n) · **Space:** O(1)
+
+### Most Frequent Element
+**Idea:** Count frequencies and track the best count as you go.
+```java
+static int mostFrequent(int[] nums) {
+    Map<Integer, Integer> freq = new HashMap<>();
+    int best = nums[0], bestCount = 0;
+    for (int x : nums) {
+        int c = freq.getOrDefault(x, 0) + 1;
+        freq.put(x, c);
+        if (c > bestCount) {
+            bestCount = c;
+            best = x;
+        }
+    }
+    return best;   // on a tie: the element that reached the top count first
+}
+```
+**Time:** O(n) · **Space:** O(n)
+
+---
+
+## 3. Linked List
+
+### Key Notes
+- Each node holds `val` and `next`. `head` points to the first node, and the last node's `next` is `null`.
+- Compared with ArrayList, there's no index access, so reaching the k-th node is O(n). Inserting or deleting at the head is O(1).
+- ⭐ **Dummy node trick:** `ListNode dummy = new ListNode(0, head);` removes special cases when the head changes. Return `dummy.next`.
+- ⭐ **Fast and slow pointers:** use them to find the middle, detect a cycle, or find the n-th node from the end.
+- ⚠️ Always **save `next` before changing pointers**, or you lose the rest of the list.
+
+### Learn: Node Class, Insert, Delete, Print
+```java
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode() {}
+    ListNode(int val) { this.val = val; }
+    ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+}
+
+public class LinkedListBasics {
+    ListNode head;
+
+    void insertHead(int val) {          // O(1)
+        ListNode node = new ListNode(val);
+        node.next = head;
+        head = node;
+    }
+
+    void insertTail(int val) {          // O(n)
+        ListNode node = new ListNode(val);
+        if (head == null) { head = node; return; }
+        ListNode cur = head;
+        while (cur.next != null) cur = cur.next;
+        cur.next = node;
+    }
+
+    void delete(int val) {              // deletes the first node with this value
+        if (head == null) return;
+        if (head.val == val) { head = head.next; return; }
+        ListNode cur = head;
+        while (cur.next != null && cur.next.val != val) cur = cur.next;
+        if (cur.next != null) cur.next = cur.next.next;   // skip the node
+    }
+
+    void print() {
+        ListNode cur = head;
+        while (cur != null) {
+            System.out.print(cur.val + " -> ");
+            cur = cur.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        LinkedListBasics list = new LinkedListBasics();
+        list.insertTail(2);
+        list.insertTail(3);
+        list.insertHead(1);
+        list.print();       // 1 -> 2 -> 3 -> null
+        list.delete(2);
+        list.print();       // 1 -> 3 -> null
+    }
+}
+```
+
+### LC 206: Reverse Linked List
+**Idea:** Walk the list and flip each arrow backward. Keep three pointers: `prev`, `cur`, `next`.
+```java
+public ListNode reverseList(ListNode head) {
+    ListNode prev = null, cur = head;
+    while (cur != null) {
+        ListNode next = cur.next;   // 1. save
+        cur.next = prev;            // 2. flip the link
+        prev = cur;                 // 3. move prev
+        cur = next;                 // 4. move cur
+    }
+    return prev;
+}
+
+// Recursive version (interviewers often ask for this too)
+public ListNode reverseListRec(ListNode head) {
+    if (head == null || head.next == null) return head;
+    ListNode newHead = reverseListRec(head.next);
+    head.next.next = head;
+    head.next = null;
+    return newHead;
+}
+```
+**Time:** O(n) · **Space:** O(1) iterative, O(n) recursive
+
+### LC 876: Middle of the Linked List
+**Idea:** `slow` moves 1 step and `fast` moves 2 steps. When `fast` reaches the end, `slow` is at the middle.
+```java
+public ListNode middleNode(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow;   // for even length, this is the 2nd middle (what LC wants)
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+### LC 141: Linked List Cycle
+**Idea:** If there's a cycle, the fast pointer eventually laps the slow one and they meet. If not, fast reaches `null`.
+```java
+public boolean hasCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+### LC 21: Merge Two Sorted Lists
+**Idea:** Use a dummy node. Attach the smaller head each time, then attach whatever is left over.
+```java
+public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+    ListNode dummy = new ListNode(0), tail = dummy;
+    while (list1 != null && list2 != null) {
+        if (list1.val <= list2.val) {
+            tail.next = list1;
+            list1 = list1.next;
+        } else {
+            tail.next = list2;
+            list2 = list2.next;
+        }
+        tail = tail.next;
+    }
+    tail.next = (list1 != null) ? list1 : list2;
+    return dummy.next;
+}
+```
+**Time:** O(n + m) · **Space:** O(1)
+
+### LC 61: Rotate List
+**Idea:** Find the length, connect the tail to the head to form a circle, and set `k %= len`. The new tail is `len - k - 1` steps from the head, so break the circle there.
+```java
+public ListNode rotateRight(ListNode head, int k) {
+    if (head == null || head.next == null || k == 0) return head;
+    int len = 1;
+    ListNode tail = head;
+    while (tail.next != null) { tail = tail.next; len++; }
+
+    k %= len;
+    if (k == 0) return head;
+
+    tail.next = head;                                    // make a circle
+    ListNode newTail = head;
+    for (int i = 1; i < len - k; i++) newTail = newTail.next;   // len-k-1 steps
+    ListNode newHead = newTail.next;
+    newTail.next = null;                                 // break the circle
+    return newHead;
+}
+```
+Dry run: `[1, 2, 3, 4, 5]` with k = 2 → newTail = 3 → result `[4, 5, 1, 2, 3]` ✓
+
+**Time:** O(n) · **Space:** O(1)
+
+### LC 19: Remove Nth Node From End
+**Idea:** Move `fast` n + 1 steps ahead, then move both pointers together. When `fast` hits `null`, `slow` is just **before** the target node.
+```java
+public ListNode removeNthFromEnd(ListNode head, int n) {
+    ListNode dummy = new ListNode(0, head);
+    ListNode fast = dummy, slow = dummy;
+    for (int i = 0; i <= n; i++) fast = fast.next;   // gap of n+1
+    while (fast != null) {
+        fast = fast.next;
+        slow = slow.next;
+    }
+    slow.next = slow.next.next;   // skip the target
+    return dummy.next;
+}
+```
+**Time:** O(n), one pass · **Space:** O(1)
+
+---
+
+## 4. Recursion
+
+### Key Notes
+- Recursion means a function calls itself on a **smaller** input.
+- It has two parts:
+  1. **Base case:** when to stop. Without it you get a `StackOverflowError`.
+  2. **Recursive case:** a smaller call plus your own small piece of work.
+- ⭐ **Trust the function:** assume `f(n-1)` already works, and only ask how to build `f(n)` from it.
+- **Call stack:** each call waits on the stack until the calls below it return.
+
+```
+factorial(3) = 3 * factorial(2)
+                   factorial(2) = 2 * factorial(1)
+                                      factorial(1) = 1   ← base case
+             = 3 * 2 * 1 = 6       (results return upward)
+```
+
+### Factorial, Fibonacci, Sum of Digits ✅
+```java
+static long factorial(int n) {
+    if (n <= 1) return 1;               // base case
+    return n * factorial(n - 1);        // recursive case
+}
+
+static int fib(int n) {                 // 0 1 1 2 3 5 8 ...
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);     // O(2^n), fixed with DP in Section 8
+}
+
+static int sumOfDigits(int n) {         // 1234 → 4 + sumOfDigits(123)
+    if (n == 0) return 0;
+    return n % 10 + sumOfDigits(n / 10);
+}
+```
+
+### Reverse a String Recursively
+**Idea:** reverse("abc") = reverse("bc") + 'a'.
+```java
+static String reverse(String s) {
+    if (s.length() <= 1) return s;
+    return reverse(s.substring(1)) + s.charAt(0);
+}
+
+// Better (O(n)): swap the ends of a char array, then recurse inward
+static void reverse(char[] s, int left, int right) {
+    if (left >= right) return;
+    char t = s[left]; s[left] = s[right]; s[right] = t;
+    reverse(s, left + 1, right - 1);
+}
+```
+**Time:** O(n²) for the String version (substring copies), O(n) for the char[] version
+
+### Power (x^n)
+```java
+// Simple: O(n)
+static double powerSimple(double x, int n) {
+    if (n == 0) return 1;
+    return x * powerSimple(x, n - 1);
+}
+
+// Fast power: O(log n). x^n = (x^(n/2))², times one extra x if n is odd. This is LC 50.
+public double myPow(double x, int n) {
+    long N = n;                        // long avoids overflow when n = Integer.MIN_VALUE
+    if (N < 0) { x = 1 / x; N = -N; }
+    return pow(x, N);
+}
+private double pow(double x, long n) {
+    if (n == 0) return 1;
+    double half = pow(x, n / 2);       // compute once, use twice
+    return (n % 2 == 0) ? half * half : half * half * x;
+}
+```
+
+### Check Palindrome Recursively
+```java
+static boolean isPalindrome(String s, int left, int right) {
+    if (left >= right) return true;                          // met in the middle
+    if (s.charAt(left) != s.charAt(right)) return false;
+    return isPalindrome(s, left + 1, right - 1);
+}
+// Call: isPalindrome("madam", 0, 4) → true
+```
+**Time:** O(n) · **Space:** O(n) for the call stack
+
+---
+
+## 5. Binary Tree
+
+### Key Notes
+- Each node has at most 2 children. The top node is the **root**, and a node with no children is a **leaf**.
+- ⭐ **Almost every tree problem follows the same shape:** handle `null`, solve the left subtree, solve the right subtree, and combine the results at the current node.
+- Space for a recursive solution is O(h), where h is the height: O(log n) for a balanced tree, O(n) for a skewed one.
+
+### Learn: TreeNode Class and Building a Small Tree ✅
+```java
+class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int val) { this.val = val; }
+}
+
+//        1
+//       / \
+//      2   3
+//     / \
+//    4   5
+TreeNode root = new TreeNode(1);
+root.left = new TreeNode(2);
+root.right = new TreeNode(3);
+root.left.left = new TreeNode(4);
+root.left.right = new TreeNode(5);
+```
+| Traversal | Order | Output for the tree above |
+|---|---|---|
+| Preorder | Root, Left, Right | 1 2 4 5 3 |
+| Inorder | Left, Root, Right | 4 2 5 1 3 |
+| Postorder | Left, Right, Root | 4 5 2 3 1 |
+| Level order | Level by level | 1 2 3 4 5 |
+
+### LC 144 / 94 / 145: Preorder, Inorder, Postorder ✅
+```java
+public List<Integer> preorderTraversal(TreeNode root) {
+    List<Integer> res = new ArrayList<>();
+    pre(root, res);
+    return res;
+}
+private void pre(TreeNode node, List<Integer> res) {
+    if (node == null) return;
+    res.add(node.val);      // Root
+    pre(node.left, res);    // Left
+    pre(node.right, res);   // Right
+}
+
+private void in(TreeNode node, List<Integer> res) {
+    if (node == null) return;
+    in(node.left, res);     // Left
+    res.add(node.val);      // Root
+    in(node.right, res);    // Right
+}
+
+private void post(TreeNode node, List<Integer> res) {
+    if (node == null) return;
+    post(node.left, res);   // Left
+    post(node.right, res);  // Right
+    res.add(node.val);      // Root
+}
+```
+
+**Iterative inorder** (a common interview follow-up):
+```java
+public List<Integer> inorderTraversal(TreeNode root) {
+    List<Integer> res = new ArrayList<>();
+    Deque<TreeNode> stack = new ArrayDeque<>();
+    TreeNode cur = root;
+    while (cur != null || !stack.isEmpty()) {
+        while (cur != null) {          // go as far left as possible
+            stack.push(cur);
+            cur = cur.left;
+        }
+        cur = stack.pop();
+        res.add(cur.val);
+        cur = cur.right;
+    }
+    return res;
+}
+```
+**Time:** O(n) · **Space:** O(h)
+
+### LC 104: Maximum Depth
+**Idea:** depth = 1 + the larger of the left and right depths.
+```java
+public int maxDepth(TreeNode root) {
+    if (root == null) return 0;
+    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}
+```
+**Time:** O(n) · **Space:** O(h)
+
+### LC 226: Invert Binary Tree
+**Idea:** Swap the left and right children at every node.
+```java
+public TreeNode invertTree(TreeNode root) {
+    if (root == null) return null;
+    TreeNode temp = root.left;
+    root.left = invertTree(root.right);
+    root.right = invertTree(temp);
+    return root;
+}
+```
+**Time:** O(n) · **Space:** O(h)
+
+### LC 100: Same Tree
+**Idea:** Both nodes are null → same. Only one is null, or the values differ → different. Otherwise, check both subtrees.
+```java
+public boolean isSameTree(TreeNode p, TreeNode q) {
+    if (p == null && q == null) return true;
+    if (p == null || q == null || p.val != q.val) return false;
+    return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+}
+```
+**Time:** O(n) · **Space:** O(h)
+
+---
+
+## 6. BFS and DFS
+
+### Key Notes
+- **BFS (Breadth-First Search)** uses a **Queue** and visits level by level. Use it for level-order problems and shortest paths in unweighted graphs or grids.
+- **DFS (Depth-First Search)** uses **recursion** or a stack and goes deep first. Use it for paths, connected regions, and counting islands.
+- ⭐ **BFS level trick:** read `int size = queue.size();` before the inner loop. Exactly that many nodes belong to the current level.
+- ⭐ **Grid problems:** check bounds, check the cell value, and **mark the cell visited** to avoid infinite loops.
+- Use `ArrayDeque` for queues. It's faster than `LinkedList`, but it doesn't allow `null`.
+
+### BFS Template (tree)
+```java
+Queue<TreeNode> queue = new ArrayDeque<>();
+queue.add(root);
+while (!queue.isEmpty()) {
+    int size = queue.size();            // number of nodes in the current level
+    for (int i = 0; i < size; i++) {
+        TreeNode node = queue.poll();
+        // process node
+        if (node.left != null) queue.add(node.left);
+        if (node.right != null) queue.add(node.right);
+    }
+}
+```
+
+### LC 102: Level Order Traversal (BFS)
+```java
+public List<List<Integer>> levelOrder(TreeNode root) {
+    List<List<Integer>> res = new ArrayList<>();
+    if (root == null) return res;
+    Queue<TreeNode> queue = new ArrayDeque<>();
+    queue.add(root);
+    while (!queue.isEmpty()) {
+        int size = queue.size();
+        List<Integer> level = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            TreeNode node = queue.poll();
+            level.add(node.val);
+            if (node.left != null) queue.add(node.left);
+            if (node.right != null) queue.add(node.right);
+        }
+        res.add(level);
+    }
+    return res;
+}
+```
+**Time:** O(n) · **Space:** O(n)
+
+### LC 112: Path Sum (DFS)
+**Idea:** Subtract the node's value as you go down. At a leaf, check whether what's left equals the leaf's value.
+```java
+public boolean hasPathSum(TreeNode root, int targetSum) {
+    if (root == null) return false;
+    if (root.left == null && root.right == null) return targetSum == root.val;   // leaf
+    int remaining = targetSum - root.val;
+    return hasPathSum(root.left, remaining) || hasPathSum(root.right, remaining);
+}
+```
+**Time:** O(n) · **Space:** O(h)
+
+### LC 200: Number of Islands
+**Idea:** Scan the grid. Each time you find a `'1'`, add 1 to the count and "sink" the whole island with DFS by turning its cells into `'0'`.
+```java
+public int numIslands(char[][] grid) {
+    int count = 0;
+    for (int r = 0; r < grid.length; r++) {
+        for (int c = 0; c < grid[0].length; c++) {
+            if (grid[r][c] == '1') {
+                count++;
+                sink(grid, r, c);
+            }
+        }
+    }
+    return count;
+}
+private void sink(char[][] grid, int r, int c) {
+    if (r < 0 || c < 0 || r >= grid.length || c >= grid[0].length || grid[r][c] != '1') return;
+    grid[r][c] = '0';           // mark visited
+    sink(grid, r + 1, c);       // down
+    sink(grid, r - 1, c);       // up
+    sink(grid, r, c + 1);       // right
+    sink(grid, r, c - 1);       // left
+}
+```
+**Time:** O(rows × cols) · **Space:** O(rows × cols) worst case for the recursion
+
+### LC 733: Flood Fill
+**Idea:** This is the same idea as Islands: DFS from the start cell, recoloring cells that have the original color.
+```java
+public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+    int original = image[sr][sc];
+    if (original != color) fill(image, sr, sc, original, color);   // guard prevents infinite recursion
+    return image;
+}
+private void fill(int[][] img, int r, int c, int original, int color) {
+    if (r < 0 || c < 0 || r >= img.length || c >= img[0].length || img[r][c] != original) return;
+    img[r][c] = color;
+    fill(img, r + 1, c, original, color);
+    fill(img, r - 1, c, original, color);
+    fill(img, r, c + 1, original, color);
+    fill(img, r, c - 1, original, color);
+}
+```
+**Time:** O(rows × cols) · **Space:** O(rows × cols)
+
+### LC 199: Binary Tree Right Side View
+**Idea:** Run level-order BFS and record the **last** node of each level.
+```java
+public List<Integer> rightSideView(TreeNode root) {
+    List<Integer> res = new ArrayList<>();
+    if (root == null) return res;
+    Queue<TreeNode> queue = new ArrayDeque<>();
+    queue.add(root);
+    while (!queue.isEmpty()) {
+        int size = queue.size();
+        for (int i = 0; i < size; i++) {
+            TreeNode node = queue.poll();
+            if (i == size - 1) res.add(node.val);   // last node of this level
+            if (node.left != null) queue.add(node.left);
+            if (node.right != null) queue.add(node.right);
+        }
+    }
+    return res;
+}
+```
+**Time:** O(n) · **Space:** O(n)
+
+---
+
+## 7. Backtracking
+
+### Key Notes
+- Backtracking builds the answer step by step. When a path is complete or invalid, it **undoes** the last step and tries the next option.
+- ⭐ **Template:** choose, explore, un-choose.
+```java
+void backtrack(int start, List<Integer> path) {
+    if (/* goal reached */) {
+        result.add(new ArrayList<>(path));   // save a COPY
+        return;
+    }
+    for (/* each choice */) {
+        path.add(choice);                    // choose
+        backtrack(/* next state */, path);   // explore
+        path.remove(path.size() - 1);        // un-choose
+    }
+}
+```
+- ⚠️ Always save `new ArrayList<>(path)`. Without the copy, every saved result points to the same list, which ends up empty.
+- Use `start` for subsets and combinations, where order doesn't matter. Use a `used[]` array for permutations, where order matters.
+
+### LC 78: Subsets
+```java
+public List<List<Integer>> subsets(int[] nums) {
+    List<List<Integer>> res = new ArrayList<>();
+    backtrack(nums, 0, new ArrayList<>(), res);
+    return res;
+}
+private void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
+    res.add(new ArrayList<>(path));            // every path is a valid subset
+    for (int i = start; i < nums.length; i++) {
+        path.add(nums[i]);                     // choose
+        backtrack(nums, i + 1, path, res);     // explore
+        path.remove(path.size() - 1);          // un-choose
+    }
+}
+```
+**Time:** O(n · 2ⁿ) · **Space:** O(n) recursion
+
+### LC 46: Permutations
+```java
+public List<List<Integer>> permute(int[] nums) {
+    List<List<Integer>> res = new ArrayList<>();
+    backtrack(nums, new boolean[nums.length], new ArrayList<>(), res);
+    return res;
+}
+private void backtrack(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> res) {
+    if (path.size() == nums.length) {
+        res.add(new ArrayList<>(path));
+        return;
+    }
+    for (int i = 0; i < nums.length; i++) {
+        if (used[i]) continue;
+        used[i] = true;  path.add(nums[i]);            // choose
+        backtrack(nums, used, path, res);              // explore
+        used[i] = false; path.remove(path.size() - 1); // un-choose
+    }
+}
+```
+**Time:** O(n · n!) · **Space:** O(n)
+
+### LC 39: Combination Sum
+**Idea:** Pass `i`, not `i + 1`, so the same number can be reused. Stop when the remainder drops below 0.
+```java
+public List<List<Integer>> combinationSum(int[] candidates, int target) {
+    List<List<Integer>> res = new ArrayList<>();
+    backtrack(candidates, target, 0, new ArrayList<>(), res);
+    return res;
+}
+private void backtrack(int[] cand, int remain, int start, List<Integer> path, List<List<Integer>> res) {
+    if (remain == 0) { res.add(new ArrayList<>(path)); return; }
+    if (remain < 0) return;
+    for (int i = start; i < cand.length; i++) {
+        path.add(cand[i]);
+        backtrack(cand, remain - cand[i], i, path, res);   // i → reuse allowed
+        path.remove(path.size() - 1);
+    }
+}
+```
+**Time:** exponential · **Space:** O(target) recursion depth
+
+### LC 17: Letter Combinations of a Phone Number
+```java
+private static final String[] KEYS = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+
+public List<String> letterCombinations(String digits) {
+    List<String> res = new ArrayList<>();
+    if (digits.isEmpty()) return res;
+    backtrack(digits, 0, new StringBuilder(), res);
+    return res;
+}
+private void backtrack(String digits, int idx, StringBuilder path, List<String> res) {
+    if (idx == digits.length()) { res.add(path.toString()); return; }
+    for (char ch : KEYS[digits.charAt(idx) - '0'].toCharArray()) {
+        path.append(ch);                         // choose
+        backtrack(digits, idx + 1, path, res);   // explore
+        path.deleteCharAt(path.length() - 1);    // un-choose
+    }
+}
+```
+**Time:** O(4ⁿ · n) · **Space:** O(n)
+
+### LC 79: Word Search
+**Idea:** DFS from every cell. Mark the current cell as used (`'#'`), explore its 4 neighbors, then restore it.
+```java
+public boolean exist(char[][] board, String word) {
+    for (int r = 0; r < board.length; r++)
+        for (int c = 0; c < board[0].length; c++)
+            if (dfs(board, word, r, c, 0)) return true;
+    return false;
+}
+private boolean dfs(char[][] b, String word, int r, int c, int i) {
+    if (i == word.length()) return true;
+    if (r < 0 || c < 0 || r >= b.length || c >= b[0].length || b[r][c] != word.charAt(i)) return false;
+
+    char saved = b[r][c];
+    b[r][c] = '#';                                   // choose (mark used)
+    boolean found = dfs(b, word, r + 1, c, i + 1) || dfs(b, word, r - 1, c, i + 1)
+                 || dfs(b, word, r, c + 1, i + 1) || dfs(b, word, r, c - 1, i + 1);
+    b[r][c] = saved;                                 // un-choose (restore)
+    return found;
+}
+```
+**Time:** O(rows × cols × 4^L), where L is the word length · **Space:** O(L)
+
+---
+
+## 8. Dynamic Programming
+
+### Key Notes
+- **DP = recursion + remembering answers.** Use it when the same subproblem gets solved again and again.
+- ⭐ **Four steps for every DP problem:**
+  1. **State:** what `dp[i]` means, written in words.
+  2. **Choice:** what decision you make at step i.
+  3. **Relation:** a formula for `dp[i]` using smaller states.
+  4. **Base case:** the smallest answers you already know.
+- **Top-down (memoization):** recursion plus a `memo[]` array. **Bottom-up (tabulation):** a loop that fills a `dp[]` table.
+- If `dp[i]` depends only on the last 1–2 values, replace the array with variables to get O(1) space.
+
+### LC 509: Fibonacci Number (memo + table)
+**State:** dp[i] = the i-th Fibonacci number · **Relation:** dp[i] = dp[i-1] + dp[i-2] · **Base:** dp[0] = 0, dp[1] = 1
+```java
+// 1) Memoization (top-down)
+public int fib(int n) {
+    int[] memo = new int[n + 1];
+    Arrays.fill(memo, -1);
+    return solve(n, memo);
+}
+private int solve(int n, int[] memo) {
+    if (n <= 1) return n;
+    if (memo[n] != -1) return memo[n];               // already computed
+    return memo[n] = solve(n - 1, memo) + solve(n - 2, memo);
+}
+
+// 2) Tabulation (bottom-up)
+public int fibTable(int n) {
+    if (n <= 1) return n;
+    int[] dp = new int[n + 1];
+    dp[1] = 1;
+    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}
+```
+**Time:** O(n), down from O(2ⁿ) · **Space:** O(n)
+
+### LC 70: Climbing Stairs
+**State:** ways(i) = number of ways to reach step i · **Choice:** the last move was 1 step or 2 steps · **Relation:** ways(i) = ways(i-1) + ways(i-2) · **Base:** ways(1) = 1, ways(2) = 2
+```java
+public int climbStairs(int n) {
+    if (n <= 2) return n;
+    int prev2 = 1, prev1 = 2;          // ways(1), ways(2)
+    for (int i = 3; i <= n; i++) {
+        int cur = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = cur;
+    }
+    return prev1;
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+### LC 198: House Robber
+**State:** best(i) = the most money from houses 0..i · **Choice:** rob house i or skip it · **Relation:** best(i) = max(best(i-1), best(i-2) + nums[i])
+```java
+public int rob(int[] nums) {
+    int prev2 = 0, prev1 = 0;          // best up to i-2, best up to i-1
+    for (int money : nums) {
+        int cur = Math.max(prev1, prev2 + money);   // skip vs rob
+        prev2 = prev1;
+        prev1 = cur;
+    }
+    return prev1;
+}
+```
+**Time:** O(n) · **Space:** O(1)
+
+### LC 322: Coin Change
+**State:** dp[a] = the minimum coins needed to make amount a · **Choice:** which coin to use last · **Relation:** dp[a] = min(dp[a - coin] + 1) · **Base:** dp[0] = 0
+```java
+public int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, amount + 1);       // acts as "infinity"; can never need more than 'amount' coins
+    dp[0] = 0;
+    for (int a = 1; a <= amount; a++) {
+        for (int coin : coins) {
+            if (coin <= a) dp[a] = Math.min(dp[a], dp[a - coin] + 1);
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount];
+}
+```
+**Time:** O(amount × number of coins) · **Space:** O(amount)
+
+### LC 1143: Longest Common Subsequence
+**State:** dp[i][j] = the LCS length of the first i characters of text1 and the first j characters of text2
+**Relation:** if the characters match, dp[i][j] = 1 + dp[i-1][j-1]. Otherwise, dp[i][j] = max(dp[i-1][j], dp[i][j-1]).
+**Base:** row 0 and column 0 are 0, since a subsequence with an empty string has length 0.
+```java
+public int longestCommonSubsequence(String text1, String text2) {
+    int m = text1.length(), n = text2.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (text1.charAt(i - 1) == text2.charAt(j - 1))
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            else
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+    return dp[m][n];
+}
+```
+**Time:** O(m × n) · **Space:** O(m × n)
+
+---
+
+## 9. Stack and Queue
+
+### Key Notes
+- A **stack** is LIFO (last in, first out). A **queue** is FIFO (first in, first out).
+- Use `ArrayDeque` for both. Avoid the old `Stack` class, which is slower.
+- Stack operations: `push`, `pop`, `peek`, `isEmpty`. Queue operations: `add`/`offer`, `poll`, `peek`.
+- ⚠️ On an empty collection, `pop()` throws an exception, while `poll()` and `peek()` return `null`.
+- ⭐ **Monotonic stack:** "next greater/smaller element" problems become O(n) instead of O(n²).
+
+### Learn: Basic Operations
+```java
+Deque<Integer> stack = new ArrayDeque<>();
+stack.push(1); stack.push(2); stack.push(3);
+System.out.println(stack.peek());   // 3
+System.out.println(stack.pop());    // 3 → stack is now [2, 1]
+
+Queue<Integer> queue = new ArrayDeque<>();
+queue.add(1); queue.add(2); queue.add(3);
+System.out.println(queue.peek());   // 1
+System.out.println(queue.poll());   // 1 → queue is now [2, 3]
+```
+
+### LC 20: Valid Parentheses
+**Idea:** For each opening bracket, push its **expected closing** bracket. For each closing bracket, it must match the top of the stack.
+```java
+public boolean isValid(String s) {
+    Deque<Character> stack = new ArrayDeque<>();
+    for (char c : s.toCharArray()) {
+        if (c == '(') stack.push(')');
+        else if (c == '[') stack.push(']');
+        else if (c == '{') stack.push('}');
+        else if (stack.isEmpty() || stack.pop() != c) return false;
+    }
+    return stack.isEmpty();
+}
+```
+**Time:** O(n) · **Space:** O(n)
+
+### LC 155: Min Stack
+**Idea:** Store each value together with the minimum so far, as a pair `{value, minSoFar}`.
+```java
+class MinStack {
+    private final Deque<int[]> stack = new ArrayDeque<>();
+
+    public void push(int val) {
+        int min = stack.isEmpty() ? val : Math.min(val, stack.peek()[1]);
+        stack.push(new int[]{val, min});
+    }
+    public void pop()   { stack.pop(); }
+    public int top()    { return stack.peek()[0]; }
+    public int getMin() { return stack.peek()[1]; }
+}
+```
+**Time:** O(1) for all operations · **Space:** O(n)
+
+### LC 232: Implement Queue using Stacks
+**Idea:** Use an `in` stack for pushes and an `out` stack for pops. Pour `in` into `out` only when `out` is empty, which reverses the order once.
+```java
+class MyQueue {
+    private final Deque<Integer> in = new ArrayDeque<>();
+    private final Deque<Integer> out = new ArrayDeque<>();
+
+    public void push(int x)  { in.push(x); }
+    public int pop()         { move(); return out.pop(); }
+    public int peek()        { move(); return out.peek(); }
+    public boolean empty()   { return in.isEmpty() && out.isEmpty(); }
+
+    private void move() {
+        if (out.isEmpty()) {
+            while (!in.isEmpty()) out.push(in.pop());
+        }
+    }
+}
+```
+**Time:** O(1) amortized · **Space:** O(n)
+
+### LC 496: Next Greater Element I
+**Idea:** Keep a stack of values in decreasing order. When a bigger number arrives, it's the "next greater" for every smaller value it pops.
+```java
+public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+    Map<Integer, Integer> nextGreater = new HashMap<>();
+    Deque<Integer> stack = new ArrayDeque<>();
+    for (int x : nums2) {
+        while (!stack.isEmpty() && stack.peek() < x) {
+            nextGreater.put(stack.pop(), x);
+        }
+        stack.push(x);
+    }
+    int[] res = new int[nums1.length];
+    for (int i = 0; i < nums1.length; i++) res[i] = nextGreater.getOrDefault(nums1[i], -1);
+    return res;
+}
+```
+**Time:** O(n + m) · **Space:** O(n)
+
+### LC 739: Daily Temperatures
+**Idea:** This is the same monotonic stack, but it stores **indices** so you can compute how many days you waited.
+```java
+public int[] dailyTemperatures(int[] temperatures) {
+    int n = temperatures.length;
+    int[] ans = new int[n];
+    Deque<Integer> stack = new ArrayDeque<>();   // indices with decreasing temperatures
+    for (int i = 0; i < n; i++) {
+        while (!stack.isEmpty() && temperatures[stack.peek()] < temperatures[i]) {
+            int prev = stack.pop();
+            ans[prev] = i - prev;
+        }
+        stack.push(i);
+    }
+    return ans;
+}
+```
+**Time:** O(n) · **Space:** O(n)
+
+---
+
+## 10. Heap (PriorityQueue)
+
+### Key Notes
+- `PriorityQueue` is a **min-heap** by default, so the smallest element is always on top.
+- For a max-heap, use `new PriorityQueue<>(Collections.reverseOrder())`.
+- `add`/`poll` are O(log n), and `peek` is O(1).
+- ⭐ **Top-K pattern:** keep a **min-heap of size k**. Its top is the k-th largest. This runs in O(n log k).
+- Custom order example: `new PriorityQueue<>((a, b) -> a[1] - b[1])` sorts by the second value. For values that might overflow, use `Integer.compare(a[1], b[1])` instead.
+
+### Learn: Min-Heap and Max-Heap
+```java
+PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+minHeap.addAll(List.of(5, 1, 8, 3));
+System.out.println(minHeap.peek());   // 1
+System.out.println(minHeap.poll());   // 1 → next on top is 3
+
+PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+maxHeap.addAll(List.of(5, 1, 8, 3));
+System.out.println(maxHeap.poll());   // 8
+```
+
+### LC 215: Kth Largest Element in an Array
+```java
+public int findKthLargest(int[] nums, int k) {
+    PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+    for (int x : nums) {
+        minHeap.add(x);
+        if (minHeap.size() > k) minHeap.poll();   // drop the smallest → keep the k largest
+    }
+    return minHeap.peek();
+}
+```
+**Time:** O(n log k) · **Space:** O(k)
+
+### LC 703: Kth Largest Element in a Stream
+```java
+class KthLargest {
+    private final PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+    private final int k;
+
+    public KthLargest(int k, int[] nums) {
+        this.k = k;
+        for (int x : nums) add(x);
+    }
+
+    public int add(int val) {
+        minHeap.add(val);
+        if (minHeap.size() > k) minHeap.poll();
+        return minHeap.peek();
+    }
+}
+```
+**Time:** O(log k) per `add` · **Space:** O(k)
+
+### LC 347: Top K Frequent Elements
+**Idea:** Count frequencies with a HashMap, then keep a min-heap of size k ordered **by frequency**.
+```java
+public int[] topKFrequent(int[] nums, int k) {
+    Map<Integer, Integer> freq = new HashMap<>();
+    for (int x : nums) freq.put(x, freq.getOrDefault(x, 0) + 1);
+
+    PriorityQueue<Integer> heap = new PriorityQueue<>((a, b) -> freq.get(a) - freq.get(b));
+    for (int num : freq.keySet()) {
+        heap.add(num);
+        if (heap.size() > k) heap.poll();
+    }
+
+    int[] res = new int[k];
+    for (int i = k - 1; i >= 0; i--) res[i] = heap.poll();
+    return res;
+}
+```
+**Time:** O(n log k) · **Space:** O(n)
+
+### LC 1046: Last Stone Weight
+```java
+public int lastStoneWeight(int[] stones) {
+    PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+    for (int s : stones) maxHeap.add(s);
+    while (maxHeap.size() > 1) {
+        int y = maxHeap.poll();        // heaviest
+        int x = maxHeap.poll();        // second heaviest
+        if (y != x) maxHeap.add(y - x);
+    }
+    return maxHeap.isEmpty() ? 0 : maxHeap.peek();
+}
+```
+**Time:** O(n log n) · **Space:** O(n)
+
+---
+
+## 11. Graph
+
+### Key Notes
+- A graph is a set of **vertices** (nodes) connected by **edges**. Edges can be directed or undirected, and weighted or unweighted.
+- **Adjacency list:** `List<List<Integer>> adj`, where `adj.get(u)` holds the neighbors of `u`. This is the most common representation.
+- ⚠️ Always keep a `visited[]` array, because graphs can have cycles.
+- To count **connected components**, start a BFS/DFS from every node that hasn't been visited yet.
+- ⭐ **Topological sort (Kahn's algorithm):** compute each node's indegree and put every node with indegree 0 into a queue. If fewer than n nodes get processed, the graph has a **cycle**.
+- ⭐ **Multi-source BFS:** put every starting point in the queue at once (used in Rotting Oranges).
+- Time for BFS/DFS is **O(V + E)**.
+
+### Learn: Adjacency List, BFS, DFS
+```java
+import java.util.*;
+
+public class GraphBasics {
+    public static void main(String[] args) {
+        int n = 5;
+        int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 4}};
+
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);       // remove this line for a directed graph
+        }
+
+        System.out.println("BFS: " + bfs(0, adj, n));       // [0, 1, 2, 3, 4]
+        List<Integer> dfsOrder = new ArrayList<>();
+        dfs(0, adj, new boolean[n], dfsOrder);
+        System.out.println("DFS: " + dfsOrder);              // [0, 1, 3, 2, 4]
+    }
+
+    static List<Integer> bfs(int start, List<List<Integer>> adj, int n) {
+        List<Integer> order = new ArrayList<>();
+        boolean[] visited = new boolean[n];
+        Queue<Integer> queue = new ArrayDeque<>();
+        queue.add(start);
+        visited[start] = true;             // mark when ADDING, not when polling
+        while (!queue.isEmpty()) {
+            int u = queue.poll();
+            order.add(u);
+            for (int v : adj.get(u)) {
+                if (!visited[v]) {
+                    visited[v] = true;
+                    queue.add(v);
+                }
+            }
+        }
+        return order;
+    }
+
+    static void dfs(int u, List<List<Integer>> adj, boolean[] visited, List<Integer> order) {
+        visited[u] = true;
+        order.add(u);
+        for (int v : adj.get(u)) {
+            if (!visited[v]) dfs(v, adj, visited, order);
+        }
+    }
+}
+```
+
+### LC 997: Find the Town Judge
+**Idea:** The judge is trusted by n − 1 people and trusts no one. Give each person a score of (times trusted − times they trust). The judge's score is exactly n − 1.
+```java
+public int findJudge(int n, int[][] trust) {
+    int[] score = new int[n + 1];
+    for (int[] t : trust) {
+        score[t[0]]--;                 // trusts someone → can't be the judge
+        score[t[1]]++;                 // is trusted
+    }
+    for (int i = 1; i <= n; i++) if (score[i] == n - 1) return i;
+    return -1;
+}
+```
+**Time:** O(n + trust.length) · **Space:** O(n)
+
+### LC 547: Number of Provinces
+**Idea:** Count connected components. The input is an adjacency matrix, not a list.
+```java
+public int findCircleNum(int[][] isConnected) {
+    int n = isConnected.length, provinces = 0;
+    boolean[] visited = new boolean[n];
+    for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+            provinces++;
+            dfs(isConnected, i, visited);
+        }
+    }
+    return provinces;
+}
+private void dfs(int[][] g, int u, boolean[] visited) {
+    visited[u] = true;
+    for (int v = 0; v < g.length; v++) {
+        if (g[u][v] == 1 && !visited[v]) dfs(g, v, visited);
+    }
+}
+```
+**Time:** O(n²) · **Space:** O(n)
+
+### LC 207: Course Schedule (topological sort)
+**Idea:** Each pair `[course, prereq]` is an edge from prereq to course. Run Kahn's BFS. If every course gets taken, there's no cycle and the schedule is possible.
+```java
+public boolean canFinish(int numCourses, int[][] prerequisites) {
+    List<List<Integer>> adj = new ArrayList<>();
+    for (int i = 0; i < numCourses; i++) adj.add(new ArrayList<>());
+    int[] indegree = new int[numCourses];
+    for (int[] p : prerequisites) {
+        adj.get(p[1]).add(p[0]);       // prereq → course
+        indegree[p[0]]++;
+    }
+
+    Queue<Integer> queue = new ArrayDeque<>();
+    for (int i = 0; i < numCourses; i++) if (indegree[i] == 0) queue.add(i);
+
+    int taken = 0;
+    while (!queue.isEmpty()) {
+        int u = queue.poll();
+        taken++;
+        for (int v : adj.get(u)) {
+            if (--indegree[v] == 0) queue.add(v);   // all prerequisites done
+        }
+    }
+    return taken == numCourses;        // fewer → a cycle exists
+}
+```
+**Time:** O(V + E) · **Space:** O(V + E)
+
+### LC 994: Rotting Oranges
+**Idea:** Run a multi-source BFS starting from **all** rotten oranges at once. Each BFS level is one minute.
+```java
+public int orangesRotting(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length, fresh = 0;
+    Queue<int[]> queue = new ArrayDeque<>();
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            if (grid[r][c] == 2) queue.add(new int[]{r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+    }
+
+    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    int minutes = 0;
+    while (!queue.isEmpty() && fresh > 0) {
+        int size = queue.size();
+        for (int i = 0; i < size; i++) {
+            int[] cell = queue.poll();
+            for (int[] d : dirs) {
+                int nr = cell[0] + d[0], nc = cell[1] + d[1];
+                if (nr >= 0 && nc >= 0 && nr < rows && nc < cols && grid[nr][nc] == 1) {
+                    grid[nr][nc] = 2;
+                    fresh--;
+                    queue.add(new int[]{nr, nc});
+                }
+            }
+        }
+        minutes++;
+    }
+    return fresh == 0 ? minutes : -1;
+}
+```
+**Time:** O(rows × cols) · **Space:** O(rows × cols)
+
+---
+
+## Pattern Cheat Sheet (Revise Before Every Contest or Interview)
+
+| If the problem says... | Use |
+|---|---|
+| Find a pair, a duplicate, or a frequency | HashMap / HashSet |
+| Middle, cycle, or n-th node from the end of a list | Fast and slow pointers |
+| Level by level, or shortest path in an unweighted graph | BFS (Queue) |
+| Connected regions or islands in a grid | DFS / BFS flood fill |
+| All subsets, permutations, or combinations | Backtracking |
+| Count the ways, or find the min/max with overlapping choices | DP |
+| Next greater or smaller element | Monotonic stack |
+| Top K, or K-th largest/smallest | Heap of size k |
+| Dependencies, prerequisites, or ordering | Topological sort |
+| Matching brackets, or undo operations | Stack |
+
+## Time Complexity Quick Reference
+
+| Structure | Access | Search | Insert | Delete |
+|---|---|---|---|---|
+| ArrayList | O(1) | O(n) | O(1) at end, O(n) in middle | O(n) |
+| LinkedList | O(n) | O(n) | O(1) at head | O(1) at head |
+| HashMap / HashSet | n/a | O(1) avg | O(1) avg | O(1) avg |
+| Stack / Queue (ArrayDeque) | top/front only | O(n) | O(1) | O(1) |
+| PriorityQueue | peek O(1) | O(n) | O(log n) | poll O(log n) |
+
+## Common Java Mistakes in DSA
+1. Calling `list.remove(i)` when you meant `list.remove(Integer.valueOf(i))`.
+2. Comparing `Integer` values with `==`. Use `.equals()`.
+3. Saving `path` in backtracking without a copy. Use `new ArrayList<>(path)`.
+4. Forgetting `visited` in graph or grid problems, which causes infinite loops.
+5. `int` overflow. Use `long` for big sums and products, and `mid = left + (right - left) / 2`.
+6. Removing items inside a for-each loop. Loop backward or use `removeIf`.
+7. Calling `.left` or `.next` on a `null` node. Always check for `null` first.
