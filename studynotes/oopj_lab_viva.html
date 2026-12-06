@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOPJ Lab Exam — Programs + Viva</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --muted:#5b6270; --line:#e3e0d8;
+    --accent:#b4441c; --accent-soft:#fbe9e1; --code-bg:#f4f2ec; --ok:#1f7a4d; --warn:#9a5b00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e8e6e1; --muted:#a2a7b0; --line:#30343a;
+      --accent:#f08a5d; --accent-soft:#3a261d; --code-bg:#24272c; --ok:#5fcf98; --warn:#e8b04f; }
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:18px 16px 8px;max-width:860px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:.92rem;margin:0}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:860px;margin:0 auto;scrollbar-width:none}
+  .chips a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;font-size:.88rem;white-space:nowrap}
+  .chips a:active{background:var(--accent-soft)}
+  .tools{display:flex;gap:6px;padding:0 12px 8px;max-width:860px;margin:0 auto}
+  .tools input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+  .tools button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+  main{max-width:860px;margin:0 auto;padding:8px 12px 60px}
+  section{margin:22px 0 8px}
+  h2{font-size:1.25rem;margin:0 0 8px;padding-top:6px;border-top:3px solid var(--accent)}
+  h3{font-size:1.05rem;margin:16px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--accent)}
+  details[open] > summary::before{content:"▾ "}
+  details > .in{padding:0 14px 12px}
+  ol,ul{padding-left:1.25rem;margin:6px 0}
+  li{margin:3px 0}
+  b,strong{color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--code-bg)}
+  .tw{overflow-x:auto}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:1px 4px;border-radius:4px}
+  .codewrap{position:relative;margin:8px 0}
+  pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;
+    font:.82rem/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre}
+  .copy{position:absolute;top:6px;right:6px;font-size:.75rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .out{border-left:4px solid var(--ok);padding:6px 10px;background:var(--code-bg);border-radius:6px;font:.82rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:6px 0}
+  .note{border-left:4px solid var(--warn);padding:6px 10px;background:var(--accent-soft);border-radius:6px;font-size:.92rem;margin:8px 0}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+  .hide{display:none!important}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>OOPJ Lab Exam — Programs + Viva</h1>
+  <p class="sub">Exceptions · Multithreading · Collections · I/O Streams · AWT &amp; Swing · JDBC. Short programs (from the NGIT lab record), each with its output, 5-point viva answers, and full forms. Works offline.</p>
+</header>
+
+<nav>
+  <div class="chips">
+    <a href="#plan">Exam plan</a>
+    <a href="#exc">1. Exceptions</a>
+    <a href="#thr">2. Threads</a>
+    <a href="#col">3. Collections</a>
+    <a href="#io">4. I/O Files</a>
+    <a href="#gui">5. AWT &amp; Swing</a>
+    <a href="#jdbc">6. JDBC</a>
+    <a href="#ff">Full forms</a>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search: e.g. wait, serialization, ResultSet">
+    <button id="expand">Open all</button>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== PLAN ===================== -->
+<section id="plan">
+  <h2>How to write a lab program fast</h2>
+  <div class="card">
+    <ol>
+      <li><b>Write the Aim</b> in one line: "To write a Java program to …".</li>
+      <li><b>Imports first:</b> <code>java.util.*</code> (collections), <code>java.io.*</code> (files), <code>java.awt.*</code> + <code>java.awt.event.*</code> (AWT), <code>javax.swing.*</code> (Swing), <code>java.sql.*</code> (JDBC).</li>
+      <li><b>Class name = file name:</b> <code>public class FileInfo</code> must be saved as <code>FileInfo.java</code>.</li>
+      <li><b>Compile and run:</b> <code>javac FileInfo.java</code>, then <code>java FileInfo</code>. For JDBC, the MySQL connector .jar must be on the classpath.</li>
+      <li><b>Show the output</b>, and be ready to explain each keyword. The viva questions below cover them.</li>
+    </ol>
+  </div>
+  <div class="note">Mam said: <b>separate programs</b> on exceptions, multithreading, AWT/Swing, JDBC, collections and streams, not full applications. Practise typing one program from each section.</div>
+</section>
+
+<!-- ===================== 1. EXCEPTIONS ===================== -->
+<section id="exc">
+  <h2>1. Exception Handling</h2>
+
+  <details><summary>Terms &amp; meanings</summary><div class="in"><div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Exception</td><td>An unwanted event at <b>run time</b> that disturbs the normal flow of the program.</td></tr>
+    <tr><td>Error</td><td>A serious problem the program cannot handle, e.g. <code>OutOfMemoryError</code>, <code>StackOverflowError</code>.</td></tr>
+    <tr><td>Throwable</td><td>Root class of all exceptions and errors.</td></tr>
+    <tr><td>try</td><td>Block holding code that <b>may throw</b> an exception.</td></tr>
+    <tr><td>catch</td><td>Block that <b>handles</b> the exception.</td></tr>
+    <tr><td>finally</td><td>Block that <b>always runs</b> (closing files, connections).</td></tr>
+    <tr><td>throw</td><td>Keyword to <b>throw one exception object</b> manually.</td></tr>
+    <tr><td>throws</td><td>Keyword in a method header that <b>declares</b> exceptions the method may pass on.</td></tr>
+    <tr><td>Checked exception</td><td>Checked by the <b>compiler</b>; must be handled or declared, e.g. <code>IOException</code>, <code>SQLException</code>, <code>ClassNotFoundException</code>.</td></tr>
+    <tr><td>Unchecked exception</td><td>Subclass of <code>RuntimeException</code>; not checked at compile time, e.g. <code>ArithmeticException</code>, <code>NullPointerException</code>.</td></tr>
+    <tr><td>Stack trace</td><td>List of method calls printed by <code>e.printStackTrace()</code>, showing where the exception happened.</td></tr>
+  </table></div></div></details>
+
+  <details><summary>Program 1 — try, catch, finally <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+public class TryCatchDemo {
+    public static void main(String[] args) {
+        try {
+            int a = 10, b = 0;
+            int c = a / b;                 // throws ArithmeticException
+            System.out.println("Result = " + c);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("finally block always runs");
+        }
+        System.out.println("Program continues...");
+    }
+}
+</script>
+  <div class="out">Error: / by zero
+finally block always runs
+Program continues...</div>
+  <ul><li>Without try-catch, the program would stop at <code>a / b</code>. With it, the program <b>continues normally</b>.</li></ul>
+  </div></details>
+
+  <details><summary>Program 2 — multiple catch clauses <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+public class MultipleCatch {
+    public static void main(String[] args) {
+        try {
+            int[] arr = new int[3];
+            arr[5] = 10;                       // ArrayIndexOutOfBoundsException
+            String s = null;
+            System.out.println(s.length());    // NullPointerException (not reached)
+        } catch (ArithmeticException e) {
+            System.out.println("Arithmetic problem: " + e);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array index problem: " + e.getMessage());
+        } catch (Exception e) {                // parent class must come LAST
+            System.out.println("Some other problem: " + e);
+        }
+        System.out.println("End of program");
+    }
+}
+</script>
+  <div class="out">Array index problem: Index 5 out of bounds for length 3
+End of program</div>
+  <ul>
+    <li>Only the <b>first matching</b> catch block runs.</li>
+    <li><code>catch (Exception e)</code> must be <b>last</b>; if it came first, the more specific catches would be unreachable (compile error).</li>
+    <li>On Java 8 the message is just <code>5</code>.</li>
+  </ul>
+  </div></details>
+
+  <details><summary>Program 3 — throw, throws &amp; user-defined exception</summary><div class="in">
+<script type="text/x-java">
+class InvalidAgeException extends Exception {     // user-defined (checked) exception
+    InvalidAgeException(String msg) {
+        super(msg);
+    }
+}
+
+public class CustomException {
+    static void checkAge(int age) throws InvalidAgeException {
+        if (age < 18)
+            throw new InvalidAgeException("Age " + age + " is not eligible to vote");
+        System.out.println("Age " + age + ": eligible to vote");
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkAge(20);
+            checkAge(15);
+        } catch (InvalidAgeException e) {
+            System.out.println("Caught: " + e.getMessage());
+        }
+    }
+}
+</script>
+  <div class="out">Age 20: eligible to vote
+Caught: Age 15 is not eligible to vote</div>
+  </div></details>
+
+  <h3>Viva — 5 points each</h3>
+  <details><summary>What is an exception? How is it handled?</summary><div class="in"><ol>
+    <li>An exception is an <b>abnormal event at run time</b> that stops the normal flow of the program.</li>
+    <li>Java represents it as an <b>object</b> of a class derived from <code>Throwable</code>.</li>
+    <li>Code that may fail is placed in a <b>try</b> block.</li>
+    <li>The exception is handled in a matching <b>catch</b> block; cleanup goes in <b>finally</b>.</li>
+    <li>Handling prevents <b>abnormal termination</b> and lets us show a friendly message.</li>
+  </ol></div></details>
+  <details><summary>Exception hierarchy</summary><div class="in"><ol>
+    <li><code>Object</code> → <b>Throwable</b> is the root.</li>
+    <li>Throwable has two children: <b>Exception</b> and <b>Error</b>.</li>
+    <li><b>Exception</b> → checked exceptions (IOException, SQLException, ClassNotFoundException).</li>
+    <li><b>RuntimeException</b> (a child of Exception) → unchecked exceptions (Arithmetic, NullPointer, ArrayIndexOutOfBounds, NumberFormat).</li>
+    <li><b>Error</b> → OutOfMemoryError, StackOverflowError; these are not normally handled.</li>
+  </ol></div></details>
+  <details><summary>Checked vs unchecked exceptions</summary><div class="in"><ol>
+    <li><b>Checked:</b> verified at <b>compile time</b>. <b>Unchecked:</b> occur at <b>run time</b>.</li>
+    <li>Checked exceptions must be <b>caught or declared with throws</b>; unchecked ones need not be.</li>
+    <li>Checked examples: <code>IOException</code>, <code>FileNotFoundException</code>, <code>SQLException</code>, <code>InterruptedException</code>.</li>
+    <li>Unchecked examples: <code>ArithmeticException</code>, <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>.</li>
+    <li>Unchecked exceptions are subclasses of <b>RuntimeException</b>; they usually come from programming mistakes.</li>
+  </ol></div></details>
+  <details><summary>throw vs throws</summary><div class="in"><ol>
+    <li><b>throw</b> is used <b>inside a method</b> to actually throw an exception.</li>
+    <li><b>throws</b> is used in the <b>method signature</b> to declare exceptions.</li>
+    <li>throw is followed by an <b>object</b>: <code>throw new ArithmeticException()</code>.</li>
+    <li>throws is followed by <b>class names</b>: <code>throws IOException, SQLException</code>.</li>
+    <li>throw throws <b>one</b> exception at a time; throws can declare <b>many</b>.</li>
+  </ol></div></details>
+  <details><summary>final vs finally vs finalize</summary><div class="in"><ol>
+    <li><b>final</b> is a keyword: final variable = constant, final method = cannot be overridden, final class = cannot be inherited.</li>
+    <li><b>finally</b> is a block after try/catch that <b>always executes</b>.</li>
+    <li>finally is used to <b>close resources</b> such as files and database connections.</li>
+    <li><b>finalize()</b> is a method called by the <b>garbage collector</b> before an object is destroyed (deprecated now).</li>
+    <li>In short: final = restriction, finally = cleanup block, finalize = GC method.</li>
+  </ol></div></details>
+  <details><summary>Can we have try without catch? Multiple catch rules?</summary><div class="in"><ol>
+    <li>Yes: <b>try–finally</b> is allowed without catch.</li>
+    <li>try must be followed by at least <b>one catch or one finally</b>.</li>
+    <li>Multiple catch blocks are allowed; <b>only one</b> executes.</li>
+    <li>Child exceptions must come <b>before</b> parent exceptions.</li>
+    <li>Java 7 added multi-catch <code>catch (IOException | SQLException e)</code> and try-with-resources.</li>
+  </ol></div></details>
+</section>
+
+<!-- ===================== 2. THREADS ===================== -->
+<section id="thr">
+  <h2>2. Multithreading</h2>
+
+  <details><summary>Terms &amp; meanings</summary><div class="in"><div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Thread</td><td>A <b>lightweight sub-process</b>; the smallest unit of execution.</td></tr>
+    <tr><td>Multithreading</td><td>Running <b>two or more threads at the same time</b> within one program.</td></tr>
+    <tr><td>Multitasking</td><td>Process-based (several programs) or thread-based (several threads in one program).</td></tr>
+    <tr><td>run()</td><td>Holds the code (the task) the thread executes.</td></tr>
+    <tr><td>start()</td><td>Creates a new thread and <b>calls run()</b> on it. Calling run() directly does NOT create a thread.</td></tr>
+    <tr><td>sleep(ms)</td><td>Pauses the current thread for the given milliseconds; does <b>not release the lock</b>.</td></tr>
+    <tr><td>join()</td><td>Makes the current thread <b>wait until the other thread finishes</b>.</td></tr>
+    <tr><td>synchronized</td><td>Lets only <b>one thread at a time</b> run the method/block (holds the object's lock/monitor).</td></tr>
+    <tr><td>wait()</td><td>Releases the lock and waits until another thread calls notify().</td></tr>
+    <tr><td>notify() / notifyAll()</td><td>Wakes <b>one</b> / <b>all</b> threads waiting on that object.</td></tr>
+    <tr><td>Race condition</td><td>Wrong result when threads change shared data at the same time.</td></tr>
+    <tr><td>Deadlock</td><td>Two threads each wait forever for a lock the other holds.</td></tr>
+    <tr><td>Daemon thread</td><td>Background service thread (e.g. the garbage collector); the JVM does not wait for it.</td></tr>
+    <tr><td>Priority</td><td>1 (MIN_PRIORITY) to 10 (MAX_PRIORITY); default 5 (NORM_PRIORITY).</td></tr>
+  </table></div></div></details>
+
+  <details><summary>Program 1 — extending Thread class (Good Morning / Hello / Welcome) <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+class MyThread extends Thread {
+    String msg;
+    int delay;
+
+    MyThread(String msg, int delay) {
+        this.msg = msg;
+        this.delay = delay;
+    }
+
+    public void run() {                       // task of the thread
+        try {
+            for (int i = 1; i <= 3; i++) {
+                System.out.println(msg);
+                Thread.sleep(delay);          // pause in milliseconds
+            }
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+public class ThreadDemo {
+    public static void main(String[] args) {
+        new MyThread("Good Morning", 1000).start();   // every 1 sec
+        new MyThread("Hello", 2000).start();          // every 2 sec
+        new MyThread("Welcome", 3000).start();        // every 3 sec
+    }
+}
+</script>
+  <div class="out">Good Morning
+Hello
+Welcome
+Good Morning
+Hello
+Good Morning
+Welcome
+Hello
+Welcome      (order may vary slightly)</div>
+  </div></details>
+
+  <details><summary>Program 2 — implementing Runnable + join()</summary><div class="in">
+<script type="text/x-java">
+class Task implements Runnable {
+    public void run() {
+        for (int i = 1; i <= 3; i++)
+            System.out.println(Thread.currentThread().getName() + " : " + i);
+    }
+}
+
+public class RunnableDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Task(), "T1");
+        Thread t2 = new Thread(new Task(), "T2");
+        t1.start();
+        t2.start();
+        t1.join();                 // main waits for T1
+        t2.join();                 // main waits for T2
+        System.out.println("Main thread ends");
+    }
+}
+</script>
+  <div class="out">T1 : 1
+T2 : 1
+T1 : 2
+T2 : 2
+T1 : 3
+T2 : 3
+Main thread ends     (T1/T2 lines may interleave differently)</div>
+  </div></details>
+
+  <details><summary>Program 3 — synchronized method (shared counter)</summary><div class="in">
+<script type="text/x-java">
+class Counter {
+    int count = 0;
+
+    synchronized void increment() {      // only one thread at a time
+        count++;
+    }
+}
+
+class Worker extends Thread {
+    Counter c;
+
+    Worker(Counter c) {
+        this.c = c;
+    }
+
+    public void run() {
+        for (int i = 0; i < 1000; i++)
+            c.increment();
+    }
+}
+
+public class SyncDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Counter c = new Counter();
+        Worker w1 = new Worker(c);
+        Worker w2 = new Worker(c);
+        w1.start();
+        w2.start();
+        w1.join();
+        w2.join();
+        System.out.println("Count = " + c.count);
+    }
+}
+</script>
+  <div class="out">Count = 2000</div>
+  <ul><li>Without <code>synchronized</code>, the count can come out <b>less than 2000</b> (a race condition).</li></ul>
+  </div></details>
+
+  <details><summary>Program 4 — Producer–Consumer with wait/notify (your class program) <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+class Board {
+    String message;                          // shared data (null = empty)
+
+    public synchronized void write(String m) throws Exception {
+        while (message != null) {            // board full -> producer waits
+            System.out.println("Producer waiting...");
+            wait();
+        }
+        this.message = m;
+        System.out.println("Wrote message " + message);
+        notifyAll();                         // wake the consumer
+    }
+
+    public synchronized void read() throws Exception {
+        while (message == null) {            // board empty -> consumer waits
+            System.out.println("Consumer waiting...");
+            wait();
+        }
+        System.out.println("Reading message -> " + message);
+        message = null;                      // make board empty again
+        notifyAll();                         // wake the producer
+    }
+}
+
+class Producer implements Runnable {
+    Board b;
+    Producer(Board b) { this.b = b; }
+
+    public void run() {
+        for (int i = 0; i < 10; i++) {
+            try {
+                b.write(i + "");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+class Consumer implements Runnable {
+    Board b;
+    Consumer(Board b) { this.b = b; }
+
+    public void run() {
+        for (int i = 0; i < 10; i++) {
+            try {
+                b.read();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class InnerBoard {
+    public static void main(String[] args) {
+        Board b = new Board();               // ONE shared object
+        Thread t  = new Thread(new Producer(b));
+        Thread t1 = new Thread(new Consumer(b));
+        t.start();
+        t1.start();
+    }
+}
+</script>
+  <div class="out">Wrote message 0
+Producer waiting...
+Reading message -> 0
+Consumer waiting...
+Wrote message 1
+Reading message -> 1
+...
+Reading message -> 9     (waiting lines vary, but 0–9 are always read in order)</div>
+  <ol>
+    <li><b>Board</b> is the shared buffer that holds one message; <code>null</code> means empty.</li>
+    <li><b>write()</b>: if the board is full, the producer calls <code>wait()</code>; otherwise it writes and calls <code>notifyAll()</code>.</li>
+    <li><b>read()</b>: if the board is empty, the consumer calls <code>wait()</code>; otherwise it reads, empties the board, and calls <code>notifyAll()</code>.</li>
+    <li>Both methods are <b>synchronized</b>, because wait/notify can only be called by a thread that <b>holds the object's lock</b> (otherwise <code>IllegalMonitorStateException</code>).</li>
+    <li><b>while</b> is used, not <b>if</b>, to re-check the condition after waking up (guards against spurious wake-ups).</li>
+  </ol>
+  </div></details>
+
+  <details><summary>Program 5 — synchronized block writing to a file (your class program)</summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+
+class Writer implements Runnable {
+    File file;
+    String message;
+
+    Writer(File f, String message) {
+        file = f;
+        this.message = message;
+    }
+
+    public void run() {
+        for (int i = 0; i < 100; i++)
+            System.out.println(Thread.currentThread().getName() + " " + i);
+
+        synchronized (file) {                 // lock on the shared File object
+            FileWriter fw = null;
+            try {
+                fw = new FileWriter(file, true);   // true = append mode
+                for (int i = 0; i < 10; i++) {
+                    fw.write("\n" + Thread.currentThread().getName() + " " + this.message);
+                    fw.flush();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            } finally {
+                try {
+                    if (fw != null) fw.close();    // null check avoids NullPointerException
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}
+
+public class SynchThread {
+    public static void main(String[] args) throws Exception {
+        File f = new File("kmec_ngit_names.txt");
+        f.createNewFile();
+        Thread t  = new Thread(new Writer(f, "jim,gim,kim,nim"), "Zoya");
+        Thread t2 = new Thread(new Writer(f, "West,East,North,South"), "Koya");
+        t.start();
+        t2.start();
+        System.out.println("Exiting Main");
+    }
+}
+</script>
+  <div class="out">Exiting Main            (main usually finishes first)
+Zoya 0 ... Koya 0 ...   (counting lines of both threads interleave)
+File kmec_ngit_names.txt: 10 "Zoya ..." lines together, then 10 "Koya ..." lines (or Koya first)</div>
+  <ol>
+    <li>The <b>printing loop</b> is not synchronized, so the console output of both threads <b>mixes</b>.</li>
+    <li>The <b>file writing</b> is inside <code>synchronized(file)</code>, so one thread writes <b>all 10 lines</b> before the other starts; the lines never mix.</li>
+    <li><code>new FileWriter(file, true)</code> opens the file in <b>append</b> mode, so the old content is kept.</li>
+    <li><code>flush()</code> pushes buffered data to the file; <code>close()</code> in <b>finally</b> always releases the file.</li>
+    <li>Both threads lock the <b>same</b> File object <code>f</code>. If each locked a different object, there would be no mutual exclusion.</li>
+  </ol>
+  <div class="note">In your original version, if <code>new FileWriter</code> fails, <code>fw</code> stays null and <code>fw.close()</code> throws a NullPointerException. The <code>if (fw != null)</code> check fixes this; mention it if asked to "improve the code".</div>
+  </div></details>
+
+  <h3>Viva — 5 points each</h3>
+  <details><summary>What is a thread? Thread vs process</summary><div class="in"><ol>
+    <li>A thread is a <b>lightweight sub-process</b>, the smallest unit of execution.</li>
+    <li>A <b>process</b> is a program in execution with its <b>own memory</b>.</li>
+    <li>Threads of one process <b>share memory</b> (heap), so communication is cheap.</li>
+    <li>Context switching between threads is <b>faster</b> than between processes.</li>
+    <li>Every Java program has at least one thread: the <b>main thread</b>.</li>
+  </ol></div></details>
+  <details><summary>Ways to create a thread (Thread vs Runnable)</summary><div class="in"><ol>
+    <li><b>Extend Thread</b> and override <code>run()</code>, then call <code>start()</code>.</li>
+    <li><b>Implement Runnable</b>, override <code>run()</code>, pass the object to <code>new Thread(obj)</code>, then call <code>start()</code>.</li>
+    <li>Runnable is <b>preferred</b>: the class can still extend another class (Java has no multiple inheritance of classes).</li>
+    <li>Runnable lets <b>many threads share one task object</b>.</li>
+    <li>Both ways need <code>start()</code>; calling <code>run()</code> directly runs it in the same (main) thread.</li>
+  </ol></div></details>
+  <details><summary>Thread life cycle (states)</summary><div class="in"><ol>
+    <li><b>New:</b> the thread object is created, start() not yet called.</li>
+    <li><b>Runnable:</b> start() called; ready or running on the CPU.</li>
+    <li><b>Running:</b> the scheduler has picked it and run() is executing.</li>
+    <li><b>Blocked / Waiting / Timed-waiting:</b> paused by sleep(), wait(), join() or waiting for a lock.</li>
+    <li><b>Terminated (Dead):</b> run() has finished.</li>
+  </ol></div></details>
+  <details><summary>What is synchronization? Why needed?</summary><div class="in"><ol>
+    <li>Synchronization allows <b>only one thread at a time</b> to access a shared resource.</li>
+    <li>It prevents <b>race conditions</b> and data inconsistency.</li>
+    <li>It works using the object's <b>lock (monitor)</b>.</li>
+    <li>Two forms: <b>synchronized method</b> and <b>synchronized block</b> <code>synchronized(obj){ }</code>.</li>
+    <li>Static synchronized methods lock the <b>class</b> object; too much synchronization slows the program down.</li>
+  </ol></div></details>
+  <details><summary>Inter-thread communication: wait / notify / notifyAll</summary><div class="in"><ol>
+    <li>Lets synchronized threads <b>cooperate</b>, e.g. producer–consumer.</li>
+    <li><b>wait()</b>: the thread releases the lock and waits.</li>
+    <li><b>notify()</b> wakes one waiting thread; <b>notifyAll()</b> wakes all of them.</li>
+    <li>These methods belong to the <b>Object</b> class, not Thread, because every object has a lock.</li>
+    <li>They must be called inside <b>synchronized</b> code, or <code>IllegalMonitorStateException</code> is thrown.</li>
+  </ol></div></details>
+  <details><summary>sleep() vs wait()</summary><div class="in"><ol>
+    <li><b>sleep()</b> belongs to the <b>Thread</b> class; <b>wait()</b> belongs to <b>Object</b>.</li>
+    <li>sleep() <b>keeps the lock</b>; wait() <b>releases the lock</b>.</li>
+    <li>sleep() wakes up <b>after the time ends</b>; wait() wakes up on <b>notify()/notifyAll()</b> (or a timeout).</li>
+    <li>sleep() can be called anywhere; wait() only inside <b>synchronized</b> code.</li>
+    <li>Both throw <code>InterruptedException</code> (a checked exception).</li>
+  </ol></div></details>
+</section>
+
+<!-- ===================== 3. COLLECTIONS ===================== -->
+<section id="col">
+  <h2>3. Collections Framework</h2>
+
+  <details><summary>Terms &amp; meanings</summary><div class="in"><div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Collection</td><td>An object that stores a <b>group of objects</b>.</td></tr>
+    <tr><td>Collections Framework</td><td>A set of <b>interfaces + classes</b> in <code>java.util</code> for storing and processing groups of objects.</td></tr>
+    <tr><td>Collection (interface)</td><td>Root interface for List, Set, Queue.</td></tr>
+    <tr><td>Collections (class)</td><td>Utility class with static methods: <code>sort()</code>, <code>reverse()</code>, <code>max()</code>.</td></tr>
+    <tr><td>List</td><td><b>Ordered</b>, allows <b>duplicates</b>, index-based: ArrayList, LinkedList, Vector.</td></tr>
+    <tr><td>Set</td><td><b>No duplicates</b>: HashSet (no order), LinkedHashSet (insertion order), TreeSet (sorted).</td></tr>
+    <tr><td>Map</td><td><b>Key–value pairs</b>, unique keys: HashMap, TreeMap, Hashtable.</td></tr>
+    <tr><td>Generics <code>&lt;T&gt;</code></td><td>Type safety: <code>ArrayList&lt;String&gt;</code> stores only Strings, no casting needed.</td></tr>
+    <tr><td>Iterator</td><td>Cursor to traverse any collection <b>forward</b> and <b>remove</b> elements.</td></tr>
+    <tr><td>ListIterator</td><td>Cursor for Lists only, moves <b>both directions</b>, can add/set.</td></tr>
+    <tr><td>Enumeration</td><td><b>Legacy</b> cursor for Vector/Hashtable; read-only and forward only.</td></tr>
+    <tr><td>Legacy classes</td><td>Old classes from JDK 1.0: <b>Vector, Hashtable, Stack, Dictionary, Properties</b>.</td></tr>
+    <tr><td>Wrapper class</td><td>Object form of a primitive: int → <code>Integer</code>, char → <code>Character</code>. Collections store objects only.</td></tr>
+  </table></div></div></details>
+
+  <details><summary>Program 1 — ArrayList <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class ArrayListDemo {
+    public static void main(String[] args) {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Java");
+        list.add("Python");
+        list.add("C");
+        list.add(1, "C++");                 // insert at index 1
+        System.out.println("List: " + list);
+
+        list.remove("C");
+        System.out.println("After remove: " + list);
+        System.out.println("Size: " + list.size() + ", First: " + list.get(0));
+        System.out.println("Contains Java? " + list.contains("Java"));
+
+        Collections.sort(list);
+        System.out.println("Sorted:");
+        for (String s : list)
+            System.out.println(s);
+    }
+}
+</script>
+  <div class="out">List: [Java, C++, Python, C]
+After remove: [Java, C++, Python]
+Size: 3, First: Java
+Contains Java? true
+Sorted:
+C++
+Java
+Python</div>
+  </div></details>
+
+  <details><summary>Program 2 — LinkedList <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class LinkedListDemo {
+    public static void main(String[] args) {
+        LinkedList<Integer> ll = new LinkedList<>();
+        ll.add(20);
+        ll.addFirst(10);
+        ll.addLast(30);
+        System.out.println("LinkedList: " + ll);
+
+        ll.removeFirst();
+        System.out.println("After removeFirst: " + ll);
+        System.out.println("First: " + ll.getFirst() + ", Last: " + ll.getLast());
+    }
+}
+</script>
+  <div class="out">LinkedList: [10, 20, 30]
+After removeFirst: [20, 30]
+First: 20, Last: 30</div>
+  </div></details>
+
+  <details><summary>Program 3 — HashMap &amp; TreeMap <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class MapDemo {
+    public static void main(String[] args) {
+        HashMap<Integer, String> hm = new HashMap<>();
+        hm.put(103, "Ravi");
+        hm.put(101, "Asha");
+        hm.put(102, "Kiran");
+        hm.put(101, "Anu");                    // same key -> value replaced
+
+        System.out.println("Value of 102: " + hm.get(102));
+        for (Map.Entry<Integer, String> e : hm.entrySet())
+            System.out.println(e.getKey() + " -> " + e.getValue());
+
+        TreeMap<Integer, String> tm = new TreeMap<>(hm);   // sorted by key
+        System.out.println("TreeMap: " + tm);
+        System.out.println("First key: " + tm.firstKey() + ", Last key: " + tm.lastKey());
+    }
+}
+</script>
+  <div class="out">Value of 102: Kiran
+101 -> Anu
+102 -> Kiran
+103 -> Ravi          (HashMap order is NOT guaranteed)
+TreeMap: {101=Anu, 102=Kiran, 103=Ravi}
+First key: 101, Last key: 103</div>
+  </div></details>
+
+  <details><summary>Program 4 — Vector, Enumeration &amp; Hashtable (legacy) <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class LegacyDemo {
+    public static void main(String[] args) {
+        Vector<String> v = new Vector<>();
+        v.add("Red");
+        v.add("Green");
+        v.addElement("Blue");
+        System.out.println("Vector: " + v + ", capacity: " + v.capacity());
+
+        Enumeration<String> en = v.elements();      // legacy cursor
+        while (en.hasMoreElements())
+            System.out.println(en.nextElement());
+
+        Hashtable<String, Integer> ht = new Hashtable<>();
+        ht.put("Maths", 90);
+        ht.put("Java", 95);
+        System.out.println("Hashtable: " + ht);
+        System.out.println("Java marks: " + ht.get("Java"));
+    }
+}
+</script>
+  <div class="out">Vector: [Red, Green, Blue], capacity: 10
+Red
+Green
+Blue
+Hashtable: {Java=95, Maths=90}    (order may vary)
+Java marks: 95</div>
+  </div></details>
+
+  <details><summary>Program 5 — Iterator &amp; ListIterator <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class IteratorDemo {
+    public static void main(String[] args) {
+        ArrayList<Integer> nums = new ArrayList<>(Arrays.asList(10, 15, 20, 25));
+
+        Iterator<Integer> it = nums.iterator();
+        while (it.hasNext()) {
+            if (it.next() % 2 != 0)
+                it.remove();                 // safe removal while looping
+        }
+        System.out.println("Even numbers: " + nums);
+
+        ListIterator<Integer> li = nums.listIterator();
+        while (li.hasNext())
+            System.out.print(li.next() + " ");
+        System.out.println();
+        System.out.print("Backward: ");
+        while (li.hasPrevious())
+            System.out.print(li.previous() + " ");
+        System.out.println();
+    }
+}
+</script>
+  <div class="out">Even numbers: [10, 20]
+10 20
+Backward: 20 10</div>
+  </div></details>
+
+  <h3>Viva — 5 points each</h3>
+  <details><summary>What is the Collections Framework?</summary><div class="in"><ol>
+    <li>A unified architecture for <b>storing and manipulating groups of objects</b>.</li>
+    <li>It contains <b>interfaces</b> (List, Set, Queue, Map), <b>classes</b> (ArrayList, HashSet, HashMap) and <b>algorithms</b> (sort, search).</li>
+    <li>It is in the <b><code>java.util</code></b> package.</li>
+    <li>Collections <b>grow dynamically</b>, unlike fixed-size arrays.</li>
+    <li>It reduces programming effort and improves performance and reusability.</li>
+  </ol></div></details>
+  <details><summary>List vs Set vs Map</summary><div class="in"><ol>
+    <li><b>List</b>: ordered, <b>duplicates allowed</b>, index access (ArrayList, LinkedList).</li>
+    <li><b>Set</b>: <b>no duplicates</b> (HashSet, TreeSet).</li>
+    <li><b>Map</b>: <b>key–value</b> pairs; keys unique, values may repeat (HashMap, TreeMap).</li>
+    <li>Map does <b>not</b> extend the Collection interface.</li>
+    <li>Sorted versions: <b>TreeSet</b> (sorted elements), <b>TreeMap</b> (sorted keys).</li>
+  </ol></div></details>
+  <details><summary>ArrayList vs LinkedList</summary><div class="in"><ol>
+    <li>ArrayList uses a <b>dynamic array</b>; LinkedList uses a <b>doubly linked list</b>.</li>
+    <li>ArrayList: <b>fast get(index)</b>, slow insert/delete in the middle.</li>
+    <li>LinkedList: <b>fast insert/delete</b>, slow random access.</li>
+    <li>LinkedList also works as a <b>Queue/Deque</b> (addFirst, removeLast).</li>
+    <li>Both allow duplicates and nulls, and both are <b>not synchronized</b>.</li>
+  </ol></div></details>
+  <details><summary>HashMap vs Hashtable / ArrayList vs Vector</summary><div class="in"><ol>
+    <li>Hashtable and Vector are <b>legacy</b> classes (JDK 1.0); HashMap and ArrayList came with the framework (JDK 1.2).</li>
+    <li>Hashtable and Vector are <b>synchronized</b> (thread-safe) but <b>slower</b>.</li>
+    <li>HashMap allows <b>one null key</b> and many null values; Hashtable allows <b>no null</b> key or value.</li>
+    <li>When full, Vector <b>doubles</b> its size; ArrayList grows by <b>50%</b>.</li>
+    <li>Vector/Hashtable can use <b>Enumeration</b>; the newer classes use <b>Iterator</b>.</li>
+  </ol></div></details>
+  <details><summary>Iterator vs ListIterator vs Enumeration</summary><div class="in"><ol>
+    <li><b>Enumeration</b>: legacy, forward only, <b>read-only</b> (hasMoreElements, nextElement).</li>
+    <li><b>Iterator</b>: any collection, forward only, can <b>remove()</b> (hasNext, next, remove).</li>
+    <li><b>ListIterator</b>: Lists only, <b>both directions</b> (hasPrevious, previous).</li>
+    <li>ListIterator can also <b>add()</b> and <b>set()</b> elements and gives indexes.</li>
+    <li>Removing with list.remove() inside a for-each loop throws <code>ConcurrentModificationException</code>; use <b>it.remove()</b>.</li>
+  </ol></div></details>
+  <details><summary>HashMap vs TreeMap / What is Dictionary?</summary><div class="in"><ol>
+    <li><b>HashMap</b>: no order, faster (uses hashing).</li>
+    <li><b>TreeMap</b>: keys in <b>sorted (ascending) order</b> (uses a Red-Black tree).</li>
+    <li>TreeMap does not allow a null key; HashMap allows one.</li>
+    <li><b>Dictionary</b> is an <b>abstract legacy class</b> for key–value pairs; Hashtable extends it.</li>
+    <li>Methods: <code>put()</code>, <code>get()</code>, <code>remove()</code>, <code>keySet()</code>, <code>entrySet()</code>, <code>containsKey()</code>.</li>
+  </ol></div></details>
+</section>
+
+<!-- ===================== 4. I/O ===================== -->
+<section id="io">
+  <h2>4. I/O Streams &amp; Files</h2>
+
+  <details><summary>Terms &amp; meanings</summary><div class="in"><div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Stream</td><td>A <b>sequence of data</b> flowing from a source to a destination.</td></tr>
+    <tr><td>Input stream</td><td>Reads data <b>into</b> the program (from a file or the keyboard).</td></tr>
+    <tr><td>Output stream</td><td>Writes data <b>out</b> of the program (to a file or the screen).</td></tr>
+    <tr><td>Byte stream</td><td>Works with <b>8-bit bytes</b>: <code>InputStream</code>, <code>OutputStream</code>, <code>FileInputStream</code>, <code>FileOutputStream</code>. For images, audio and binary files.</td></tr>
+    <tr><td>Character stream</td><td>Works with <b>16-bit Unicode characters</b>: <code>Reader</code>, <code>Writer</code>, <code>FileReader</code>, <code>FileWriter</code>. For text files.</td></tr>
+    <tr><td>Buffered stream</td><td>Uses a memory <b>buffer</b> for speed: <code>BufferedReader</code> (readLine()), <code>BufferedWriter</code>.</td></tr>
+    <tr><td>File class</td><td>Represents a file/folder <b>path</b>; gives info (exists, length, canRead) but does not read content.</td></tr>
+    <tr><td>System.in / out / err</td><td>Standard input (keyboard), output (screen) and error streams.</td></tr>
+    <tr><td>Serialization</td><td>Converting an <b>object into a byte stream</b> to save it in a file or send it over a network.</td></tr>
+    <tr><td>Deserialization</td><td>Rebuilding the object <b>from the byte stream</b>.</td></tr>
+    <tr><td>Serializable</td><td>A <b>marker interface</b> (no methods) that a class must implement to be serialized.</td></tr>
+    <tr><td>transient</td><td>A field that is <b>not saved</b> during serialization (it gets the default value on reading).</td></tr>
+    <tr><td>flush()</td><td>Forces buffered data to be written immediately.</td></tr>
+    <tr><td>EOF</td><td>End Of File: <code>read()</code> returns <b>−1</b>, <code>readLine()</code> returns <b>null</b>.</td></tr>
+  </table></div></div></details>
+
+  <details><summary>Program 1 — read a file name and display file information <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+import java.util.Scanner;
+
+public class FileInfo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter file name: ");
+        File f = new File(sc.nextLine());
+
+        System.out.println("Exists      : " + f.exists());
+        if (f.exists()) {
+            System.out.println("Readable    : " + f.canRead());
+            System.out.println("Writable    : " + f.canWrite());
+            System.out.println("Is file     : " + f.isFile());
+            System.out.println("Is directory: " + f.isDirectory());
+            System.out.println("Length      : " + f.length() + " bytes");
+            System.out.println("Path        : " + f.getAbsolutePath());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter file name: FileInfo.java
+Exists      : true
+Readable    : true
+Writable    : true
+Is file     : true
+Is directory: false
+Length      : 812 bytes
+Path        : C:\lab\FileInfo.java</div>
+  </div></details>
+
+  <details><summary>Program 2 — write and read a text file (character streams) <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+
+public class WriteReadFile {
+    public static void main(String[] args) throws IOException {
+        FileWriter fw = new FileWriter("demo.txt");      // creates/overwrites file
+        fw.write("Hello NGIT\n");
+        fw.write("Java I/O Streams\n");
+        fw.close();
+        System.out.println("File written.");
+
+        BufferedReader br = new BufferedReader(new FileReader("demo.txt"));
+        String line;
+        while ((line = br.readLine()) != null)          // null = end of file
+            System.out.println(line);
+        br.close();
+    }
+}
+</script>
+  <div class="out">File written.
+Hello NGIT
+Java I/O Streams</div>
+  </div></details>
+
+  <details><summary>Program 3 — copy a file (byte streams) <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+
+public class CopyFile {
+    public static void main(String[] args) {
+        try {
+            FileInputStream fin = new FileInputStream("demo.txt");
+            FileOutputStream fout = new FileOutputStream("copy.txt");
+            int ch;
+            while ((ch = fin.read()) != -1)       // -1 = end of file
+                fout.write(ch);
+            fin.close();
+            fout.close();
+            System.out.println("File copied successfully");
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + e.getMessage());
+        } catch (IOException e) {
+            System.out.println("I/O error: " + e);
+        }
+    }
+}
+</script>
+  <div class="out">File copied successfully</div>
+  </div></details>
+
+  <details><summary>Program 4 — serialization &amp; deserialization <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+
+class Student implements Serializable {
+    int id;
+    String name;
+    transient int marks;            // NOT saved
+
+    Student(int id, String name, int marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+}
+
+public class SerializeDemo {
+    public static void main(String[] args) throws Exception {
+        Student s = new Student(1, "Ravi", 95);
+
+        ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("student.ser"));
+        out.writeObject(s);                       // serialization
+        out.close();
+        System.out.println("Object saved");
+
+        ObjectInputStream in = new ObjectInputStream(new FileInputStream("student.ser"));
+        Student s2 = (Student) in.readObject();   // deserialization
+        in.close();
+        System.out.println(s2.id + " " + s2.name + " " + s2.marks);
+    }
+}
+</script>
+  <div class="out">Object saved
+1 Ravi 0          (marks is transient, so the default value 0 is printed)</div>
+  </div></details>
+
+  <h3>Viva — 5 points each</h3>
+  <details><summary>What is a stream? Types of streams</summary><div class="in"><ol>
+    <li>A stream is a <b>flow of data</b> between a source and a destination.</li>
+    <li><b>Input stream</b> reads data; <b>output stream</b> writes data.</li>
+    <li><b>Byte streams</b> (8-bit): InputStream/OutputStream classes, for binary data.</li>
+    <li><b>Character streams</b> (16-bit Unicode): Reader/Writer classes, for text.</li>
+    <li>All I/O classes are in the <b><code>java.io</code></b> package; most methods throw <b>IOException</b>.</li>
+  </ol></div></details>
+  <details><summary>Byte stream vs character stream</summary><div class="in"><ol>
+    <li>Byte stream handles <b>8-bit bytes</b>; character stream handles <b>16-bit characters</b>.</li>
+    <li>Byte stream base classes: <b>InputStream, OutputStream</b>; character stream: <b>Reader, Writer</b>.</li>
+    <li>Byte stream is for <b>images, audio, video, .class files</b>; character stream is for <b>text</b>.</li>
+    <li>Examples: FileInputStream/FileOutputStream vs FileReader/FileWriter.</li>
+    <li><code>InputStreamReader</code> acts as a <b>bridge</b> from a byte stream to a character stream.</li>
+  </ol></div></details>
+  <details><summary>File class</summary><div class="in"><ol>
+    <li><code>java.io.File</code> represents a <b>file or directory path</b>.</li>
+    <li>It gives <b>information</b>: exists(), isFile(), isDirectory(), length(), canRead(), canWrite().</li>
+    <li>It can <b>create/delete</b>: createNewFile(), mkdir(), delete().</li>
+    <li>list() returns the names of files inside a folder.</li>
+    <li>It <b>cannot read/write content</b>; use streams for that.</li>
+  </ol></div></details>
+  <details><summary>Serialization, Serializable, transient</summary><div class="in"><ol>
+    <li><b>Serialization</b>: converting an object's state into a <b>byte stream</b> (ObjectOutputStream.writeObject()).</li>
+    <li><b>Deserialization</b>: byte stream back to an object (ObjectInputStream.readObject()).</li>
+    <li>The class must implement <b>Serializable</b>, a <b>marker interface</b> with no methods; otherwise <code>NotSerializableException</code>.</li>
+    <li><b>transient</b> fields and <b>static</b> fields are <b>not serialized</b>.</li>
+    <li>Uses: saving objects to files, sending objects over a network, caching.</li>
+  </ol></div></details>
+  <details><summary>Why use BufferedReader? Why close streams?</summary><div class="in"><ol>
+    <li>BufferedReader reads a <b>block of characters</b> into memory, so there are fewer disk accesses and it is <b>faster</b>.</li>
+    <li>It provides <b>readLine()</b> to read a full line.</li>
+    <li>It can read keyboard input: <code>new BufferedReader(new InputStreamReader(System.in))</code>.</li>
+    <li>Closing a stream <b>releases the file</b> and flushes remaining data.</li>
+    <li>Close in <b>finally</b> or use <b>try-with-resources</b>: <code>try (FileReader fr = new FileReader("a.txt")) { }</code>.</li>
+  </ol></div></details>
+</section>
+
+<!-- ===================== 5. AWT & SWING ===================== -->
+<section id="gui">
+  <h2>5. AWT &amp; Swing</h2>
+
+  <details><summary>Terms &amp; meanings</summary><div class="in"><div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>GUI</td><td>Graphical User Interface: windows, buttons, text boxes.</td></tr>
+    <tr><td>AWT</td><td>Abstract Window Toolkit (<code>java.awt</code>): <b>heavyweight</b>, platform-dependent components.</td></tr>
+    <tr><td>Swing</td><td><code>javax.swing</code>: <b>lightweight</b>, platform-independent components, part of <b>JFC</b>. Class names start with <b>J</b>.</td></tr>
+    <tr><td>Component</td><td>Any GUI element: Button, Label, TextField, Checkbox, List.</td></tr>
+    <tr><td>Container</td><td>Holds components: Frame, Panel, Dialog, (Swing) JFrame, JPanel.</td></tr>
+    <tr><td>Frame / JFrame</td><td>Top-level window with a title bar and borders.</td></tr>
+    <tr><td>Panel</td><td>A container with no title bar, used to group components.</td></tr>
+    <tr><td>Layout manager</td><td>Arranges components: <b>FlowLayout</b> (row), <b>BorderLayout</b> (N/S/E/W/Center), <b>GridLayout</b> (rows × cols), CardLayout, GridBagLayout.</td></tr>
+    <tr><td>Event</td><td>An object describing a user action: ActionEvent (button), MouseEvent, KeyEvent, WindowEvent.</td></tr>
+    <tr><td>Event source</td><td>The component that generates the event (e.g. a Button).</td></tr>
+    <tr><td>Listener</td><td>An interface that receives events: ActionListener (actionPerformed), MouseListener (5 methods), KeyListener (3 methods).</td></tr>
+    <tr><td>Adapter class</td><td>An abstract class with <b>empty</b> implementations of a listener's methods, so you override only what you need (MouseAdapter, KeyAdapter, WindowAdapter).</td></tr>
+    <tr><td>Graphics</td><td>Class used in <code>paint(Graphics g)</code> to draw: drawLine, drawRect, fillOval, drawString.</td></tr>
+  </table></div></div></details>
+
+  <details><summary>Program 1 — AWT Frame with Button + TextField (ActionListener) <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class AwtButtonDemo extends Frame implements ActionListener {
+    TextField tf;
+    Button b;
+
+    AwtButtonDemo() {
+        tf = new TextField(20);
+        b = new Button("Click Me");
+        setLayout(new FlowLayout());
+        add(tf);
+        add(b);
+        b.addActionListener(this);              // register listener
+
+        addWindowListener(new WindowAdapter() { // close button works
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setTitle("AWT Demo");
+        setSize(300, 150);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {   // runs on button click
+        tf.setText("Button clicked!");
+    }
+
+    public static void main(String[] args) {
+        new AwtButtonDemo();
+    }
+}
+</script>
+  <div class="out">A window with a text box and a "Click Me" button; clicking shows "Button clicked!" in the text box.</div>
+  </div></details>
+
+  <details><summary>Program 2 — Color and Graphics class <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class GraphicsDemo extends Frame {
+    GraphicsDemo() {
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setTitle("Graphics Demo");
+        setSize(400, 300);
+        setVisible(true);
+    }
+
+    public void paint(Graphics g) {        // called automatically
+        g.setColor(Color.RED);
+        g.drawLine(20, 60, 200, 60);
+        g.setColor(Color.BLUE);
+        g.drawRect(20, 80, 100, 60);
+        g.setColor(Color.GREEN);
+        g.fillOval(150, 80, 80, 80);
+        g.setColor(Color.BLACK);
+        g.drawString("Hello Graphics", 20, 200);
+    }
+
+    public static void main(String[] args) {
+        new GraphicsDemo();
+    }
+}
+</script>
+  <div class="out">A window with a red line, a blue rectangle, a filled green circle and the text "Hello Graphics".</div>
+  </div></details>
+
+  <details><summary>Program 3 — Mouse events (MouseListener) <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class MouseDemo extends Frame implements MouseListener {
+    Label l;
+
+    MouseDemo() {
+        l = new Label("Do something with the mouse");
+        l.setBounds(30, 80, 250, 20);
+        setLayout(null);
+        add(l);
+        addMouseListener(this);
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(320, 200);
+        setVisible(true);
+    }
+
+    public void mouseClicked(MouseEvent e)  { l.setText("Clicked at " + e.getX() + ", " + e.getY()); }
+    public void mousePressed(MouseEvent e)  { l.setText("Mouse Pressed"); }
+    public void mouseReleased(MouseEvent e) { l.setText("Mouse Released"); }
+    public void mouseEntered(MouseEvent e)  { l.setText("Mouse Entered"); }
+    public void mouseExited(MouseEvent e)   { l.setText("Mouse Exited"); }
+
+    public static void main(String[] args) {
+        new MouseDemo();
+    }
+}
+</script>
+  <div class="out">The label changes to Mouse Entered / Pressed / Released / Clicked at x, y / Exited.</div>
+  <ul><li>MouseListener has <b>5 methods</b>, and all must be written. For drag and move use <b>MouseMotionListener</b> (mouseDragged, mouseMoved).</li></ul>
+  </div></details>
+
+  <details><summary>Program 4 — Key events using an Adapter class <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class KeyDemo extends Frame {
+    TextField tf = new TextField(20);
+    Label l = new Label("Type something in the box above.....");
+
+    KeyDemo() {
+        setLayout(new FlowLayout());
+        add(tf);
+        add(l);
+        tf.addKeyListener(new KeyAdapter() {        // adapter: override only 1 method
+            public void keyPressed(KeyEvent e) {
+                l.setText("Key pressed: " + e.getKeyChar());
+            }
+        });
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setTitle("Key Demo");
+        setSize(320, 150);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new KeyDemo();
+    }
+}
+</script>
+  <div class="out">Typing "a" shows: Key pressed: a</div>
+  <ul><li>KeyListener has 3 methods: <b>keyPressed, keyReleased, keyTyped</b>. With KeyAdapter we override only the one we need.</li></ul>
+  </div></details>
+
+  <details><summary>Program 5 — Calculator using GridLayout <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class Calculator extends Frame implements ActionListener {
+    TextField tf = new TextField();
+    double num1 = 0;
+    String op = "";
+
+    Calculator() {
+        setLayout(new BorderLayout());
+        add(tf, BorderLayout.NORTH);
+
+        Panel p = new Panel(new GridLayout(4, 4, 5, 5));   // 4 rows x 4 cols
+        String[] keys = {"7","8","9","/", "4","5","6","*", "1","2","3","-", "C","0","=","+"};
+        for (String k : keys) {
+            Button b = new Button(k);
+            b.addActionListener(this);
+            p.add(b);
+        }
+        add(p, BorderLayout.CENTER);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setTitle("Calculator");
+        setSize(260, 260);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        String k = e.getActionCommand();               // label of clicked button
+        if (k.matches("[0-9]")) {
+            tf.setText(tf.getText() + k);
+        } else if (k.equals("C")) {
+            tf.setText("");
+            op = "";
+        } else if (k.equals("=")) {
+            double num2 = Double.parseDouble(tf.getText());
+            double r = 0;
+            switch (op) {
+                case "+": r = num1 + num2; break;
+                case "-": r = num1 - num2; break;
+                case "*": r = num1 * num2; break;
+                case "/": r = num1 / num2; break;
+            }
+            tf.setText("" + r);
+        } else {                                       // + - * /
+            num1 = Double.parseDouble(tf.getText());
+            op = k;
+            tf.setText("");
+        }
+    }
+
+    public static void main(String[] args) {
+        new Calculator();
+    }
+}
+</script>
+  <div class="out">Press 1 2 + 3 =   →   15.0</div>
+  </div></details>
+
+  <details><summary>Program 6 — Swing JFrame with JButton, JTextField, JLabel <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class SwingDemo implements ActionListener {
+    JFrame f;
+    JTextField tf;
+    JButton b;
+    JLabel l;
+
+    SwingDemo() {
+        f = new JFrame("Swing Demo");
+        tf = new JTextField(15);
+        b = new JButton("Greet");
+        l = new JLabel("Enter your name and click Greet");
+
+        f.setLayout(new FlowLayout());
+        f.add(tf);
+        f.add(b);
+        f.add(l);
+        b.addActionListener(this);
+
+        f.setSize(320, 150);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);   // no WindowAdapter needed
+        f.setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        l.setText("Hello, " + tf.getText() + "!");
+    }
+
+    public static void main(String[] args) {
+        new SwingDemo();
+    }
+}
+</script>
+  <div class="out">Type Vikas → click Greet → label shows: Hello, Vikas!</div>
+  </div></details>
+
+  <details><summary>Program 7 — Simple JList <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import javax.swing.*;
+import javax.swing.event.*;
+import java.awt.*;
+
+public class JListDemo {
+    public static void main(String[] args) {
+        JFrame f = new JFrame("JList Demo");
+        String[] langs = {"Java", "Python", "C", "C++", "JavaScript"};
+        JList<String> list = new JList<>(langs);
+        JLabel l = new JLabel("Select a language");
+
+        list.addListSelectionListener(new ListSelectionListener() {
+            public void valueChanged(ListSelectionEvent e) {
+                l.setText("Selected: " + list.getSelectedValue());
+            }
+        });
+
+        f.setLayout(new FlowLayout());
+        f.add(new JScrollPane(list));
+        f.add(l);
+        f.setSize(300, 200);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+    }
+}
+</script>
+  <div class="out">Clicking "Python" shows: Selected: Python</div>
+  </div></details>
+
+  <h3>Viva — 5 points each</h3>
+  <details><summary>AWT vs Swing</summary><div class="in"><ol>
+    <li>AWT = <code>java.awt</code>; Swing = <code>javax.swing</code>.</li>
+    <li>AWT components are <b>heavyweight</b> (they use OS peers); Swing components are <b>lightweight</b> (pure Java).</li>
+    <li>AWT is <b>platform-dependent</b> in look; Swing is <b>platform-independent</b>, with a pluggable look and feel.</li>
+    <li>Swing has <b>more components</b>: JTable, JTree, JTabbedPane, JProgressBar.</li>
+    <li>Swing follows <b>MVC</b> and is part of <b>JFC</b>; its names start with "J" (JButton vs Button).</li>
+  </ol></div></details>
+  <details><summary>Event Delegation Model</summary><div class="in"><ol>
+    <li>The modern way Java handles GUI events (since JDK 1.1).</li>
+    <li><b>Source</b> (e.g. a Button) generates an <b>Event</b> object (ActionEvent).</li>
+    <li>A <b>Listener</b> registers with the source: <code>b.addActionListener(this)</code>.</li>
+    <li>The source <b>delegates</b> the event to the listener's method (<code>actionPerformed()</code>).</li>
+    <li>Only registered listeners are notified, so it is <b>efficient</b>; event classes are in <code>java.awt.event</code>.</li>
+  </ol></div></details>
+  <details><summary>Listener interfaces &amp; methods</summary><div class="in"><ol>
+    <li><b>ActionListener</b>: actionPerformed() (button, menu, Enter in a text field).</li>
+    <li><b>MouseListener</b>: mouseClicked, mousePressed, mouseReleased, mouseEntered, mouseExited.</li>
+    <li><b>MouseMotionListener</b>: mouseDragged, mouseMoved.</li>
+    <li><b>KeyListener</b>: keyPressed, keyReleased, keyTyped.</li>
+    <li><b>WindowListener</b>: 7 methods, including windowClosing; <b>ItemListener</b>: itemStateChanged (Checkbox, Choice).</li>
+  </ol></div></details>
+  <details><summary>What is an Adapter class?</summary><div class="in"><ol>
+    <li>An <b>abstract class</b> that implements a listener interface with <b>empty methods</b>.</li>
+    <li>We extend it and <b>override only the methods we need</b>.</li>
+    <li>It saves writing all the methods of big listeners (MouseListener has 5, WindowListener has 7).</li>
+    <li>Examples: <b>MouseAdapter, KeyAdapter, WindowAdapter, MouseMotionAdapter, FocusAdapter</b>.</li>
+    <li>Usually used as an <b>anonymous inner class</b>: <code>addWindowListener(new WindowAdapter(){ ... })</code>.</li>
+  </ol></div></details>
+  <details><summary>Layout managers</summary><div class="in"><ol>
+    <li><b>FlowLayout</b>: left to right in a row, wraps to the next line (default for Panel and Applet).</li>
+    <li><b>BorderLayout</b>: 5 regions NORTH, SOUTH, EAST, WEST, CENTER (default for Frame and JFrame).</li>
+    <li><b>GridLayout</b>: rows × columns of equal-sized cells (used in the calculator).</li>
+    <li><b>CardLayout</b>: one component visible at a time, like a deck of cards; <b>GridBagLayout</b>: flexible grid.</li>
+    <li><code>setLayout(null)</code> means absolute positioning with <code>setBounds(x, y, w, h)</code>.</li>
+  </ol></div></details>
+  <details><summary>Frame vs JFrame / container hierarchy</summary><div class="in"><ol>
+    <li>Hierarchy: Component → Container → Window → <b>Frame</b> → <b>JFrame</b>.</li>
+    <li>Frame needs a <b>WindowAdapter</b> to close; JFrame uses <code>setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</code>.</li>
+    <li>JFrame has panes: root pane, layered pane, <b>content pane</b> (where components go) and glass pane.</li>
+    <li>Default size is 0 × 0 and the window is invisible, so always call <b>setSize()</b> and <b>setVisible(true)</b>.</li>
+    <li><code>paint(Graphics g)</code> draws on AWT components; <code>repaint()</code> requests a redraw.</li>
+  </ol></div></details>
+</section>
+
+<!-- ===================== 6. JDBC ===================== -->
+<section id="jdbc">
+  <h2>6. JDBC</h2>
+  <div class="note">These programs use the same database setup as your lab files: MySQL, driver <code>com.mysql.cj.jdbc.Driver</code>, URL <code>jdbc:mysql://localhost/ar</code>, user <code>root</code>, password <code>manager</code>. Change these if the lab PC uses different values. The <b>mysql-connector-j .jar</b> must be added to the classpath or build path.</div>
+
+  <details><summary>Terms &amp; meanings</summary><div class="in"><div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>JDBC</td><td><b>Java Database Connectivity</b>: an API to connect Java programs to databases and run SQL.</td></tr>
+    <tr><td>Driver</td><td>Software that converts JDBC calls into the database's own protocol.</td></tr>
+    <tr><td>DriverManager</td><td>Class that manages drivers and gives a Connection via <code>getConnection(url, user, pwd)</code>.</td></tr>
+    <tr><td>Connection</td><td>Interface: a <b>session</b> with the database.</td></tr>
+    <tr><td>Statement</td><td>Runs a <b>static</b> SQL query.</td></tr>
+    <tr><td>PreparedStatement</td><td><b>Pre-compiled</b> SQL with <code>?</code> placeholders: faster, and prevents SQL injection.</td></tr>
+    <tr><td>CallableStatement</td><td>Calls <b>stored procedures</b>.</td></tr>
+    <tr><td>ResultSet</td><td>Table of rows returned by a SELECT; the cursor moves with <code>next()</code>.</td></tr>
+    <tr><td>executeQuery()</td><td>For <b>SELECT</b>; returns a ResultSet.</td></tr>
+    <tr><td>executeUpdate()</td><td>For <b>INSERT / UPDATE / DELETE / CREATE</b>; returns an int (rows affected).</td></tr>
+    <tr><td>execute()</td><td>For any SQL; returns a boolean (true if a ResultSet came back).</td></tr>
+    <tr><td>Class.forName()</td><td>Loads the driver class into memory (throws ClassNotFoundException).</td></tr>
+    <tr><td>URL</td><td><code>jdbc:mysql://localhost:3306/dbname</code> = protocol : sub-protocol : // host : port / database.</td></tr>
+  </table></div></div></details>
+
+  <details><summary>5 steps of JDBC (write this first in any JDBC answer) <span class="tag">must know</span></summary><div class="in"><ol>
+    <li><b>Load / register the driver:</b> <code>Class.forName("com.mysql.cj.jdbc.Driver");</code></li>
+    <li><b>Create the connection:</b> <code>Connection con = DriverManager.getConnection(url, user, pwd);</code></li>
+    <li><b>Create a statement:</b> <code>Statement st = con.createStatement();</code> or <code>con.prepareStatement(sql)</code></li>
+    <li><b>Execute the query:</b> <code>executeQuery()</code> for SELECT, <code>executeUpdate()</code> for others; process the <b>ResultSet</b>.</li>
+    <li><b>Close the connection:</b> <code>con.close();</code></li>
+  </ol></div></details>
+
+  <details><summary>Program 1 — create table + insert (Statement) <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+
+public class CreateInsert {
+    public static void main(String[] args) throws Exception {
+        Class.forName("com.mysql.cj.jdbc.Driver");                          // 1. load driver
+        Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost/ar", "root", "manager");            // 2. connect
+        Statement st = con.createStatement();                               // 3. statement
+
+        st.executeUpdate("CREATE TABLE IF NOT EXISTS student("
+                + "id INT PRIMARY KEY, name VARCHAR(30), marks INT)");      // 4. execute
+        int n = st.executeUpdate(
+                "INSERT INTO student VALUES (1,'Ravi',85), (2,'Asha',92)");
+        System.out.println(n + " rows inserted");
+
+        con.close();                                                        // 5. close
+    }
+}
+</script>
+  <div class="out">2 rows inserted</div>
+  <ul><li>Running it a second time gives a <b>duplicate primary key</b> error (SQLIntegrityConstraintViolationException). Change the ids or delete the rows first.</li></ul>
+  </div></details>
+
+  <details><summary>Program 2 — display records (SELECT + ResultSet) <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+
+public class DisplayRecords {
+    public static void main(String[] args) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost/ar", "root", "manager");
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery("SELECT * FROM student");
+
+            System.out.println("ID\tNAME\tMARKS");
+            while (rs.next()) {                       // move to next row
+                System.out.println(rs.getInt("id") + "\t"
+                        + rs.getString("name") + "\t" + rs.getInt(3));
+            }
+            con.close();
+        } catch (ClassNotFoundException e) {
+            System.out.println("Driver not found: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("SQL error: " + e.getMessage());
+        }
+    }
+}
+</script>
+  <div class="out">ID	NAME	MARKS
+1	Ravi	85
+2	Asha	92</div>
+  </div></details>
+
+  <details><summary>Program 3 — PreparedStatement: insert, update, delete <span class="tag">lab record</span></summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+
+public class PreparedDemo {
+    public static void main(String[] args) throws Exception {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost/ar", "root", "manager");
+
+        PreparedStatement ins = con.prepareStatement("INSERT INTO student VALUES (?, ?, ?)");
+        ins.setInt(1, 3);                 // 1st ?
+        ins.setString(2, "Kiran");        // 2nd ?
+        ins.setInt(3, 78);                // 3rd ?
+        System.out.println(ins.executeUpdate() + " row inserted");
+
+        PreparedStatement upd = con.prepareStatement("UPDATE student SET marks = ? WHERE id = ?");
+        upd.setInt(1, 90);
+        upd.setInt(2, 3);
+        System.out.println(upd.executeUpdate() + " row updated");
+
+        PreparedStatement del = con.prepareStatement("DELETE FROM student WHERE id = ?");
+        del.setInt(1, 2);
+        System.out.println(del.executeUpdate() + " row deleted");
+
+        con.close();
+    }
+}
+</script>
+  <div class="out">1 row inserted
+1 row updated
+1 row deleted</div>
+  </div></details>
+
+  <h3>Viva — 5 points each</h3>
+  <details><summary>What is JDBC? Its components</summary><div class="in"><ol>
+    <li>JDBC (<b>Java Database Connectivity</b>) is a <b>Java API</b> to connect to and work with databases.</li>
+    <li>It is in the <b><code>java.sql</code></b> package (and <code>javax.sql</code>).</li>
+    <li>Main parts: <b>DriverManager</b>, <b>Driver</b>, <b>Connection</b>, <b>Statement/PreparedStatement</b>, <b>ResultSet</b>, <b>SQLException</b>.</li>
+    <li>It is <b>database-independent</b>: the same code works with MySQL or Oracle; only the driver and URL change.</li>
+    <li>It is used to run SQL (create, insert, select, update, delete) from Java programs.</li>
+  </ol></div></details>
+  <details><summary>Types of JDBC drivers</summary><div class="in"><ol>
+    <li><b>Type 1, JDBC–ODBC bridge:</b> converts JDBC calls to ODBC; slow, removed in Java 8 (<code>sun.jdbc.odbc.JdbcOdbcDriver</code>).</li>
+    <li><b>Type 2, Native-API (partly Java):</b> uses the database's native client library.</li>
+    <li><b>Type 3, Network protocol (middleware):</b> calls go through a middleware server.</li>
+    <li><b>Type 4, Thin driver (pure Java):</b> talks directly to the database; <b>fastest</b> and most used. The MySQL Connector/J is Type 4.</li>
+    <li>Types 1 and 2 need software installed on the client; Type 4 needs only a <b>.jar</b> file.</li>
+  </ol></div></details>
+  <details><summary>Statement vs PreparedStatement vs CallableStatement</summary><div class="in"><ol>
+    <li><b>Statement:</b> static SQL, compiled <b>every time</b> it runs.</li>
+    <li><b>PreparedStatement:</b> SQL is <b>pre-compiled once</b> with <code>?</code> parameters; faster for repeated runs.</li>
+    <li>PreparedStatement prevents <b>SQL injection</b> and needs no string joining.</li>
+    <li><b>CallableStatement:</b> calls <b>stored procedures</b>: <code>con.prepareCall("{call proc(?)}")</code>.</li>
+    <li>PreparedStatement extends Statement; CallableStatement extends PreparedStatement.</li>
+  </ol></div></details>
+  <details><summary>executeQuery vs executeUpdate vs execute</summary><div class="in"><ol>
+    <li><b>executeQuery()</b>: for <b>SELECT</b>; returns a <b>ResultSet</b>.</li>
+    <li><b>executeUpdate()</b>: for <b>INSERT, UPDATE, DELETE</b> (DML) and <b>CREATE, DROP</b> (DDL).</li>
+    <li>executeUpdate() returns an <b>int</b>: the number of rows affected (0 for DDL).</li>
+    <li><b>execute()</b>: for any SQL; returns a <b>boolean</b> (true if the result is a ResultSet).</li>
+    <li>Using executeQuery() for an INSERT throws an <b>SQLException</b>.</li>
+  </ol></div></details>
+  <details><summary>What is a ResultSet?</summary><div class="in"><ol>
+    <li>An object holding the <b>rows returned by a SELECT</b> query.</li>
+    <li>The cursor starts <b>before the first row</b>; <code>next()</code> moves it forward and returns false at the end.</li>
+    <li>Values are read with <b>getInt(), getString(), getDouble()</b>, by column <b>name or index</b> (starting at 1).</li>
+    <li>By default it is <b>forward-only and read-only</b>; scrollable ResultSets support previous(), first(), last().</li>
+    <li>It is closed automatically when its Statement or Connection is closed.</li>
+  </ol></div></details>
+</section>
+
+<!-- ===================== FULL FORMS ===================== -->
+<section id="ff">
+  <h2>Full forms (examiners like these)</h2>
+  <div class="tw"><table>
+    <tr><th>Short</th><th>Full form</th></tr>
+    <tr><td>JDK</td><td>Java Development Kit (compiler + tools + JRE)</td></tr>
+    <tr><td>JRE</td><td>Java Runtime Environment (JVM + libraries)</td></tr>
+    <tr><td>JVM</td><td>Java Virtual Machine (runs bytecode)</td></tr>
+    <tr><td>JIT</td><td>Just-In-Time compiler</td></tr>
+    <tr><td>API</td><td>Application Programming Interface</td></tr>
+    <tr><td>JDBC</td><td>Java Database Connectivity</td></tr>
+    <tr><td>ODBC</td><td>Open Database Connectivity</td></tr>
+    <tr><td>SQL</td><td>Structured Query Language</td></tr>
+    <tr><td>DBMS / RDBMS</td><td>(Relational) Database Management System</td></tr>
+    <tr><td>DDL / DML</td><td>Data Definition Language (CREATE, ALTER, DROP) / Data Manipulation Language (INSERT, UPDATE, DELETE)</td></tr>
+    <tr><td>DQL / DCL / TCL</td><td>Data Query Language (SELECT) / Data Control Language (GRANT, REVOKE) / Transaction Control Language (COMMIT, ROLLBACK)</td></tr>
+    <tr><td>CRUD</td><td>Create, Read, Update, Delete</td></tr>
+    <tr><td>DSN</td><td>Data Source Name (used with ODBC)</td></tr>
+    <tr><td>URL</td><td>Uniform Resource Locator</td></tr>
+    <tr><td>AWT</td><td>Abstract Window Toolkit</td></tr>
+    <tr><td>JFC</td><td>Java Foundation Classes (Swing, AWT, Java2D, Accessibility, Drag &amp; Drop)</td></tr>
+    <tr><td>GUI / UI</td><td>Graphical User Interface / User Interface</td></tr>
+    <tr><td>MVC</td><td>Model–View–Controller</td></tr>
+    <tr><td>I/O</td><td>Input / Output</td></tr>
+    <tr><td>EOF</td><td>End Of File</td></tr>
+    <tr><td>IDE</td><td>Integrated Development Environment (Eclipse, NetBeans, VS Code)</td></tr>
+    <tr><td>JAR</td><td>Java ARchive (.jar file)</td></tr>
+    <tr><td>GC</td><td>Garbage Collector</td></tr>
+    <tr><td>OOP</td><td>Object-Oriented Programming</td></tr>
+    <tr><td>FIFO / LIFO</td><td>First In First Out (Queue) / Last In First Out (Stack)</td></tr>
+    <tr><td>NPE</td><td>NullPointerException</td></tr>
+    <tr><td>CNFE</td><td>ClassNotFoundException</td></tr>
+    <tr><td>AIOOBE</td><td>ArrayIndexOutOfBoundsException</td></tr>
+    <tr><td>ASCII</td><td>American Standard Code for Information Interchange</td></tr>
+    <tr><td>UTF</td><td>Unicode Transformation Format</td></tr>
+  </table></div>
+
+  <h3>Packages to remember</h3>
+  <div class="tw"><table>
+    <tr><th>Topic</th><th>Package</th></tr>
+    <tr><td>Exceptions, Thread, String</td><td><code>java.lang</code> (imported automatically)</td></tr>
+    <tr><td>Collections, Scanner</td><td><code>java.util</code></td></tr>
+    <tr><td>Files &amp; streams</td><td><code>java.io</code></td></tr>
+    <tr><td>AWT components / events</td><td><code>java.awt</code> / <code>java.awt.event</code></td></tr>
+    <tr><td>Swing</td><td><code>javax.swing</code> (+ <code>javax.swing.event</code>)</td></tr>
+    <tr><td>JDBC</td><td><code>java.sql</code></td></tr>
+  </table></div>
+
+  <h3>Last-minute one-liners</h3>
+  <div class="card"><ul>
+    <li><b>start()</b> creates a thread; <b>run()</b> alone does not.</li>
+    <li><b>wait()</b> releases the lock; <b>sleep()</b> does not.</li>
+    <li>wait/notify are in <b>Object</b> and need <b>synchronized</b> code.</li>
+    <li>catch <b>child</b> exceptions before <b>parent</b>; finally always runs.</li>
+    <li>List = order + duplicates; Set = no duplicates; Map = key → value.</li>
+    <li>Vector / Hashtable = legacy + synchronized; ArrayList / HashMap = faster, not synchronized.</li>
+    <li>Byte stream = 8-bit (images); character stream = 16-bit (text).</li>
+    <li>Serializable = marker interface; transient = not saved.</li>
+    <li>AWT = heavyweight; Swing = lightweight, J-prefixed.</li>
+    <li>Adapter class = empty listener methods; override only what you need.</li>
+    <li>JDBC steps: <b>load driver → connect → statement → execute → close</b>.</li>
+    <li>executeQuery → ResultSet (SELECT); executeUpdate → int (INSERT, UPDATE, DELETE).</li>
+  </ul></div>
+</section>
+
+</main>
+
+<footer>All the best for the lab exam 👍 — tap a topic chip to jump, or search for a keyword.</footer>
+
+<script>
+  // Turn each raw Java block into a <pre> with a Copy button (no HTML escaping needed in the source).
+  document.querySelectorAll('script[type="text/x-java"]').forEach(function (s) {
+    var code = s.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var wrap = document.createElement('div');
+    wrap.className = 'codewrap';
+    var pre = document.createElement('pre');
+    pre.textContent = code;
+    var btn = document.createElement('button');
+    btn.className = 'copy';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select manually'; }
+        document.body.removeChild(ta);
+      }
+    });
+    wrap.appendChild(pre);
+    wrap.appendChild(btn);
+    s.parentNode.replaceChild(wrap, s);
+  });
+
+  // Search: show only matching collapsible blocks (and open them).
+  var q = document.getElementById('q');
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase();
+    all.forEach(function (d) {
+      if (!t) { d.classList.remove('hide'); d.open = false; return; }
+      var hit = d.textContent.toLowerCase().indexOf(t) !== -1;
+      d.classList.toggle('hide', !hit);
+      d.open = hit;
+    });
+  });
+
+  // Open / close all.
+  var ex = document.getElementById('expand');
+  ex.addEventListener('click', function () {
+    var open = ex.textContent === 'Open all';
+    all.forEach(function (d) { d.open = open; });
+    ex.textContent = open ? 'Close all' : 'Open all';
+  });
+
+  // Text size.
+  var size = 16;
+  function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
+  document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setSize(size + 1); });
+</script>
+</body>
+</html>

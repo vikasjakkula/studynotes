@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA in Java — Notes + Programs</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --muted:#5b6270; --line:#e3e0d8;
+    --accent:#1d5fa8; --accent-soft:#e4eefa; --code-bg:#f4f2ec; --ok:#1f7a4d; --warn:#9a5b00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e8e6e1; --muted:#a2a7b0; --line:#30343a;
+      --accent:#7fb3f0; --accent-soft:#1c2a3a; --code-bg:#24272c; --ok:#5fcf98; --warn:#e8b04f; }
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:18px 16px 8px;max-width:860px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:.92rem;margin:0}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:860px;margin:0 auto;scrollbar-width:none}
+  .chips a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;font-size:.88rem;white-space:nowrap}
+  .chips a:active{background:var(--accent-soft)}
+  .tools{display:flex;gap:6px;padding:0 12px 8px;max-width:860px;margin:0 auto}
+  .tools input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+  .tools button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+  main{max-width:860px;margin:0 auto;padding:8px 12px 60px}
+  section{margin:22px 0 8px}
+  h2{font-size:1.25rem;margin:0 0 8px;padding-top:6px;border-top:3px solid var(--accent)}
+  h3{font-size:1.05rem;margin:16px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--accent)}
+  details[open] > summary::before{content:"▾ "}
+  details > .in{padding:0 14px 12px}
+  ol,ul{padding-left:1.25rem;margin:6px 0}
+  li{margin:3px 0}
+  b,strong{color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--code-bg)}
+  .tw{overflow-x:auto}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:1px 4px;border-radius:4px}
+  .codewrap{position:relative;margin:8px 0}
+  pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;
+    font:.82rem/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre}
+  .copy{position:absolute;top:6px;right:6px;font-size:.75rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .out{border-left:4px solid var(--ok);padding:6px 10px;background:var(--code-bg);border-radius:6px;font:.82rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:6px 0}
+  .idea{border-left:4px solid var(--accent);padding:6px 10px;background:var(--accent-soft);border-radius:6px;font-size:.93rem;margin:6px 0}
+  .tc{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+  .note{border-left:4px solid var(--warn);padding:6px 10px;background:var(--code-bg);border-radius:6px;font-size:.92rem;margin:8px 0}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+  .hide{display:none!important}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DSA in Java — Notes + Programs</h1>
+  <p class="sub">11 topics, each with key points, the idea behind every problem, short Java code with an example output, and time/space complexity. Works offline.</p>
+</header>
+
+<nav>
+  <div class="chips">
+    <a href="#terms">Terms</a>
+    <a href="#al">1. ArrayList</a>
+    <a href="#hm">2. HashMap</a>
+    <a href="#ll">3. Linked List</a>
+    <a href="#rec">4. Recursion</a>
+    <a href="#bt">5. Binary Tree</a>
+    <a href="#bfs">6. BFS/DFS</a>
+    <a href="#back">7. Backtracking</a>
+    <a href="#dp">8. DP</a>
+    <a href="#sq">9. Stack/Queue</a>
+    <a href="#heap">10. Heap</a>
+    <a href="#graph">11. Graph</a>
+    <a href="#cheat">Cheat sheet</a>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search: e.g. reverse, island, coin">
+    <button id="expand">Open all</button>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== TERMS ===================== -->
+<section id="terms">
+  <h2>Terms &amp; full forms</h2>
+  <div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>DSA</td><td>Data Structures and Algorithms</td></tr>
+    <tr><td>Data structure</td><td>A way of <b>storing and organising data</b> so it can be used efficiently (array, list, stack, tree, graph).</td></tr>
+    <tr><td>Algorithm</td><td>A finite set of <b>step-by-step instructions</b> to solve a problem.</td></tr>
+    <tr><td>Time complexity</td><td>How the running time grows with input size <b>n</b>, written in Big-O, e.g. O(n).</td></tr>
+    <tr><td>Space complexity</td><td>Extra memory used by the algorithm as n grows.</td></tr>
+    <tr><td>Big-O</td><td>Upper bound (worst case) of growth. Order: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!).</td></tr>
+    <tr><td>LIFO / FIFO</td><td>Last In First Out (stack) / First In First Out (queue)</td></tr>
+    <tr><td>BFS / DFS</td><td>Breadth-First Search (level by level, queue) / Depth-First Search (go deep, recursion or stack)</td></tr>
+    <tr><td>DP</td><td>Dynamic Programming: recursion + remembering answers of subproblems</td></tr>
+    <tr><td>LCS</td><td>Longest Common Subsequence</td></tr>
+    <tr><td>Memoization / Tabulation</td><td>Top-down DP with a memo array / bottom-up DP filling a table with a loop</td></tr>
+    <tr><td>Autoboxing</td><td>Automatic conversion <code>int</code> ↔ <code>Integer</code> by Java</td></tr>
+    <tr><td>Amortized</td><td>Average cost per operation over many operations</td></tr>
+    <tr><td>V / E</td><td>Number of vertices / edges in a graph</td></tr>
+    <tr><td>Indegree</td><td>Number of edges coming <b>into</b> a node</td></tr>
+    <tr><td>LC</td><td>LeetCode problem number. On LeetCode, write only the method inside <code>class Solution</code>.</td></tr>
+  </table></div>
+  <div class="note">Every program below assumes <code>import java.util.*;</code> at the top.</div>
+</section>
+
+<!-- ===================== 1. ARRAYLIST ===================== -->
+<section id="al">
+  <h2>1. ArrayList</h2>
+  <div class="card"><ol>
+    <li>A <b>resizable array</b>: <code>List&lt;Integer&gt; list = new ArrayList&lt;&gt;();</code></li>
+    <li>Stores <b>objects only</b>, so use <code>Integer</code> not <code>int</code> (autoboxing converts for you).</li>
+    <li><code>get</code>/<code>set</code> are O(1); <code>add</code> at end O(1); <code>add(index)</code>, <code>remove</code>, <code>contains</code> are O(n).</li>
+    <li><code>list.remove(1)</code> removes <b>index 1</b>; <code>list.remove(Integer.valueOf(1))</code> removes <b>value 1</b>.</li>
+    <li>Never remove inside a for-each loop (<b>ConcurrentModificationException</b>); loop backward or use <code>removeIf</code>.</li>
+  </ol></div>
+
+  <details><summary>Basic operations <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class ListBasics {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>();
+        list.add(5);
+        list.add(2);
+        list.add(8);
+        list.add(1, 9);
+        System.out.println(list);
+
+        System.out.println(list.get(0));
+        list.set(0, 7);
+        list.remove(1);
+        list.remove(Integer.valueOf(8));
+        System.out.println(list + " size " + list.size());
+        System.out.println(list.contains(2));
+
+        list.addAll(List.of(4, 1, 6));
+        Collections.sort(list);
+        System.out.println(list);
+        list.sort(Collections.reverseOrder());
+        System.out.println(list);
+    }
+}
+</script>
+  <div class="out">[5, 9, 2, 8]
+5
+[7, 2] size 2
+true
+[1, 2, 4, 6, 7]
+[7, 6, 4, 2, 1]</div>
+  </div></details>
+
+  <details><summary>Sum, max and min</summary><div class="in">
+<script type="text/x-java">
+static void sumMaxMin(List<Integer> list) {
+    int sum = 0;
+    int maxVal = Integer.MIN_VALUE;
+    int minVal = Integer.MAX_VALUE;
+    for (int x : list) {
+        sum += x;
+        maxVal = Math.max(maxVal, x);
+        minVal = Math.min(minVal, x);
+    }
+    System.out.println("Sum=" + sum + " Max=" + maxVal + " Min=" + minVal);
+}
+</script>
+  <div class="out">[4, 9, 1]  →  Sum=14 Max=9 Min=1</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>Reverse a list (without Collections.reverse)</summary><div class="in">
+  <div class="idea">Two pointers: swap first and last, then move both inward.</div>
+<script type="text/x-java">
+static void reverseList(List<Integer> list) {
+    int left = 0, right = list.size() - 1;
+    while (left < right) {
+        int temp = list.get(left);
+        list.set(left, list.get(right));
+        list.set(right, temp);
+        left++;
+        right--;
+    }
+}
+</script>
+  <div class="out">[1, 2, 3, 4]  →  [4, 3, 2, 1]</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>Remove all even numbers</summary><div class="in">
+  <div class="idea">Loop <b>backward</b>. Removing shifts later items left, so a forward loop would skip elements.</div>
+<script type="text/x-java">
+static void removeEvens(List<Integer> list) {
+    for (int i = list.size() - 1; i >= 0; i--) {
+        if (list.get(i) % 2 == 0) {
+            list.remove(i);
+        }
+    }
+}
+
+// shortcut: list.removeIf(x -> x % 2 == 0);
+</script>
+  <div class="out">[1, 2, 3, 4, 6]  →  [1, 3]</div>
+  <p class="tc">Time O(n²) worst for the loop, O(n) for removeIf · Space O(1)</p>
+  </div></details>
+
+  <details><summary>Remove duplicates (keep order)</summary><div class="in">
+  <div class="idea">A HashSet remembers what we've seen. <code>set.add()</code> returns false if it's already there.</div>
+<script type="text/x-java">
+static List<Integer> removeDuplicates(List<Integer> list) {
+    Set<Integer> seen = new HashSet<>();
+    List<Integer> result = new ArrayList<>();
+    for (int x : list) {
+        if (seen.add(x)) {
+            result.add(x);
+        }
+    }
+    return result;
+}
+
+// shortcut: new ArrayList<>(new LinkedHashSet<>(list));
+</script>
+  <div class="out">[3, 1, 3, 2, 1]  →  [3, 1, 2]</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>Second largest number</summary><div class="in">
+  <div class="idea">Track <code>firstMax</code> and <code>secondMax</code> in one pass. When a new max comes, the old max becomes second.</div>
+<script type="text/x-java">
+static int secondLargest(List<Integer> list) {
+    int firstMax = Integer.MIN_VALUE;
+    int secondMax = Integer.MIN_VALUE;
+    for (int x : list) {
+        if (x > firstMax) {
+            secondMax = firstMax;
+            firstMax = x;
+        } else if (x > secondMax && x != firstMax) {
+            secondMax = x;
+        }
+    }
+    return secondMax;
+}
+</script>
+  <div class="out">[4, 9, 7, 9]  →  7
+[5, 5]        →  Integer.MIN_VALUE (no second largest)</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 2. HASHMAP ===================== -->
+<section id="hm">
+  <h2>2. HashMap and HashSet</h2>
+  <div class="card"><ol>
+    <li><code>HashMap&lt;K, V&gt;</code> stores <b>key → value</b> pairs; <code>put</code>, <code>get</code>, <code>containsKey</code> are <b>O(1) average</b>.</li>
+    <li>Keys are unique; putting the same key again <b>overwrites</b>. HashMap has no order (<b>LinkedHashMap</b> = insertion order, <b>TreeMap</b> = sorted keys).</li>
+    <li><code>HashSet</code> stores <b>unique</b> elements with O(1) add / contains / remove.</li>
+    <li><code>get</code> returns <code>null</code> for a missing key, so use <code>getOrDefault</code>. Frequency pattern: <code>map.put(x, map.getOrDefault(x, 0) + 1);</code></li>
+    <li>Compare <code>Integer</code> values with <code>.equals()</code>, not <code>==</code> (== fails outside −128 to 127).</li>
+  </ol></div>
+
+  <details><summary>Basic operations <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class MapBasics {
+    public static void main(String[] args) {
+        Map<String, Integer> marks = new HashMap<>();
+        marks.put("Ravi", 85);
+        marks.put("Anu", 92);
+        marks.put("Ravi", 90);
+        System.out.println(marks.get("Anu"));
+        System.out.println(marks.get("Sam"));
+        System.out.println(marks.getOrDefault("Sam", 0));
+        System.out.println(marks.containsKey("Ravi"));
+
+        for (Map.Entry<String, Integer> entry : marks.entrySet()) {
+            System.out.println(entry.getKey() + " = " + entry.getValue());
+        }
+        marks.remove("Anu");
+
+        Set<Integer> set = new HashSet<>();
+        set.add(3);
+        set.add(3);
+        System.out.println(set.contains(3) + " " + set.size());
+    }
+}
+</script>
+  <div class="out">92
+null
+0
+true
+Ravi = 90
+Anu = 92        (map order may differ)
+true 1</div>
+  </div></details>
+
+  <details><summary>Count characters in "banana"</summary><div class="in">
+<script type="text/x-java">
+static void countChars(String s) {
+    Map<Character, Integer> freq = new LinkedHashMap<>();
+    for (char ch : s.toCharArray()) {
+        freq.put(ch, freq.getOrDefault(ch, 0) + 1);
+    }
+    System.out.println(freq);
+}
+
+// lowercase only? int[26] is faster: count[ch - 'a']++;
+</script>
+  <div class="out">"banana"  →  {b=1, a=3, n=2}</div>
+  <p class="tc">Time O(n) · Space O(k), k = distinct characters</p>
+  </div></details>
+
+  <details><summary>First repeated number</summary><div class="in">
+  <div class="idea">Return the number whose repeat shows up first. If <code>add()</code> returns false, we've seen it.</div>
+<script type="text/x-java">
+static int firstRepeated(int[] nums) {
+    Set<Integer> seen = new HashSet<>();
+    for (int x : nums) {
+        if (!seen.add(x)) {
+            return x;
+        }
+    }
+    return -1;
+}
+</script>
+  <div class="out">[3, 5, 1, 5, 3]  →  5</div>
+  <div class="note">Variant: "first element that repeats anywhere" gives 3 for the same input. Count frequencies first, then scan again for the first count &gt; 1.</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 1: Two Sum <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">For each number, check if <code>target - num</code> was already seen. Store value → index.</div>
+<script type="text/x-java">
+public int[] twoSum(int[] nums, int target) {
+    Map<Integer, Integer> indexOf = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+        int need = target - nums[i];
+        if (indexOf.containsKey(need)) {
+            return new int[]{indexOf.get(need), i};
+        }
+        indexOf.put(nums[i], i);
+    }
+    return new int[0];
+}
+</script>
+  <div class="out">nums = [2, 7, 11, 15], target = 9  →  [0, 1]</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 242: Valid Anagram</summary><div class="in">
+  <div class="idea">Same letter counts = anagram. +1 for each letter of s, −1 for each letter of t, all counts must end at 0.</div>
+<script type="text/x-java">
+public boolean isAnagram(String s, String t) {
+    if (s.length() != t.length()) return false;
+    int[] count = new int[26];
+    for (int i = 0; i < s.length(); i++) {
+        count[s.charAt(i) - 'a']++;
+        count[t.charAt(i) - 'a']--;
+    }
+    for (int c : count) {
+        if (c != 0) return false;
+    }
+    return true;
+}
+</script>
+  <div class="out">"anagram", "nagaram"  →  true
+"rat", "car"          →  false</div>
+  <p class="tc">Time O(n) · Space O(1) (fixed 26). For Unicode use HashMap&lt;Character, Integer&gt;.</p>
+  </div></details>
+
+  <details><summary>Most frequent element</summary><div class="in">
+  <div class="idea">Count frequencies and keep track of the best count while counting.</div>
+<script type="text/x-java">
+static int mostFrequent(int[] nums) {
+    Map<Integer, Integer> freq = new HashMap<>();
+    int best = nums[0], bestCount = 0;
+    for (int x : nums) {
+        int count = freq.getOrDefault(x, 0) + 1;
+        freq.put(x, count);
+        if (count > bestCount) {
+            bestCount = count;
+            best = x;
+        }
+    }
+    return best;
+}
+</script>
+  <div class="out">[1, 3, 3, 2, 1, 3]  →  3</div>
+  <p class="tc">Time O(n) · Space O(n). On a tie, the one that reached the top count first wins.</p>
+  </div></details>
+</section>
+
+<!-- ===================== 3. LINKED LIST ===================== -->
+<section id="ll">
+  <h2>3. Linked List</h2>
+  <div class="card"><ol>
+    <li>Each node holds <code>val</code> and <code>next</code>; <code>head</code> is the first node; the last node's next is <code>null</code>.</li>
+    <li>No index access, so reaching the k-th node is <b>O(n)</b>; insert/delete at head is <b>O(1)</b>.</li>
+    <li><b>Dummy node trick:</b> <code>new ListNode(0, head)</code> removes special cases when the head changes; return <code>dummy.next</code>.</li>
+    <li><b>Fast &amp; slow pointers:</b> find the middle, detect a cycle, find the n-th node from the end.</li>
+    <li>Always <b>save next before changing pointers</b>, or the rest of the list is lost.</li>
+  </ol></div>
+
+  <details><summary>Node class, insert, delete, print <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {}
+    ListNode(int val) { this.val = val; }
+    ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+}
+
+public class MyLinkedList {
+    ListNode head;
+
+    void insertHead(int val) {
+        ListNode newNode = new ListNode(val);
+        newNode.next = head;
+        head = newNode;
+    }
+
+    void insertTail(int val) {
+        ListNode newNode = new ListNode(val);
+        if (head == null) {
+            head = newNode;
+            return;
+        }
+        ListNode cur = head;
+        while (cur.next != null) {
+            cur = cur.next;
+        }
+        cur.next = newNode;
+    }
+
+    void delete(int val) {
+        if (head == null) return;
+        if (head.val == val) {
+            head = head.next;
+            return;
+        }
+        ListNode cur = head;
+        while (cur.next != null && cur.next.val != val) {
+            cur = cur.next;
+        }
+        if (cur.next != null) {
+            cur.next = cur.next.next;
+        }
+    }
+
+    void print() {
+        ListNode cur = head;
+        while (cur != null) {
+            System.out.print(cur.val + " -> ");
+            cur = cur.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        MyLinkedList list = new MyLinkedList();
+        list.insertTail(2);
+        list.insertTail(3);
+        list.insertHead(1);
+        list.print();
+        list.delete(2);
+        list.print();
+    }
+}
+</script>
+  <div class="out">1 -> 2 -> 3 -> null
+1 -> 3 -> null</div>
+  <p class="tc">insertHead O(1) · insertTail O(n) · delete O(n)</p>
+  </div></details>
+
+  <details><summary>LC 206: Reverse Linked List <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Walk the list and flip each arrow backward using three pointers: <code>prevNode</code>, <code>cur</code>, <code>nextNode</code>.</div>
+<script type="text/x-java">
+public ListNode reverseList(ListNode head) {
+    ListNode prevNode = null;
+    ListNode cur = head;
+    while (cur != null) {
+        ListNode nextNode = cur.next;
+        cur.next = prevNode;
+        prevNode = cur;
+        cur = nextNode;
+    }
+    return prevNode;
+}
+
+// recursive version
+public ListNode reverseRec(ListNode head) {
+    if (head == null || head.next == null) return head;
+    ListNode newHead = reverseRec(head.next);
+    head.next.next = head;
+    head.next = null;
+    return newHead;
+}
+</script>
+  <div class="out">1 -> 2 -> 3 -> null  →  3 -> 2 -> 1 -> null</div>
+  <p class="tc">Time O(n) · Space O(1) iterative, O(n) recursive</p>
+  </div></details>
+
+  <details><summary>LC 876: Middle of the Linked List</summary><div class="in">
+  <div class="idea">slow moves 1 step, fast moves 2. When fast reaches the end, slow is at the middle.</div>
+<script type="text/x-java">
+public ListNode middleNode(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow;
+}
+</script>
+  <div class="out">[1, 2, 3, 4, 5]     →  3
+[1, 2, 3, 4, 5, 6]  →  4   (second middle for even length)</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>LC 141: Linked List Cycle</summary><div class="in">
+  <div class="idea">If there's a cycle, fast laps slow and they meet. If not, fast reaches null.</div>
+<script type="text/x-java">
+public boolean hasCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}
+</script>
+  <div class="out">3 -> 2 -> 0 -> -4 -> (back to 2)  →  true</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>LC 21: Merge Two Sorted Lists</summary><div class="in">
+  <div class="idea">Use a dummy node. Attach the smaller head each time, then attach whatever is left.</div>
+<script type="text/x-java">
+public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+    ListNode dummy = new ListNode(0);
+    ListNode tail = dummy;
+    while (list1 != null && list2 != null) {
+        if (list1.val <= list2.val) {
+            tail.next = list1;
+            list1 = list1.next;
+        } else {
+            tail.next = list2;
+            list2 = list2.next;
+        }
+        tail = tail.next;
+    }
+    tail.next = (list1 != null) ? list1 : list2;
+    return dummy.next;
+}
+</script>
+  <div class="out">[1, 2, 4] + [1, 3, 4]  →  [1, 1, 2, 3, 4, 4]</div>
+  <p class="tc">Time O(n + m) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>LC 61: Rotate List</summary><div class="in">
+  <div class="idea">Find the length, join tail to head (circle), do <code>k %= len</code>. The new tail is <code>len - k - 1</code> steps from head; break the circle there.</div>
+<script type="text/x-java">
+public ListNode rotateRight(ListNode head, int k) {
+    if (head == null || head.next == null || k == 0) return head;
+
+    int len = 1;
+    ListNode tail = head;
+    while (tail.next != null) {
+        tail = tail.next;
+        len++;
+    }
+
+    k %= len;
+    if (k == 0) return head;
+
+    tail.next = head;
+    ListNode newTail = head;
+    for (int i = 1; i < len - k; i++) {
+        newTail = newTail.next;
+    }
+    ListNode newHead = newTail.next;
+    newTail.next = null;
+    return newHead;
+}
+</script>
+  <div class="out">[1, 2, 3, 4, 5], k = 2  →  newTail = 3  →  [4, 5, 1, 2, 3]</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>LC 19: Remove Nth Node From End</summary><div class="in">
+  <div class="idea">Move fast n + 1 steps ahead, then move both together. When fast hits null, slow is just <b>before</b> the target.</div>
+<script type="text/x-java">
+public ListNode removeNthFromEnd(ListNode head, int n) {
+    ListNode dummy = new ListNode(0, head);
+    ListNode fast = dummy, slow = dummy;
+    for (int i = 0; i <= n; i++) {
+        fast = fast.next;
+    }
+    while (fast != null) {
+        fast = fast.next;
+        slow = slow.next;
+    }
+    slow.next = slow.next.next;
+    return dummy.next;
+}
+</script>
+  <div class="out">[1, 2, 3, 4, 5], n = 2  →  [1, 2, 3, 5]</div>
+  <p class="tc">Time O(n), one pass · Space O(1)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 4. RECURSION ===================== -->
+<section id="rec">
+  <h2>4. Recursion</h2>
+  <div class="card"><ol>
+    <li>Recursion = a function <b>calling itself</b> on a smaller input.</li>
+    <li><b>Base case:</b> when to stop. Without it you get a <code>StackOverflowError</code>.</li>
+    <li><b>Recursive case:</b> a smaller call plus your own small piece of work.</li>
+    <li><b>Trust the function:</b> assume <code>f(n-1)</code> works; only think how to build <code>f(n)</code> from it.</li>
+    <li><b>Call stack:</b> each call waits on the stack until the calls below it return; space = recursion depth.</li>
+  </ol></div>
+  <div class="out">factorial(3) = 3 * factorial(2)
+                  factorial(2) = 2 * factorial(1)
+                                     factorial(1) = 1   ← base case
+             = 3 * 2 * 1 = 6   (results return upward)</div>
+
+  <details><summary>Factorial, Fibonacci, sum of digits <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+static long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+static int fib(int n) {
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+static int sumOfDigits(int n) {
+    if (n == 0) return 0;
+    return n % 10 + sumOfDigits(n / 10);
+}
+</script>
+  <div class="out">factorial(5)     →  120
+fib(6)           →  8      (0 1 1 2 3 5 8)
+sumOfDigits(1234) →  10</div>
+  <p class="tc">factorial O(n) · fib O(2ⁿ) (fixed with DP in section 8) · sumOfDigits O(number of digits)</p>
+  </div></details>
+
+  <details><summary>Reverse a string recursively</summary><div class="in">
+  <div class="idea">reverse("abc") = reverse("bc") + 'a'</div>
+<script type="text/x-java">
+static String reverse(String s) {
+    if (s.length() <= 1) return s;
+    return reverse(s.substring(1)) + s.charAt(0);
+}
+
+// better: swap the ends of a char array, then go inward
+static void reverse(char[] arr, int left, int right) {
+    if (left >= right) return;
+    char temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+    reverse(arr, left + 1, right - 1);
+}
+</script>
+  <div class="out">"hello"  →  "olleh"</div>
+  <p class="tc">String version O(n²) (substring copies) · char[] version O(n)</p>
+  </div></details>
+
+  <details><summary>Power x^n (simple and fast) — LC 50</summary><div class="in">
+  <div class="idea">x^n = (x^(n/2))², times one extra x if n is odd. Compute the half once and use it twice.</div>
+<script type="text/x-java">
+static double powerSimple(double x, int n) {
+    if (n == 0) return 1;
+    return x * powerSimple(x, n - 1);
+}
+
+public double myPow(double x, int n) {
+    long power = n;
+    if (power < 0) {
+        x = 1 / x;
+        power = -power;
+    }
+    return fastPow(x, power);
+}
+
+private double fastPow(double x, long n) {
+    if (n == 0) return 1;
+    double half = fastPow(x, n / 2);
+    if (n % 2 == 0) return half * half;
+    return half * half * x;
+}
+</script>
+  <div class="out">myPow(2, 10)  →  1024.0
+myPow(2, -2)  →  0.25</div>
+  <p class="tc">Simple O(n) · Fast O(log n). <code>long</code> avoids overflow when n = Integer.MIN_VALUE.</p>
+  </div></details>
+
+  <details><summary>Check palindrome recursively</summary><div class="in">
+<script type="text/x-java">
+static boolean isPalindrome(String s, int left, int right) {
+    if (left >= right) return true;
+    if (s.charAt(left) != s.charAt(right)) return false;
+    return isPalindrome(s, left + 1, right - 1);
+}
+</script>
+  <div class="out">isPalindrome("madam", 0, 4)  →  true</div>
+  <p class="tc">Time O(n) · Space O(n) call stack</p>
+  </div></details>
+</section>
+
+<!-- ===================== 5. BINARY TREE ===================== -->
+<section id="bt">
+  <h2>5. Binary Tree</h2>
+  <div class="card"><ol>
+    <li>Each node has <b>at most 2 children</b>; top node = <b>root</b>; node with no children = <b>leaf</b>.</li>
+    <li>Almost every tree problem: handle <code>null</code>, solve left, solve right, <b>combine</b> at the current node.</li>
+    <li><b>Preorder</b> = Root Left Right · <b>Inorder</b> = Left Root Right · <b>Postorder</b> = Left Right Root.</li>
+    <li><b>Level order</b> visits level by level using a queue (BFS).</li>
+    <li>Recursive space is <b>O(h)</b>, h = height: O(log n) balanced, O(n) skewed.</li>
+  </ol></div>
+
+  <details><summary>TreeNode class and a small tree <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+class TreeNode {
+    int val;
+    TreeNode left, right;
+
+    TreeNode(int val) { this.val = val; }
+}
+
+//        1
+//       / \
+//      2   3
+//     / \
+//    4   5
+TreeNode root = new TreeNode(1);
+root.left = new TreeNode(2);
+root.right = new TreeNode(3);
+root.left.left = new TreeNode(4);
+root.left.right = new TreeNode(5);
+</script>
+  <div class="tw"><table>
+    <tr><th>Traversal</th><th>Order</th><th>Output</th></tr>
+    <tr><td>Preorder</td><td>Root, Left, Right</td><td>1 2 4 5 3</td></tr>
+    <tr><td>Inorder</td><td>Left, Root, Right</td><td>4 2 5 1 3</td></tr>
+    <tr><td>Postorder</td><td>Left, Right, Root</td><td>4 5 2 3 1</td></tr>
+    <tr><td>Level order</td><td>Level by level</td><td>1 2 3 4 5</td></tr>
+  </table></div>
+  </div></details>
+
+  <details><summary>LC 144 / 94 / 145: Preorder, Inorder, Postorder <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+public List<Integer> preorderTraversal(TreeNode root) {
+    List<Integer> result = new ArrayList<>();
+    preorder(root, result);
+    return result;
+}
+
+private void preorder(TreeNode node, List<Integer> result) {
+    if (node == null) return;
+    result.add(node.val);
+    preorder(node.left, result);
+    preorder(node.right, result);
+}
+
+private void inorder(TreeNode node, List<Integer> result) {
+    if (node == null) return;
+    inorder(node.left, result);
+    result.add(node.val);
+    inorder(node.right, result);
+}
+
+private void postorder(TreeNode node, List<Integer> result) {
+    if (node == null) return;
+    postorder(node.left, result);
+    postorder(node.right, result);
+    result.add(node.val);
+}
+</script>
+  <p class="tc">Only the position of <code>result.add</code> changes. Time O(n) · Space O(h)</p>
+  </div></details>
+
+  <details><summary>Iterative inorder (using a stack)</summary><div class="in">
+  <div class="idea">Go as far left as possible pushing nodes, pop one, visit it, then move to its right.</div>
+<script type="text/x-java">
+public List<Integer> inorderTraversal(TreeNode root) {
+    List<Integer> result = new ArrayList<>();
+    Deque<TreeNode> stack = new ArrayDeque<>();
+    TreeNode cur = root;
+    while (cur != null || !stack.isEmpty()) {
+        while (cur != null) {
+            stack.push(cur);
+            cur = cur.left;
+        }
+        cur = stack.pop();
+        result.add(cur.val);
+        cur = cur.right;
+    }
+    return result;
+}
+</script>
+  <div class="out">tree above  →  [4, 2, 5, 1, 3]</div>
+  <p class="tc">Time O(n) · Space O(h)</p>
+  </div></details>
+
+  <details><summary>LC 104: Maximum Depth</summary><div class="in">
+  <div class="idea">depth = 1 + max(left depth, right depth)</div>
+<script type="text/x-java">
+public int maxDepth(TreeNode root) {
+    if (root == null) return 0;
+    int leftDepth = maxDepth(root.left);
+    int rightDepth = maxDepth(root.right);
+    return 1 + Math.max(leftDepth, rightDepth);
+}
+</script>
+  <div class="out">tree above  →  3</div>
+  <p class="tc">Time O(n) · Space O(h)</p>
+  </div></details>
+
+  <details><summary>LC 226: Invert Binary Tree</summary><div class="in">
+  <div class="idea">Swap left and right children at every node.</div>
+<script type="text/x-java">
+public TreeNode invertTree(TreeNode root) {
+    if (root == null) return null;
+    TreeNode temp = root.left;
+    root.left = invertTree(root.right);
+    root.right = invertTree(temp);
+    return root;
+}
+</script>
+  <div class="out">[4, 2, 7, 1, 3, 6, 9]  →  [4, 7, 2, 9, 6, 3, 1]</div>
+  <p class="tc">Time O(n) · Space O(h)</p>
+  </div></details>
+
+  <details><summary>LC 100: Same Tree</summary><div class="in">
+  <div class="idea">Both null → same. One null or values differ → different. Otherwise check both subtrees.</div>
+<script type="text/x-java">
+public boolean isSameTree(TreeNode p, TreeNode q) {
+    if (p == null && q == null) return true;
+    if (p == null || q == null || p.val != q.val) return false;
+    return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+}
+</script>
+  <div class="out">[1, 2, 3] and [1, 2, 3]  →  true</div>
+  <p class="tc">Time O(n) · Space O(h)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 6. BFS / DFS ===================== -->
+<section id="bfs">
+  <h2>6. BFS and DFS</h2>
+  <div class="card"><ol>
+    <li><b>BFS</b> uses a <b>Queue</b>, visits level by level; use it for level order and <b>shortest path</b> in unweighted graphs/grids.</li>
+    <li><b>DFS</b> uses <b>recursion</b> (or a stack), goes deep first; use it for paths, regions, counting islands.</li>
+    <li><b>Level trick:</b> read <code>int size = queue.size();</code> before the inner loop; that many nodes form the current level.</li>
+    <li><b>Grid problems:</b> check bounds, check the cell value, and <b>mark visited</b> to avoid infinite loops.</li>
+    <li>Use <code>ArrayDeque</code> for queues: faster than LinkedList, but it does not allow <code>null</code>.</li>
+  </ol></div>
+
+  <details><summary>BFS template (tree)</summary><div class="in">
+<script type="text/x-java">
+Queue<TreeNode> queue = new ArrayDeque<>();
+queue.add(root);
+while (!queue.isEmpty()) {
+    int size = queue.size();
+    for (int i = 0; i < size; i++) {
+        TreeNode node = queue.poll();
+        // process node here
+        if (node.left != null) queue.add(node.left);
+        if (node.right != null) queue.add(node.right);
+    }
+}
+</script>
+  </div></details>
+
+  <details><summary>LC 102: Level Order Traversal <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+public List<List<Integer>> levelOrder(TreeNode root) {
+    List<List<Integer>> result = new ArrayList<>();
+    if (root == null) return result;
+
+    Queue<TreeNode> queue = new ArrayDeque<>();
+    queue.add(root);
+    while (!queue.isEmpty()) {
+        int size = queue.size();
+        List<Integer> level = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            TreeNode node = queue.poll();
+            level.add(node.val);
+            if (node.left != null) queue.add(node.left);
+            if (node.right != null) queue.add(node.right);
+        }
+        result.add(level);
+    }
+    return result;
+}
+</script>
+  <div class="out">tree 1,2,3,4,5 (section 5)  →  [[1], [2, 3], [4, 5]]</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 112: Path Sum (DFS)</summary><div class="in">
+  <div class="idea">Subtract the node's value going down. At a leaf, check if what's left equals the leaf value.</div>
+<script type="text/x-java">
+public boolean hasPathSum(TreeNode root, int targetSum) {
+    if (root == null) return false;
+    if (root.left == null && root.right == null) {
+        return targetSum == root.val;
+    }
+    int remaining = targetSum - root.val;
+    return hasPathSum(root.left, remaining) || hasPathSum(root.right, remaining);
+}
+</script>
+  <div class="out">tree 1,2,3,4,5 with target 8  →  true   (1 → 2 → 5)</div>
+  <p class="tc">Time O(n) · Space O(h)</p>
+  </div></details>
+
+  <details><summary>LC 200: Number of Islands <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Scan the grid. On every <code>'1'</code>, count++ and "sink" the whole island with DFS (turn its cells to <code>'0'</code>).</div>
+<script type="text/x-java">
+public int numIslands(char[][] grid) {
+    int count = 0;
+    for (int r = 0; r < grid.length; r++) {
+        for (int c = 0; c < grid[0].length; c++) {
+            if (grid[r][c] == '1') {
+                count++;
+                sinkIsland(grid, r, c);
+            }
+        }
+    }
+    return count;
+}
+
+private void sinkIsland(char[][] grid, int r, int c) {
+    if (r < 0 || c < 0 || r >= grid.length || c >= grid[0].length) return;
+    if (grid[r][c] != '1') return;
+    grid[r][c] = '0';
+    sinkIsland(grid, r + 1, c);
+    sinkIsland(grid, r - 1, c);
+    sinkIsland(grid, r, c + 1);
+    sinkIsland(grid, r, c - 1);
+}
+</script>
+  <div class="out">11000
+11000
+00100
+00011   →  3 islands</div>
+  <p class="tc">Time O(rows × cols) · Space O(rows × cols) worst-case recursion</p>
+  </div></details>
+
+  <details><summary>LC 733: Flood Fill</summary><div class="in">
+  <div class="idea">Same as islands: DFS from the start cell, recolor cells that have the original color.</div>
+<script type="text/x-java">
+public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+    int oldColor = image[sr][sc];
+    if (oldColor != color) {
+        fill(image, sr, sc, oldColor, color);
+    }
+    return image;
+}
+
+private void fill(int[][] img, int r, int c, int oldColor, int newColor) {
+    if (r < 0 || c < 0 || r >= img.length || c >= img[0].length) return;
+    if (img[r][c] != oldColor) return;
+    img[r][c] = newColor;
+    fill(img, r + 1, c, oldColor, newColor);
+    fill(img, r - 1, c, oldColor, newColor);
+    fill(img, r, c + 1, oldColor, newColor);
+    fill(img, r, c - 1, oldColor, newColor);
+}
+</script>
+  <div class="out">[[1,1,1],[1,1,0],[1,0,1]], start (1,1), color 2  →  [[2,2,2],[2,2,0],[2,0,1]]</div>
+  <p class="tc">Time O(rows × cols) · Space O(rows × cols). The <code>oldColor != color</code> check prevents infinite recursion.</p>
+  </div></details>
+
+  <details><summary>LC 199: Right Side View</summary><div class="in">
+  <div class="idea">Level-order BFS, record the <b>last</b> node of each level.</div>
+<script type="text/x-java">
+public List<Integer> rightSideView(TreeNode root) {
+    List<Integer> result = new ArrayList<>();
+    if (root == null) return result;
+
+    Queue<TreeNode> queue = new ArrayDeque<>();
+    queue.add(root);
+    while (!queue.isEmpty()) {
+        int size = queue.size();
+        for (int i = 0; i < size; i++) {
+            TreeNode node = queue.poll();
+            if (i == size - 1) result.add(node.val);
+            if (node.left != null) queue.add(node.left);
+            if (node.right != null) queue.add(node.right);
+        }
+    }
+    return result;
+}
+</script>
+  <div class="out">tree 1,2,3,4,5  →  [1, 3, 5]</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 7. BACKTRACKING ===================== -->
+<section id="back">
+  <h2>7. Backtracking</h2>
+  <div class="card"><ol>
+    <li>Build the answer <b>step by step</b>; when a path is done or invalid, <b>undo</b> the last step and try the next option.</li>
+    <li>Template: <b>choose → explore → un-choose</b>.</li>
+    <li>Always save a <b>copy</b>: <code>new ArrayList&lt;&gt;(path)</code>. Without it every saved result points to the same (finally empty) list.</li>
+    <li>Use a <code>start</code> index for <b>subsets/combinations</b> (order doesn't matter).</li>
+    <li>Use a <code>used[]</code> array for <b>permutations</b> (order matters).</li>
+  </ol></div>
+
+  <details><summary>Template</summary><div class="in">
+<script type="text/x-java">
+void backtrack(int start, List<Integer> path) {
+    if (goalReached) {
+        result.add(new ArrayList<>(path));
+        return;
+    }
+    for (each choice) {
+        path.add(choice);
+        backtrack(nextState, path);
+        path.remove(path.size() - 1);
+    }
+}
+</script>
+  <p class="tc">Pseudo-code: fill in <code>goalReached</code>, the choices and the next state for each problem.</p>
+  </div></details>
+
+  <details><summary>LC 78: Subsets <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+public List<List<Integer>> subsets(int[] nums) {
+    List<List<Integer>> result = new ArrayList<>();
+    backtrack(nums, 0, new ArrayList<>(), result);
+    return result;
+}
+
+private void backtrack(int[] nums, int start, List<Integer> path, List<List<Integer>> result) {
+    result.add(new ArrayList<>(path));
+    for (int i = start; i < nums.length; i++) {
+        path.add(nums[i]);
+        backtrack(nums, i + 1, path, result);
+        path.remove(path.size() - 1);
+    }
+}
+</script>
+  <div class="out">[1, 2, 3]  →  [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]</div>
+  <p class="tc">Time O(n · 2ⁿ) · Space O(n) recursion</p>
+  </div></details>
+
+  <details><summary>LC 46: Permutations</summary><div class="in">
+<script type="text/x-java">
+public List<List<Integer>> permute(int[] nums) {
+    List<List<Integer>> result = new ArrayList<>();
+    backtrack(nums, new boolean[nums.length], new ArrayList<>(), result);
+    return result;
+}
+
+private void backtrack(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> result) {
+    if (path.size() == nums.length) {
+        result.add(new ArrayList<>(path));
+        return;
+    }
+    for (int i = 0; i < nums.length; i++) {
+        if (used[i]) continue;
+        used[i] = true;
+        path.add(nums[i]);
+        backtrack(nums, used, path, result);
+        used[i] = false;
+        path.remove(path.size() - 1);
+    }
+}
+</script>
+  <div class="out">[1, 2, 3]  →  [[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]]</div>
+  <p class="tc">Time O(n · n!) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 39: Combination Sum</summary><div class="in">
+  <div class="idea">Pass <code>i</code> (not <code>i + 1</code>) so the same number can be reused. Stop when the remainder goes below 0.</div>
+<script type="text/x-java">
+public List<List<Integer>> combinationSum(int[] candidates, int target) {
+    List<List<Integer>> result = new ArrayList<>();
+    backtrack(candidates, target, 0, new ArrayList<>(), result);
+    return result;
+}
+
+private void backtrack(int[] cand, int remain, int start, List<Integer> path, List<List<Integer>> result) {
+    if (remain == 0) {
+        result.add(new ArrayList<>(path));
+        return;
+    }
+    if (remain < 0) return;
+    for (int i = start; i < cand.length; i++) {
+        path.add(cand[i]);
+        backtrack(cand, remain - cand[i], i, path, result);
+        path.remove(path.size() - 1);
+    }
+}
+</script>
+  <div class="out">[2, 3, 6, 7], target 7  →  [[2, 2, 3], [7]]</div>
+  <p class="tc">Time exponential · Space O(target) recursion depth</p>
+  </div></details>
+
+  <details><summary>LC 17: Letter Combinations of a Phone Number</summary><div class="in">
+<script type="text/x-java">
+private static final String[] KEYS = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+
+public List<String> letterCombinations(String digits) {
+    List<String> result = new ArrayList<>();
+    if (digits.isEmpty()) return result;
+    backtrack(digits, 0, new StringBuilder(), result);
+    return result;
+}
+
+private void backtrack(String digits, int idx, StringBuilder path, List<String> result) {
+    if (idx == digits.length()) {
+        result.add(path.toString());
+        return;
+    }
+    String letters = KEYS[digits.charAt(idx) - '0'];
+    for (char ch : letters.toCharArray()) {
+        path.append(ch);
+        backtrack(digits, idx + 1, path, result);
+        path.deleteCharAt(path.length() - 1);
+    }
+}
+</script>
+  <div class="out">"23"  →  [ad, ae, af, bd, be, bf, cd, ce, cf]</div>
+  <p class="tc">Time O(4ⁿ · n) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 79: Word Search</summary><div class="in">
+  <div class="idea">DFS from every cell. Mark the cell used (<code>'#'</code>), try 4 neighbours, then restore it.</div>
+<script type="text/x-java">
+public boolean exist(char[][] board, String word) {
+    for (int r = 0; r < board.length; r++) {
+        for (int c = 0; c < board[0].length; c++) {
+            if (dfs(board, word, r, c, 0)) return true;
+        }
+    }
+    return false;
+}
+
+private boolean dfs(char[][] board, String word, int r, int c, int i) {
+    if (i == word.length()) return true;
+    if (r < 0 || c < 0 || r >= board.length || c >= board[0].length) return false;
+    if (board[r][c] != word.charAt(i)) return false;
+
+    char saved = board[r][c];
+    board[r][c] = '#';
+    boolean found = dfs(board, word, r + 1, c, i + 1)
+            || dfs(board, word, r - 1, c, i + 1)
+            || dfs(board, word, r, c + 1, i + 1)
+            || dfs(board, word, r, c - 1, i + 1);
+    board[r][c] = saved;
+    return found;
+}
+</script>
+  <div class="out">board [[A,B,C,E],[S,F,C,S],[A,D,E,E]], word "ABCCED"  →  true</div>
+  <p class="tc">Time O(rows × cols × 4^L), L = word length · Space O(L)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 8. DP ===================== -->
+<section id="dp">
+  <h2>8. Dynamic Programming</h2>
+  <div class="card"><ol>
+    <li><b>DP = recursion + remembering answers</b>; use it when the same subproblem is solved again and again.</li>
+    <li><b>State:</b> what <code>dp[i]</code> means, in words.</li>
+    <li><b>Choice + relation:</b> the decision at step i, and a formula for <code>dp[i]</code> from smaller states.</li>
+    <li><b>Base case:</b> the smallest answers you already know.</li>
+    <li><b>Top-down</b> = recursion + memo[]; <b>bottom-up</b> = loop filling dp[]. If dp[i] needs only the last 1–2 values, use variables for O(1) space.</li>
+  </ol></div>
+
+  <details><summary>LC 509: Fibonacci (memo + table) <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">State: dp[i] = i-th Fibonacci · Relation: dp[i] = dp[i-1] + dp[i-2] · Base: dp[0] = 0, dp[1] = 1</div>
+<script type="text/x-java">
+// top-down (memoization)
+public int fib(int n) {
+    int[] memo = new int[n + 1];
+    Arrays.fill(memo, -1);
+    return solve(n, memo);
+}
+
+private int solve(int n, int[] memo) {
+    if (n <= 1) return n;
+    if (memo[n] != -1) return memo[n];
+    memo[n] = solve(n - 1, memo) + solve(n - 2, memo);
+    return memo[n];
+}
+
+// bottom-up (tabulation)
+public int fibTable(int n) {
+    if (n <= 1) return n;
+    int[] dp = new int[n + 1];
+    dp[1] = 1;
+    for (int i = 2; i <= n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+    return dp[n];
+}
+</script>
+  <div class="out">fib(10)  →  55</div>
+  <p class="tc">Time O(n) (down from O(2ⁿ)) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 70: Climbing Stairs</summary><div class="in">
+  <div class="idea">ways(i) = ways(i-1) + ways(i-2), because the last move was 1 step or 2 steps. Base: ways(1) = 1, ways(2) = 2.</div>
+<script type="text/x-java">
+public int climbStairs(int n) {
+    if (n <= 2) return n;
+    int twoBack = 1, oneBack = 2;
+    for (int i = 3; i <= n; i++) {
+        int cur = oneBack + twoBack;
+        twoBack = oneBack;
+        oneBack = cur;
+    }
+    return oneBack;
+}
+</script>
+  <div class="out">n = 5  →  8</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>LC 198: House Robber</summary><div class="in">
+  <div class="idea">best(i) = max(skip house i → best(i-1), rob it → best(i-2) + nums[i])</div>
+<script type="text/x-java">
+public int rob(int[] nums) {
+    int twoBack = 0, oneBack = 0;
+    for (int money : nums) {
+        int cur = Math.max(oneBack, twoBack + money);
+        twoBack = oneBack;
+        oneBack = cur;
+    }
+    return oneBack;
+}
+</script>
+  <div class="out">[2, 7, 9, 3, 1]  →  12   (2 + 9 + 1)</div>
+  <p class="tc">Time O(n) · Space O(1)</p>
+  </div></details>
+
+  <details><summary>LC 322: Coin Change <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">dp[a] = minimum coins for amount a = min over coins of dp[a - coin] + 1. Base: dp[0] = 0.</div>
+<script type="text/x-java">
+public int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, amount + 1);
+    dp[0] = 0;
+    for (int a = 1; a <= amount; a++) {
+        for (int coin : coins) {
+            if (coin <= a) {
+                dp[a] = Math.min(dp[a], dp[a - coin] + 1);
+            }
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount];
+}
+</script>
+  <div class="out">coins [1, 2, 5], amount 11  →  3   (5 + 5 + 1)
+coins [2], amount 3         →  -1</div>
+  <p class="tc">Time O(amount × coins) · Space O(amount). <code>amount + 1</code> acts as "infinity".</p>
+  </div></details>
+
+  <details><summary>LC 1143: Longest Common Subsequence</summary><div class="in">
+  <div class="idea">dp[i][j] = LCS of first i chars of text1 and first j chars of text2. Match → 1 + dp[i-1][j-1]; else max(dp[i-1][j], dp[i][j-1]). Row 0 and column 0 are 0.</div>
+<script type="text/x-java">
+public int longestCommonSubsequence(String text1, String text2) {
+    int m = text1.length(), n = text2.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    return dp[m][n];
+}
+</script>
+  <div class="out">"abcde", "ace"  →  3   ("ace")</div>
+  <p class="tc">Time O(m × n) · Space O(m × n)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 9. STACK / QUEUE ===================== -->
+<section id="sq">
+  <h2>9. Stack and Queue</h2>
+  <div class="card"><ol>
+    <li><b>Stack</b> = LIFO (last in, first out); <b>Queue</b> = FIFO (first in, first out).</li>
+    <li>Use <code>ArrayDeque</code> for both; avoid the old <code>Stack</code> class (slower, synchronized).</li>
+    <li>Stack: <code>push, pop, peek, isEmpty</code>. Queue: <code>add/offer, poll, peek</code>.</li>
+    <li>On empty: <code>pop()</code> <b>throws</b> an exception; <code>poll()</code> and <code>peek()</code> return <code>null</code>.</li>
+    <li><b>Monotonic stack:</b> "next greater / smaller element" problems become O(n) instead of O(n²).</li>
+  </ol></div>
+
+  <details><summary>Basic operations <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+Deque<Integer> stack = new ArrayDeque<>();
+stack.push(1);
+stack.push(2);
+stack.push(3);
+System.out.println(stack.peek());
+System.out.println(stack.pop());
+
+Queue<Integer> queue = new ArrayDeque<>();
+queue.add(1);
+queue.add(2);
+queue.add(3);
+System.out.println(queue.peek());
+System.out.println(queue.poll());
+</script>
+  <div class="out">3
+3      (stack is now [2, 1])
+1
+1      (queue is now [2, 3])</div>
+  </div></details>
+
+  <details><summary>LC 20: Valid Parentheses <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">For each opening bracket push its <b>expected closing</b> bracket. Each closing bracket must match the top.</div>
+<script type="text/x-java">
+public boolean isValid(String s) {
+    Deque<Character> stack = new ArrayDeque<>();
+    for (char ch : s.toCharArray()) {
+        if (ch == '(') stack.push(')');
+        else if (ch == '[') stack.push(']');
+        else if (ch == '{') stack.push('}');
+        else if (stack.isEmpty() || stack.pop() != ch) return false;
+    }
+    return stack.isEmpty();
+}
+</script>
+  <div class="out">"()[]{}"  →  true
+"(]"      →  false</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 155: Min Stack</summary><div class="in">
+  <div class="idea">Store each value with the minimum so far as a pair <code>{value, minSoFar}</code>.</div>
+<script type="text/x-java">
+class MinStack {
+    private Deque<int[]> stack = new ArrayDeque<>();
+
+    public void push(int val) {
+        int minSoFar = stack.isEmpty() ? val : Math.min(val, stack.peek()[1]);
+        stack.push(new int[]{val, minSoFar});
+    }
+
+    public void pop() {
+        stack.pop();
+    }
+
+    public int top() {
+        return stack.peek()[0];
+    }
+
+    public int getMin() {
+        return stack.peek()[1];
+    }
+}
+</script>
+  <div class="out">push -2, push 0, push -3 → getMin() = -3 → pop() → top() = 0, getMin() = -2</div>
+  <p class="tc">All operations O(1) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 232: Queue using Stacks</summary><div class="in">
+  <div class="idea"><code>inStack</code> for pushes, <code>outStack</code> for pops. Pour in → out only when out is empty; this reverses the order once.</div>
+<script type="text/x-java">
+class MyQueue {
+    private Deque<Integer> inStack = new ArrayDeque<>();
+    private Deque<Integer> outStack = new ArrayDeque<>();
+
+    public void push(int x) {
+        inStack.push(x);
+    }
+
+    public int pop() {
+        moveItems();
+        return outStack.pop();
+    }
+
+    public int peek() {
+        moveItems();
+        return outStack.peek();
+    }
+
+    public boolean empty() {
+        return inStack.isEmpty() && outStack.isEmpty();
+    }
+
+    private void moveItems() {
+        if (outStack.isEmpty()) {
+            while (!inStack.isEmpty()) {
+                outStack.push(inStack.pop());
+            }
+        }
+    }
+}
+</script>
+  <div class="out">push 1, push 2 → peek() = 1 → pop() = 1 → empty() = false</div>
+  <p class="tc">O(1) amortized · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 496: Next Greater Element I</summary><div class="in">
+  <div class="idea">Keep a decreasing stack. When a bigger number comes, it is the "next greater" for every smaller value it pops.</div>
+<script type="text/x-java">
+public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+    Map<Integer, Integer> nextGreater = new HashMap<>();
+    Deque<Integer> stack = new ArrayDeque<>();
+    for (int x : nums2) {
+        while (!stack.isEmpty() && stack.peek() < x) {
+            nextGreater.put(stack.pop(), x);
+        }
+        stack.push(x);
+    }
+
+    int[] result = new int[nums1.length];
+    for (int i = 0; i < nums1.length; i++) {
+        result[i] = nextGreater.getOrDefault(nums1[i], -1);
+    }
+    return result;
+}
+</script>
+  <div class="out">nums1 [4, 1, 2], nums2 [1, 3, 4, 2]  →  [-1, 3, -1]</div>
+  <p class="tc">Time O(n + m) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 739: Daily Temperatures</summary><div class="in">
+  <div class="idea">Same monotonic stack, but store <b>indices</b> so we can count the days waited.</div>
+<script type="text/x-java">
+public int[] dailyTemperatures(int[] temps) {
+    int n = temps.length;
+    int[] answer = new int[n];
+    Deque<Integer> stack = new ArrayDeque<>();
+    for (int i = 0; i < n; i++) {
+        while (!stack.isEmpty() && temps[stack.peek()] < temps[i]) {
+            int prevDay = stack.pop();
+            answer[prevDay] = i - prevDay;
+        }
+        stack.push(i);
+    }
+    return answer;
+}
+</script>
+  <div class="out">[73, 74, 75, 71, 69, 72, 76, 73]  →  [1, 1, 4, 2, 1, 1, 0, 0]</div>
+  <p class="tc">Time O(n) · Space O(n)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 10. HEAP ===================== -->
+<section id="heap">
+  <h2>10. Heap (PriorityQueue)</h2>
+  <div class="card"><ol>
+    <li><code>PriorityQueue</code> is a <b>min-heap</b> by default: the smallest element is always on top.</li>
+    <li>Max-heap: <code>new PriorityQueue&lt;&gt;(Collections.reverseOrder())</code>.</li>
+    <li><code>add</code>/<code>poll</code> are <b>O(log n)</b>; <code>peek</code> is <b>O(1)</b>.</li>
+    <li><b>Top-K pattern:</b> keep a <b>min-heap of size k</b>; its top is the k-th largest. Runs in O(n log k).</li>
+    <li>Custom order: <code>(a, b) -&gt; a[1] - b[1]</code>; use <code>Integer.compare(a[1], b[1])</code> if values might overflow.</li>
+  </ol></div>
+
+  <details><summary>Min-heap and max-heap <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+minHeap.addAll(List.of(5, 1, 8, 3));
+System.out.println(minHeap.peek());
+System.out.println(minHeap.poll());
+System.out.println(minHeap.peek());
+
+PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+maxHeap.addAll(List.of(5, 1, 8, 3));
+System.out.println(maxHeap.poll());
+</script>
+  <div class="out">1
+1
+3
+8</div>
+  </div></details>
+
+  <details><summary>LC 215: Kth Largest Element <span class="tag">must know</span></summary><div class="in">
+<script type="text/x-java">
+public int findKthLargest(int[] nums, int k) {
+    PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+    for (int x : nums) {
+        minHeap.add(x);
+        if (minHeap.size() > k) {
+            minHeap.poll();
+        }
+    }
+    return minHeap.peek();
+}
+</script>
+  <div class="out">[3, 2, 1, 5, 6, 4], k = 2  →  5</div>
+  <p class="tc">Time O(n log k) · Space O(k)</p>
+  </div></details>
+
+  <details><summary>LC 703: Kth Largest in a Stream</summary><div class="in">
+<script type="text/x-java">
+class KthLargest {
+    private PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+    private int k;
+
+    public KthLargest(int k, int[] nums) {
+        this.k = k;
+        for (int x : nums) {
+            add(x);
+        }
+    }
+
+    public int add(int val) {
+        minHeap.add(val);
+        if (minHeap.size() > k) {
+            minHeap.poll();
+        }
+        return minHeap.peek();
+    }
+}
+</script>
+  <div class="out">k = 3, nums [4, 5, 8, 2] → add(3) = 4 → add(5) = 5 → add(10) = 5</div>
+  <p class="tc">O(log k) per add · Space O(k)</p>
+  </div></details>
+
+  <details><summary>LC 347: Top K Frequent Elements</summary><div class="in">
+  <div class="idea">Count with a HashMap, then keep a min-heap of size k ordered <b>by frequency</b>.</div>
+<script type="text/x-java">
+public int[] topKFrequent(int[] nums, int k) {
+    Map<Integer, Integer> freq = new HashMap<>();
+    for (int x : nums) {
+        freq.put(x, freq.getOrDefault(x, 0) + 1);
+    }
+
+    PriorityQueue<Integer> heap = new PriorityQueue<>((a, b) -> freq.get(a) - freq.get(b));
+    for (int num : freq.keySet()) {
+        heap.add(num);
+        if (heap.size() > k) {
+            heap.poll();
+        }
+    }
+
+    int[] result = new int[k];
+    for (int i = k - 1; i >= 0; i--) {
+        result[i] = heap.poll();
+    }
+    return result;
+}
+</script>
+  <div class="out">[1, 1, 1, 2, 2, 3], k = 2  →  [1, 2]</div>
+  <p class="tc">Time O(n log k) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 1046: Last Stone Weight</summary><div class="in">
+<script type="text/x-java">
+public int lastStoneWeight(int[] stones) {
+    PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+    for (int stone : stones) {
+        maxHeap.add(stone);
+    }
+    while (maxHeap.size() > 1) {
+        int heaviest = maxHeap.poll();
+        int second = maxHeap.poll();
+        if (heaviest != second) {
+            maxHeap.add(heaviest - second);
+        }
+    }
+    return maxHeap.isEmpty() ? 0 : maxHeap.peek();
+}
+</script>
+  <div class="out">[2, 7, 4, 1, 8, 1]  →  1</div>
+  <p class="tc">Time O(n log n) · Space O(n)</p>
+  </div></details>
+</section>
+
+<!-- ===================== 11. GRAPH ===================== -->
+<section id="graph">
+  <h2>11. Graph</h2>
+  <div class="card"><ol>
+    <li>A graph = <b>vertices</b> (nodes) joined by <b>edges</b>; edges can be directed/undirected and weighted/unweighted.</li>
+    <li><b>Adjacency list:</b> <code>List&lt;List&lt;Integer&gt;&gt; adj</code>, <code>adj.get(u)</code> = neighbours of u (most common).</li>
+    <li>Always keep a <code>visited[]</code> array because graphs can have <b>cycles</b>. BFS/DFS take <b>O(V + E)</b>.</li>
+    <li><b>Connected components:</b> start BFS/DFS from every unvisited node and count the starts.</li>
+    <li><b>Topological sort (Kahn's):</b> queue all indegree-0 nodes; if fewer than n get processed, there's a <b>cycle</b>. <b>Multi-source BFS:</b> put all start points in the queue at once.</li>
+  </ol></div>
+
+  <details><summary>Adjacency list, BFS, DFS <span class="tag">learn first</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class GraphBasics {
+    public static void main(String[] args) {
+        int n = 5;
+        int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 4}};
+
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            adj.add(new ArrayList<>());
+        }
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+
+        System.out.println("BFS: " + bfs(0, adj, n));
+        List<Integer> dfsOrder = new ArrayList<>();
+        dfs(0, adj, new boolean[n], dfsOrder);
+        System.out.println("DFS: " + dfsOrder);
+    }
+
+    static List<Integer> bfs(int start, List<List<Integer>> adj, int n) {
+        List<Integer> order = new ArrayList<>();
+        boolean[] visited = new boolean[n];
+        Queue<Integer> queue = new ArrayDeque<>();
+        queue.add(start);
+        visited[start] = true;
+        while (!queue.isEmpty()) {
+            int u = queue.poll();
+            order.add(u);
+            for (int v : adj.get(u)) {
+                if (!visited[v]) {
+                    visited[v] = true;
+                    queue.add(v);
+                }
+            }
+        }
+        return order;
+    }
+
+    static void dfs(int u, List<List<Integer>> adj, boolean[] visited, List<Integer> order) {
+        visited[u] = true;
+        order.add(u);
+        for (int v : adj.get(u)) {
+            if (!visited[v]) {
+                dfs(v, adj, visited, order);
+            }
+        }
+    }
+}
+</script>
+  <div class="out">BFS: [0, 1, 2, 3, 4]
+DFS: [0, 1, 3, 2, 4]</div>
+  <ul>
+    <li>For a <b>directed</b> graph, drop the second <code>add</code> line.</li>
+    <li>In BFS, mark visited <b>when adding</b> to the queue, not when polling, or a node can be added twice.</li>
+  </ul>
+  </div></details>
+
+  <details><summary>LC 997: Find the Town Judge</summary><div class="in">
+  <div class="idea">The judge is trusted by n − 1 people and trusts no one. Score = (times trusted − times trusting). The judge's score is exactly n − 1.</div>
+<script type="text/x-java">
+public int findJudge(int n, int[][] trust) {
+    int[] score = new int[n + 1];
+    for (int[] t : trust) {
+        score[t[0]]--;
+        score[t[1]]++;
+    }
+    for (int i = 1; i <= n; i++) {
+        if (score[i] == n - 1) return i;
+    }
+    return -1;
+}
+</script>
+  <div class="out">n = 3, trust [[1,3], [2,3]]  →  3</div>
+  <p class="tc">Time O(n + trust.length) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 547: Number of Provinces</summary><div class="in">
+  <div class="idea">Count connected components. Input is an <b>adjacency matrix</b>.</div>
+<script type="text/x-java">
+public int findCircleNum(int[][] isConnected) {
+    int n = isConnected.length;
+    int provinces = 0;
+    boolean[] visited = new boolean[n];
+    for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+            provinces++;
+            dfs(isConnected, i, visited);
+        }
+    }
+    return provinces;
+}
+
+private void dfs(int[][] graph, int u, boolean[] visited) {
+    visited[u] = true;
+    for (int v = 0; v < graph.length; v++) {
+        if (graph[u][v] == 1 && !visited[v]) {
+            dfs(graph, v, visited);
+        }
+    }
+}
+</script>
+  <div class="out">[[1,1,0], [1,1,0], [0,0,1]]  →  2</div>
+  <p class="tc">Time O(n²) · Space O(n)</p>
+  </div></details>
+
+  <details><summary>LC 207: Course Schedule (topological sort) <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Pair <code>[course, prereq]</code> = edge prereq → course. Run Kahn's BFS. If every course gets taken, no cycle → possible.</div>
+<script type="text/x-java">
+public boolean canFinish(int numCourses, int[][] prerequisites) {
+    List<List<Integer>> adj = new ArrayList<>();
+    for (int i = 0; i < numCourses; i++) {
+        adj.add(new ArrayList<>());
+    }
+    int[] indegree = new int[numCourses];
+    for (int[] p : prerequisites) {
+        adj.get(p[1]).add(p[0]);
+        indegree[p[0]]++;
+    }
+
+    Queue<Integer> queue = new ArrayDeque<>();
+    for (int i = 0; i < numCourses; i++) {
+        if (indegree[i] == 0) queue.add(i);
+    }
+
+    int taken = 0;
+    while (!queue.isEmpty()) {
+        int u = queue.poll();
+        taken++;
+        for (int v : adj.get(u)) {
+            indegree[v]--;
+            if (indegree[v] == 0) queue.add(v);
+        }
+    }
+    return taken == numCourses;
+}
+</script>
+  <div class="out">2, [[1,0]]         →  true
+2, [[1,0], [0,1]]  →  false  (cycle)</div>
+  <p class="tc">Time O(V + E) · Space O(V + E)</p>
+  </div></details>
+
+  <details><summary>LC 994: Rotting Oranges</summary><div class="in">
+  <div class="idea">Multi-source BFS from <b>all</b> rotten oranges at once. Each BFS level = one minute.</div>
+<script type="text/x-java">
+public int orangesRotting(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length;
+    int fresh = 0;
+    Queue<int[]> queue = new ArrayDeque<>();
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            if (grid[r][c] == 2) queue.add(new int[]{r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+    }
+
+    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    int minutes = 0;
+    while (!queue.isEmpty() && fresh > 0) {
+        int size = queue.size();
+        for (int i = 0; i < size; i++) {
+            int[] cell = queue.poll();
+            for (int[] d : dirs) {
+                int newRow = cell[0] + d[0];
+                int newCol = cell[1] + d[1];
+                if (newRow >= 0 && newCol >= 0 && newRow < rows && newCol < cols
+                        && grid[newRow][newCol] == 1) {
+                    grid[newRow][newCol] = 2;
+                    fresh--;
+                    queue.add(new int[]{newRow, newCol});
+                }
+            }
+        }
+        minutes++;
+    }
+    return fresh == 0 ? minutes : -1;
+}
+</script>
+  <div class="out">[[2,1,1], [1,1,0], [0,1,1]]  →  4</div>
+  <p class="tc">Time O(rows × cols) · Space O(rows × cols)</p>
+  </div></details>
+</section>
+
+<!-- ===================== CHEAT SHEET ===================== -->
+<section id="cheat">
+  <h2>Pattern cheat sheet</h2>
+  <div class="tw"><table>
+    <tr><th>If the problem says…</th><th>Use</th></tr>
+    <tr><td>Pair, duplicate, frequency</td><td>HashMap / HashSet</td></tr>
+    <tr><td>Middle, cycle, n-th from end of a list</td><td>Fast &amp; slow pointers</td></tr>
+    <tr><td>Level by level, shortest path (unweighted)</td><td>BFS (Queue)</td></tr>
+    <tr><td>Connected regions / islands in a grid</td><td>DFS / BFS flood fill</td></tr>
+    <tr><td>All subsets, permutations, combinations</td><td>Backtracking</td></tr>
+    <tr><td>Count ways, min/max with overlapping choices</td><td>DP</td></tr>
+    <tr><td>Next greater / smaller element</td><td>Monotonic stack</td></tr>
+    <tr><td>Top K, K-th largest/smallest</td><td>Heap of size k</td></tr>
+    <tr><td>Dependencies, prerequisites, ordering</td><td>Topological sort</td></tr>
+    <tr><td>Matching brackets, undo</td><td>Stack</td></tr>
+  </table></div>
+
+  <h3>Time complexity quick reference</h3>
+  <div class="tw"><table>
+    <tr><th>Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th></tr>
+    <tr><td>ArrayList</td><td>O(1)</td><td>O(n)</td><td>O(1) end, O(n) middle</td><td>O(n)</td></tr>
+    <tr><td>LinkedList</td><td>O(n)</td><td>O(n)</td><td>O(1) at head</td><td>O(1) at head</td></tr>
+    <tr><td>HashMap / HashSet</td><td>—</td><td>O(1) avg</td><td>O(1) avg</td><td>O(1) avg</td></tr>
+    <tr><td>Stack / Queue (ArrayDeque)</td><td>top/front only</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+    <tr><td>PriorityQueue</td><td>peek O(1)</td><td>O(n)</td><td>O(log n)</td><td>poll O(log n)</td></tr>
+  </table></div>
+
+  <h3>Common Java mistakes</h3>
+  <div class="card"><ol>
+    <li><code>list.remove(i)</code> when you meant <code>list.remove(Integer.valueOf(i))</code>.</li>
+    <li>Comparing <code>Integer</code> with <code>==</code>; use <code>.equals()</code>.</li>
+    <li>Saving <code>path</code> in backtracking without a copy; use <code>new ArrayList&lt;&gt;(path)</code>.</li>
+    <li>Forgetting <code>visited</code> in graph/grid problems → infinite loops.</li>
+    <li><code>int</code> overflow: use <code>long</code> for big sums/products and <code>mid = left + (right - left) / 2</code>.</li>
+    <li>Removing inside a for-each loop; loop backward or use <code>removeIf</code>.</li>
+    <li>Calling <code>.left</code> or <code>.next</code> on a <code>null</code> node; always check null first.</li>
+  </ol></div>
+
+  <h3>How to practise</h3>
+  <div class="card"><ul>
+    <li>For every problem: try 2 examples by hand → brute force → optimise → code → dry run → say Time/Space.</li>
+    <li><b>25-minute rule:</b> stuck for 25 minutes? Read only the blue <b>Idea</b> box, close the page, code it yourself.</li>
+    <li>Re-solve anything you struggled with after 3 days and again after 7 days.</li>
+  </ul></div>
+</section>
+
+</main>
+
+<footer>Tap a topic chip to jump, or search for a keyword. All the best 👍</footer>
+
+<script>
+  document.querySelectorAll('script[type="text/x-java"]').forEach(function (s) {
+    var code = s.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var wrap = document.createElement('div');
+    wrap.className = 'codewrap';
+    var pre = document.createElement('pre');
+    pre.textContent = code;
+    var btn = document.createElement('button');
+    btn.className = 'copy';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select manually'; }
+        document.body.removeChild(ta);
+      }
+    });
+    wrap.appendChild(pre);
+    wrap.appendChild(btn);
+    s.parentNode.replaceChild(wrap, s);
+  });
+
+  var q = document.getElementById('q');
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase();
+    all.forEach(function (d) {
+      if (!t) { d.classList.remove('hide'); d.open = false; return; }
+      var hit = d.textContent.toLowerCase().indexOf(t) !== -1;
+      d.classList.toggle('hide', !hit);
+      d.open = hit;
+    });
+  });
+
+  var ex = document.getElementById('expand');
+  ex.addEventListener('click', function () {
+    var open = ex.textContent === 'Open all';
+    all.forEach(function (d) { d.open = open; });
+    ex.textContent = open ? 'Close all' : 'Open all';
+  });
+
+  var size = 16;
+  function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
+  document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setSize(size + 1); });
+</script>
+</body>
+</html>
