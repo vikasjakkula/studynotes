@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Lab Internal — 20 C Programs + Viva</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --muted:#5b6270; --line:#e3e0d8;
+    --accent:#2a7a4b; --accent-soft:#e3f3ea; --code-bg:#f4f2ec; --ok:#1d5fa8; --warn:#9a5b00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e8e6e1; --muted:#a2a7b0; --line:#30343a;
+      --accent:#6fd39b; --accent-soft:#1b2e24; --code-bg:#24272c; --ok:#7fb3f0; --warn:#e8b04f; }
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:18px 16px 8px;max-width:860px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:.92rem;margin:0}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:860px;margin:0 auto;scrollbar-width:none}
+  .chips a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;font-size:.88rem;white-space:nowrap}
+  .chips a:active{background:var(--accent-soft)}
+  .tools{display:flex;gap:6px;padding:0 12px 8px;max-width:860px;margin:0 auto}
+  .tools input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+  .tools button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+  main{max-width:860px;margin:0 auto;padding:8px 12px 60px}
+  section{margin:22px 0 8px}
+  h2{font-size:1.25rem;margin:0 0 8px;padding-top:6px;border-top:3px solid var(--accent)}
+  h3{font-size:1.02rem;margin:14px 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--accent)}
+  details[open] > summary::before{content:"▾ "}
+  details > .in{padding:0 14px 12px}
+  ol,ul{padding-left:1.25rem;margin:6px 0}
+  li{margin:3px 0}
+  b,strong{color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--code-bg)}
+  .tw{overflow-x:auto}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:1px 4px;border-radius:4px}
+  .codewrap{position:relative;margin:8px 0}
+  pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;
+    font:.82rem/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre}
+  .copy{position:absolute;top:6px;right:6px;font-size:.75rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .out{border-left:4px solid var(--ok);padding:6px 10px;background:var(--code-bg);border-radius:6px;font:.82rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:6px 0}
+  .idea{border-left:4px solid var(--accent);padding:6px 10px;background:var(--accent-soft);border-radius:6px;font-size:.93rem;margin:6px 0}
+  .note{border-left:4px solid var(--warn);padding:6px 10px;background:var(--code-bg);border-radius:6px;font-size:.92rem;margin:8px 0}
+  .viva{margin:8px 0 0}
+  .viva p{margin:4px 0}
+  .viva .qq{font-weight:600}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+  .hide{display:none!important}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DS Lab Internal — 20 C Programs + Viva</h1>
+  <p class="sub">NGIT DS Lab (PC 351 CS). Experiments 1–16 and the sorts 23–26, as Varun said (17–22 and 27 are not in the internal). Each program has its logic, short C code, a sample run and 3 viva questions. Works offline.</p>
+</header>
+
+<nav>
+  <div class="chips">
+    <a href="#terms">Terms</a>
+    <a href="#arr">Arrays (1–2)</a>
+    <a href="#stk">Stack &amp; Queue (3–9)</a>
+    <a href="#ll">Linked Lists (10–14)</a>
+    <a href="#srch">Searching (15–16)</a>
+    <a href="#sort">Sorting (23–26)</a>
+    <a href="#cmp">Compare</a>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search: e.g. overflow, postfix, pivot">
+    <button id="expand">Open all</button>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== TERMS ===================== -->
+<section id="terms">
+  <h2>Terms to know</h2>
+  <div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Data structure</td><td>A way of <b>organising data in memory</b> so it can be used efficiently.</td></tr>
+    <tr><td>Linear / non-linear</td><td>Linear: elements in a sequence (array, stack, queue, linked list). Non-linear: hierarchy or network (tree, graph).</td></tr>
+    <tr><td>ADT</td><td>Abstract Data Type: defines <b>what</b> operations do, not <b>how</b> (e.g. Stack ADT: push, pop, peek).</td></tr>
+    <tr><td>LIFO / FIFO</td><td>Last In First Out (stack) / First In First Out (queue)</td></tr>
+    <tr><td>Overflow / Underflow</td><td>Inserting into a <b>full</b> structure / deleting from an <b>empty</b> one.</td></tr>
+    <tr><td>Node</td><td>A linked-list element: <b>data part + link (pointer) part</b>.</td></tr>
+    <tr><td>malloc() / free()</td><td>Allocate memory at run time (from <code>stdlib.h</code>) / release it back.</td></tr>
+    <tr><td>Static vs dynamic</td><td>Static: size fixed at compile time (array). Dynamic: grows at run time (linked list).</td></tr>
+    <tr><td>Time complexity</td><td>How running time grows with input size n, in Big-O: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²).</td></tr>
+    <tr><td>Stable sort</td><td>Equal elements keep their original relative order (insertion, merge are stable).</td></tr>
+    <tr><td>In-place</td><td>Uses only O(1) extra memory (selection, insertion, quick).</td></tr>
+    <tr><td>Divide and conquer</td><td>Split the problem, solve the parts recursively, combine (merge sort, quick sort, binary search).</td></tr>
+  </table></div>
+  <div class="note">All programs use <code>#include &lt;stdio.h&gt;</code>; programs with <code>exit()</code> or <code>malloc()</code> also need <code>#include &lt;stdlib.h&gt;</code>. Menu programs run until you choose Exit.</div>
+</section>
+
+<!-- ===================== ARRAYS ===================== -->
+<section id="arr">
+  <h2>Arrays</h2>
+
+  <details><summary>Exp 1 — Sparse matrix &amp; triplet representation</summary><div class="in">
+  <div class="idea">Count the non-zero elements. If zeros are more than non-zeros, the matrix is sparse. The triplet form stores only non-zero elements as (row, col, value); the first row holds (total rows, total cols, number of non-zeros).</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], m, n, i, j, count = 0;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &m, &n);
+    printf("Enter %d elements:\n", m * n);
+    for (i = 0; i < m; i++)
+    {
+        for (j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+            if (a[i][j] != 0)
+                count++;
+        }
+    }
+
+    if (count < m * n - count)
+        printf("It is a sparse matrix\n");
+    else
+        printf("It is not a sparse matrix\n");
+
+    printf("\nTriplet representation\n");
+    printf("Row\tCol\tValue\n");
+    printf("%d\t%d\t%d\n", m, n, count);
+    for (i = 0; i < m; i++)
+    {
+        for (j = 0; j < n; j++)
+        {
+            if (a[i][j] != 0)
+                printf("%d\t%d\t%d\n", i, j, a[i][j]);
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Enter rows and columns: 3 3
+Enter 9 elements:
+0 0 3
+0 0 0
+5 0 0
+It is a sparse matrix
+
+Triplet representation
+Row	Col	Value
+3	3	2
+0	2	3
+2	0	5</div>
+  <div class="note">The manual's print loop runs <code>i &lt; count</code>, which skips the last non-zero element (the header row takes slot 0). It should be <code>i &lt;= count</code>. This version prints directly, so the problem does not arise.</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a sparse matrix?</p><p>A matrix in which <b>most elements are zero</b> (number of zeros &gt; number of non-zeros).</p>
+    <p class="qq">Q2. Why use triplet representation?</p><p>It stores only non-zero values as <b>(row, column, value)</b>, which <b>saves memory</b> and time.</p>
+    <p class="qq">Q3. What does the first row of the triplet hold?</p><p>Total <b>rows</b>, total <b>columns</b> and the <b>number of non-zero</b> elements.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 2 — Add two polynomials using arrays</summary><div class="in">
+  <div class="idea">Store each term as a structure (coefficient, exponent) in decreasing order of exponent. Compare exponents like a merge: equal → add coefficients; otherwise copy the term with the bigger exponent. Copy whatever is left.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+struct term
+{
+    int coeff;
+    int expo;
+};
+
+void readPoly(struct term p[], int n)
+{
+    int i;
+    printf("Enter coefficient and exponent of each term (decreasing exponent):\n");
+    for (i = 0; i < n; i++)
+        scanf("%d %d", &p[i].coeff, &p[i].expo);
+}
+
+void display(struct term p[], int n)
+{
+    int i;
+    for (i = 0; i < n; i++)
+    {
+        printf("%dx^%d", p[i].coeff, p[i].expo);
+        if (i < n - 1)
+            printf(" + ");
+    }
+    printf("\n");
+}
+
+int addPoly(struct term p1[], int n1, struct term p2[], int n2, struct term sum[])
+{
+    int i = 0, j = 0, k = 0;
+    while (i < n1 && j < n2)
+    {
+        if (p1[i].expo == p2[j].expo)
+        {
+            sum[k].coeff = p1[i].coeff + p2[j].coeff;
+            sum[k].expo = p1[i].expo;
+            i++;
+            j++;
+            k++;
+        }
+        else if (p1[i].expo > p2[j].expo)
+            sum[k++] = p1[i++];
+        else
+            sum[k++] = p2[j++];
+    }
+    while (i < n1)
+        sum[k++] = p1[i++];
+    while (j < n2)
+        sum[k++] = p2[j++];
+    return k;
+}
+
+int main()
+{
+    struct term p1[10], p2[10], sum[20];
+    int n1, n2, n3;
+
+    printf("Enter number of terms in first polynomial: ");
+    scanf("%d", &n1);
+    readPoly(p1, n1);
+    printf("Enter number of terms in second polynomial: ");
+    scanf("%d", &n2);
+    readPoly(p2, n2);
+
+    n3 = addPoly(p1, n1, p2, n2, sum);
+
+    printf("First polynomial : ");
+    display(p1, n1);
+    printf("Second polynomial: ");
+    display(p2, n2);
+    printf("Sum              : ");
+    display(sum, n3);
+    return 0;
+}
+</script>
+  <div class="out">Enter number of terms in first polynomial: 3
+Enter coefficient and exponent of each term (decreasing exponent):
+5 2  4 1  2 0
+Enter number of terms in second polynomial: 2
+Enter coefficient and exponent of each term (decreasing exponent):
+5 1  5 0
+First polynomial : 5x^2 + 4x^1 + 2x^0
+Second polynomial: 5x^1 + 5x^0
+Sum              : 5x^2 + 9x^1 + 7x^0</div>
+  <div class="viva">
+    <p class="qq">Q1. How is a polynomial represented using arrays?</p><p>As an <b>array of structures</b>, each holding a <b>coefficient</b> and an <b>exponent</b>, stored in decreasing order of exponent.</p>
+    <p class="qq">Q2. What happens when exponents are equal?</p><p>The <b>coefficients are added</b> and the exponent is copied once into the result.</p>
+    <p class="qq">Q3. Time complexity of polynomial addition?</p><p><b>O(n1 + n2)</b>: each term of both polynomials is visited once.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== STACK & QUEUE ===================== -->
+<section id="stk">
+  <h2>Stack and Queue</h2>
+
+  <details><summary>Exp 3 — Stack operations using arrays <span class="tag">must know</span></summary><div class="in">
+  <div class="idea"><code>top = -1</code> means empty. Push: check overflow (<code>top == SIZE-1</code>), then <code>stack[++top] = x</code>. Pop: check underflow (<code>top == -1</code>), then <code>stack[top--]</code>.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+#define SIZE 5
+
+int stack[SIZE];
+int top = -1;
+
+void push()
+{
+    int x;
+    if (top == SIZE - 1)
+    {
+        printf("Stack Overflow\n");
+        return;
+    }
+    printf("Enter element: ");
+    scanf("%d", &x);
+    stack[++top] = x;
+    printf("%d pushed\n", x);
+}
+
+void pop()
+{
+    if (top == -1)
+    {
+        printf("Stack Underflow\n");
+        return;
+    }
+    printf("%d popped\n", stack[top--]);
+}
+
+void peek()
+{
+    if (top == -1)
+        printf("Stack is empty\n");
+    else
+        printf("Top element is %d\n", stack[top]);
+}
+
+void display()
+{
+    int i;
+    if (top == -1)
+    {
+        printf("Stack is empty\n");
+        return;
+    }
+    printf("Stack elements: ");
+    for (i = top; i >= 0; i--)
+        printf("%d ", stack[i]);
+    printf("\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Push 2.Pop 3.Peek 4.Count 5.Display 6.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: push(); break;
+            case 2: pop(); break;
+            case 3: peek(); break;
+            case 4: printf("Number of elements: %d\n", top + 1); break;
+            case 5: display(); break;
+            case 6: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Enter your choice: 1
+Enter element: 10
+10 pushed
+Enter your choice: 1
+Enter element: 20
+20 pushed
+Enter your choice: 5
+Stack elements: 20 10
+Enter your choice: 2
+20 popped
+Enter your choice: 3
+Top element is 10</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a stack?</p><p>A linear data structure that follows <b>LIFO</b>; insertion (<b>push</b>) and deletion (<b>pop</b>) happen at one end called <b>top</b>.</p>
+    <p class="qq">Q2. What are stack overflow and underflow?</p><p>Overflow: push when the stack is full (<code>top == SIZE-1</code>). Underflow: pop when it is empty (<code>top == -1</code>).</p>
+    <p class="qq">Q3. Applications of stack?</p><p>Function calls/recursion, <b>infix to postfix</b>, <b>postfix evaluation</b>, <b>parenthesis checking</b>, undo, string reversal.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 4 — Queue operations using arrays <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Insert at <b>rear</b>, delete from <b>front</b>. Start with <code>front = 0, rear = -1</code>. Empty when <code>front &gt; rear</code>; full when <code>rear == SIZE-1</code>.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+#define SIZE 5
+
+int queue[SIZE];
+int front = 0, rear = -1;
+
+void enqueue()
+{
+    int x;
+    if (rear == SIZE - 1)
+    {
+        printf("Queue Overflow\n");
+        return;
+    }
+    printf("Enter element: ");
+    scanf("%d", &x);
+    queue[++rear] = x;
+    printf("%d inserted\n", x);
+}
+
+void dequeue()
+{
+    if (front > rear)
+    {
+        printf("Queue Underflow\n");
+        return;
+    }
+    printf("%d deleted\n", queue[front++]);
+}
+
+void display()
+{
+    int i;
+    if (front > rear)
+    {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements: ");
+    for (i = front; i <= rear; i++)
+        printf("%d ", queue[i]);
+    printf("\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Insert 2.Delete 3.Front 4.Rear 5.Count 6.Display 7.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3:
+                if (front > rear) printf("Queue is empty\n");
+                else printf("Front element is %d\n", queue[front]);
+                break;
+            case 4:
+                if (front > rear) printf("Queue is empty\n");
+                else printf("Rear element is %d\n", queue[rear]);
+                break;
+            case 5: printf("Number of elements: %d\n", rear - front + 1); break;
+            case 6: display(); break;
+            case 7: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Enter your choice: 1
+Enter element: 10
+10 inserted
+Enter your choice: 1
+Enter element: 20
+20 inserted
+Enter your choice: 2
+10 deleted
+Enter your choice: 6
+Queue elements: 20</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a queue?</p><p>A linear data structure that follows <b>FIFO</b>; insertion at the <b>rear</b> (enqueue), deletion at the <b>front</b> (dequeue).</p>
+    <p class="qq">Q2. What is the drawback of a linear queue using arrays?</p><p>After deletions, the freed slots at the front <b>cannot be reused</b>; it can show "full" even when space is empty. A <b>circular queue</b> solves this.</p>
+    <p class="qq">Q3. Applications of queue?</p><p><b>CPU scheduling</b>, printer spooling, <b>BFS</b> traversal, buffers, call-centre waiting lines.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 5 — Circular queue using arrays <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">The last position connects back to the first using <b>modulo</b>: <code>rear = (rear + 1) % SIZE</code>. Empty when <code>front == -1</code>; full when <code>(rear + 1) % SIZE == front</code>.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+#define SIZE 5
+
+int cq[SIZE];
+int front = -1, rear = -1;
+
+void enqueue()
+{
+    int x;
+    if ((rear + 1) % SIZE == front)
+    {
+        printf("Queue Overflow\n");
+        return;
+    }
+    printf("Enter element: ");
+    scanf("%d", &x);
+    if (front == -1)
+        front = 0;
+    rear = (rear + 1) % SIZE;
+    cq[rear] = x;
+    printf("%d inserted\n", x);
+}
+
+void dequeue()
+{
+    if (front == -1)
+    {
+        printf("Queue Underflow\n");
+        return;
+    }
+    printf("%d deleted\n", cq[front]);
+    if (front == rear)
+        front = rear = -1;
+    else
+        front = (front + 1) % SIZE;
+}
+
+int count()
+{
+    if (front == -1)
+        return 0;
+    if (rear >= front)
+        return rear - front + 1;
+    return SIZE - front + rear + 1;
+}
+
+void display()
+{
+    int i;
+    if (front == -1)
+    {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements: ");
+    i = front;
+    while (1)
+    {
+        printf("%d ", cq[i]);
+        if (i == rear)
+            break;
+        i = (i + 1) % SIZE;
+    }
+    printf("\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Insert 2.Delete 3.Front 4.Rear 5.Count 6.Display 7.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3:
+                if (front == -1) printf("Queue is empty\n");
+                else printf("Front element is %d\n", cq[front]);
+                break;
+            case 4:
+                if (front == -1) printf("Queue is empty\n");
+                else printf("Rear element is %d\n", cq[rear]);
+                break;
+            case 5: printf("Number of elements: %d\n", count()); break;
+            case 6: display(); break;
+            case 7: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Insert 10 20 30 40 50  → queue full
+Delete                  → 10 deleted
+Insert 60               → 60 inserted (goes into index 0)
+Display                 → Queue elements: 20 30 40 50 60
+Count                   → Number of elements: 5</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a circular queue?</p><p>A queue where the <b>last position is connected to the first</b>, so freed slots at the front are <b>reused</b>.</p>
+    <p class="qq">Q2. Full and empty conditions?</p><p>Full: <code>(rear + 1) % SIZE == front</code>. Empty: <code>front == -1</code>.</p>
+    <p class="qq">Q3. Why use the % operator?</p><p>Modulo makes the index <b>wrap around</b> from SIZE−1 back to 0.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 6 — Reverse a string using stack</summary><div class="in">
+  <div class="idea">Push every character, then pop them all. Because a stack is LIFO, they come out in reverse order.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#define SIZE 100
+
+char stack[SIZE];
+int top = -1;
+
+void push(char c)
+{
+    if (top == SIZE - 1)
+    {
+        printf("Stack is full\n");
+        return;
+    }
+    stack[++top] = c;
+}
+
+char pop()
+{
+    return stack[top--];
+}
+
+int main()
+{
+    char str[SIZE];
+    int i;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    for (i = 0; str[i] != '\0'; i++)
+        push(str[i]);
+
+    printf("Reversed string: ");
+    while (top != -1)
+        printf("%c", pop());
+    printf("\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter a string: hello
+Reversed string: olleh</div>
+  <div class="viva">
+    <p class="qq">Q1. Why is a stack suitable for reversing?</p><p>Because of <b>LIFO</b>: the last character pushed is the first popped.</p>
+    <p class="qq">Q2. What does '\0' mean?</p><p>The <b>null character</b> that marks the <b>end of a string</b> in C.</p>
+    <p class="qq">Q3. Time complexity?</p><p><b>O(n)</b>: each character is pushed once and popped once.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 7 — Infix to postfix conversion <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Operand → print. <code>(</code> → push. <code>)</code> → pop and print until <code>(</code>. Operator → pop and print while the top has <b>higher or equal priority</b>, then push it. At the end pop everything.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <ctype.h>
+
+char stack[50];
+int top = -1;
+
+void push(char c)
+{
+    stack[++top] = c;
+}
+
+char pop()
+{
+    return stack[top--];
+}
+
+int priority(char c)
+{
+    if (c == '*' || c == '/')
+        return 2;
+    if (c == '+' || c == '-')
+        return 1;
+    return 0;
+}
+
+int main()
+{
+    char exp[50], ch;
+    int i;
+
+    printf("Enter infix expression: ");
+    scanf("%s", exp);
+    printf("Postfix expression: ");
+
+    for (i = 0; exp[i] != '\0'; i++)
+    {
+        ch = exp[i];
+        if (isalnum(ch))
+            printf("%c", ch);
+        else if (ch == '(')
+            push(ch);
+        else if (ch == ')')
+        {
+            while (stack[top] != '(')
+                printf("%c", pop());
+            pop();
+        }
+        else
+        {
+            while (top != -1 && priority(stack[top]) >= priority(ch))
+                printf("%c", pop());
+            push(ch);
+        }
+    }
+
+    while (top != -1)
+        printf("%c", pop());
+    printf("\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter infix expression: a+b*(c-d)
+Postfix expression: abcd-*+</div>
+  <div class="tw"><table>
+    <tr><th>Symbol</th><th>Stack</th><th>Output</th></tr>
+    <tr><td>a</td><td></td><td>a</td></tr>
+    <tr><td>+</td><td>+</td><td>a</td></tr>
+    <tr><td>b</td><td>+</td><td>ab</td></tr>
+    <tr><td>*</td><td>+ *</td><td>ab</td></tr>
+    <tr><td>(</td><td>+ * (</td><td>ab</td></tr>
+    <tr><td>c</td><td>+ * (</td><td>abc</td></tr>
+    <tr><td>-</td><td>+ * ( -</td><td>abc</td></tr>
+    <tr><td>d</td><td>+ * ( -</td><td>abcd</td></tr>
+    <tr><td>)</td><td>+ *</td><td>abcd-</td></tr>
+    <tr><td>end</td><td></td><td>abcd-*+</td></tr>
+  </table></div>
+  <div class="note">The manual checks <code>priority(stack[top])</code> without first checking <code>top != -1</code>, so it reads <code>stack[-1]</code> on the first operator. The <code>top != -1 &amp;&amp;</code> check above fixes that.</div>
+  <div class="viva">
+    <p class="qq">Q1. What are infix, prefix and postfix?</p><p>Infix: operator <b>between</b> operands (a+b). Prefix (Polish): operator <b>before</b> (+ab). Postfix (Reverse Polish): operator <b>after</b> (ab+).</p>
+    <p class="qq">Q2. Why convert to postfix?</p><p>Postfix needs <b>no parentheses</b> and no precedence rules, so a computer can evaluate it in <b>one left-to-right scan</b> with a stack.</p>
+    <p class="qq">Q3. Operator precedence used?</p><p><code>^</code> highest, then <code>* /</code>, then <code>+ -</code>; <code>(</code> has the lowest priority inside the stack.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 8 — Evaluate a postfix expression <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Digit → push. Operator → pop two values (first pop is the <b>right</b> operand <code>b</code>, second pop is the <b>left</b> operand <code>a</code>), compute <code>a op b</code>, push the result. The final value on the stack is the answer.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <ctype.h>
+
+int stack[50];
+int top = -1;
+
+void push(int x)
+{
+    stack[++top] = x;
+}
+
+int pop()
+{
+    return stack[top--];
+}
+
+int main()
+{
+    char exp[50], ch;
+    int i, a, b, result;
+
+    printf("Enter postfix expression: ");
+    scanf("%s", exp);
+
+    for (i = 0; exp[i] != '\0'; i++)
+    {
+        ch = exp[i];
+        if (isdigit(ch))
+            push(ch - '0');
+        else
+        {
+            b = pop();
+            a = pop();
+            switch (ch)
+            {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = a / b; break;
+            }
+            push(result);
+        }
+    }
+    printf("Result = %d\n", pop());
+    return 0;
+}
+</script>
+  <div class="out">Enter postfix expression: 23*54*+9-
+Result = 17          (2*3 = 6, 5*4 = 20, 6+20 = 26, 26-9 = 17)</div>
+  <div class="viva">
+    <p class="qq">Q1. Which data structure evaluates postfix?</p><p>A <b>stack</b> of operands.</p>
+    <p class="qq">Q2. Why is the order of popping important?</p><p>The first pop is the <b>second (right) operand</b>; for <code>-</code> and <code>/</code> the order changes the answer (a − b ≠ b − a).</p>
+    <p class="qq">Q3. Why <code>ch - '0'</code>?</p><p>It converts a <b>digit character to its integer value</b> using ASCII ('7' − '0' = 7).</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 9 — Balanced parentheses using stack</summary><div class="in">
+  <div class="idea">Push every opening bracket. For a closing bracket, the stack must not be empty and the popped bracket must be its matching pair. At the end the stack must be empty.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+char stack[50];
+int top = -1;
+
+int isPair(char open, char close)
+{
+    if (open == '(' && close == ')') return 1;
+    if (open == '[' && close == ']') return 1;
+    if (open == '{' && close == '}') return 1;
+    return 0;
+}
+
+int main()
+{
+    char exp[50], ch;
+    int i, balanced = 1;
+
+    printf("Enter expression: ");
+    scanf("%s", exp);
+
+    for (i = 0; exp[i] != '\0'; i++)
+    {
+        ch = exp[i];
+        if (ch == '(' || ch == '[' || ch == '{')
+            stack[++top] = ch;
+        else if (ch == ')' || ch == ']' || ch == '}')
+        {
+            if (top == -1 || !isPair(stack[top--], ch))
+            {
+                balanced = 0;
+                break;
+            }
+        }
+    }
+
+    if (balanced && top == -1)
+        printf("Balanced expression\n");
+    else
+        printf("Not balanced\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter expression: {a+(b*c)}
+Balanced expression
+
+Enter expression: (a+b]
+Not balanced</div>
+  <div class="viva">
+    <p class="qq">Q1. When is an expression balanced?</p><p>Every opening bracket has a <b>matching closing bracket of the same type</b> in the <b>correct order</b>.</p>
+    <p class="qq">Q2. Three cases of imbalance?</p><p>Closing bracket with an <b>empty stack</b>; <b>mismatched</b> pair; stack <b>not empty</b> at the end.</p>
+    <p class="qq">Q3. Time and space complexity?</p><p>Time <b>O(n)</b>, space <b>O(n)</b> in the worst case (all opening brackets).</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== LINKED LISTS ===================== -->
+<section id="ll">
+  <h2>Linked Lists</h2>
+
+  <details><summary>Exp 10 — Singly linked list (all operations) <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Each node = data + <code>next</code> pointer; <code>head</code> points to the first node and the last node's next is <code>NULL</code>. For a position, move to the node <b>before</b> it (pos − 1), then relink.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+struct node *createNode()
+{
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertFirst()
+{
+    struct node *newNode = createNode();
+    newNode->next = head;
+    head = newNode;
+}
+
+void insertLast()
+{
+    struct node *newNode = createNode();
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        head = newNode;
+        return;
+    }
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+}
+
+void insertAtPos()
+{
+    struct node *newNode, *temp = head;
+    int pos, i;
+    printf("Enter position: ");
+    scanf("%d", &pos);
+    if (pos == 1)
+    {
+        insertFirst();
+        return;
+    }
+    for (i = 1; i < pos - 1 && temp != NULL; i++)
+        temp = temp->next;
+    if (temp == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+    newNode = createNode();
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void deleteFirst()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    head = head->next;
+    printf("%d deleted\n", temp->data);
+    free(temp);
+}
+
+void deleteLast()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    if (head->next == NULL)
+    {
+        printf("%d deleted\n", head->data);
+        free(head);
+        head = NULL;
+        return;
+    }
+    while (temp->next->next != NULL)
+        temp = temp->next;
+    printf("%d deleted\n", temp->next->data);
+    free(temp->next);
+    temp->next = NULL;
+}
+
+void deleteAtPos()
+{
+    struct node *temp = head, *del;
+    int pos, i;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    printf("Enter position: ");
+    scanf("%d", &pos);
+    if (pos == 1)
+    {
+        deleteFirst();
+        return;
+    }
+    for (i = 1; i < pos - 1 && temp->next != NULL; i++)
+        temp = temp->next;
+    if (temp->next == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+    del = temp->next;
+    temp->next = del->next;
+    printf("%d deleted\n", del->data);
+    free(del);
+}
+
+void display()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    while (temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Insert first 2.Insert last 3.Insert at position\n");
+        printf("4.Delete first 5.Delete last 6.Delete at position 7.Display 8.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: insertFirst(); break;
+            case 2: insertLast(); break;
+            case 3: insertAtPos(); break;
+            case 4: deleteFirst(); break;
+            case 5: deleteLast(); break;
+            case 6: deleteAtPos(); break;
+            case 7: display(); break;
+            case 8: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Insert last 10, insert last 30, insert first 5
+Insert at position 3, data 20
+Display  → 5 -> 10 -> 20 -> 30 -> NULL
+Delete at position 2 → 10 deleted
+Display  → 5 -> 20 -> 30 -> NULL</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a singly linked list?</p><p>A <b>dynamic</b> linear collection of <b>nodes</b>, each with <b>data and a pointer to the next node</b>; the last node points to NULL.</p>
+    <p class="qq">Q2. Array vs linked list?</p><p>Array: <b>fixed size</b>, contiguous memory, O(1) random access. Linked list: <b>dynamic size</b>, non-contiguous, easy insert/delete, but O(n) access and extra memory for pointers.</p>
+    <p class="qq">Q3. Why call free()?</p><p>To <b>release the memory</b> of a deleted node back to the heap and avoid a <b>memory leak</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 11 — Doubly linked list (all operations)</summary><div class="in">
+  <div class="idea">Each node has <code>prev</code>, <code>data</code> and <code>next</code>. On every insert or delete, fix <b>both</b> links of the neighbouring nodes. It can be traversed forward and backward.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    struct node *prev;
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+struct node *createNode()
+{
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+    newNode->prev = NULL;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertFirst()
+{
+    struct node *newNode = createNode();
+    newNode->next = head;
+    if (head != NULL)
+        head->prev = newNode;
+    head = newNode;
+}
+
+void insertLast()
+{
+    struct node *newNode = createNode();
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        head = newNode;
+        return;
+    }
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+void insertAtPos()
+{
+    struct node *newNode, *temp = head;
+    int pos, i;
+    printf("Enter position: ");
+    scanf("%d", &pos);
+    if (pos == 1)
+    {
+        insertFirst();
+        return;
+    }
+    for (i = 1; i < pos - 1 && temp != NULL; i++)
+        temp = temp->next;
+    if (temp == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+    newNode = createNode();
+    newNode->next = temp->next;
+    newNode->prev = temp;
+    if (temp->next != NULL)
+        temp->next->prev = newNode;
+    temp->next = newNode;
+}
+
+void deleteFirst()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    head = head->next;
+    if (head != NULL)
+        head->prev = NULL;
+    printf("%d deleted\n", temp->data);
+    free(temp);
+}
+
+void deleteLast()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    while (temp->next != NULL)
+        temp = temp->next;
+    if (temp == head)
+        head = NULL;
+    else
+        temp->prev->next = NULL;
+    printf("%d deleted\n", temp->data);
+    free(temp);
+}
+
+void deleteAtPos()
+{
+    struct node *temp = head;
+    int pos, i;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    printf("Enter position: ");
+    scanf("%d", &pos);
+    if (pos == 1)
+    {
+        deleteFirst();
+        return;
+    }
+    for (i = 1; i < pos && temp != NULL; i++)
+        temp = temp->next;
+    if (temp == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+    temp->prev->next = temp->next;
+    if (temp->next != NULL)
+        temp->next->prev = temp->prev;
+    printf("%d deleted\n", temp->data);
+    free(temp);
+}
+
+void display()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    printf("Forward : ");
+    while (temp->next != NULL)
+    {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    }
+    printf("%d\n", temp->data);
+
+    printf("Backward: ");
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->prev;
+    }
+    printf("\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Insert first 2.Insert last 3.Insert at position\n");
+        printf("4.Delete first 5.Delete last 6.Delete at position 7.Display 8.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: insertFirst(); break;
+            case 2: insertLast(); break;
+            case 3: insertAtPos(); break;
+            case 4: deleteFirst(); break;
+            case 5: deleteLast(); break;
+            case 6: deleteAtPos(); break;
+            case 7: display(); break;
+            case 8: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Insert last 10, 20, 30
+Display  → Forward : 10 <-> 20 <-> 30
+           Backward: 30 20 10
+Delete first → 10 deleted</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a doubly linked list?</p><p>A linked list where each node has <b>two pointers</b>: <b>prev</b> (previous node) and <b>next</b> (next node).</p>
+    <p class="qq">Q2. Advantage over a singly linked list?</p><p>Traversal in <b>both directions</b>, and a node can be deleted without searching for the previous node.</p>
+    <p class="qq">Q3. Disadvantage?</p><p><b>Extra memory</b> for the prev pointer, and more pointer updates on every insert/delete.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 12 — Circular linked list (all operations)</summary><div class="in">
+  <div class="idea">Like a singly linked list, but the <b>last node points back to head</b> (no NULL). Traversal stops when we come back to head, so use a <code>do-while</code> loop.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+struct node *createNode()
+{
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+    newNode->next = NULL;
+    return newNode;
+}
+
+struct node *getLast()
+{
+    struct node *temp = head;
+    while (temp->next != head)
+        temp = temp->next;
+    return temp;
+}
+
+void insertFirst()
+{
+    struct node *newNode = createNode();
+    struct node *last;
+    if (head == NULL)
+    {
+        head = newNode;
+        newNode->next = head;
+        return;
+    }
+    last = getLast();
+    newNode->next = head;
+    last->next = newNode;
+    head = newNode;
+}
+
+void insertLast()
+{
+    struct node *newNode = createNode();
+    struct node *last;
+    if (head == NULL)
+    {
+        head = newNode;
+        newNode->next = head;
+        return;
+    }
+    last = getLast();
+    last->next = newNode;
+    newNode->next = head;
+}
+
+void insertAtPos()
+{
+    struct node *newNode, *temp = head;
+    int pos, i;
+    printf("Enter position: ");
+    scanf("%d", &pos);
+    if (pos == 1)
+    {
+        insertFirst();
+        return;
+    }
+    if (head == NULL)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+    for (i = 1; i < pos - 1; i++)
+    {
+        temp = temp->next;
+        if (temp == head)
+        {
+            printf("Invalid position\n");
+            return;
+        }
+    }
+    newNode = createNode();
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void deleteFirst()
+{
+    struct node *temp = head, *last;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    if (head->next == head)
+        head = NULL;
+    else
+    {
+        last = getLast();
+        head = head->next;
+        last->next = head;
+    }
+    printf("%d deleted\n", temp->data);
+    free(temp);
+}
+
+void deleteLast()
+{
+    struct node *temp = head, *del;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    if (head->next == head)
+    {
+        printf("%d deleted\n", head->data);
+        free(head);
+        head = NULL;
+        return;
+    }
+    while (temp->next->next != head)
+        temp = temp->next;
+    del = temp->next;
+    temp->next = head;
+    printf("%d deleted\n", del->data);
+    free(del);
+}
+
+void deleteAtPos()
+{
+    struct node *temp = head, *del;
+    int pos, i;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    printf("Enter position: ");
+    scanf("%d", &pos);
+    if (pos == 1)
+    {
+        deleteFirst();
+        return;
+    }
+    for (i = 1; i < pos - 1 && temp->next != head; i++)
+        temp = temp->next;
+    if (temp->next == head)
+    {
+        printf("Invalid position\n");
+        return;
+    }
+    del = temp->next;
+    temp->next = del->next;
+    printf("%d deleted\n", del->data);
+    free(del);
+}
+
+void display()
+{
+    struct node *temp = head;
+    if (head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    do
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    } while (temp != head);
+    printf("(back to %d)\n", head->data);
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Insert first 2.Insert last 3.Insert at position\n");
+        printf("4.Delete first 5.Delete last 6.Delete at position 7.Display 8.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: insertFirst(); break;
+            case 2: insertLast(); break;
+            case 3: insertAtPos(); break;
+            case 4: deleteFirst(); break;
+            case 5: deleteLast(); break;
+            case 6: deleteAtPos(); break;
+            case 7: display(); break;
+            case 8: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Insert last 10, 20, 30
+Display      → 10 -> 20 -> 30 -> (back to 10)
+Delete last  → 30 deleted
+Display      → 10 -> 20 -> (back to 10)</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a circular linked list?</p><p>A linked list where the <b>last node's next points to the first node</b>, forming a circle; there is no NULL.</p>
+    <p class="qq">Q2. How do you know you've traversed the whole list?</p><p>When the pointer comes <b>back to head</b> (<code>temp == head</code>), so a <b>do-while</b> loop is used.</p>
+    <p class="qq">Q3. Applications?</p><p><b>Round-robin CPU scheduling</b>, multiplayer turns, circular buffers, music playlists on repeat.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 13 — Stack using linked list</summary><div class="in">
+  <div class="idea"><code>top</code> is a pointer to the first node. Push = insert at beginning; pop = delete from beginning. Both are O(1), and there is no overflow (only when memory runs out).</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *top = NULL;
+
+void push()
+{
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter element: ");
+    scanf("%d", &newNode->data);
+    newNode->next = top;
+    top = newNode;
+    printf("%d pushed\n", newNode->data);
+}
+
+void pop()
+{
+    struct node *temp = top;
+    if (top == NULL)
+    {
+        printf("Stack Underflow\n");
+        return;
+    }
+    top = top->next;
+    printf("%d popped\n", temp->data);
+    free(temp);
+}
+
+void peek()
+{
+    if (top == NULL)
+        printf("Stack is empty\n");
+    else
+        printf("Top element is %d\n", top->data);
+}
+
+void count()
+{
+    struct node *temp = top;
+    int c = 0;
+    while (temp != NULL)
+    {
+        c++;
+        temp = temp->next;
+    }
+    printf("Number of elements: %d\n", c);
+}
+
+void display()
+{
+    struct node *temp = top;
+    if (top == NULL)
+    {
+        printf("Stack is empty\n");
+        return;
+    }
+    printf("Stack elements: ");
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Push 2.Pop 3.Peek 4.Count 5.Display 6.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: push(); break;
+            case 2: pop(); break;
+            case 3: peek(); break;
+            case 4: count(); break;
+            case 5: display(); break;
+            case 6: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Push 10, push 20, push 30
+Display → Stack elements: 30 20 10
+Pop     → 30 popped
+Peek    → Top element is 20</div>
+  <div class="viva">
+    <p class="qq">Q1. Advantage of a linked-list stack over an array stack?</p><p><b>Dynamic size</b>: no fixed limit, so no overflow until memory is full, and no wasted space.</p>
+    <p class="qq">Q2. Where do push and pop happen?</p><p>Both at the <b>beginning</b> of the list (the node pointed to by <b>top</b>), so both are <b>O(1)</b>.</p>
+    <p class="qq">Q3. Underflow condition?</p><p><code>top == NULL</code>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 14 — Queue using linked list</summary><div class="in">
+  <div class="idea">Keep two pointers: <code>front</code> (delete here) and <code>rear</code> (insert here). When the last node is deleted, set <code>rear = NULL</code> too.</div>
+<script type="text/x-c">
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *front = NULL, *rear = NULL;
+
+void enqueue()
+{
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter element: ");
+    scanf("%d", &newNode->data);
+    newNode->next = NULL;
+    if (rear == NULL)
+        front = rear = newNode;
+    else
+    {
+        rear->next = newNode;
+        rear = newNode;
+    }
+    printf("%d inserted\n", newNode->data);
+}
+
+void dequeue()
+{
+    struct node *temp = front;
+    if (front == NULL)
+    {
+        printf("Queue Underflow\n");
+        return;
+    }
+    front = front->next;
+    if (front == NULL)
+        rear = NULL;
+    printf("%d deleted\n", temp->data);
+    free(temp);
+}
+
+void count()
+{
+    struct node *temp = front;
+    int c = 0;
+    while (temp != NULL)
+    {
+        c++;
+        temp = temp->next;
+    }
+    printf("Number of elements: %d\n", c);
+}
+
+void display()
+{
+    struct node *temp = front;
+    if (front == NULL)
+    {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements: ");
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main()
+{
+    int ch;
+    while (1)
+    {
+        printf("\n1.Insert 2.Delete 3.Front 4.Rear 5.Count 6.Display 7.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3:
+                if (front == NULL) printf("Queue is empty\n");
+                else printf("Front element is %d\n", front->data);
+                break;
+            case 4:
+                if (rear == NULL) printf("Queue is empty\n");
+                else printf("Rear element is %d\n", rear->data);
+                break;
+            case 5: count(); break;
+            case 6: display(); break;
+            case 7: exit(0);
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+</script>
+  <div class="out">Insert 10, 20, 30
+Display → Queue elements: 10 20 30
+Delete  → 10 deleted
+Front   → Front element is 20
+Rear    → Rear element is 30</div>
+  <div class="viva">
+    <p class="qq">Q1. Why two pointers front and rear?</p><p>So that both <b>enqueue (at rear)</b> and <b>dequeue (at front)</b> take <b>O(1)</b> time without traversing.</p>
+    <p class="qq">Q2. Why set rear = NULL after deleting the last node?</p><p>Otherwise rear would point to <b>freed memory</b> (a <b>dangling pointer</b>), and the next insert would fail.</p>
+    <p class="qq">Q3. Empty condition?</p><p><code>front == NULL</code>.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== SEARCHING ===================== -->
+<section id="srch">
+  <h2>Searching</h2>
+
+  <details><summary>Exp 15 — Linear search</summary><div class="in">
+  <div class="idea">Compare the key with each element from the first to the last. Return the index on a match, or −1 if not found.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+int linearSearch(int a[], int n, int key)
+{
+    int i;
+    for (i = 0; i < n; i++)
+    {
+        if (a[i] == key)
+            return i;
+    }
+    return -1;
+}
+
+int main()
+{
+    int a[50], n, key, i, pos;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    pos = linearSearch(a, n, key);
+    if (pos == -1)
+        printf("Element not found\n");
+    else
+        printf("%d found at position %d\n", key, pos + 1);
+    return 0;
+}
+</script>
+  <div class="out">Enter number of elements: 5
+Enter 5 elements: 12 45 7 30 9
+Enter element to search: 30
+30 found at position 4</div>
+  <div class="viva">
+    <p class="qq">Q1. What is linear (sequential) search?</p><p>Checking <b>every element one by one</b> until the key is found or the list ends.</p>
+    <p class="qq">Q2. Time complexity?</p><p>Best <b>O(1)</b> (first element), worst and average <b>O(n)</b>.</p>
+    <p class="qq">Q3. Does it need a sorted array?</p><p><b>No</b>. It works on unsorted data, unlike binary search.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 16 — Binary search <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">The array must be <b>sorted</b>. Find <code>mid</code>; if the key is equal, done; if smaller, search the left half (<code>high = mid - 1</code>); if bigger, the right half (<code>low = mid + 1</code>).</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+int binarySearch(int a[], int n, int key)
+{
+    int low = 0, high = n - 1, mid;
+    while (low <= high)
+    {
+        mid = (low + high) / 2;
+        if (a[mid] == key)
+            return mid;
+        else if (key < a[mid])
+            high = mid - 1;
+        else
+            low = mid + 1;
+    }
+    return -1;
+}
+
+int main()
+{
+    int a[50], n, key, i, pos;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements in sorted order: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    pos = binarySearch(a, n, key);
+    if (pos == -1)
+        printf("Element not found\n");
+    else
+        printf("%d found at position %d\n", key, pos + 1);
+    return 0;
+}
+</script>
+  <div class="out">Enter number of elements: 6
+Enter 6 elements in sorted order: 5 10 15 20 25 30
+Enter element to search: 25
+25 found at position 5
+
+(low=0 high=5 mid=2 → 15 &lt; 25 → low=3; mid=4 → 25 found)</div>
+  <div class="viva">
+    <p class="qq">Q1. Condition for binary search?</p><p>The array must be <b>sorted</b>.</p>
+    <p class="qq">Q2. Time complexity?</p><p>Best <b>O(1)</b>, worst and average <b>O(log n)</b>, because the search space halves every step.</p>
+    <p class="qq">Q3. Which technique does it use?</p><p><b>Divide and conquer</b>.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== SORTING ===================== -->
+<section id="sort">
+  <h2>Sorting</h2>
+
+  <details><summary>Exp 23 — Selection sort</summary><div class="in">
+  <div class="idea">In each pass, find the <b>minimum</b> element of the unsorted part and swap it with the first unsorted position. After pass i, the first i+1 elements are sorted.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+void selectionSort(int a[], int n)
+{
+    int i, j, minIndex, temp;
+    for (i = 0; i < n - 1; i++)
+    {
+        minIndex = i;
+        for (j = i + 1; j < n; j++)
+        {
+            if (a[j] < a[minIndex])
+                minIndex = j;
+        }
+        temp = a[i];
+        a[i] = a[minIndex];
+        a[minIndex] = temp;
+    }
+}
+
+int main()
+{
+    int a[50], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    selectionSort(a, n);
+
+    printf("Sorted list: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter number of elements: 5
+Enter 5 elements: 64 25 12 22 11
+Sorted list: 11 12 22 25 64</div>
+  <div class="tw"><table>
+    <tr><th>Pass</th><th>Min picked</th><th>Array after pass</th></tr>
+    <tr><td>1</td><td>11</td><td>11 25 12 22 64</td></tr>
+    <tr><td>2</td><td>12</td><td>11 12 25 22 64</td></tr>
+    <tr><td>3</td><td>22</td><td>11 12 22 25 64</td></tr>
+    <tr><td>4</td><td>25</td><td>11 12 22 25 64</td></tr>
+  </table></div>
+  <div class="viva">
+    <p class="qq">Q1. How does selection sort work?</p><p>It repeatedly <b>selects the smallest</b> element from the unsorted part and <b>swaps</b> it to the front.</p>
+    <p class="qq">Q2. Time complexity?</p><p><b>O(n²)</b> in best, average and worst cases (comparisons are always n(n−1)/2).</p>
+    <p class="qq">Q3. How many swaps at most?</p><p><b>n − 1</b> swaps, the fewest among simple sorts. It is in-place but <b>not stable</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 24 — Insertion sort</summary><div class="in">
+  <div class="idea">Take each element as the <b>key</b> and shift bigger elements of the sorted left part one place right, then insert the key in the gap, like arranging playing cards in your hand.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+void insertionSort(int a[], int n)
+{
+    int i, j, key;
+    for (i = 1; i < n; i++)
+    {
+        key = a[i];
+        j = i - 1;
+        while (j >= 0 && a[j] > key)
+        {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
+
+int main()
+{
+    int a[50], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    insertionSort(a, n);
+
+    printf("Sorted list: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter number of elements: 5
+Enter 5 elements: 12 11 13 5 6
+Sorted list: 5 6 11 12 13</div>
+  <div class="tw"><table>
+    <tr><th>Key</th><th>Array after inserting key</th></tr>
+    <tr><td>11</td><td>11 12 13 5 6</td></tr>
+    <tr><td>13</td><td>11 12 13 5 6</td></tr>
+    <tr><td>5</td><td>5 11 12 13 6</td></tr>
+    <tr><td>6</td><td>5 6 11 12 13</td></tr>
+  </table></div>
+  <div class="viva">
+    <p class="qq">Q1. How does insertion sort work?</p><p>It builds the sorted list one element at a time by <b>inserting each key into its correct place</b> in the sorted left part.</p>
+    <p class="qq">Q2. Best and worst case?</p><p>Best <b>O(n)</b> when already sorted (no shifting); worst <b>O(n²)</b> when sorted in reverse.</p>
+    <p class="qq">Q3. Is it stable and in-place?</p><p><b>Yes, both</b>: equal elements are not moved past each other, and it needs O(1) extra space. Good for small or nearly sorted data.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 25 — Merge sort <span class="tag">must know</span></summary><div class="in">
+  <div class="idea"><b>Divide</b> the array into two halves, <b>sort each half recursively</b>, then <b>merge</b> the two sorted halves using a temporary array.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+void merge(int a[], int low, int mid, int high)
+{
+    int temp[50];
+    int i = low, j = mid + 1, k = 0;
+
+    while (i <= mid && j <= high)
+    {
+        if (a[i] <= a[j])
+            temp[k++] = a[i++];
+        else
+            temp[k++] = a[j++];
+    }
+    while (i <= mid)
+        temp[k++] = a[i++];
+    while (j <= high)
+        temp[k++] = a[j++];
+
+    for (i = low, k = 0; i <= high; i++, k++)
+        a[i] = temp[k];
+}
+
+void mergeSort(int a[], int low, int high)
+{
+    int mid;
+    if (low < high)
+    {
+        mid = (low + high) / 2;
+        mergeSort(a, low, mid);
+        mergeSort(a, mid + 1, high);
+        merge(a, low, mid, high);
+    }
+}
+
+int main()
+{
+    int a[50], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    mergeSort(a, 0, n - 1);
+
+    printf("Sorted list: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter number of elements: 6
+Enter 6 elements: 38 27 43 3 9 82
+Sorted list: 3 9 27 38 43 82</div>
+  <div class="out">Divide: [38 27 43] [3 9 82]
+        [38 27] [43]   [3 9] [82]
+        [38] [27]      [3] [9]
+Merge : [27 38] → [27 38 43]    [3 9] → [3 9 82]
+        → [3 9 27 38 43 82]</div>
+  <div class="viva">
+    <p class="qq">Q1. Which technique does merge sort use?</p><p><b>Divide and conquer</b>: divide into halves, conquer (sort) recursively, combine by merging.</p>
+    <p class="qq">Q2. Time and space complexity?</p><p><b>O(n log n)</b> in all cases; space <b>O(n)</b> for the temporary array.</p>
+    <p class="qq">Q3. Is merge sort stable?</p><p><b>Yes</b>, because <code>a[i] &lt;= a[j]</code> takes the left element first when equal. It is <b>not in-place</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>Exp 26 — Quick sort <span class="tag">must know</span></summary><div class="in">
+  <div class="idea">Pick the <b>first element as pivot</b>. <code>i</code> moves right past elements ≤ pivot, <code>j</code> moves left past elements &gt; pivot; swap a[i] and a[j] while i &lt; j. Finally swap the pivot with a[j]. Now the pivot is in its final place; sort the left and right parts recursively.</div>
+<script type="text/x-c">
+#include <stdio.h>
+
+int partition(int a[], int low, int high)
+{
+    int pivot = a[low];
+    int i = low + 1, j = high, temp;
+
+    while (i <= j)
+    {
+        while (i <= high && a[i] <= pivot)
+            i++;
+        while (a[j] > pivot)
+            j--;
+        if (i < j)
+        {
+            temp = a[i];
+            a[i] = a[j];
+            a[j] = temp;
+        }
+    }
+    temp = a[low];
+    a[low] = a[j];
+    a[j] = temp;
+    return j;
+}
+
+void quickSort(int a[], int low, int high)
+{
+    int p;
+    if (low < high)
+    {
+        p = partition(a, low, high);
+        quickSort(a, low, p - 1);
+        quickSort(a, p + 1, high);
+    }
+}
+
+int main()
+{
+    int a[50], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    quickSort(a, 0, n - 1);
+
+    printf("Sorted list: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+</script>
+  <div class="out">Enter number of elements: 7
+Enter 7 elements: 50 30 70 20 60 10 40
+Sorted list: 10 20 30 40 50 60 70</div>
+  <div class="out">Pivot 50: i stops at 70, j stops at 40 → swap → 50 30 40 20 60 10 70
+          i stops at 60, j stops at 10 → swap → 50 30 40 20 10 60 70
+          i = 5 (60), j = 4 (10), i &gt; j → stop, swap pivot with a[4]
+Result  : 10 30 40 20 [50] 60 70  → 50 is in its final place</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a pivot?</p><p>The element chosen to <b>partition</b> the array: smaller elements go to its left, larger to its right. Here it is the <b>first element</b>.</p>
+    <p class="qq">Q2. Time complexity?</p><p>Best and average <b>O(n log n)</b>; worst <b>O(n²)</b> when the array is already sorted (pivot is always the smallest/largest).</p>
+    <p class="qq">Q3. Quick sort vs merge sort?</p><p>Quick sort is <b>in-place</b> (no extra array) and usually faster, but <b>not stable</b> and has an O(n²) worst case; merge sort is always O(n log n) and stable but needs O(n) space.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== COMPARE ===================== -->
+<section id="cmp">
+  <h2>Quick comparison</h2>
+  <h3>Sorting</h3>
+  <div class="tw"><table>
+    <tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr>
+    <tr><td>Selection</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr>
+    <tr><td>Insertion</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+    <tr><td>Merge</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td></tr>
+    <tr><td>Quick</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n) stack</td><td>No</td></tr>
+  </table></div>
+
+  <h3>Searching</h3>
+  <div class="tw"><table>
+    <tr><th></th><th>Linear search</th><th>Binary search</th></tr>
+    <tr><td>Sorted array needed?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Worst case</td><td>O(n)</td><td>O(log n)</td></tr>
+    <tr><td>Method</td><td>Check one by one</td><td>Halve the search space</td></tr>
+  </table></div>
+
+  <h3>Stack vs queue</h3>
+  <div class="tw"><table>
+    <tr><th></th><th>Stack</th><th>Queue</th></tr>
+    <tr><td>Order</td><td>LIFO</td><td>FIFO</td></tr>
+    <tr><td>Ends used</td><td>One end (top)</td><td>Two ends (front, rear)</td></tr>
+    <tr><td>Insert / delete</td><td>push / pop</td><td>enqueue / dequeue</td></tr>
+    <tr><td>Empty (array)</td><td>top == -1</td><td>front &gt; rear (linear), front == -1 (circular)</td></tr>
+    <tr><td>Full (array)</td><td>top == SIZE-1</td><td>rear == SIZE-1 (linear), (rear+1)%SIZE == front (circular)</td></tr>
+  </table></div>
+
+  <h3>Linked lists</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Pointers per node</th><th>Last node points to</th><th>Traversal</th></tr>
+    <tr><td>Singly</td><td>1 (next)</td><td>NULL</td><td>Forward only</td></tr>
+    <tr><td>Doubly</td><td>2 (prev, next)</td><td>NULL</td><td>Forward and backward</td></tr>
+    <tr><td>Circular</td><td>1 (next)</td><td>head</td><td>Forward, loops around</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<footer>Tap a topic chip to jump, or search for a keyword. All the best for the DS lab internal 👍</footer>
+
+<script>
+  document.querySelectorAll('script[type="text/x-c"]').forEach(function (s) {
+    var code = s.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var wrap = document.createElement('div');
+    wrap.className = 'codewrap';
+    var pre = document.createElement('pre');
+    pre.textContent = code;
+    var btn = document.createElement('button');
+    btn.className = 'copy';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select manually'; }
+        document.body.removeChild(ta);
+      }
+    });
+    wrap.appendChild(pre);
+    wrap.appendChild(btn);
+    s.parentNode.replaceChild(wrap, s);
+  });
+
+  var q = document.getElementById('q');
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase();
+    all.forEach(function (d) {
+      if (!t) { d.classList.remove('hide'); d.open = false; return; }
+      var hit = d.textContent.toLowerCase().indexOf(t) !== -1;
+      d.classList.toggle('hide', !hit);
+      d.open = hit;
+    });
+  });
+
+  var ex = document.getElementById('expand');
+  ex.addEventListener('click', function () {
+    var open = ex.textContent === 'Open all';
+    all.forEach(function (d) { d.open = open; });
+    ex.textContent = open ? 'Close all' : 'Open all';
+  });
+
+  var size = 16;
+  function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
+  document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setSize(size + 1); });
+</script>
+</body>
+</html>
