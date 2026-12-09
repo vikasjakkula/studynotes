@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOPJ Lab Internal-2 — Expected Programs</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2328; --muted:#5b6270; --line:#e3e0d8;
+    --accent:#b4441c; --accent-soft:#fbe9e1; --code-bg:#f4f2ec; --ok:#1f7a4d; --warn:#9a5b00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e8e6e1; --muted:#a2a7b0; --line:#30343a;
+      --accent:#f08a5d; --accent-soft:#3a261d; --code-bg:#24272c; --ok:#5fcf98; --warn:#e8b04f; }
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:18px 16px 8px;max-width:860px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:.92rem;margin:0}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:860px;margin:0 auto;scrollbar-width:none}
+  .chips a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;font-size:.88rem;white-space:nowrap}
+  .tools{display:flex;gap:6px;padding:0 12px 8px;max-width:860px;margin:0 auto}
+  .tools input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+  .tools button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+  main{max-width:860px;margin:0 auto;padding:8px 12px 60px}
+  section{margin:22px 0 8px}
+  h2{font-size:1.25rem;margin:0 0 8px;padding-top:6px;border-top:3px solid var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--accent)}
+  details[open] > summary::before{content:"▾ "}
+  details > .in{padding:0 14px 12px}
+  ol,ul{padding-left:1.25rem;margin:6px 0}
+  li{margin:3px 0}
+  b,strong{color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:1px 4px;border-radius:4px}
+  .codewrap{position:relative;margin:8px 0}
+  pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;
+    font:.82rem/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre}
+  .copy{position:absolute;top:6px;right:6px;font-size:.75rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .out{border-left:4px solid var(--ok);padding:6px 10px;background:var(--code-bg);border-radius:6px;font:.82rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:6px 0}
+  .note{border-left:4px solid var(--warn);padding:6px 10px;background:var(--accent-soft);border-radius:6px;font-size:.92rem;margin:8px 0}
+  .viva p{margin:4px 0}
+  .viva .qq{font-weight:600}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+  .hide{display:none!important}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>OOPJ Lab Internal-2 — Expected Programs</h1>
+  <p class="sub">Mam's sample paper (5 questions) + her question list (20 programs) + extra syllabus programs from her handouts (producer–consumer, Set, HashMap, File, streams). Each program has short Java code, a sample output and 3 viva questions. You attempt 4 out of 5, so learn the standard pattern of each section.</p>
+</header>
+
+<nav>
+  <div class="chips">
+    <a href="#sample">Sample paper</a>
+    <a href="#exc">Exceptions</a>
+    <a href="#thr">Threads</a>
+    <a href="#awt">AWT</a>
+    <a href="#jdbc">JDBC</a>
+    <a href="#col">Collections</a>
+    <a href="#io">I/O Files</a>
+    <a href="#tips">Exam tips</a>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search: e.g. ATM, login, update, synchronized">
+    <button id="expand">Open all</button>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== SAMPLE PAPER ===================== -->
+<section id="sample">
+  <h2>Part A — Mam's sample paper (most important)</h2>
+
+  <details><summary>S1. ATM Withdrawal — Exception Handling <span class="tag">sample Q1</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+class InsufficientBalanceException extends Exception {
+    InsufficientBalanceException(String msg) {
+        super(msg);
+    }
+}
+
+public class AtmWithdrawal {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter account balance: ");
+        double balance = sc.nextDouble();
+        System.out.print("Enter withdrawal amount: ");
+        double amount = sc.nextDouble();
+
+        try {
+            if (amount <= 0)
+                throw new IllegalArgumentException("Amount must be greater than zero");
+            if (amount > balance)
+                throw new InsufficientBalanceException("Insufficient balance");
+
+            balance = balance - amount;
+            System.out.println("Transaction successful. Collect your cash.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Transaction failed: " + e.getMessage());
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Transaction failed: " + e.getMessage());
+        } finally {
+            System.out.println("Available balance: " + balance);
+            System.out.println("Thank you for using the ATM");
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter account balance: 5000
+Enter withdrawal amount: 2000
+Transaction successful. Collect your cash.
+Available balance: 3000.0
+Thank you for using the ATM
+
+Enter withdrawal amount: -100   → Transaction failed: Amount must be greater than zero
+Enter withdrawal amount: 9000   → Transaction failed: Insufficient balance</div>
+  <div class="viva">
+    <p class="qq">Q1. Why IllegalArgumentException?</p><p>It is the standard <b>unchecked</b> exception for an <b>invalid argument/value</b> (zero or negative amount).</p>
+    <p class="qq">Q2. Why a custom exception for low balance?</p><p>A <b>user-defined exception</b> (extends <code>Exception</code>) gives a meaningful, business-specific error.</p>
+    <p class="qq">Q3. Why finally?</p><p><b>finally always runs</b>, whether the transaction succeeds or fails, so the balance is always shown.</p>
+  </div>
+  </div></details>
+
+  <details><summary>S2. Railway Reservation — Multithreading <span class="tag">sample Q2</span></summary><div class="in">
+<script type="text/x-java">
+class Railway {
+    int seats = 3;
+
+    synchronized void bookTicket(String name) {
+        if (seats > 0) {
+            System.out.println(name + " booked seat no. " + seats);
+            seats--;
+            System.out.println("Seats left: " + seats);
+        } else {
+            System.out.println(name + ": Sorry, no seats available");
+        }
+    }
+}
+
+class Customer extends Thread {
+    Railway railway;
+
+    Customer(Railway railway, String name) {
+        super(name);
+        this.railway = railway;
+    }
+
+    public void run() {
+        railway.bookTicket(getName());
+    }
+}
+
+public class RailwayReservation {
+    public static void main(String[] args) {
+        Railway railway = new Railway();
+        new Customer(railway, "Ravi").start();
+        new Customer(railway, "Anu").start();
+        new Customer(railway, "Kiran").start();
+        new Customer(railway, "Sita").start();
+    }
+}
+</script>
+  <div class="out">Ravi booked seat no. 3
+Seats left: 2
+Anu booked seat no. 2
+Seats left: 1
+Kiran booked seat no. 1
+Seats left: 0
+Sita: Sorry, no seats available      (names may come in a different order)</div>
+  <div class="viva">
+    <p class="qq">Q1. Why is bookTicket() synchronized?</p><p>So <b>only one thread at a time</b> can check and update <code>seats</code>; this prevents <b>overbooking</b> (race condition).</p>
+    <p class="qq">Q2. Why do all customers share one Railway object?</p><p>Synchronization locks the <b>same object</b>; with separate objects there is no shared lock and no shared seat count.</p>
+    <p class="qq">Q3. Why does the order change on each run?</p><p>The <b>thread scheduler</b> of the JVM decides which thread runs first; it is not fixed.</p>
+  </div>
+  </div></details>
+
+  <details><summary>S3. Student Registration Form — AWT design only <span class="tag">sample Q3</span></summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class StudentRegistrationForm extends Frame {
+
+    StudentRegistrationForm() {
+        setTitle("Student Registration Form");
+        setLayout(new GridLayout(10, 2, 5, 5));
+
+        add(new Label("Name:"));
+        add(new TextField(20));
+        add(new Label("Roll Number:"));
+        add(new TextField(20));
+        add(new Label("Email:"));
+        add(new TextField(20));
+        add(new Label("Mobile:"));
+        add(new TextField(20));
+
+        add(new Label("Department:"));
+        Choice dept = new Choice();
+        dept.add("CSE");
+        dept.add("ECE");
+        dept.add("EEE");
+        dept.add("MECH");
+        add(dept);
+
+        add(new Label("Gender:"));
+        Panel genderPanel = new Panel(new FlowLayout(FlowLayout.LEFT));
+        CheckboxGroup gender = new CheckboxGroup();
+        genderPanel.add(new Checkbox("Male", gender, false));
+        genderPanel.add(new Checkbox("Female", gender, false));
+        add(genderPanel);
+
+        add(new Label("Programming Skills:"));
+        Panel skillPanel = new Panel(new FlowLayout(FlowLayout.LEFT));
+        skillPanel.add(new Checkbox("C"));
+        skillPanel.add(new Checkbox("Java"));
+        skillPanel.add(new Checkbox("Python"));
+        add(skillPanel);
+
+        add(new Label("Specialization:"));
+        List spec = new List(3, true);
+        spec.add("AI & ML");
+        spec.add("Data Science");
+        spec.add("Cyber Security");
+        spec.add("Cloud Computing");
+        add(spec);
+
+        add(new Label("Address:"));
+        add(new TextArea(3, 20));
+
+        add(new Button("Submit"));
+        add(new Button("Reset"));
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(450, 550);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new StudentRegistrationForm();
+    }
+}
+</script>
+  <div class="out">A window with Name, Roll Number, Email, Mobile boxes, a Department dropdown, Male/Female
+radio buttons, C/Java/Python checkboxes, a Specialization list, an Address area and
+Submit / Reset buttons, arranged in 2 columns.</div>
+  <div class="note">The WindowAdapter is only there so the close (X) button works; the form itself has no event handling, as the question asks. Write <code>java.awt.List</code> carefully: it is AWT's List, not java.util.List.</div>
+  <div class="viva">
+    <p class="qq">Q1. Which layout managers are used?</p><p><b>GridLayout(10, 2)</b> for the label–field rows, and <b>FlowLayout</b> inside Panels for the gender and skills groups.</p>
+    <p class="qq">Q2. Checkbox vs CheckboxGroup?</p><p>Plain Checkboxes allow <b>many selections</b>; Checkboxes in a <b>CheckboxGroup</b> act as <b>radio buttons</b> (only one).</p>
+    <p class="qq">Q3. Choice vs List?</p><p><b>Choice</b> is a drop-down with <b>one selection</b>; <b>List</b> shows several items and can allow <b>multiple selection</b> (<code>new List(3, true)</code>).</p>
+  </div>
+  </div></details>
+
+  <details><summary>S4. Student Database — JDBC (insert, update, display) <span class="tag">sample Q4</span></summary><div class="in">
+  <div class="note">Run this in MySQL first:<br>
+<code>CREATE DATABASE CollegeDB;</code><br>
+<code>USE CollegeDB;</code><br>
+<code>CREATE TABLE Student(RollNo INT PRIMARY KEY, Name VARCHAR(30), Marks INT);</code></div>
+<script type="text/x-java">
+import java.sql.*;
+
+public class StudentDatabase {
+    public static void main(String[] args) {
+        Connection con = null;
+        PreparedStatement insertPs = null, updatePs = null;
+        Statement st = null;
+        ResultSet rs = null;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CollegeDB", "root", "manager");
+            System.out.println("Connected to CollegeDB");
+
+            insertPs = con.prepareStatement("INSERT INTO Student VALUES (?, ?, ?)");
+            insertPs.setInt(1, 101);
+            insertPs.setString(2, "Ravi");
+            insertPs.setInt(3, 78);
+            insertPs.executeUpdate();
+            insertPs.setInt(1, 102);
+            insertPs.setString(2, "Anu");
+            insertPs.setInt(3, 88);
+            insertPs.executeUpdate();
+            System.out.println("Student details inserted");
+
+            updatePs = con.prepareStatement("UPDATE Student SET Marks = ? WHERE RollNo = ?");
+            updatePs.setInt(1, 92);
+            updatePs.setInt(2, 101);
+            int rows = updatePs.executeUpdate();
+            System.out.println(rows + " record updated");
+
+            st = con.createStatement();
+            rs = st.executeQuery("SELECT * FROM Student");
+            System.out.println("RollNo\tName\tMarks");
+            while (rs.next()) {
+                System.out.println(rs.getInt("RollNo") + "\t" + rs.getString("Name") + "\t" + rs.getInt("Marks"));
+            }
+        } catch (ClassNotFoundException e) {
+            System.out.println("Driver not found: " + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (st != null) st.close();
+                if (updatePs != null) updatePs.close();
+                if (insertPs != null) insertPs.close();
+                if (con != null) con.close();
+                System.out.println("Resources closed");
+            } catch (SQLException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+</script>
+  <div class="out">Connected to CollegeDB
+Student details inserted
+1 record updated
+RollNo	Name	Marks
+101	Ravi	92
+102	Anu	88
+Resources closed</div>
+  <div class="viva">
+    <p class="qq">Q1. Steps of JDBC?</p><p><b>Load driver → get Connection → create Statement/PreparedStatement → execute query → process ResultSet → close</b>.</p>
+    <p class="qq">Q2. executeUpdate() vs executeQuery()?</p><p>executeUpdate() for <b>INSERT/UPDATE/DELETE</b>, returns an <b>int</b> (rows affected); executeQuery() for <b>SELECT</b>, returns a <b>ResultSet</b>.</p>
+    <p class="qq">Q3. Why close resources in finally?</p><p>To <b>release the database connection</b> and memory even if an exception occurs.</p>
+  </div>
+  </div></details>
+
+  <details><summary>S5. Course Management — ArrayList <span class="tag">sample Q5</span></summary><div class="in">
+<script type="text/x-java">
+import java.util.ArrayList;
+
+public class CourseManagement {
+    public static void main(String[] args) {
+        ArrayList<String> courses = new ArrayList<>();
+        courses.add("Java");
+        courses.add("Python");
+        courses.add("DBMS");
+        courses.add("OS");
+        courses.add("CN");
+        System.out.println("Courses: " + courses);
+
+        courses.add(2, "DSA");
+        System.out.println("After inserting DSA at index 2: " + courses);
+
+        ArrayList<String> electives = new ArrayList<>();
+        electives.add("AI");
+        electives.add("ML");
+        electives.add("Cloud");
+        courses.addAll(electives);
+        System.out.println("After adding electives: " + courses);
+
+        System.out.println("Course at index 3: " + courses.get(3));
+
+        courses.set(1, "C++");
+        System.out.println("After replacing index 1 with C++: " + courses);
+
+        courses.remove("OS");
+        System.out.println("After removing OS: " + courses);
+
+        String key = "DBMS";
+        if (courses.contains(key))
+            System.out.println(key + " found at index " + courses.indexOf(key));
+        else
+            System.out.println(key + " not found");
+
+        System.out.println("Total courses: " + courses.size());
+        System.out.println("Final list: " + courses);
+    }
+}
+</script>
+  <div class="out">Courses: [Java, Python, DBMS, OS, CN]
+After inserting DSA at index 2: [Java, Python, DSA, DBMS, OS, CN]
+After adding electives: [Java, Python, DSA, DBMS, OS, CN, AI, ML, Cloud]
+Course at index 3: DBMS
+After replacing index 1 with C++: [Java, C++, DSA, DBMS, OS, CN, AI, ML, Cloud]
+After removing OS: [Java, C++, DSA, DBMS, CN, AI, ML, Cloud]
+DBMS found at index 3
+Total courses: 8
+Final list: [Java, C++, DSA, DBMS, CN, AI, ML, Cloud]</div>
+  <div class="viva">
+    <p class="qq">Q1. What is an ArrayList?</p><p>A <b>resizable (dynamic) array</b> in <code>java.util</code> that keeps <b>insertion order</b> and allows <b>duplicates</b>.</p>
+    <p class="qq">Q2. add() vs addAll() vs set()?</p><p>add() adds one element (or at an index), addAll() adds <b>a whole collection</b>, set() <b>replaces</b> the element at an index.</p>
+    <p class="qq">Q3. contains() vs indexOf()?</p><p>contains() returns <b>true/false</b>; indexOf() returns the <b>index</b> or <b>−1</b> if not found.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== EXCEPTIONS ===================== -->
+<section id="exc">
+  <h2>Part B1 — Exception Handling</h2>
+
+  <details><summary>E1. ATM Withdrawal — zero amount</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+public class AtmZeroAmount {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter amount to withdraw: ");
+        int amount = sc.nextInt();
+        try {
+            if (amount == 0)
+                throw new IllegalArgumentException("Withdrawal amount cannot be zero");
+            System.out.println("Please collect Rs." + amount);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter amount to withdraw: 0
+Error: Withdrawal amount cannot be zero</div>
+  <div class="viva">
+    <p class="qq">Q1. What does throw do?</p><p>It <b>manually throws</b> an exception object: <code>throw new IllegalArgumentException(...)</code>.</p>
+    <p class="qq">Q2. What does getMessage() return?</p><p>The <b>message string</b> passed to the exception's constructor.</p>
+    <p class="qq">Q3. Is IllegalArgumentException checked?</p><p>No, it is <b>unchecked</b> (a subclass of RuntimeException).</p>
+  </div>
+  </div></details>
+
+  <details><summary>E2. Student Marks — division by zero</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+public class StudentPercentage {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter marks obtained: ");
+        int obtained = sc.nextInt();
+        System.out.print("Enter maximum marks: ");
+        int maxMarks = sc.nextInt();
+        try {
+            int percentage = (obtained * 100) / maxMarks;
+            System.out.println("Percentage = " + percentage + "%");
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Maximum marks cannot be zero (" + e.getMessage() + ")");
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter marks obtained: 450
+Enter maximum marks: 0
+Error: Maximum marks cannot be zero (/ by zero)
+
+Enter maximum marks: 500  → Percentage = 90%</div>
+  <div class="viva">
+    <p class="qq">Q1. Which exception occurs on integer division by zero?</p><p><b>ArithmeticException</b> with message "/ by zero".</p>
+    <p class="qq">Q2. What happens with double division by zero?</p><p>No exception; the result is <b>Infinity</b> (or NaN for 0.0/0.0). That is why <b>int</b> is used here.</p>
+    <p class="qq">Q3. What if the exception is not handled?</p><p>The program <b>terminates abnormally</b> and prints a stack trace.</p>
+  </div>
+  </div></details>
+
+  <details><summary>E3. Age Verification — Invalid Age (custom exception)</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+class InvalidAgeException extends Exception {
+    InvalidAgeException(String msg) {
+        super(msg);
+    }
+}
+
+public class AgeVerification {
+    static void checkAge(int age) throws InvalidAgeException {
+        if (age < 0)
+            throw new InvalidAgeException("Invalid Age");
+        System.out.println("Age accepted: " + age);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter your age: ");
+        int age = sc.nextInt();
+        try {
+            checkAge(age);
+        } catch (InvalidAgeException e) {
+            System.out.println(e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter your age: -5
+Invalid Age</div>
+  <div class="viva">
+    <p class="qq">Q1. How do you create a user-defined exception?</p><p>Write a class that <b>extends Exception</b> and pass the message to <b>super(msg)</b>.</p>
+    <p class="qq">Q2. throw vs throws?</p><p><b>throw</b> throws an exception object inside a method; <b>throws</b> declares it in the method signature.</p>
+    <p class="qq">Q3. Why is throws needed in checkAge()?</p><p>InvalidAgeException extends Exception, so it is a <b>checked exception</b> and must be declared or caught.</p>
+  </div>
+  </div></details>
+
+  <details><summary>E4. Number Calculator — division</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+public class DivisionCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first number: ");
+        int a = sc.nextInt();
+        System.out.print("Enter second number: ");
+        int b = sc.nextInt();
+        try {
+            int result = a / b;
+            System.out.println("Result = " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero");
+        } finally {
+            System.out.println("Calculation finished");
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter first number: 20
+Enter second number: 0
+Error: Cannot divide by zero
+Calculation finished</div>
+  <div class="viva">
+    <p class="qq">Q1. What is an exception?</p><p>An <b>abnormal event at run time</b> that disrupts the normal flow of the program.</p>
+    <p class="qq">Q2. Role of try and catch?</p><p><b>try</b> holds risky code; <b>catch</b> handles the exception so the program continues.</p>
+    <p class="qq">Q3. When does finally not run?</p><p>Only if the JVM stops, e.g. <code>System.exit(0)</code> inside try.</p>
+  </div>
+  </div></details>
+
+  <details><summary>E5. Student Record — invalid array position</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+public class StudentRecord {
+    public static void main(String[] args) {
+        String[] names = {"Ravi", "Anu", "Kiran", "Sita", "Rahul"};
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter position (0 to 4): ");
+        int pos = sc.nextInt();
+        try {
+            System.out.println("Student name: " + names[pos]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Invalid position " + pos + ". Valid range is 0 to " + (names.length - 1));
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter position (0 to 4): 7
+Error: Invalid position 7. Valid range is 0 to 4</div>
+  <div class="viva">
+    <p class="qq">Q1. When does ArrayIndexOutOfBoundsException occur?</p><p>When the index is <b>negative or ≥ array length</b>.</p>
+    <p class="qq">Q2. Checked or unchecked?</p><p><b>Unchecked</b> (RuntimeException).</p>
+    <p class="qq">Q3. Valid index range of an array of size n?</p><p><b>0 to n − 1</b>.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== THREADS ===================== -->
+<section id="thr">
+  <h2>Part B2 — Multithreading</h2>
+
+  <details><summary>T1. College Bell — 5 times, 1 second delay</summary><div class="in">
+<script type="text/x-java">
+class BellThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("College Bell Ringing");
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class CollegeBell {
+    public static void main(String[] args) {
+        BellThread bell = new BellThread();
+        bell.start();
+    }
+}
+</script>
+  <div class="out">College Bell Ringing   (printed 5 times, one per second)</div>
+  <div class="viva">
+    <p class="qq">Q1. What does sleep(1000) do?</p><p>Pauses the current thread for <b>1000 ms = 1 second</b>.</p>
+    <p class="qq">Q2. Why try-catch around sleep()?</p><p>sleep() throws <b>InterruptedException</b>, a <b>checked</b> exception.</p>
+    <p class="qq">Q3. start() vs run()?</p><p><b>start()</b> creates a new thread and calls run(); calling <b>run()</b> directly runs it in the main thread.</p>
+  </div>
+  </div></details>
+
+  <details><summary>T2. Student Attendance — two threads</summary><div class="in">
+<script type="text/x-java">
+class RecordThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Recording Attendance");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+class UpdateThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Updating Attendance");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class StudentAttendance {
+    public static void main(String[] args) {
+        new RecordThread().start();
+        new UpdateThread().start();
+    }
+}
+</script>
+  <div class="out">Recording Attendance
+Updating Attendance
+Recording Attendance
+Updating Attendance
+Recording Attendance
+Updating Attendance      (order may vary)</div>
+  <div class="viva">
+    <p class="qq">Q1. What is multithreading?</p><p>Running <b>two or more threads concurrently</b> in one program to use the CPU better.</p>
+    <p class="qq">Q2. Why is the output mixed?</p><p>Both threads run <b>at the same time</b>; the <b>thread scheduler</b> switches between them.</p>
+    <p class="qq">Q3. What is a thread?</p><p>A <b>lightweight sub-process</b>, the smallest unit of execution.</p>
+  </div>
+  </div></details>
+
+  <details><summary>T3. Digital Clock — 1 to 10, 1 second delay</summary><div class="in">
+<script type="text/x-java">
+class ClockThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(i);
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class DigitalClock {
+    public static void main(String[] args) {
+        ClockThread clock = new ClockThread();
+        clock.start();
+    }
+}
+</script>
+  <div class="out">1
+2
+3
+...
+10     (one number every second)</div>
+  <div class="viva">
+    <p class="qq">Q1. Two ways to create a thread?</p><p><b>Extend Thread</b> or <b>implement Runnable</b>, override run(), call start().</p>
+    <p class="qq">Q2. Which method holds the thread's task?</p><p><b>run()</b>.</p>
+    <p class="qq">Q3. States in the thread life cycle?</p><p><b>New → Runnable → Running → Blocked/Waiting (sleep) → Terminated</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>T4. Online Examination — two threads (Runnable)</summary><div class="in">
+<script type="text/x-java">
+class PaperLoading implements Runnable {
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Question Paper Loading");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+class TimerStarted implements Runnable {
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Timer Started");
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class OnlineExam {
+    public static void main(String[] args) {
+        Thread t1 = new Thread(new PaperLoading());
+        Thread t2 = new Thread(new TimerStarted());
+        t1.start();
+        t2.start();
+    }
+}
+</script>
+  <div class="out">Question Paper Loading
+Timer Started
+Question Paper Loading
+Timer Started
+Question Paper Loading
+Timer Started     (order may vary)</div>
+  <div class="viva">
+    <p class="qq">Q1. Why implement Runnable instead of extending Thread?</p><p>Java has no multiple inheritance of classes, so the class can <b>still extend another class</b>.</p>
+    <p class="qq">Q2. How is a Runnable started?</p><p>Pass it to a Thread: <code>new Thread(obj).start()</code>.</p>
+    <p class="qq">Q3. How many methods does Runnable have?</p><p>Only one: <b>public void run()</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>T5. Ticket Booking — synchronization</summary><div class="in">
+<script type="text/x-java">
+class TicketCounter {
+    int tickets = 1;
+
+    synchronized void book(String name) {
+        if (tickets > 0) {
+            System.out.println(name + " booked the ticket");
+            tickets--;
+        } else {
+            System.out.println(name + ": Ticket not available");
+        }
+    }
+}
+
+class BookingThread extends Thread {
+    TicketCounter counter;
+
+    BookingThread(TicketCounter counter, String name) {
+        super(name);
+        this.counter = counter;
+    }
+
+    public void run() {
+        counter.book(getName());
+    }
+}
+
+public class TicketBooking {
+    public static void main(String[] args) {
+        TicketCounter counter = new TicketCounter();
+        new BookingThread(counter, "Customer1").start();
+        new BookingThread(counter, "Customer2").start();
+    }
+}
+</script>
+  <div class="out">Customer1 booked the ticket
+Customer2: Ticket not available     (either customer may win)</div>
+  <div class="viva">
+    <p class="qq">Q1. What is synchronization?</p><p>Allowing <b>only one thread at a time</b> to access a shared resource using the object's <b>lock (monitor)</b>.</p>
+    <p class="qq">Q2. What is a race condition?</p><p>When two threads change shared data together and give a <b>wrong result</b> (here, both could book the same ticket).</p>
+    <p class="qq">Q3. Synchronized method vs block?</p><p>Method locks the <b>whole method</b>; block <code>synchronized(obj){ }</code> locks only <b>part of the code</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>T6. Producer–Consumer — wait() / notifyAll() (mam's class program)</summary><div class="in">
+<script type="text/x-java">
+class Board {
+    String message;
+
+    synchronized void write(String m) throws InterruptedException {
+        while (message != null)
+            wait();
+        message = m;
+        System.out.println("Produced: " + message);
+        notifyAll();
+    }
+
+    synchronized void read() throws InterruptedException {
+        while (message == null)
+            wait();
+        System.out.println("Consumed: " + message);
+        message = null;
+        notifyAll();
+    }
+}
+
+class Producer extends Thread {
+    Board board;
+
+    Producer(Board board) {
+        this.board = board;
+    }
+
+    public void run() {
+        try {
+            for (int i = 1; i <= 5; i++)
+                board.write("Msg" + i);
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+class Consumer extends Thread {
+    Board board;
+
+    Consumer(Board board) {
+        this.board = board;
+    }
+
+    public void run() {
+        try {
+            for (int i = 1; i <= 5; i++)
+                board.read();
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+public class ProducerConsumer {
+    public static void main(String[] args) {
+        Board board = new Board();
+        new Producer(board).start();
+        new Consumer(board).start();
+    }
+}
+</script>
+  <div class="out">Produced: Msg1
+Consumed: Msg1
+Produced: Msg2
+Consumed: Msg2
+...
+Produced: Msg5
+Consumed: Msg5</div>
+  <div class="viva">
+    <p class="qq">Q1. What do wait() and notifyAll() do?</p><p><b>wait()</b> releases the lock and waits; <b>notifyAll()</b> wakes all threads waiting on that object.</p>
+    <p class="qq">Q2. Why must they be inside synchronized code?</p><p>The thread must <b>own the object's lock</b>, otherwise <b>IllegalMonitorStateException</b> is thrown.</p>
+    <p class="qq">Q3. Why while and not if?</p><p>To <b>re-check the condition</b> after waking up, because another thread may have changed it.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== COLLECTIONS ===================== -->
+<section id="col">
+  <h2>Part B5 — Collections (Set and Map)</h2>
+
+  <details><summary>C1. Set operations — LinkedHashSet and TreeSet (mam's Set handout)</summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class SetOperations {
+    public static void main(String[] args) {
+        Set<String> subjects = new LinkedHashSet<>();
+        subjects.add("Java");
+        subjects.add("DBMS");
+        subjects.add("OS");
+        boolean added = subjects.add("Java");
+        System.out.println("Subjects: " + subjects);
+        System.out.println("Duplicate Java added? " + added);
+
+        subjects.remove("OS");
+        System.out.println("After removing OS: " + subjects);
+
+        if (subjects.remove("DBMS"))
+            subjects.add("CN");
+        System.out.println("After replacing DBMS with CN: " + subjects);
+
+        System.out.println("Contains Java? " + subjects.contains("Java"));
+        System.out.println("Size: " + subjects.size());
+
+        System.out.println("Using Iterator:");
+        Iterator<String> it = subjects.iterator();
+        while (it.hasNext())
+            System.out.println(it.next());
+
+        Set<Integer> marks = new TreeSet<>(Arrays.asList(78, 45, 92, 45, 60));
+        System.out.println("Sorted unique marks: " + marks);
+    }
+}
+</script>
+  <div class="out">Subjects: [Java, DBMS, OS]
+Duplicate Java added? false
+After removing OS: [Java, DBMS]
+After replacing DBMS with CN: [Java, CN]
+Contains Java? true
+Size: 2
+Using Iterator:
+Java
+CN
+Sorted unique marks: [45, 60, 78, 92]</div>
+  <div class="viva">
+    <p class="qq">Q1. HashSet vs LinkedHashSet vs TreeSet?</p><p>All store <b>unique</b> elements. HashSet: <b>no order</b>. LinkedHashSet: <b>insertion order</b>. TreeSet: <b>sorted order</b>.</p>
+    <p class="qq">Q2. Why is there no set(index) or get(index) in a Set?</p><p>A Set has <b>no index</b>. To update, <b>remove the old value and add the new one</b>.</p>
+    <p class="qq">Q3. What does add() return for a duplicate?</p><p><b>false</b>, because the set does not change.</p>
+  </div>
+  </div></details>
+
+  <details><summary>C2. Student marks — HashMap</summary><div class="in">
+<script type="text/x-java">
+import java.util.*;
+
+public class StudentMap {
+    public static void main(String[] args) {
+        HashMap<Integer, String> students = new HashMap<>();
+        students.put(101, "Ravi");
+        students.put(102, "Anu");
+        students.put(103, "Kiran");
+        students.put(102, "Anitha");
+
+        System.out.println("Students: " + students);
+        System.out.println("Name of 101: " + students.get(101));
+        System.out.println("Roll 104 present? " + students.containsKey(104));
+
+        students.remove(103);
+        System.out.println("After removing 103:");
+        for (Map.Entry<Integer, String> e : students.entrySet())
+            System.out.println(e.getKey() + " -> " + e.getValue());
+
+        System.out.println("Total students: " + students.size());
+    }
+}
+</script>
+  <div class="out">Students: {101=Ravi, 102=Anitha, 103=Kiran}
+Name of 101: Ravi
+Roll 104 present? false
+After removing 103:
+101 -> Ravi
+102 -> Anitha
+Total students: 2</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a HashMap?</p><p>A <code>java.util</code> class that stores <b>key–value pairs</b>; keys are <b>unique</b>.</p>
+    <p class="qq">Q2. What happens when you put a key that already exists?</p><p>The <b>old value is replaced</b> (102 → Anitha above).</p>
+    <p class="qq">Q3. HashMap vs Hashtable?</p><p>HashMap is <b>not synchronized</b> and allows one null key; Hashtable is a <b>legacy, synchronized</b> class with no null keys or values.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== AWT ===================== -->
+<section id="awt">
+  <h2>Part B3 — AWT</h2>
+
+  <details><summary>A1. Student Registration — Name, Roll No, Submit</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class SimpleRegistration extends Frame {
+
+    SimpleRegistration() {
+        setTitle("Student Registration");
+        setLayout(new FlowLayout());
+
+        add(new Label("Student Name:"));
+        add(new TextField(20));
+        add(new Label("Roll Number:"));
+        add(new TextField(20));
+        add(new Button("Submit"));
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(300, 200);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new SimpleRegistration();
+    }
+}
+</script>
+  <div class="out">A window with "Student Name" and "Roll Number" text boxes and a Submit button.</div>
+  <div class="viva">
+    <p class="qq">Q1. What is AWT?</p><p><b>Abstract Window Toolkit</b>: Java's package <code>java.awt</code> for GUI components; they are <b>heavyweight</b> (use OS peers).</p>
+    <p class="qq">Q2. Why setSize() and setVisible(true)?</p><p>A Frame is <b>0 × 0 and invisible</b> by default.</p>
+    <p class="qq">Q3. What does FlowLayout do?</p><p>Arranges components <b>left to right in a row</b> and wraps to the next line.</p>
+  </div>
+  </div></details>
+
+  <details><summary>A2. Simple Calculator — Add / Subtract</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class AwtCalculator extends Frame implements ActionListener {
+    TextField num1, num2;
+    Button addBtn, subBtn;
+    Label result;
+
+    AwtCalculator() {
+        setTitle("Simple Calculator");
+        setLayout(new FlowLayout());
+
+        num1 = new TextField(10);
+        num2 = new TextField(10);
+        addBtn = new Button("Add");
+        subBtn = new Button("Subtract");
+        result = new Label("Result:          ");
+
+        add(new Label("Number 1:"));
+        add(num1);
+        add(new Label("Number 2:"));
+        add(num2);
+        add(addBtn);
+        add(subBtn);
+        add(result);
+
+        addBtn.addActionListener(this);
+        subBtn.addActionListener(this);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(300, 200);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        int a = Integer.parseInt(num1.getText());
+        int b = Integer.parseInt(num2.getText());
+        if (e.getSource() == addBtn)
+            result.setText("Result: " + (a + b));
+        else
+            result.setText("Result: " + (a - b));
+    }
+
+    public static void main(String[] args) {
+        new AwtCalculator();
+    }
+}
+</script>
+  <div class="out">Number 1: 15, Number 2: 5
+Add      → Result: 20
+Subtract → Result: 10</div>
+  <div class="viva">
+    <p class="qq">Q1. What is ActionListener?</p><p>An interface in <code>java.awt.event</code> with one method, <b>actionPerformed(ActionEvent e)</b>, called on a button click.</p>
+    <p class="qq">Q2. How do we know which button was clicked?</p><p><b>e.getSource()</b> returns the component that generated the event.</p>
+    <p class="qq">Q3. Why Integer.parseInt()?</p><p>getText() returns a <b>String</b>; parseInt converts it to <b>int</b> (wrong input gives NumberFormatException).</p>
+  </div>
+  </div></details>
+
+  <details><summary>A3. College Feedback — TextArea + thank-you message</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class CollegeFeedback extends Frame implements ActionListener {
+    TextArea feedback;
+    Button submit;
+    Label msg;
+
+    CollegeFeedback() {
+        setTitle("College Feedback");
+        setLayout(new FlowLayout());
+
+        feedback = new TextArea(5, 30);
+        submit = new Button("Submit");
+        msg = new Label("                                         ");
+
+        add(new Label("Enter your feedback:"));
+        add(feedback);
+        add(submit);
+        add(msg);
+
+        submit.addActionListener(this);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(350, 280);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        msg.setText("Thank you for your feedback!");
+    }
+
+    public static void main(String[] args) {
+        new CollegeFeedback();
+    }
+}
+</script>
+  <div class="out">Type feedback → click Submit → label shows: Thank you for your feedback!</div>
+  <div class="viva">
+    <p class="qq">Q1. TextField vs TextArea?</p><p>TextField takes <b>one line</b>; TextArea takes <b>multiple lines</b>.</p>
+    <p class="qq">Q2. What is the event delegation model?</p><p>A <b>source</b> (Button) generates an <b>event</b>; a registered <b>listener</b> handles it.</p>
+    <p class="qq">Q3. Which method registers the listener?</p><p><b>addActionListener(this)</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>A4. Login Form — "Login Successful"</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class LoginForm extends Frame implements ActionListener {
+    TextField user, pass;
+    Button login;
+    Label msg;
+
+    LoginForm() {
+        setTitle("Login Form");
+        setLayout(new GridLayout(4, 2, 5, 5));
+
+        user = new TextField(15);
+        pass = new TextField(15);
+        pass.setEchoChar('*');
+        login = new Button("Login");
+        msg = new Label("");
+
+        add(new Label("Username:"));
+        add(user);
+        add(new Label("Password:"));
+        add(pass);
+        add(login);
+        add(msg);
+
+        login.addActionListener(this);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(300, 180);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        msg.setText("Login Successful");
+    }
+
+    public static void main(String[] args) {
+        new LoginForm();
+    }
+}
+</script>
+  <div class="out">Enter username and password (shown as ****) → click Login → "Login Successful"</div>
+  <div class="viva">
+    <p class="qq">Q1. How do you hide password characters?</p><p><b>setEchoChar('*')</b> on the TextField.</p>
+    <p class="qq">Q2. What does GridLayout(4, 2) mean?</p><p><b>4 rows × 2 columns</b> of equal-sized cells.</p>
+    <p class="qq">Q3. Why WindowAdapter?</p><p>It is an <b>adapter class</b>: we override only <b>windowClosing()</b> instead of all 7 WindowListener methods.</p>
+  </div>
+  </div></details>
+
+  <details><summary>A5. Course Selection — Checkboxes Java, Python, C++</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class CourseSelection extends Frame implements ActionListener {
+    Checkbox java, python, cpp;
+    Button submit;
+    Label msg;
+
+    CourseSelection() {
+        setTitle("Course Selection");
+        setLayout(new FlowLayout());
+
+        java = new Checkbox("Java");
+        python = new Checkbox("Python");
+        cpp = new Checkbox("C++");
+        submit = new Button("Submit");
+        msg = new Label("                                        ");
+
+        add(java);
+        add(python);
+        add(cpp);
+        add(submit);
+        add(msg);
+
+        submit.addActionListener(this);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(350, 150);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        String selected = "Selected: ";
+        if (java.getState()) selected += "Java ";
+        if (python.getState()) selected += "Python ";
+        if (cpp.getState()) selected += "C++ ";
+        msg.setText(selected);
+    }
+
+    public static void main(String[] args) {
+        new CourseSelection();
+    }
+}
+</script>
+  <div class="out">Tick Java and C++ → Submit → "Selected: Java C++"</div>
+  <div class="viva">
+    <p class="qq">Q1. How do you check if a Checkbox is ticked?</p><p><b>getState()</b> returns true if it is selected.</p>
+    <p class="qq">Q2. How do you make radio buttons in AWT?</p><p>Put Checkboxes in a <b>CheckboxGroup</b>.</p>
+    <p class="qq">Q3. Which listener fires when a checkbox changes?</p><p><b>ItemListener</b>, method <b>itemStateChanged()</b>.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== JDBC ===================== -->
+<section id="jdbc">
+  <h2>Part B4 — JDBC</h2>
+  <div class="note">MySQL setup (run once):<br>
+<code>CREATE DATABASE CollegeDB; USE CollegeDB;</code><br>
+<code>CREATE TABLE student(rollno INT PRIMARY KEY, name VARCHAR(30), marks INT);</code><br>
+<code>CREATE TABLE employee(empid INT PRIMARY KEY, name VARCHAR(30), salary DOUBLE);</code><br>
+<code>CREATE TABLE book(bookid INT PRIMARY KEY, title VARCHAR(50), author VARCHAR(30));</code><br>
+In mam's class programs the URL is <code>jdbc:mysql://localhost/ar</code> with <code>root</code> / <code>manager</code>; if the lab PC has no CollegeDB, use <code>ar</code> or create the database first. Run with the connector jar: <code>java -cp ".;mysql-connector-j.jar" InsertStudent</code></div>
+
+  <details><summary>J1. Insert student details</summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+import java.util.Scanner;
+
+public class InsertStudent {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CollegeDB", "root", "manager");
+
+            System.out.print("Enter roll number: ");
+            int roll = sc.nextInt();
+            System.out.print("Enter name: ");
+            String name = sc.next();
+            System.out.print("Enter marks: ");
+            int marks = sc.nextInt();
+
+            PreparedStatement ps = con.prepareStatement("INSERT INTO student VALUES (?, ?, ?)");
+            ps.setInt(1, roll);
+            ps.setString(2, name);
+            ps.setInt(3, marks);
+            int rows = ps.executeUpdate();
+            System.out.println(rows + " record inserted");
+
+            ps.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter roll number: 101
+Enter name: Ravi
+Enter marks: 85
+1 record inserted</div>
+  <div class="viva">
+    <p class="qq">Q1. What is JDBC?</p><p><b>Java Database Connectivity</b>: an API in <code>java.sql</code> to connect Java programs to databases.</p>
+    <p class="qq">Q2. Why PreparedStatement?</p><p>It is <b>pre-compiled</b>, uses <b>? placeholders</b>, is faster for repeated use and <b>prevents SQL injection</b>.</p>
+    <p class="qq">Q3. What does Class.forName() do?</p><p><b>Loads the MySQL driver class</b> into memory; throws ClassNotFoundException if the jar is missing.</p>
+  </div>
+  </div></details>
+
+  <details><summary>J2. Employee Records — display all</summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+
+public class DisplayEmployees {
+    public static void main(String[] args) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CollegeDB", "root", "manager");
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery("SELECT * FROM employee");
+
+            System.out.println("EmpId\tName\tSalary");
+            while (rs.next()) {
+                System.out.println(rs.getInt("empid") + "\t" + rs.getString("name") + "\t" + rs.getDouble("salary"));
+            }
+
+            rs.close();
+            st.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+</script>
+  <div class="out">EmpId	Name	Salary
+1	Ramesh	45000.0
+2	Suresh	52000.0</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a ResultSet?</p><p>An object holding the <b>rows returned by a SELECT</b> query.</p>
+    <p class="qq">Q2. What does rs.next() do?</p><p>Moves the cursor to the <b>next row</b>; returns <b>false</b> when no rows are left.</p>
+    <p class="qq">Q3. Where does the cursor start?</p><p><b>Before the first row</b>, so next() must be called first.</p>
+  </div>
+  </div></details>
+
+  <details><summary>J3. Update student marks by roll number</summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+import java.util.Scanner;
+
+public class UpdateMarks {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CollegeDB", "root", "manager");
+
+            System.out.print("Enter roll number: ");
+            int roll = sc.nextInt();
+            System.out.print("Enter new marks: ");
+            int marks = sc.nextInt();
+
+            PreparedStatement ps = con.prepareStatement("UPDATE student SET marks = ? WHERE rollno = ?");
+            ps.setInt(1, marks);
+            ps.setInt(2, roll);
+            int rows = ps.executeUpdate();
+
+            if (rows > 0)
+                System.out.println("Marks updated successfully");
+            else
+                System.out.println("No student with roll number " + roll);
+
+            ps.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter roll number: 101
+Enter new marks: 95
+Marks updated successfully</div>
+  <div class="viva">
+    <p class="qq">Q1. What does executeUpdate() return?</p><p>An <b>int</b>: the <b>number of rows affected</b>.</p>
+    <p class="qq">Q2. What if the roll number does not exist?</p><p>No error; executeUpdate() simply returns <b>0</b>.</p>
+    <p class="qq">Q3. What do the numbers in setInt(1, ...) mean?</p><p>The <b>position of the ?</b> placeholder, starting from <b>1</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>J4. Library Management — delete book by ID</summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+import java.util.Scanner;
+
+public class DeleteBook {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CollegeDB", "root", "manager");
+
+            System.out.print("Enter book ID to delete: ");
+            int bookId = sc.nextInt();
+
+            PreparedStatement ps = con.prepareStatement("DELETE FROM book WHERE bookid = ?");
+            ps.setInt(1, bookId);
+            int rows = ps.executeUpdate();
+
+            if (rows > 0)
+                System.out.println("Book record deleted");
+            else
+                System.out.println("Book ID " + bookId + " not found");
+
+            ps.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter book ID to delete: 3
+Book record deleted</div>
+  <div class="viva">
+    <p class="qq">Q1. DELETE vs DROP vs TRUNCATE?</p><p><b>DELETE</b> removes selected rows (DML); <b>TRUNCATE</b> removes all rows; <b>DROP</b> removes the whole table (DDL).</p>
+    <p class="qq">Q2. What is a primary key?</p><p>A column that <b>uniquely identifies each row</b>; it cannot be NULL or duplicate (bookid here).</p>
+    <p class="qq">Q3. Which exception do JDBC methods throw?</p><p><b>SQLException</b> (checked).</p>
+  </div>
+  </div></details>
+
+  <details><summary>J5. College Database — search student by roll number</summary><div class="in">
+<script type="text/x-java">
+import java.sql.*;
+import java.util.Scanner;
+
+public class SearchStudent {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CollegeDB", "root", "manager");
+
+            System.out.print("Enter roll number to search: ");
+            int roll = sc.nextInt();
+
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM student WHERE rollno = ?");
+            ps.setInt(1, roll);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                System.out.println("Roll No: " + rs.getInt("rollno"));
+                System.out.println("Name   : " + rs.getString("name"));
+                System.out.println("Marks  : " + rs.getInt("marks"));
+            } else {
+                System.out.println("Student not found");
+            }
+
+            rs.close();
+            ps.close();
+            con.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter roll number to search: 101
+Roll No: 101
+Name   : Ravi
+Marks  : 95</div>
+  <div class="viva">
+    <p class="qq">Q1. Why if (rs.next()) and not while?</p><p>Roll number is a <b>primary key</b>, so at most <b>one row</b> is returned.</p>
+    <p class="qq">Q2. Statement vs PreparedStatement?</p><p>Statement runs <b>static SQL</b> compiled each time; PreparedStatement is <b>pre-compiled with parameters</b>.</p>
+    <p class="qq">Q3. Which JDBC driver type is MySQL Connector/J?</p><p><b>Type 4 (thin, pure Java)</b> driver.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== I/O BONUS ===================== -->
+<section id="io">
+  <h2>Part B6 — I/O Streams &amp; Files (in the syllabus, not in mam's list)</h2>
+
+  <details><summary>F1. Write to a file and read it back</summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+
+public class FileWriteRead {
+    public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("students.txt");
+            fw.write("Ravi 85\n");
+            fw.write("Anu 92\n");
+            fw.close();
+            System.out.println("Data written to file");
+
+            BufferedReader br = new BufferedReader(new FileReader("students.txt"));
+            String line;
+            while ((line = br.readLine()) != null)
+                System.out.println(line);
+            br.close();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+</script>
+  <div class="out">Data written to file
+Ravi 85
+Anu 92</div>
+  <div class="viva">
+    <p class="qq">Q1. What is a stream?</p><p>A <b>sequence of data</b> flowing from a source to a destination.</p>
+    <p class="qq">Q2. Byte stream vs character stream?</p><p>Byte: <b>8-bit</b>, InputStream/OutputStream (images). Character: <b>16-bit Unicode</b>, Reader/Writer (text).</p>
+    <p class="qq">Q3. What does readLine() return at end of file?</p><p><b>null</b>.</p>
+  </div>
+  </div></details>
+
+  <details><summary>F2. Check a file and display its details — File class (mam's handout)</summary><div class="in">
+<script type="text/x-java">
+import java.io.File;
+import java.util.Scanner;
+
+public class FileDetails {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter file name: ");
+        File file = new File(sc.nextLine());
+
+        if (file.isFile()) {
+            System.out.println("File found: " + file.getName());
+            System.out.println("Path     : " + file.getAbsolutePath());
+            System.out.println("Size     : " + file.length() + " bytes");
+            System.out.println("Readable : " + file.canRead());
+            System.out.println("Writable : " + file.canWrite());
+        } else {
+            System.out.println("File not found");
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter file name: students.txt
+File found: students.txt
+Path     : C:\lab\students.txt
+Size     : 15 bytes
+Readable : true
+Writable : true</div>
+  <div class="viva">
+    <p class="qq">Q1. What is the File class?</p><p>A <code>java.io</code> class that represents a <b>file or folder path</b>; it gives details but <b>does not read content</b>.</p>
+    <p class="qq">Q2. Why isFile() instead of exists()?</p><p>exists() is also true for a <b>folder</b>; isFile() is true only for a <b>regular file</b>.</p>
+    <p class="qq">Q3. What does listFiles() return?</p><p>An array of the files and folders inside a directory (<b>null</b> if it is not a folder).</p>
+  </div>
+  </div></details>
+
+  <details><summary>F3. Append to a file and read it character by character</summary><div class="in">
+<script type="text/x-java">
+import java.io.*;
+
+public class AppendAndRead {
+    public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("notes.txt", true);
+            fw.write("Lab internal tomorrow\n");
+            fw.close();
+            System.out.println("Line appended");
+
+            FileReader fr = new FileReader("notes.txt");
+            int ch = fr.read();
+            while (ch != -1) {
+                System.out.print((char) ch);
+                ch = fr.read();
+            }
+            fr.close();
+            System.out.println("Reading finished");
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found");
+        } catch (IOException e) {
+            System.out.println("I/O error: " + e.getMessage());
+        }
+    }
+}
+</script>
+  <div class="out">Line appended
+Lab internal tomorrow
+Reading finished          (each run adds one more line)</div>
+  <div class="viva">
+    <p class="qq">Q1. What does the true in FileWriter("notes.txt", true) mean?</p><p><b>Append mode</b>: new data is added at the end; old content is kept.</p>
+    <p class="qq">Q2. What does read() return at end of file?</p><p><b>−1</b>; that's why the loop runs while ch != −1.</p>
+    <p class="qq">Q3. Why must IOException be handled?</p><p>It is a <b>checked exception</b>: the compiler forces us to <b>catch or declare</b> it because the file may be missing at run time.</p>
+  </div>
+  </div></details>
+</section>
+
+<!-- ===================== TIPS ===================== -->
+<section id="tips">
+  <h2>Exam tips</h2>
+  <div class="card"><ol>
+    <li>You attempt <b>4 of 5</b>. Start with the ones you know fully: usually <b>ArrayList</b>, <b>Exception</b>, <b>Thread</b>.</li>
+    <li>Every program follows a <b>fixed pattern</b>:
+      <ul>
+        <li><b>Exception:</b> Scanner input → try → throw/risky code → catch → finally.</li>
+        <li><b>Thread:</b> class extends Thread → run() with loop + sleep in try-catch → main calls start().</li>
+        <li><b>Synchronization:</b> shared class with a <code>synchronized</code> method → thread class calls it → one shared object in main.</li>
+        <li><b>AWT:</b> extends Frame (implements ActionListener) → setLayout → add components → addActionListener → WindowAdapter → setSize, setVisible.</li>
+        <li><b>JDBC:</b> Class.forName → getConnection → prepareStatement → setXxx → executeUpdate / executeQuery → close.</li>
+      </ul>
+    </li>
+    <li>Imports: <code>java.util.*</code> (Scanner, ArrayList), <code>java.awt.*</code> + <code>java.awt.event.*</code>, <code>java.sql.*</code>, <code>java.io.*</code>.</li>
+    <li>Class name must match the file name: <code>public class LoginForm</code> → <code>LoginForm.java</code>.</li>
+    <li>For JDBC, write the <b>CREATE TABLE</b> SQL in your answer too.</li>
+  </ol></div>
+</section>
+
+</main>
+
+<footer>All the best 👍</footer>
+
+<script>
+  document.querySelectorAll('script[type="text/x-java"]').forEach(function (s) {
+    var code = s.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var wrap = document.createElement('div');
+    wrap.className = 'codewrap';
+    var pre = document.createElement('pre');
+    pre.textContent = code;
+    var btn = document.createElement('button');
+    btn.className = 'copy';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select manually'; }
+        document.body.removeChild(ta);
+      }
+    });
+    wrap.appendChild(pre);
+    wrap.appendChild(btn);
+    s.parentNode.replaceChild(wrap, s);
+  });
+
+  var q = document.getElementById('q');
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase();
+    all.forEach(function (d) {
+      if (!t) { d.classList.remove('hide'); d.open = false; return; }
+      var hit = d.textContent.toLowerCase().indexOf(t) !== -1;
+      d.classList.toggle('hide', !hit);
+      d.open = hit;
+    });
+  });
+
+  var ex = document.getElementById('expand');
+  ex.addEventListener('click', function () {
+    var open = ex.textContent === 'Open all';
+    all.forEach(function (d) { d.open = open; });
+    ex.textContent = open ? 'Close all' : 'Open all';
+  });
+
+  var size = 16;
+  function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
+  document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setSize(size + 1); });
+</script>
+</body>
+</html>
