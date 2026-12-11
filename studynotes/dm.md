@@ -9,6 +9,11 @@
 ## Unit 1 — Mathematical Logic & Predicates
 
 ### Statements & Connectives
+
+<img src="images/dm/u1_converse.png" alt="Converse, inverse and contrapositive of P → Q" width="380">
+
+*Fig: Converse, inverse and contrapositive of P → Q*
+
 **Def:** A **statement (proposition)** is a declarative sentence that is either **true** or **false**, not both; **atomic** (no connective) or **compound** (joined by **connectives**).
 
 | Name | Symbol | Truth rule |
@@ -104,6 +109,11 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 - ★ PCNF without table: $(\lnot P\lor Q)\land(Q\leftrightarrow P)\equiv(\lnot P\lor Q)\land(\lnot Q\lor P)\land(\lnot P\lor Q)\equiv(\lnot P\lor Q)\land(P\lor\lnot Q)$ (**idempotent**).
 
 ### Predicates, Quantifiers, Free & Bound Variables ★
+
+<img src="images/dm/u1_quantifiers.png" alt="Universal and existential statements as sets" width="380">
+
+*Fig: Universal and existential statements as sets*
+
 **Def:** A **predicate** $P(x)$ is a property of objects; it becomes a statement when $x$ is fixed or **quantified**.
 - **Universal** $\forall x$ (for all), **existential** $\exists x$ (there exists); $\lnot\forall xP(x)\equiv\exists x\lnot P(x)$, $\lnot\exists xP(x)\equiv\forall x\lnot P(x)$.
 - "All A are B": $\forall x(A(x)\to B(x))$; "Some A are B": $\exists x(A(x)\land B(x))$.
@@ -123,6 +133,10 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 | **US / ES / EG** | $\forall xP(x)\Rightarrow P(c)$; $\exists xP(x)\Rightarrow P(c)$ (new $c$, **ES before US**); $P(c)\Rightarrow\exists xP(x)$ |
 
 **Example ★ (inference proof)** Show $S\lor R$ follows from $P\lor Q,\ P\to R,\ Q\to S$:
+
+<img src="images/dm/u1_inference_tree.png" alt="Derivation tree for S ∨ R" width="380">
+
+*Fig: Derivation tree for S ∨ R*
 
 | # | Formula | Reason |
 |---|---|---|
@@ -172,12 +186,22 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 7. $Q\land\lnot Q$ — contradiction ⟹ assumption false ⟹ $R$ ∎ (premises are themselves inconsistent).
 
 ### Automatic Theorem Proving (Wang's Algorithm)
+
+<img src="images/dm/u1_wang.png" alt="Wang's algorithm for P, ¬P ∨ Q ⇒ Q" width="380">
+
+*Fig: Wang's algorithm for P, ¬P ∨ Q ⇒ Q*
+
 **Def:** Mechanical proof of a **sequent** $\alpha\Rightarrow\beta$ (commas: AND left, OR right) by removing connectives.
 - $\lnot X$ moves across without $\lnot$; $X\to Y$ becomes $\lnot X\lor Y$.
 - Left $\land$ / right $\lor$ → comma; left $\lor$ / right $\land$ → **split**.
 - **Axiom** = same variable both sides; **theorem** iff all leaves are axioms. E.g. $P,\lnot P\lor Q\Rightarrow Q$ splits into $P\Rightarrow Q,P$ and $P,Q\Rightarrow Q$ — both axioms.
 
 **Q. Explain PDNF and PCNF with examples.** ★
+
+<img src="images/dm/u1_normal_forms.png" alt="Truth table method for PDNF and PCNF" width="380">
+
+*Fig: Truth table method for PDNF and PCNF*
+
 1. **Minterm** = AND of all variables; **maxterm** = OR of all variables.
 2. **PDNF** = sum of minterms (T rows); **PCNF** = product of maxterms (F rows).
 3. **Truth-table method**: read T rows → PDNF, F rows → PCNF.
@@ -210,6 +234,11 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 - ★ $A=\{1,2,3\},B=\{a,b,c\}$: $A\times B$ = 9 pairs $(1,a),(1,b),(1,c),(2,a),\dots,(3,c)$.
 
 **Example (properties check)** $A=\{1,2,3\}$, $R=\{(1,1),(2,2),(3,3),(1,2),(2,3)\}$:
+
+<img src="images/dm/u2_relation_digraph.png" alt="Digraph and matrix of R" width="380">
+
+*Fig: Digraph and matrix of R*
+
 1. **Reflexive**: $(1,1),(2,2),(3,3)\in R$ ✔.
 2. **Symmetric**: $(1,2)\in R$ but $(2,1)\notin R$ ✘.
 3. **Antisymmetric**: no pair $(a,b),(b,a)$ with $a\ne b$ ✔.
@@ -223,18 +252,33 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 - ★ $A=\{1,2,3,4\}$, $R=\{(1,1),(2,2),(3,3),(4,4),(1,2),(2,1)\}$: all $(a,a)$ ✔; $(1,2),(2,1)$ ✔; $(1,2),(2,1)\to(1,1)$ ✔ ⟹ **equivalence**, classes $\{1,2\},\{3\},\{4\}$.
 
 **Example (equivalence classes / partition)** $R$ = "$a\equiv b \pmod 3$" on $A=\{1,2,\dots,7\}$:
+
+<img src="images/dm/u2_partition.png" alt="Equivalence classes form a partition of A" width="380">
+
+*Fig: Equivalence classes form a partition of A*
+
 1. Reflexive: $3\mid(a-a)=0$ ✔. Symmetric: $3\mid(a-b)\Rightarrow3\mid(b-a)$ ✔.
 2. Transitive: $3\mid(a-b),\ 3\mid(b-c)\Rightarrow3\mid(a-c)$ ✔ ⟹ equivalence.
 3. $[1]=\{1,4,7\}$, $[2]=\{2,5\}$, $[3]=\{3,6\}$.
 4. Classes are disjoint and their union is $A$ ⟹ **partition** $\{\{1,4,7\},\{2,5\},\{3,6\}\}$.
 
 ### Closures & Transitive Closure ★
+
+<img src="images/dm/u2_closures.png" alt="Reflexive, symmetric and transitive closures of R" width="380">
+
+*Fig: Reflexive, symmetric and transitive closures of R*
+
 **Def:** **Closure** = smallest relation containing $R$ having the property.
 - **Reflexive** $R\cup\Delta$; **symmetric** $R\cup R^{-1}$; **transitive** $R^+=R\cup R^2\cup\dots\cup R^n$.
 - **Warshall:** for $k=1..n$, if $w_{ik}=w_{kj}=1$ set $w_{ij}=1$.
 - ★ $R=\{(1,2),(2,3),(3,4),(2,1)\}$ on $\{1,2,3,4\}$: reflexive adds $(1,1),(2,2),(3,3),(4,4)$; symmetric adds $(3,2),(4,3)$; transitive $=\{(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(2,4),(3,4)\}$.
 
 **Example ★ (Warshall)** $X=\{0,1,2,3\}$, $R=\{(0,1),(1,2),(2,3)\}$:
+
+<img src="images/dm/u2_warshall.png" alt="Warshall's algorithm matrices" width="380">
+
+*Fig: Warshall's algorithm matrices*
+
 1. $W_0=M_R$: 1's at $(0,1),(1,2),(2,3)$.
 2. $k=0$: column 0 has no 1 ⟹ no change.
 3. $k=1$: rows with $w_{i1}=1$: $i=0$; row 1 has 1 at col 2 ⟹ add $(0,2)$.
@@ -251,6 +295,11 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 **Method:** (1) list pairs $a\mid b$ (2) remove loops (3) remove pairs with some $a\mid c\mid b$ (4) draw remaining covers bottom-up.
 
 **Example (Hasse + lattice check)** $D_{12}=\{1,2,3,4,6,12\}$ under $\mid$:
+
+<img src="images/dm/u2_hasse_d12.png" alt="Hasse diagram of divisors of 12" width="380">
+
+*Fig: Hasse diagram of divisors of 12*
+
 1. Non-loop pairs: (1,2),(1,3),(1,4),(1,6),(1,12),(2,4),(2,6),(2,12),(3,6),(3,12),(4,12),(6,12).
 2. Remove transitive ones, e.g. (1,4) via 2, (1,12) via 2, (2,12) via 4, (3,12) via 6.
 3. **Covering pairs**: 1–2, 1–3, 2–4, 2–6, 3–6, 4–12, 6–12 (1 at bottom, 12 at top).
@@ -258,12 +307,26 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 5. Contrast: $\{2,3,6,12,24,36\}$ — $24,36$ have no upper bound in the set (72 missing) ⟹ **not a lattice**. (🔍 search: Hasse diagram of divisors of 12)
 
 ### Lattices & Properties
+
+<img src="images/dm/u2_lattice.png" alt="Lattice and non-lattice" width="380">
+
+*Fig: Lattice and non-lattice*
+
 **Def:** A **lattice** is a POSET where every pair has a **lub** $a\lor b$ (**join**) and **glb** $a\land b$ (**meet**).
 - Laws: **idempotent, commutative, associative, absorption** $a\lor(a\land b)=a$; **duality** holds.
 - **Bounded** (0, 1), **distributive**, **complemented** ($a\lor a'=1$, $a\land a'=0$).
 - Examples: $(D_n,\mid)$ with lub = lcm, glb = gcd; $(P(S),\subseteq)$.
 
 ### Functions, Inverse, Composition & Recursive Functions
+
+<img src="images/dm/u2_functions.png" alt="Types of functions" width="380">
+
+*Fig: Types of functions*
+
+<img src="images/dm/u2_composition.png" alt="Composition g∘f of the finite functions" width="380">
+
+*Fig: Composition g∘f of the finite functions*
+
 **Def:** A **function** $f:A\to B$ maps each $a\in A$ to **exactly one** $f(a)\in B$.
 - **One-one**, **onto**, **bijective** (both); $f^{-1}$ exists iff bijective; $(g\circ f)(x)=g(f(x))$ (associative, not commutative).
 - **Primitive recursive**: from **zero** $Z(x)=0$, **successor** $S(x)=x+1$, **projection** by **composition** and **recursion** $f(x,0)=g(x)$, $f(x,y+1)=h(x,y,f(x,y))$; e.g. $add(x,y+1)=S(add(x,y))$.
@@ -277,6 +340,11 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 6. ★ Finite: $f=\{(1,a),(2,c),(3,b),(4,a)\}$, $g=\{(a,x),(b,x),(c,y),(d,y)\}$ ⟹ $g\circ f=\{(1,x),(2,y),(3,x),(4,x)\}$.
 
 ### Algebraic Systems, Semigroups & Monoids
+
+<img src="images/dm/u2_group_ladder.png" alt="From algebraic system to abelian group" width="380">
+
+*Fig: From algebraic system to abelian group*
+
 **Def:** An **algebraic system** $(S,*)$ is a set with **binary operation(s)** $*:S\times S\to S$.
 - Properties: **closure, associative, identity, inverse, commutative**.
 - **Semigroup** = closure + associative; **monoid** = semigroup + identity.
@@ -330,6 +398,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 - Password (1 letter + 4 digits): with repetition $26\times10^4$; without $26\times10\times9\times8\times7$.
 
 ### Permutations & Combinations
+
+<img src="images/dm/u3_perm_tree.png" alt="Choosing 2 letters from KMITA" width="380">
+
+*Fig: Choosing 2 letters from KMITA*
+
 **Def:** **Permutation** = **ordered** arrangement; **combination** = **unordered** selection.
 - $^nP_r=\frac{n!}{(n-r)!}$, $^nC_r=\frac{n!}{r!(n-r)!}$; KMITA: $^5P_2=20$, $^5C_2=10$.
 - **Circular permutations** $=(n-1)!$; $\binom nr=\binom n{n-r}$.
@@ -345,10 +418,20 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 3. $=\frac{11!}{1!\,4!\,4!\,2!}=\frac{39916800}{1\cdot24\cdot24\cdot2}=\frac{39916800}{1152}=34650$.
 
 **Example (combinations with repetition)** Solutions of $x_1+x_2+x_3=10$:
+
+<img src="images/dm/u3_stars_bars.png" alt="Stars and bars method" width="380">
+
+*Fig: Stars and bars method*
+
 1. $x_i\ge0$: $n=3$ kinds, $r=10$ ⟹ $\binom{3+10-1}{10}=\binom{12}{10}=\binom{12}{2}=66$.
 2. $x_i\ge1$: put $y_i=x_i-1\ge0$ ⟹ $y_1+y_2+y_3=7$ ⟹ $\binom{3+7-1}{7}=\binom92=36$.
 
 ### Binomial Coefficients, Binomial & Multinomial Theorems
+
+<img src="images/dm/u3_pascal.png" alt="Pascal's triangle" width="380">
+
+*Fig: Pascal's triangle*
+
 **Def:** **Binomial coefficient** $\binom nr$ = coefficient of $x^r$ in $(1+x)^n$.
 - **Binomial theorem** $(x+y)^n=\sum\binom nr x^{n-r}y^r$; **Pascal** $\binom nr=\binom{n-1}{r-1}+\binom{n-1}r$; $\sum\binom nr=2^n$.
 - **Multinomial theorem**: coefficient of $x_1^{n_1}\cdots x_k^{n_k}$ in $(x_1+\dots+x_k)^n$ is $\frac{n!}{n_1!\cdots n_k!}$.
@@ -375,6 +458,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 5. Divisible by none of them $=100-74=26$.
 
 ### Pigeonhole Principle & Applications
+
+<img src="images/dm/u3_pigeonhole.png" alt="Pigeonhole principle" width="380">
+
+*Fig: Pigeonhole principle*
+
 **Def:** $n+1$ **pigeons** in $n$ **holes** ⟹ some hole has **at least 2**.
 - **Generalised:** $N$ objects in $k$ boxes ⟹ some box has $\ge\lceil N/k\rceil$.
 - 13 people ⟹ 2 share a birth month; 100 people ⟹ at least $\lceil100/12\rceil=9$ share a month.
@@ -386,6 +474,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 4. 5 is sharp: $\{1,2,3,4\}$ (4 numbers) has no such pair.
 
 **Q. State and explain the principle of inclusion–exclusion with an example.**
+
+<img src="images/dm/u3_venn.png" alt="Numbers 1 to 100 divisible by 2, 3 or 5" width="380">
+
+*Fig: Numbers 1 to 100 divisible by 2, 3 or 5*
+
 1. **Two sets**: $|A\cup B|=|A|+|B|-|A\cap B|$.
 2. **Three sets**: add singles, subtract pairwise intersections, add triple intersection.
 3. **General form**: $\sum|A_i|-\sum|A_i\cap A_j|+\dots+(-1)^{n-1}|A_1\cap\dots\cap A_n|$.
@@ -428,12 +521,22 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 - **Substitution (iteration):** substitute the RR into itself repeatedly, spot the pattern, use the initial condition.
 
 **Example (substitution)** $H_n=2H_{n-1}+1$, $H_1=1$ (Tower of Hanoi):
+
+<img src="images/dm/u4_hanoi.png" alt="Tower of Hanoi recurrence" width="380">
+
+*Fig: Tower of Hanoi recurrence*
+
 1. $H_n=2(2H_{n-2}+1)+1=2^2H_{n-2}+2+1$.
 2. $=2^3H_{n-3}+2^2+2+1=\dots=2^{n-1}H_1+2^{n-2}+\dots+2+1$.
 3. $=2^{n-1}+2^{n-2}+\dots+1=\frac{2^n-1}{2-1}$ (GP sum) ⟹ $H_n=2^n-1$.
 4. Check: $H_2=2(1)+1=3=2^2-1$ ✔, $H_3=7$ ✔.
 
 ### Characteristic Roots
+
+<img src="images/dm/u4_char_roots.png" alt="Solving by characteristic roots" width="380">
+
+*Fig: Solving by characteristic roots*
+
 **Def:** For $a_n+c_1a_{n-1}+c_2a_{n-2}=0$, put $a_n=k^n$ ⟹ **auxiliary equation** $k^2+c_1k+c_2=0$.
 - **Distinct** roots: $a_n=Ak_1^n+Bk_2^n$; **equal**: $a_n=(A+Bn)k^n$.
 - **Complex** $x\pm iy$: $a_n=r^n(A\cos n\theta+B\sin n\theta)$, $r=\sqrt{x^2+y^2}$, $\theta=\tan^{-1}\frac yx$.
@@ -460,6 +563,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 6. $G=\sum2^nx^n+\sum3^nx^n$ ⟹ $a_n=2^n+3^n$; check $a_2=25-12=13=4+9$ ✔.
 
 ### Inhomogeneous Recurrence Relations
+
+<img src="images/dm/u4_inhomogeneous.png" alt="Homogeneous + particular solution" width="380">
+
+*Fig: Homogeneous + particular solution*
+
 **Def:** For $a_n+c_1a_{n-1}+c_2a_{n-2}=f(n)$: $a_n=a_n^{(h)}+a_n^{(p)}$ (**homogeneous + particular**).
 
 | $f(n)$ | Trial $a_n^{(p)}$ |
@@ -496,17 +604,32 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 ## Unit 5 — Graph Theory
 
 ### Basic Concepts & Representation
+
+<img src="images/dm/u5_representation.png" alt="Representations of a graph" width="380">
+
+*Fig: Representations of a graph*
+
 **Def:** A **graph** $G=(V,E)$ has a non-empty set of **vertices** and a set of **edges**; **digraph** has ordered edges.
 - **Degree**, **loop**, **parallel edges**; **handshaking** $\sum\deg v=2|E|$ ⟹ odd-degree vertices are even in number.
 - Types: **simple**, **complete** $K_n$ ($\frac{n(n-1)}2$ edges), **regular**, **bipartite** $K_{m,n}$; **path**, **cycle**, **connected**, **tree**.
 - **Adjacency matrix**, **incidence matrix**, **adjacency list**. (🔍 search: adjacency matrix and incidence matrix of a graph)
 
 ### Isomorphism & Subgraphs
+
+<img src="images/dm/u5_isomorphism.png" alt="Two isomorphic graphs" width="380">
+
+*Fig: Two isomorphic graphs*
+
 **Def:** $G_1\cong G_2$ if a **bijection** of vertices preserves adjacency.
 - **Invariants**: vertices, edges, **degree sequence**, cycle lengths (equal invariants ≠ proof; give mapping).
 - **Subgraph**, **spanning subgraph** (all vertices), **induced subgraph**; **complement** $\bar G$.
 
 ### DFS & BFS
+
+<img src="images/dm/u5_bfs_dfs.png" alt="BFS and DFS spanning trees from A" width="380">
+
+*Fig: BFS and DFS spanning trees from A*
+
 **Def:** **Traversal** visits every vertex once; **DFS** goes deep (**stack**), **BFS** level by level (**queue**).
 - **BFS:** enqueue start → dequeue $v$ → enqueue unvisited neighbours → repeat.
 - **DFS:** visit → move to unvisited neighbour → backtrack when stuck; both $O(V+E)$.
@@ -523,6 +646,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 - **Cayley:** $K_n$ has $n^{n-2}$ spanning trees.
 
 **Example (Kruskal)** Vertices A, B, C, D; edges AB=1, BC=2, AC=3, CD=4, BD=5 ($n-1=3$ edges needed):
+
+<img src="images/dm/u5_kruskal.png" alt="Minimum spanning tree by Kruskal's algorithm" width="380">
+
+*Fig: Minimum spanning tree by Kruskal's algorithm*
+
 1. Sort: AB(1), BC(2), AC(3), CD(4), BD(5).
 2. AB(1) — no cycle, **take**. BC(2) — no cycle, **take**.
 3. AC(3) — A, C already connected via B ⟹ cycle, **reject**.
@@ -530,6 +658,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 5. MST $=\{AB,BC,CD\}$, weight $1+2+4=$ **7**.
 
 ### Planar Graphs
+
+<img src="images/dm/u5_k5_k33.png" alt="K5 and K3,3 are non-planar" width="380">
+
+*Fig: K5 and K3,3 are non-planar*
+
 **Def:** **Planar** = drawable with **no edge crossings**; the drawing divides the plane into **regions**.
 - **Euler's formula** $v-e+f=2$; simple, $v\ge3$: $e\le3v-6$ (no triangles: $e\le2v-4$).
 - $K_5$: $10>9$, $K_{3,3}$: $9>8$ ⟹ **non-planar**.
@@ -543,12 +676,22 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 5. Note: $e\le3v-6$ is **necessary, not sufficient** — passing it does not prove planarity.
 
 ### Multigraphs, Euler & Hamiltonian Graphs
+
+<img src="images/dm/u5_konigsberg.png" alt="Königsberg bridge graph" width="380">
+
+*Fig: Königsberg bridge graph*
+
 **Def:** **Euler circuit** uses **every edge once** (returns to start); **Hamiltonian circuit** visits **every vertex once**; **multigraph** allows parallel edges.
 - **Euler circuit** iff connected, **all degrees even**; **Euler path** iff exactly **2 odd** vertices; Königsberg (3,3,3,5) has neither. (🔍 search: Konigsberg bridge problem graph)
 - **Dirac** ($\deg v\ge n/2$) / **Ore** ($\deg u+\deg v\ge n$, non-adjacent) ⟹ Hamiltonian; $K_n$ ($n\ge3$) Hamiltonian.
 - Euler has an iff test (degrees); Hamiltonian has only **sufficient** conditions.
 
 **Example (Euler/Hamiltonian check)** Vertices A, B, C, D; edges AB, BC, CD, DA, AC:
+
+<img src="images/dm/u5_euler_hamilton.png" alt="Euler path and Hamiltonian circuit" width="380">
+
+*Fig: Euler path and Hamiltonian circuit*
+
 1. Connected ✔. Degrees: A = 3, B = 2, C = 3, D = 2 (sum $10=2\times5$ ✔).
 2. Odd vertices: A, C (exactly 2) ⟹ **Euler path** (A to C), **no Euler circuit**.
 3. Euler path: A–B–C–D–A–C uses all 5 edges once ✔.
@@ -556,6 +699,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 5. Dirac also holds: $n=4$, every degree $\ge2=n/2$ ✔.
 
 ### Chromatic Number & Applications
+
+<img src="images/dm/u5_colouring.png" alt="Proper colouring with 3 colours" width="380">
+
+*Fig: Proper colouring with 3 colours*
+
 **Def:** **Chromatic number** $\chi(G)$ = least colours in a **proper colouring** (adjacent vertices differ).
 - $\chi(K_n)=n$; bipartite/tree $=2$; $C_n$: 2 (even), 3 (odd); **four colour theorem**: planar $\le4$.
 - Applications: **scheduling**, **map colouring**, register allocation; MST for networks; BFS for shortest unweighted paths.
@@ -570,6 +718,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 5. 3 colours used; triangle A–B–C needs 3 ⟹ $\chi=3$ (check every edge has two colours ✔).
 
 **Q. State Euler's formula for planar graphs and show $K_5$ is non-planar.**
+
+<img src="images/dm/u5_euler_formula.png" alt="Planar drawing of K4 and Euler's formula" width="380">
+
+*Fig: Planar drawing of K4 and Euler's formula*
+
 1. **Planar graph**: drawn without edge crossings; splits plane into **regions**.
 2. **Euler's formula**: $v-e+f=2$ for a connected planar graph.
 3. **Corollary** $e\le3v-6$: each region has ≥3 edges and each edge borders 2 regions ($2e\ge3f$).
@@ -615,6 +768,11 @@ Closure ✔, associative ✔, identity 1, inverses $i\leftrightarrow-i$ (1, −1
 - POSET ★ ($\{1,2,3,4,6,12\}$); lattice.
 - Hasse diagrams ★ (4 times): $\{1,2,3,6,9,18\}$: 1–2,1–3,2–6,3–6,3–9,6–18,9–18 · $\{2,3,6,12,24,36\}$: 2–6,3–6,6–12,12–24,12–36.
 - Hasse ★ (cont.): $\{1,2,3,6,9,18,27,54\}$: 1–2,1–3,2–6,3–6,3–9,6–18,9–18,9–27,18–54,27–54 · $\{2,3,6,24,36,48\}$: 2–6,3–6,6–24,6–36,24–48.
+
+<img src="images/dm/u2_hasse_bank.png" alt="Hasse diagrams of the question-bank sets" width="380">
+
+*Fig: Hasse diagrams of the question-bank sets*
+
 - Types of functions; bijective; inverse of $2x+3$; $f\circ g$ vs $g\circ f$; $g\circ f$ for finite sets.
 - $(\mathbb Z,+)$ semigroup/monoid; group/abelian group ★ with $\{1,-1,i,-i\}$; $(\mathbb N,\times)$ and $+_6$ checks; homomorphism/isomorphism.
 

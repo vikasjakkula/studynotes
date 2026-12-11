@@ -11,6 +11,10 @@
 
 ### 3.1 Overview of the Java Collections Framework
 
+<img src="images/oopj/u3_collection_hierarchy.png" alt="Collection framework hierarchy" width="380">
+
+*Fig: Collection framework hierarchy*
+
 **Definition:** A Java **collection framework** provides an **architecture to store and manipulate a group of objects** (package **`java.util`**). It includes **Interfaces, Classes and Algorithm**, and gives developers **prepackaged data structures as well as algorithms** to manipulate data.
 
 **Explanation:**
@@ -48,6 +52,10 @@
 **Exam tips:** list 5–6 Collection methods; state "Set.add() returns false for a duplicate"; give the List vs Set table.
 
 ### 3.3 ArrayList and LinkedList
+
+<img src="images/oopj/u3_arraylist_linkedlist.png" alt="ArrayList and LinkedList" width="380">
+
+*Fig: ArrayList and LinkedList*
 
 **Definition:** **ArrayList** is the **implementation of List interface where the elements can be dynamically added or removed** from the list; the **size of the list is increased dynamically** if elements are added more than the initial size. **LinkedList** is a **sequence of links which contains items; each link contains a connection to another link** (Java uses a **doubly linked list**).
 
@@ -92,6 +100,10 @@ public class ListDemo {
 **Exam tips:** always write the comparison table; mention "dynamic array" vs "doubly linked list"; show `add(index, obj)` and `addFirst()`.
 
 ### 3.4 HashSet, LinkedHashSet and TreeSet
+
+<img src="images/oopj/u3_hashset_treeset.png" alt="HashSet, LinkedHashSet and TreeSet" width="380">
+
+*Fig: HashSet, LinkedHashSet and TreeSet*
 
 **Definition:** A **Set stores unique elements** and does not provide index-based operations. **HashSet** uses **hashing**, **LinkedHashSet** keeps **insertion order**, and **TreeSet** keeps elements in **sorted order**.
 
@@ -140,6 +152,10 @@ public class SetDemo {
 
 ### 3.5 Accessing a Collection via Iterator (Iterator, ListIterator)
 
+<img src="images/oopj/u3_iterator.png" alt="Iterator and ListIterator" width="380">
+
+*Fig: Iterator and ListIterator*
+
 **Definition:** **Iterator** is an **interface in java.util** — a **Java Cursor used to iterate a collection of objects**; it is used to **traverse a collection object's elements one by one** (obtained by `iterator()`). **ListIterator** is a sub-interface for Lists that traverses in **both directions**.
 
 **Explanation:**
@@ -187,6 +203,14 @@ public class IteratorDemo {
 
 ### 3.6 Working with Maps — HashMap, LinkedHashMap, TreeMap, Map.Entry
 
+<img src="images/oopj/u3_map_hierarchy.png" alt="Map hierarchy" width="380">
+
+*Fig: Map hierarchy*
+
+<img src="images/oopj/u3_hashmap.png" alt="Working of HashMap" width="380">
+
+*Fig: Working of HashMap*
+
 **Definition:** A **Map is an object that maps keys to values**, i.e. a collection of **attribute-value pairs**. A Map **cannot contain duplicate keys** and **each key can map to at most one value** (values may repeat); a new value for an existing key **replaces** its old value. A Map is **not a true collection** (does not extend Collection).
 
 **Explanation:**
@@ -226,6 +250,10 @@ public class MapDemo {
 **Exam tips:** state "unique keys, not unique values"; show `entrySet()` + `Map.Entry` loop; HashMap/LinkedHashMap/TreeMap order in one line each. (🔍 search: java map interface hierarchy)
 
 ### 3.7 Legacy Classes — Vector and Stack
+
+<img src="images/oopj/u3_stack.png" alt="Stack operations" width="380">
+
+*Fig: Stack operations*
 
 **Definition:** **Legacy classes** are the collection classes of **JDK 1.0/1.1** (before the Collections Framework) — **Vector, Stack, Hashtable, Dictionary, Properties** and the **Enumeration** interface. They were **re-engineered in Java 1.2** to fit the framework and are **synchronized**.
 
@@ -271,6 +299,10 @@ public class LegacyDemo {
 
 ### 3.8 Dictionary, Hashtable and the Enumeration Interface
 
+<img src="images/oopj/u3_hashtable.png" alt="Hashtable and Enumeration" width="380">
+
+*Fig: Hashtable and Enumeration*
+
 **Definition:** **Dictionary** is an **abstract class representing a key/value storage repository that operates like Map** — a value stored in it is retrieved by using its **key**. **Hashtable** implements a **hash table, which maps keys to values**; **any non-null object can be used as a key or as a value**; it is **similar to HashMap except it is synchronized**. **Enumeration** is a legacy interface used to **traverse** elements of Vector/Hashtable one at a time.
 
 **Explanation:**
@@ -315,6 +347,10 @@ public class HashtableExample {
 
 ### 3.9 StringTokenizer and Scanner
 
+<img src="images/oopj/u3_tokenizer.png" alt="StringTokenizer" width="380">
+
+*Fig: StringTokenizer*
+
 **Definition:** **StringTokenizer** class is used for **creating tokens** in Java; it allows an application to **break or split a string into small parts — each split part is called a Token**. The **Scanner** class of `java.util` is used to **read input data from different sources like input streams, users, files**, etc.
 
 **Explanation:**
@@ -353,6 +389,10 @@ public class TokenScanner {
 
 ### 3.10 Date, Calendar and GregorianCalendar
 
+<img src="images/oopj/u3_calendar.png" alt="Calendar and GregorianCalendar" width="380">
+
+*Fig: Calendar and GregorianCalendar*
+
 **Definition:** **Date** represents a **specific instant of time** (millisecond precision); **Calendar** is an **abstract** class to convert a Date into fields (YEAR, MONTH, DAY …); **GregorianCalendar** is the **concrete subclass** of Calendar implementing the normal Gregorian calendar.
 
 **Explanation:**
@@ -389,6 +429,10 @@ public class DateDemo {
 
 ### 3.11 Java I/O — Exploring java.io, Streams, I/O Classes and Interfaces
 
+<img src="images/oopj/u3_io_hierarchy.png" alt="java.io stream hierarchy" width="380">
+
+*Fig: java.io stream hierarchy*
+
 **Definition:** **java.io** — *io* stands for **input and output**; this package contains **streams**. A **stream represents flow of data from one place to another place** — it can be defined as a **sequence of data**. The **InputStream is used to read data from a source** and the **OutputStream is used for writing data to a destination**.
 
 **Explanation:**
@@ -411,6 +455,10 @@ public class DateDemo {
 **Exam tips:** define stream with source → destination; draw two hierarchies (InputStream/OutputStream and Reader/Writer); name System.in/out/err.
 
 ### 3.12 The File Class
+
+<img src="images/oopj/u3_file.png" alt="File class methods" width="380">
+
+*Fig: File class methods*
 
 **Definition:** The **File** class (`java.io`) is an **abstract representation of a file or directory path name**. It deals with **file properties and navigation**, not with reading/writing contents.
 
@@ -446,6 +494,10 @@ public class FileInfo {
 **Exam tips:** list 8–10 File methods; "File does not read content — use streams"; mkdir vs mkdirs.
 
 ### 3.13 Byte Streams
+
+<img src="images/oopj/u3_byte_char.png" alt="Byte stream and character stream" width="380">
+
+*Fig: Byte stream and character stream*
 
 **Definition:** Java **byte streams are used to perform input and output of 8-bit bytes**. Though there are many classes related to byte streams, the **most frequently used classes are FileInputStream and FileOutputStream** (e.g. to **copy an input file into an output file**). All descend from **InputStream** and **OutputStream**.
 
@@ -537,6 +589,10 @@ public class CharStreamDemo {
 
 ### 3.15 Serialization
 
+<img src="images/oopj/u3_serialization.png" alt="Serialization and deserialization" width="380">
+
+*Fig: Serialization and deserialization*
+
 **Definition:** **Serialization** is converting an **object's state into a byte stream** so it can be **saved to a file** or **sent over a network**; **deserialization** reconstructs the object from the byte stream.
 
 **Explanation:**
@@ -612,6 +668,10 @@ public class SerializableDemo {
 
 ### 4.1 AWT and the AWT Class Hierarchy
 
+<img src="images/oopj/awt_hierarchy.png" alt="AWT class hierarchy" width="380">
+
+*Fig: AWT class hierarchy*
+
 **Definition:** **AWT (Abstract Window Toolkit)** represents a **class library to develop applications using GUI**. The **`java.awt` package consists of classes and interfaces to develop GUIs** (TextField, Label, TextArea, Checkbox, Choice, List …).
 
 (🔍 search: awt class hierarchy)
@@ -658,6 +718,10 @@ public class SerializableDemo {
 
 ### 4.3 MVC Architecture
 
+<img src="images/oopj/mvc_architecture.png" alt="MVC architecture" width="380">
+
+*Fig: MVC architecture*
+
 **Definition:** **MVC (Model–View–Controller)** is a design architecture that separates a visual component into three parts: **Model** (data/state), **View** (appearance) and **Controller** (reaction to user input).
 
 **Explanation:**
@@ -698,6 +762,10 @@ public class SerializableDemo {
 **Exam tips:** "embedded in HTML, client side, no main(), extends Applet, sandbox"; always draw the Applet vs Application table.
 
 ### 4.5 Applet Architecture, Skeleton and Life Cycle *(textbook)*
+
+<img src="images/oopj/u4_applet_life_cycle.png" alt="Applet life cycle" width="380">
+
+*Fig: Applet life cycle*
 
 **Definition:** The **applet skeleton** is the set of **five methods** — **`init()`, `start()`, `paint()`, `stop()`, `destroy()`** — that the browser calls automatically to control an applet's **life cycle**.
 
@@ -748,6 +816,10 @@ public class SimpleApplet extends Applet {
 **Exam tips:** write the 5 methods **in order** with "called once / called many times"; mention `<applet code=... width=... height=...>` tag and `appletviewer`; `paint()` comes from Component.
 
 ### 4.6 Event Handling — The Delegation Event Model
+
+<img src="images/oopj/u4_delegation.png" alt="Delegation event model" width="380">
+
+*Fig: Delegation event model*
 
 **Definition:** An **event is an object that describes a state change in a source** (changing the state of an object). It can be generated as a consequence of a **person interacting with the elements in a GUI** — pressing a button, entering a character via the keyboard, selecting an item in a list, clicking the mouse. The **Delegation Event Model** is the **modern approach (from version 1.1 onwards)** to handle events: **a source generates an event and sends it to one or more listeners**.
 
@@ -815,6 +887,10 @@ public class ButtonDemo extends Frame implements ActionListener {
 **Exam tips:** keywords **source, event object, listener, registration, delegation, callback method, java.awt.event**; write the 4-step flow and the 2 steps (register, implement); quote the listener's **two major requirements**; draw source → event object → listener.
 
 ### 4.7 Event Classes
+
+<img src="images/oopj/u4_event_classes.png" alt="Event class hierarchy" width="380">
+
+*Fig: Event class hierarchy*
 
 **Definition:** **Event classes represent the event.** The **`java.awt.event` package provides many event classes and listener interfaces** for event handling. **At the root of the Java event class hierarchy is `EventObject`, which is in `java.util`**; it is the **super class for all events**. **`AWTEvent`** (in `java.awt`) is the superclass of all AWT-based events used by the delegation event model.
 
@@ -901,6 +977,10 @@ public class ButtonDemo extends Frame implements ActionListener {
 **Exam tips:** remember the **counts — Mouse 5, MouseMotion 2, Key 3, Window 7, Action 1, Item 1**; write method signatures with the event parameter.
 
 ### 4.10 Handling Mouse Events
+
+<img src="images/oopj/u4_mouse.png" alt="Mouse event handling" width="380">
+
+*Fig: Mouse event handling*
 
 **Definition:** **Mouse events** (`MouseEvent`) are generated when the mouse is clicked, pressed, released, enters/exits a component, moves or is dragged. They are handled by **MouseListener** and **MouseMotionListener**.
 
@@ -998,6 +1078,10 @@ public class KeyDemo extends Frame implements KeyListener {
 
 ### 4.12 Adapter Classes
 
+<img src="images/oopj/u4_listener_adapter.png" alt="Listener and adapter" width="380">
+
+*Fig: Listener and adapter*
+
 **Definition:** Java provides a special feature, called an **adapter class**, that can **simplify the creation of event handlers**. **An adapter class provides an empty implementation of all methods in an event listener interface.** Adapter classes are useful when you want to **receive and process only some of the events** handled by a particular listener interface — you are **not forced to implement all the methods**, so it **saves code**.
 
 **Explanation:**
@@ -1064,6 +1148,10 @@ public class AdapterDemo extends Frame {
 
 ### 4.13 JDBC — Introduction
 
+<img src="images/oopj/jdbc_overview.png" alt="JDBC overview" width="380">
+
+*Fig: JDBC overview*
+
 **Definition:** **Java Database Connectivity (JDBC) is a Java API that provides a standard way for Java applications to connect to and interact with databases.** It is a **platform-independent API** (Windows, macOS, Linux). Its classes and interfaces are in **`java.sql`**.
 
 **Explanation:**
@@ -1081,6 +1169,10 @@ public class AdapterDemo extends Frame {
 **Exam tips:** "standard way to connect and interact, platform-independent, java.sql, drivers written in Java, ODBC is C-based"; list the 4 common operations and the uses.
 
 ### 4.14 JDBC Architecture and Components
+
+<img src="images/oopj/jdbc_architecture.png" alt="JDBC architecture" width="380">
+
+*Fig: JDBC architecture*
 
 **Definition:** The **JDBC architecture** supports both **two-tier and three-tier** processing models and consists of two layers: the **JDBC API** (application-to-JDBC Manager connection) and the **JDBC Driver API** (JDBC Manager-to-Driver connection).
 
@@ -1116,17 +1208,37 @@ public class AdapterDemo extends Frame {
 | 3 | Network Protocol | Fully Java | Nothing (middleware on server) | Good |
 | 4 | Thin | Fully Java | Nothing | Fastest |
 
-(🔍 search: jdbc odbc bridge driver diagram)
+<img src="images/oopj/jdbc_type1_odbc_bridge.png" alt="Type 1 – JDBC-ODBC bridge driver" width="380">
 
-(🔍 search: native api driver diagram)
+*Fig: Type 1 – JDBC-ODBC bridge driver*
 
-(🔍 search: network protocol driver jdbc diagram)
 
-(🔍 search: thin driver jdbc diagram)
+<img src="images/oopj/jdbc_type2_native_api.png" alt="Type 2 – Native API driver" width="380">
+
+*Fig: Type 2 – Native API driver*
+
+
+<img src="images/oopj/jdbc_type3_network_protocol.png" alt="Type 3 – Network protocol driver" width="380">
+
+*Fig: Type 3 – Network protocol driver*
+
+
+<img src="images/oopj/jdbc_type4_thin.png" alt="Type 4 – Thin driver" width="380">
+
+*Fig: Type 4 – Thin driver*
+
 
 **Exam tips:** name all 4 with "partially Java / fully Java"; one advantage + one disadvantage each; Type 4 = best (most efficient); "Type 3 or Type 4 for many different databases, Type 4 for maximum efficiency" (teacher's notes).
 
 ### 4.16 Steps to Connect and CRUD Operations Using JDBC
+
+<img src="images/oopj/u4_jdbc_steps.png" alt="Steps to connect using JDBC" width="380">
+
+*Fig: Steps to connect using JDBC*
+
+<img src="images/oopj/u4_crud.png" alt="CRUD operations" width="380">
+
+*Fig: CRUD operations*
 
 **Definition:** **CRUD** = **Create, Read, Update, Delete** — the four basic operations on database records, performed through JDBC using SQL `INSERT`, `SELECT`, `UPDATE`, `DELETE`.
 
@@ -1190,6 +1302,10 @@ public class JdbcCrud {
 
 ### 4.17 Connecting to Non-Conventional Databases *(textbook / supplementary — not in teacher's notes)*
 
+<img src="images/oopj/u4_nosql.png" alt="Java with a NoSQL database" width="380">
+
+*Fig: Java with a NoSQL database*
+
 **Definition:** **Non-conventional databases** are data sources other than the usual client–server relational DBMS (MySQL, Oracle) — e.g. **MS-Access, Excel/CSV files, embedded databases (SQLite, Apache Derby) and NoSQL databases (MongoDB)**.
 
 **Explanation:**
@@ -1231,6 +1347,10 @@ Connection con = DriverManager.getConnection("jdbc:sqlite:student.db");
 
 ### 5.1 Introduction to Swing — JFC, AWT vs Swing, Hierarchy, Containers
 
+<img src="images/oopj/swing_hierarchy.png" alt="Swing class hierarchy" width="380">
+
+*Fig: Swing class hierarchy*
+
 **Definition:** **Swing** is a package of **JFC (Java Foundation Classes)** — **`javax.swing`** — used to develop **lightweight, platform-independent GUIs**. JFC is an **extension of the original AWT**, developed in **pure Java**.
 
 **Explanation:**
@@ -1257,7 +1377,10 @@ Connection con = DriverManager.getConnection("jdbc:sqlite:student.db");
 
 (🔍 search: swing class hierarchy)
 
-(🔍 search: jframe panes glass pane root pane layered pane content pane)
+<img src="images/oopj/jframe_panes.png" alt="Panes of a JFrame" width="380">
+
+*Fig: Panes of a JFrame*
+
 
 **Exam tips:** write **JFC, lightweight, pluggable look and feel, javax.swing, JComponent, top-level vs lightweight containers, content pane**; always add the AWT vs Swing table.
 
@@ -1296,6 +1419,10 @@ add(jl);
 **Exam tips:** 4 constructors; "Enter key → ActionEvent"; `getText()/setText()`. (Full form program in 5.4.)
 
 ### 5.4 The Swing Buttons — JButton, JToggleButton, JCheckBox, JRadioButton
+
+<img src="images/oopj/u5_student_form.png" alt="Student registration form" width="380">
+
+*Fig: Student registration form*
 
 **Definition:** Swing buttons are subclasses of **`AbstractButton`**, which provides common features (text, icon, action command). The four Swing buttons are **JButton, JToggleButton, JCheckBox and JRadioButton**.
 
@@ -1357,6 +1484,10 @@ public class SwingForm extends JFrame implements ActionListener {
 
 ### 5.5 JTabbedPane
 
+<img src="images/oopj/u5_tabs.png" alt="JTabbedPane" width="380">
+
+*Fig: JTabbedPane*
+
 **Definition:** **JTabbedPane** is a Swing container that manages a **set of components (usually JPanels) arranged as tabs**; only the component of the **selected tab is visible** at a time.
 
 **Explanation:**
@@ -1396,6 +1527,10 @@ public class SwingForm extends JFrame implements ActionListener {
 **Exam tips:** constructors, `getSelectedValue()`, **ListSelectionListener / valueChanged()**, javax.swing.event.
 
 ### 5.8 JComboBox
+
+<img src="images/oopj/u5_jlist_jcombo.png" alt="JList and JComboBox" width="380">
+
+*Fig: JList and JComboBox*
 
 **Definition:** **JComboBox** is a Swing component that provides a **combination of a text field and a drop-down list**. It normally displays **one entry**, and the drop-down list lets the user select a different entry.
 
@@ -1452,6 +1587,10 @@ public class SwingTabsDemo {
 
 ### 5.9 Servlets — Introduction and How a Servlet Works
 
+<img src="images/oopj/u5_servlet_architecture.png" alt="Servlet architecture" width="380">
+
+*Fig: Servlet architecture*
+
 **Definition:** **Servlet technology is used to create web applications.** A **servlet** is a Java program that **runs on the web server (inside a web container)** and builds **dynamic web pages** in response to client requests.
 
 **Explanation:**
@@ -1471,7 +1610,14 @@ public class SwingTabsDemo {
 
 (🔍 search: servlet architecture request response diagram)
 
-(🔍 search: cgi vs servlet diagram)
+<img src="images/oopj/cgi_processes.png" alt="CGI – one process per request" width="380">
+
+*Fig: CGI – one process per request*
+
+<img src="images/oopj/servlet_threads.png" alt="Servlet – one thread per request" width="380">
+
+*Fig: Servlet – one thread per request*
+
 
 **How a servlet application works (request–response flow):**
 1. User sends a request for a servlet by clicking a link that has the **URL of the servlet**.
@@ -1486,6 +1632,10 @@ public class SwingTabsDemo {
 **Exam tips:** "web container, thread per request, no main(), dynamic pages"; CGI vs Servlet table; 6-step flow.
 
 ### 5.10 Servlet Life Cycle
+
+<img src="images/oopj/servlet_life_cycle.png" alt="Servlet life cycle" width="380">
+
+*Fig: Servlet life cycle*
 
 **Definition:** The **servlet life cycle** is the sequence of stages from loading to destruction of a servlet, **controlled by the web container** through the methods **`init()`, `service()` and `destroy()`**.
 
@@ -1506,6 +1656,10 @@ public class SwingTabsDemo {
 **Exam tips:** write the **5 stages** with method signatures; "init/destroy once, service per request"; draw the Ready-state diagram.
 
 ### 5.11 Using Tomcat — Steps to Create and Deploy a Servlet
+
+<img src="images/oopj/tomcat_directory_structure.png" alt="Tomcat directory structure" width="380">
+
+*Fig: Tomcat directory structure*
 
 **Definition:** **Apache Tomcat** is an **open-source web server and servlet container** used for testing and running **servlets and JSP**.
 
@@ -1532,7 +1686,10 @@ public class SwingTabsDemo {
 </web-app>
 ```
 
-(🔍 search: servlet web.xml servlet-mapping)
+<img src="images/oopj/web_xml.png" alt="web.xml and servlet mapping" width="380">
+
+*Fig: web.xml and servlet mapping*
+
 
 *(Remark: Tomcat 10+ uses the package names `jakarta.servlet.*` instead of `javax.servlet.*`; the syllabus and notes use `javax.servlet`.)*
 
@@ -1577,6 +1734,10 @@ public class HelloServlet extends HttpServlet {
 **Exam tips:** 3 ways to create a servlet; `setContentType()`, `getWriter()`; don't override service() in HttpServlet.
 
 ### 5.13 The Servlet API and the javax.servlet Package
+
+<img src="images/oopj/u5_servlet_api.png" alt="Servlet API hierarchy" width="380">
+
+*Fig: Servlet API hierarchy*
 
 **Definition:** The **Servlet API** consists of two packages that contain the classes and interfaces required to build servlets: **`javax.servlet`** (protocol-independent) and **`javax.servlet.http`** (HTTP-specific).
 
@@ -1678,6 +1839,10 @@ public class LoginServlet extends HttpServlet {
 **Exam tips:** HttpServlet + doXxx methods; methods added by HttpServletRequest/Response; name Cookie & HttpSession.
 
 ### 5.16 Handling HTTP Requests and Responses — doGet() and doPost()
+
+<img src="images/oopj/u5_get_post.png" alt="GET and POST" width="380">
+
+*Fig: GET and POST*
 
 **Definition:** An HTTP servlet handles client requests by overriding **`doGet()`** (for **GET** requests) and/or **`doPost()`** (for **POST** requests); the container's `service()` method calls the right one based on the request method.
 
@@ -1832,6 +1997,11 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 ## Unit 1 — OOP Concepts, Java Basics, Inheritance, Polymorphism
 
 ### OOP Principles
+
+<img src="images/oopj/u1_oop_pillars.png" alt="Four principles of OOP" width="380">
+
+*Fig: Four principles of OOP*
+
 **Def:** **OOP (Object-Oriented Programming)** is a programming paradigm in which every program follows the concept of **object** — i.e. a way of writing programs **based on the object concept**; core concepts are **Encapsulation, Inheritance, Polymorphism, Abstraction**.
 - **Encapsulation**: process of **combining data and code into a single unit** (object/class); data = **variables**, code = **methods**; Java implements it with the **class** concept.
 - **Inheritance**: process of **acquiring properties and behaviours from one object to another object or one class to another class**; provider = **parent/base/super class**, receiver = **child/derived/sub class**; the base class **never receives** properties from the derived class; keyword **`extends`**.
@@ -1850,6 +2020,15 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 - **Multi-threaded** (multiple operations simultaneously), **Interpreted** (compiled to intermediate **bytecode**, interpreted to machine code), **High performance** (JVM, interpretation, simplicity), **Distributed** (TCP/IP, **RMI** — invoke methods across a network), **Dynamic** (bytecode dynamically updated on a running system; dynamic memory allocation and deallocation).
 
 ### Bytecode & Execution Process ★
+
+<img src="images/oopj/u1_execution.png" alt="Compilation and execution of a Java program" width="380">
+
+*Fig: Compilation and execution of a Java program*
+
+<img src="images/oopj/u1_jdk_jre_jvm.png" alt="JDK, JRE and JVM" width="380">
+
+*Fig: JDK, JRE and JVM*
+
 **Def:** **Bytecode** is the intermediate code produced when the **Java compiler (`javac`)** converts source code; the **JVM** interprets it into native machine code.
 - **3 steps**: create source code (**`.java`**) → compile with **`javac Simple.java`** → run the **`.class`** file with **`java Simple`**.
 - JVM exists for each OS, so the same bytecode runs anywhere → **platform independent**; **JDK** = JRE + tools (`javac`), **JRE** = JVM + libraries *(JDK/JRE terms: textbook, asked in question bank)*.
@@ -1861,30 +2040,55 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 - **Execution process (3 steps):** create source code (`.java`) → compile with **`javac`** → run the `.class` file with **`java`**.
 
 ### Data Types, Variables, Arrays
+
+<img src="images/oopj/u1_data_types.png" alt="Data types in Java" width="380">
+
+*Fig: Data types in Java*
+
 **Def:** A **data type** is a category of data stored in variables; a **variable** is a **named memory location used to store a data value** (a container); an **array** is a **collection of similar data values with a single name**, accessed by **index** (from 0 to size-1).
 - **Primitive** (built-in; specify type of value and **memory size**: `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`) and **Non-primitive** (**reference / user-created** types, default value **null**: String, Array, List, Queue, Stack, Class, Interface).
 - Variables: **Local** (inside a method/block), **Instance** (member/global; inside class, outside methods; separate copy per object), **Static** (class variable; one copy per class, accessed by class name), **Final** (initialized once, acts as **constant**).
 - Arrays are **objects created dynamically using `new`**: **One Dimensional** `int a[] = new int[5];` / `int list[] = {10, 20, 30};` and **Multi Dimensional** (arrays of arrays) `int m[][] = new int[3][3];`; bad index → **ArrayIndexOutOfBoundsException**.
 
 ### Operators, Expressions, Control Statements ★
+
+<img src="images/oopj/u1_loops.png" alt="Flowcharts of while, do-while and for" width="380">
+
+*Fig: Flowcharts of while, do-while and for*
+
 **Def:** An **operator** is a **symbol used to perform arithmetic and logical operations**; an **expression** is a **collection of operators and operands that represents a specific value** (operands = values on which operators perform the task).
 - Types: **Arithmetic**, **Relational (or) Comparison** (result TRUE/FALSE), **Logical** (combine conditions), **Assignment** (Rvalue → Lvalue), **Bitwise** (bit-level), **Conditional / ternary** (`Condition ? TRUE Part : FALSE Part`).
 - **Precedence** decides which operator is evaluated first (`10 + 4 * 2` = 18); **associativity** decides order for equal precedence (assignment R→L) *(precedence detail: textbook, asked in question bank)*.
 - **Control statements** change the default **sequential** execution flow. **Selection**: `if`, `if-else`, **nested if**, **if-else if**, `switch`; **Iterative (loops)**: `while` (**entry control**), `do-while` (**exit control**), `for`, **for-each** (**enhanced for**, Java 5.0); **Jump**: `break`, `continue`, `return`.
 
 ### Type Casting & Type Conversion ★
+
+<img src="images/oopj/u1_widening.png" alt="Widening and narrowing" width="380">
+
+*Fig: Widening and narrowing*
+
 **Def:** **Type casting** — programmer converts a data type into another using the **casting operator** during program design; destination may be **smaller** → **narrowing conversion**. **Type conversion** — **compiler** converts **automatically** at compile time; destination cannot be smaller → **widening conversion**; only for **compatible** types.
 - Casting syntax: `destination_datatype = (target_datatype) variable;` e.g. `int i = (int) 9.7; // 9`.
 - Conversion: `int x = 30; float y = x;` (no data loss); order `byte→short→int→long→float→double`.
 - Casting applies to **compatible and incompatible** types and needs the **casting operator `()`**; conversion only to **compatible** types, no operator. Casting is **more efficient and reliable**, often used in coding; byte/short/char are promoted to `int` in expressions.
 
 ### Classes, Objects, Methods, Constructors ★
+
+<img src="images/oopj/u1_class_object.png" alt="Class and its objects" width="380">
+
+*Fig: Class and its objects*
+
 **Def:** A **class** is a **template/blueprint** that describes the behaviour/state that objects of its type support (a blueprint from which individual objects are created); an **object** is an **instance of a class** that has **states and behaviours** (dog: colour, name, breed / barking, wagging tail, eating). Creating an object has **3 steps**: **declaration**, **instantiation** (`new`), **initialization** (constructor call).
 - **Constructor** **initializes an object when it is created**: same name as class, **no explicit return type**; at least one constructor is invoked for every new object; types: **no-argument** and **parameterized**; if none is written the compiler builds a **default constructor** (initializes member variables to zero).
 - **Method**: a **block of statements under a name that executes only when it is called**; advantage **code re-usability**; must be declared inside a class — `returnType methodName(parameters) { }`; call must pass values for parameters and provide a receiver if it returns a value; **variable arguments** (`int... a`) allowed.
 - **Instance initializer block** `{ }` runs before the constructor body; **constructor chaining** via `this()` / `super()` must be the **first statement** *(initializer blocks: from question bank)*.
 
 ### Access Control ★
+
+<img src="images/oopj/u1_access.png" alt="Access modifiers" width="380">
+
+*Fig: Access modifiers*
+
 **Def:** **Access specifiers (access modifiers)** are used to **restrict the scope or accessibility** of a class, constructor, variable, method or data member; Java has **four**: **default (no modifier)**, **public**, **protected**, **private**.
 - **public** – accessed **everywhere**; **private** – only **inside the same class**.
 - **protected** – accessible to **every child class** (same package or other packages); **default** – within the **same package but not outside** the package.
@@ -1892,6 +2096,11 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 - Private data + public methods = **encapsulation**.
 
 ### `this` Keyword & Garbage Collection ★
+
+<img src="images/oopj/u1_gc.png" alt="Garbage collection" width="380">
+
+*Fig: Garbage collection*
+
 **Def:** `this` is a **reference variable that refers to the current object** (current class instance). **Garbage collection** is the process of **reclaiming runtime unused memory automatically** (garbage = **unreferenced objects**); C uses `free()`, C++ `delete`, Java does it automatically.
 - **6 uses of `this`**: refer current-class **instance variable**; invoke current-class **method**; **`this()`** invoke current-class **constructor** (first statement); pass as argument in **method call**; pass as argument in **constructor call**; **return** current instance.
 - Object becomes unreferenced **by nulling the reference**, **assigning a reference to another**, or **anonymous object** (`new Employee();`).
@@ -1899,22 +2108,42 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 - **`finalize()`** is invoked each time before an object is garbage collected (**cleanup processing**); **`gc()`** (in **System** and **Runtime** classes) invokes the GC; GC is a **daemon thread**.
 
 ### Overloading Methods & Constructors ★
+
+<img src="images/oopj/u1_constructor_chain.png" alt="Constructor chaining with this( )" width="380">
+
+*Fig: Constructor chaining with this( )*
+
 **Def:** When a class has **two or more methods by the same name but different parameters**, it is known as **method overloading** (**compile-time / ad hoc polymorphism**); it makes the program **readable**.
 - Parameters differ in **number**, **type** or **order**; **return type alone is not enough**.
 - **Constructor overloading**: technique of having **more than one constructor with different parameter lists**, each performing a different task; the compiler differentiates them by the **number and types of parameters**, e.g. `Student(int id, String name)` and `Student(int id, String name, int age)`.
 
 ### `static` and `final` ★
+
+<img src="images/oopj/u1_static.png" alt="Static variable shared by all objects" width="380">
+
+*Fig: Static variable shared by all objects*
+
 **Def:** The `static` keyword is used mainly for **memory management**; static members **belong to the class**, not objects; can be applied to **variable** (class variable), **method** (class method), **block**, **nested class**. `final` restricts the user.
 - **static variable** refers to the **common property of all objects** (college name, company name); gets memory **only once in the class area at class loading**, shared by all objects (e.g. `college = "ITS"`, object **counter**) → **memory efficient**.
 - **static method** – called without object; **restrictions**: cannot use non-static data/call non-static methods directly; **`this` and `super` cannot be used** in static context. **static block** – used to **initialize static data members**; runs once at class loading, before `main()`. **Why `main` static?** — no object needed, avoiding **extra memory allocation**.
 - **final** with **variable** (create **constant**), with **method** (avoid **overriding**), with **class** (avoid **inheritance**).
 
 ### Nested & Inner Classes
+
+<img src="images/oopj/u1_inner_classes.png" alt="Nested and inner classes" width="380">
+
+*Fig: Nested and inner classes*
+
 **Def:** A **nested class** is a class defined within another class; it **logically groups** classes used in one place → **increases encapsulation**, more **readable and maintainable** code. Its scope is **bounded by the enclosing class**; it is a member of the enclosing class (private, public, protected, default) and can access its **private members**.
 - **Static nested class** (declared `static`; accessed as `OuterClass.StaticNestedClass`; can exist **without an outer object**; uses only static outer members directly) and **inner class** (non-static; object needs an outer object — `outerObject.new InnerClass()`; accesses all outer members).
 - Special inner classes: **local inner class** (inside a method) and **anonymous inner class** (no name).
 
 ### String Class & Command-Line Arguments
+
+<img src="images/oopj/u1_string_pool.png" alt="String pool and heap" width="380">
+
+*Fig: String pool and heap*
+
 **Def:** A **string** is a **sequence of characters surrounded by double quotations**; it is an **object of the built-in class `String`** (package **`java.lang`**, implements **Serializable, Comparable, CharSequence**); String objects are **immutable**. Two ways to create: **string literal** (`String s = "Java";`) and **String constructor** (`new String("Java")`).
 - Methods: `length()`, `charAt()`, `concat()`, `equals()`, `compareTo()`, `substring()`, `indexOf()`, `toUpperCase()`, `trim()`.
 - `==` compares **references**, `equals()` compares **content**.
@@ -1922,12 +2151,26 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 - **Command-line argument**: information that **directly follows the program's name** on the command line when it is executed; **stored as strings in the String array passed to `main()`**: `java Sum 10 20`, received in `String args[]`; convert with `Integer.parseInt(args[0])`.
 
 ### Inheritance — Concept, Types, Member Access, `super`, `final` ★
+
+<img src="images/oopj/u1_inheritance_types.png" alt="Types of inheritance" width="380">
+
+*Fig: Types of inheritance*
+
+<img src="images/oopj/u1_super.png" alt="this and super" width="380">
+
+*Fig: this and super*
+
 **Def:** **Inheritance** is the process of **acquiring the properties of one class to another class** (using the existing features of one class in another), using **`extends`**; gives **code re-usability**. A child acquires parent features, but a parent **never** acquires child features.
 - **5 types**: **Simple (or) Single** (one child from one parent), **Multiple**, **Multi-Level** (child derives from an already derived class), **Hierarchical** (two or more children from one parent), **Hybrid**; Java **does not support multiple inheritance** with classes (a class extends only one class) — alternative is **interfaces**. (🔍 search: types of inheritance in java)
 - **Member access rules**: child gets public/protected (and default in same package) members; **private members are not accessible** in the child.
 - **`super`**: refer **parent data member** (same name), refer **parent method**, call **parent constructor** — the parent's default constructor runs automatically; a **parameterized** parent constructor must be called with `super(...)` as the **first statement**. **final class** cannot be extended.
 
 ### Polymorphism — Dynamic Binding, Method Overriding ★
+
+<img src="images/oopj/u1_dynamic_dispatch.png" alt="Dynamic method dispatch" width="380">
+
+*Fig: Dynamic method dispatch*
+
 **Def:** **Method overriding** = **re-defining in the child class a method already defined in the parent class**; binding happens at **run time** (**late binding**) → also called **dynamic method dispatch**, **run-time** or **pure polymorphism**.
 - **Ad hoc polymorphism** = same method, different implementations and **different arguments** (overloading); binding at **compile time**; **within the class only**. **Pure polymorphism** = same method, **same arguments**, different implementations (overriding); binding at **run time** based on the **object reference**; **in inheritance only**.
 - Example: `Shape obj = new Rectangle(); obj.printArea();` → Rectangle's version is chosen at run time.
@@ -1941,6 +2184,11 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 | **Early (compile-time)** binding | **Late (run-time)** binding |
 
 ### Abstract Classes & Methods ★
+
+<img src="images/oopj/u1_abstract.png" alt="Abstract class and its subclasses" width="380">
+
+*Fig: Abstract class and its subclasses*
+
 **Def:** An **abstract class** is a class **created using the `abstract` keyword** (a class prefixed with `abstract`); it may contain **abstract methods** (methods without implementation) and **non-abstract methods** (methods with implementation).
 - **Cannot be instantiated but can be referenced** (no object, but a **base reference** to a child instance): `Shape obj = new Rectangle();`.
 - **8 Rules** (below + must use `abstract` keyword, may contain abstract and non-abstract methods):
@@ -1960,6 +2208,15 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 ## Unit 2 — Interfaces, Packages, Exception Handling, Multithreading
 
 ### Interfaces — Define, Implement, Extend ★
+
+<img src="images/oopj/u2_interface_multiple.png" alt="Multiple inheritance using interfaces" width="380">
+
+*Fig: Multiple inheritance using interfaces*
+
+<img src="images/oopj/u2_interface_extends.png" alt="One interface extending another" width="380">
+
+*Fig: One interface extending another*
+
 **Def:** An **interface** is a **specification of method prototypes**. An interface contains **zero or more abstract methods**; all methods are **public, abstract by default** and its variables are by default **public static final**. Once an interface is written, any **third party vendor** can implement it.
 - A programmer uses an **abstract class** when there are **some common features shared by all the objects**; writes an **interface** when **all the features have different implementations for different objects** (implementation left to **third party vendors**).
 - **All the methods** of the interface should be implemented in its **implementation classes**; if any one method is not implemented, that class should be declared **abstract** (**partial implementation**, e.g. `abstract class Incomplete implements Callback`).
@@ -1979,6 +2236,11 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 | Keyword `class`; may or may not be abstract | Keyword `interface`; **fully abstract** |
 
 ### Packages — Define, Create, Access, Import ★
+
+<img src="images/oopj/u2_package_tree.png" alt="Package folder structure" width="380">
+
+*Fig: Package folder structure*
+
 **Def:** **Packages are containers for classes** that are used to **keep the class name space compartmentalized**. A **package is a container of classes and interfaces**; it represents a **directory** that contains a **related group of classes and interfaces** (e.g. `import java.io.*;` — `java` is a directory, `io` a sub-directory, `*` = all its classes). **Use:** packages provide **re-usability**.
 - **Advantages**: (1) **arrange related classes and interfaces into a group** (all I/O classes in `java.io`); (2) **hide** classes in a **separate sub directory** so **accidental deletion** will not take place; (3) classes of one package are **isolated** from another — same names allowed (`Date` in `java.util` and `java.sql`); (4) a group of packages is a **library** → **reusability**.
 - **Types**: **Built-in packages** — `java.lang` (wrapper classes, String, Thread, System), `java.util` (Stack, Vector, Hashtable…), `java.io` (streams), `java.awt` (GUI; sub-package `java.awt.event`), `javax.swing` (**extended** package of awt), `java.net` (client–server), `java.applet`, `java.text` (DateFormat, NumberFormat), `java.sql` (databases); and **User-defined packages**.
@@ -1988,6 +2250,11 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 - **Access protection**: **private** → within the class only (**CLASS SCOPE**); **public** → anywhere (**GLOBAL SCOPE**); **default** → within the same package only (**PACKAGE SCOPE**); **protected** → same package + **subclasses in a different package**.
 
 ### Exception Handling — Benefits & Classification
+
+<img src="images/oopj/u2_exception_hierarchy.png" alt="Exception hierarchy" width="380">
+
+*Fig: Exception hierarchy*
+
 **Def:** An **exception** is an **object representing an abnormal condition** encountered while a program executes; without a handler it **terminates** the thread (e.g. `ArithmeticException: / by zero`).
 - **Benefits**: program **responds** instead of terminating; separates **error-handling code**; exceptions **propagate** up the call stack to a handler.
 - Hierarchy: `Throwable → Exception / Error`; `RuntimeException` ⊂ Exception. (🔍 search: java exception hierarchy)
@@ -1999,6 +2266,15 @@ These topics appear in the teacher's notes but are **not listed in the PC303CS s
 | `IOException`, `SQLException`, `ClassNotFoundException` | `ArithmeticException`, `NullPointerException`, `ArrayIndexOutOfBoundsException` |
 
 ### try, catch, throw, throws, finally, Rethrowing
+
+<img src="images/oopj/u2_try_flow.png" alt="Flow of try, catch and finally" width="380">
+
+*Fig: Flow of try, catch and finally*
+
+<img src="images/oopj/u2_throw_throws.png" alt="throw and throws" width="380">
+
+*Fig: throw and throws*
+
 - **try** contains code where an exception may occur; **catch** says what to do for a matching exception (`e` = reference to the exception object); after the catch, execution continues **after the try-catch** (the failed statement is **not retried**); multiple catch → subclass first.
 - **finally** **always executes** (cleanup, closing files/connections); **try-with-resources** closes resources automatically.
 - **throw** throws one exception object (inside a method); **throws** declares exceptions (in the method signature); **rethrowing** = catch it and `throw e;` to an outer handler.
@@ -2021,6 +2297,11 @@ class Vote {
 ```
 
 ### Thread Model & Main Thread
+
+<img src="images/oopj/u2_thread_life_cycle.png" alt="Life cycle of a thread" width="380">
+
+*Fig: Life cycle of a thread*
+
 **Def:** **Multithreading** = **executing multiple threads within a single process**; threads **share the same memory (heap)** and process resources, each has its **own stack** → **more efficient and lightweight**. **Multiprocessing** = **executing multiple processes at the same time**; each process has its **own separate memory space** (address space) → **more resource-intensive** (e.g. Eclipse, browser and music player together).
 - **Context switching**: the process of **saving the current thread's state and loading another thread's state** so the CPU can switch between them; gives **time slices** to threads → **concurrency**; switching introduces **overhead**.
 - **Why a thread is lightweight**: smaller than a process, needs **fewer resources**; threads **share the process's memory**; only a **separate stack and register set** per thread; **creation, termination and context switching are faster**.
@@ -2035,6 +2316,11 @@ class Vote {
 - **Main thread** auto-created; `Thread.currentThread()`; name **main**, priority **5**.
 
 ### Creating Threads & Multiple Threads
+
+<img src="images/oopj/u2_thread_creation.png" alt="Two ways to create a thread" width="380">
+
+*Fig: Two ways to create a thread*
+
 **Def:** Extend **`Thread`** or implement **`Runnable`** (preferred), override **`run()`** (the task), call **`start()`**.
 - Steps (extends Thread): (1) **create a class that extends Thread**; (2) **override `run()`** with the task to perform; (3) **create an object** of the class; (4) **call `start()`** to begin execution in a **new thread**.
 - `start()` begins a **new thread**; calling `run()` directly does **not**; main and child output **can interleave in any order**.
@@ -2053,15 +2339,38 @@ public class Main {
 ```
 
 ### isAlive(), join(), Priorities
+
+<img src="images/oopj/u2_join.png" alt="start(), join() and isAlive()" width="380">
+
+*Fig: start(), join() and isAlive()*
+
+<img src="images/oopj/u2_priority.png" alt="Thread priorities" width="380">
+
+*Fig: Thread priorities*
+
 - **`isAlive()`** → `true` if running; **`join()`** → caller **waits** until thread **terminates**.
 - Priority **1–10**: **MIN=1, NORM=5, MAX=10**; scheduling **OS-dependent**.
 
 ### Synchronization & Deadlock
+
+<img src="images/oopj/u2_synchronization.png" alt="Synchronization" width="380">
+
+*Fig: Synchronization*
+
+<img src="images/oopj/u2_deadlock.png" alt="Deadlock" width="380">
+
+*Fig: Deadlock*
+
 **Def:** **synchronized** permits **only one thread at a time** to execute synchronized methods on the **same shared object** (using its **monitor/lock**), protecting the **check-and-update** operations and avoiding a **race condition**.
 - **synchronized method** / **block** `synchronized(obj){ }`.
 - **Deadlock** = threads **wait forever** for each other's locks; avoid by **lock ordering**.
 
 ### Inter-thread Communication — Producer–Consumer
+
+<img src="images/oopj/u2_producer_consumer.png" alt="Producer–consumer problem" width="380">
+
+*Fig: Producer–consumer problem*
+
 **Def:** Synchronized threads coordinate using **`wait()`**, **`notify()`**, **`notifyAll()`** (methods of **Object**) instead of **polling**.
 - Teacher's example: one thread **generates application log messages**, another **processes** them through **one shared String** — a **single-slot handoff**: `message == null` → **slot is empty** (producer may write, consumer must wait); `message != null` → **a log is available** (consumer may read and clear, producer must wait).
 - **`wait()`** **releases the shared object monitor** and **suspends** the calling thread until it can try again; **`notifyAll()`** **wakes threads waiting on that object** — they must **reacquire the monitor**; it **does not hand over the lock immediately**.
@@ -2103,6 +2412,11 @@ class SharedMessage {
 > Syllabus-based practice questions prepared from the notes above — **not** predictions of exam questions. Each points to the section that answers it.
 
 **Q. Explain the Collections Framework hierarchy; compare ArrayList and LinkedList.**
+
+<img src="images/oopj/u3_collection_hierarchy.png" alt="Collection framework hierarchy" width="380">
+
+*Fig: Collection framework hierarchy*
+
 1. **Collections Framework** (`java.util`): unified set of **interfaces, implementation classes and algorithms** to store and manipulate **groups of objects**.
 2. **Hierarchy**: **`Iterable` → `Collection` → `List`, `Set`, `Queue`**; **`Map`** is separate (🔍 search: java collection framework hierarchy).
 3. **Implementations**: **List** (ordered, duplicates) → **ArrayList**, **LinkedList**, Vector; **Set** (no duplicates) → **HashSet**, **TreeSet**; **Map** → HashMap, TreeMap.
@@ -2221,6 +2535,11 @@ class SharedMessage {
 **Short ★:** OOP principles/advantages · bytecode & platform independence · why `main` static · precedence · explicit casting · use of static · `this`/`super`/`final`, `this()` vs `super()` · constructor properties, initializer block · access modifiers · overloading conditions, overriding, dynamic binding · abstraction mechanisms.
 
 **Q. Explain the fundamental principles of OOP with examples.** ★
+
+<img src="images/oopj/u1_oop_pillars.png" alt="Four principles of OOP" width="380">
+
+*Fig: Four principles of OOP*
+
 1. **OOP**: programming paradigm in which every program follows the concept of **object** (a way of writing programs based on the object concept); core concepts **Encapsulation, Inheritance, Polymorphism, Abstraction**.
 2. **Encapsulation**: **combining data and code into a single unit** (object/class); data = **variables**, code = **methods**; implemented with the **class** concept (private fields + public methods give **data hiding**).
 3. **Inheritance**: **acquiring properties and behaviours from one object to another object or one class to another class** using **`extends`** (`class Car extends Vehicle`); **parent/base/super** → **child/derived/sub** class → **code re-usability**.
@@ -2228,6 +2547,11 @@ class SharedMessage {
 5. **Abstraction**: **hiding internal details and showing only essential functionality** (driving a car without knowing the brake system); benefits — modular, secure (**data hiding**), less redundant code, easily upgraded, less maintenance cost.
 
 **Q. Explain compilation and execution of a Java program; roles of JVM, JRE, JDK; platform independence.** ★
+
+<img src="images/oopj/u1_execution.png" alt="Compilation and execution of a Java program" width="380">
+
+*Fig: Compilation and execution of a Java program*
+
 1. **Create source code**: write `class Simple { public static void main(String args[]) { System.out.println("Hello Java"); } }` and save as **`Simple.java`**.
 2. **Compile**: **`javac Simple.java`** — the Java compiler converts source code into **bytecode** (`Simple.class`).
 3. **Execute**: **`java Simple`** — the **JVM** loads the class, verifies the bytecode and **interprets** it into native machine code (JIT for speed); output `Hello Java`.
@@ -2235,6 +2559,11 @@ class SharedMessage {
 5. **Platform independence**: bytecode is not tied to any OS; a JVM exists for every OS, so the same `.class` runs anywhere — **"write once, run anywhere"** (Architecture-neutral buzzword).
 
 **Q. Explain type conversion, type casting and operator precedence with examples.** ★
+
+<img src="images/oopj/u1_widening.png" alt="Widening and narrowing" width="380">
+
+*Fig: Widening and narrowing*
+
 1. **Type casting**: the **programmer** converts one data type into another using the **casting operator** during program design; destination may be **smaller** → **narrowing conversion**.
 2. **Casting example**: `destination_datatype = (target_datatype) variable;` → `double d = 9.7; int i = (int) d; // 9` (fraction lost).
 3. **Type conversion**: the **compiler** converts **automatically** at compile time; destination **cannot be smaller** → **widening conversion**; only for **compatible** types: `int x = 30; float y = x;`
@@ -2242,6 +2571,11 @@ class SharedMessage {
 5. **Precedence & associativity**: precedence decides which operator is evaluated first (`10 + 4 * 2 = 18`); associativity decides order for equal precedence (L→R, assignment R→L: `a = b = 5`).
 
 **Q. Explain static variables and static methods with a program.** ★
+
+<img src="images/oopj/u1_static.png" alt="Static variable shared by all objects" width="380">
+
+*Fig: Static variable shared by all objects*
+
 1. **`static`**: used mainly for **memory management**; belongs to the **class** rather than objects; can be used with **variable**, **method**, **block**, **nested class**.
 2. **Static variable** (class variable): refers to the **common property of all objects**; gets memory **only once in the class area** at class loading and is **shared by all objects** (e.g. `static String college = "ITS";`) → **memory efficient**.
 3. **Counter program**: `static int count = 0;` and `count++` in the constructor → after 3 objects `count` is **3** (without static, each object prints 1).
@@ -2249,6 +2583,11 @@ class SharedMessage {
 5. **Static block**: `static { }` executes **once** when the class is loaded, **before `main()`**; `main()` is static so the JVM need not create an object.
 
 **Q. Explain `this`, `super` and `final` keywords; differentiate `this` and `super`.** ★
+
+<img src="images/oopj/u1_super.png" alt="this and super" width="380">
+
+*Fig: this and super*
+
 1. **`this`** is a **reference variable that refers to the current object** — 6 uses: current **instance variable** (`this.id = id;`), current **method**, **`this()`** current **constructor**, pass as argument to **method** / **constructor**, **return** current instance.
 2. **Rule**: call to `this()` must be the **first statement** in a constructor (else compile-time error).
 3. **`super`**: refers to **parent class** — parent **data member** (same name), parent **method**, parent **constructor**; parent default constructor runs automatically, a parameterized one needs `super(...)` as the **first statement**.
@@ -2256,6 +2595,11 @@ class SharedMessage {
 5. **this vs super**: `this` → current class members/constructor; `super` → parent class members/constructor; neither can be used in a **static** context.
 
 **Q. Explain constructors, constructor overloading, instance initializer blocks and constructor chaining.** ★
+
+<img src="images/oopj/u1_constructor_chain.png" alt="Constructor chaining with this( )" width="380">
+
+*Fig: Constructor chaining with this( )*
+
 1. **Constructor**: **initializes an object when it is created**; **same name as the class**, **no explicit return type**, called automatically (**initialization** step after `new`).
 2. **Types**: **no-argument** constructor (e.g. sets `num = 100`) and **parameterized** constructor (e.g. `MyClass(int i)`); compiler supplies a default constructor if none is written.
 3. **Constructor overloading**: constructors with **different parameter lists** — `Student5(int i, String n)` and `Student5(int i, String n, int a)` → output `111 Karan 0`, `222 Aryan 25`.
@@ -2263,6 +2607,11 @@ class SharedMessage {
 5. **Chaining & order**: `this()` calls another constructor of the same class, `super()` the parent's; both first statement; order = **static block → instance block → constructor**.
 
 **Q. Explain access modifiers and their accessibility within and across packages.** ★
+
+<img src="images/oopj/u1_access.png" alt="Access modifiers" width="380">
+
+*Fig: Access modifiers*
+
 1. **Access specifiers (access modifiers)** **restrict the scope or accessibility** of a class, constructor, variable, method or data member; Java has **four**: **default (no modifier)**, **public**, **protected**, **private**.
 2. **private**: accessed **only inside the same class**; **default**: accessed only within the **same package**.
 3. **protected**: accessible to **every child class** (same package or other packages); **public**: accessed **everywhere**.
@@ -2270,6 +2619,11 @@ class SharedMessage {
 5. **Encapsulation**: keep data **private** and expose **public methods** → data protection; demo — two packages where accessing a private/default member gives a compile error.
 
 **Q. Explain polymorphism; compare method overloading and overriding with dynamic binding.** ★
+
+<img src="images/oopj/u1_dynamic_dispatch.png" alt="Dynamic method dispatch" width="380">
+
+*Fig: Dynamic method dispatch*
+
 1. **Polymorphism**: defining the **same method with different implementations**; implemented by **method overloading** and **method overriding**.
 2. **Ad hoc polymorphism (overloading)**: same name, **different arguments**, within **one class**; binding at **compile time** → **compile-time polymorphism**.
 3. **Pure polymorphism (overriding)**: child **re-defines** a parent method with **same name and arguments**; binding at **run time** (**late binding**) → **run-time polymorphism / dynamic method dispatch**.
@@ -2277,6 +2631,11 @@ class SharedMessage {
 5. **Overriding rules**: static/final/private methods and constructors can't be overridden; **return type same**; visibility can **increase, not decrease**; use `super` to call the parent version (see overloading vs overriding table).
 
 **Q. Explain abstraction using abstract classes and interfaces with a real-world example.** ★
+
+<img src="images/oopj/u1_abstract.png" alt="Abstract class and its subclasses" width="380">
+
+*Fig: Abstract class and its subclasses*
+
 1. **Abstraction**: **hiding internal details and showing only essential functionality** (car driver uses steering/brake without knowing the internals).
 2. **Abstract class**: class created using the **`abstract`** keyword; may contain **abstract** (no body) and **non-abstract** methods; **cannot be instantiated but can be referenced**; e.g. `abstract class Shape { abstract void printArea(); }`.
 3. **Child classes**: `Rectangle`, `Triangle`, `Circle` must **override** `printArea()`, otherwise they must be abstract; abstract class may have **constructors, final and static methods**.
@@ -2287,6 +2646,11 @@ class SharedMessage {
 **Short ★:** package & advantages, import, user-defined, fully qualified name · interface vs class, interface inheritance, multiple inheritance.
 
 **Q. Explain packages — need, types, creation, compilation, import and fully qualified names.** ★
+
+<img src="images/oopj/u2_package_tree.png" alt="Package folder structure" width="380">
+
+*Fig: Package folder structure*
+
 1. **Package**: packages are **containers for classes** used to **keep the class name space compartmentalized**; a package is a **container of classes and interfaces** and represents a **directory** containing a **related group of classes and interfaces** (e.g. `java.io` holds I/O classes); **use: re-usability**.
 2. **Advantages**: **arranges related classes and interfaces into a group**; **hides** classes in a **separate sub directory** (no **accidental deletion**); classes of one package are **isolated** from another (`java.util.Date` vs `java.sql.Date`); a group of packages = **library** → **reusability**.
 3. **Types**: **Built-in** (`java.lang`, `java.util`, `java.io`, `java.awt`, `javax.swing`, `java.net`, `java.applet`, `java.text`, `java.sql`) and **User-defined**.
@@ -2295,6 +2659,11 @@ class SharedMessage {
 6. **Access protection**: **private** = **CLASS SCOPE**, **default** = **PACKAGE SCOPE**, **protected** = package + subclasses in other packages, **public** = **GLOBAL SCOPE** — only **public** members are available outside the package.
 
 **Q. Explain interfaces; implement two interfaces for multiple inheritance; extend an interface.** ★
+
+<img src="images/oopj/u2_interface_multiple.png" alt="Multiple inheritance using interfaces" width="380">
+
+*Fig: Multiple inheritance using interfaces*
+
 1. **Interface**: **specification of method prototypes** with **zero or more abstract methods**; methods are **public, abstract** by default, variables **public static final**; defined much like a class with keyword `interface`; written when **all features have different implementations** (left to **third party vendors**).
 2. **Implementing**: a class uses **`implements`** and must implement **all** methods in its **implementation class** (else declare it **abstract** — **partial implementation**); we **cannot create an object** to an interface but can create a **reference variable**.
 3. **Multiple inheritance**: `class Doc implements Printable, Showable { ... }` — a class can implement many interfaces (classes can't extend many).

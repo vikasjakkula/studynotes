@@ -11,6 +11,11 @@ B.E. II Year, Sem III · Osmania University syllabus (2025-26 onwards) · CIE 30
 ## Unit 3: Technical Writing
 
 ### Notice
+
+<img src="images/etc/u3_notice.png" alt="Format of a notice" width="380">
+
+*Fig: Format of a notice*
+
 - **Def (notes):** A **notice** is a **written formal announcement** intended for a **large group of people**. It follows a **very precise form of writing**: only the **key points** are mentioned and **extra details are avoided**.
 - **Format of notice writing:**
   1. **Name of the organisation**: who has issued the notice
@@ -37,6 +42,11 @@ DESIGNATION
 ```
 
 ### Memo / Inter-Office Memorandum (IOM)
+
+<img src="images/etc/u3_memo.png" alt="Format of a memo (IOM)" width="380">
+
+*Fig: Format of a memo (IOM)*
+
 - **Def (IOM PPT):** A **business memo** is a **formal written message**, written in a **conversational form**, for someone **within the organisation** to meet a **specific need**.
   - Memos **describe problems, inform employees, request information, explain actions and policies, provide directions** and **give feedback**.
   - A memo is a **form of dialogue**: the writer **expects a response**.
@@ -84,6 +94,11 @@ Kapil Khandelwal
 ```
 
 ### Email
+
+<img src="images/etc/u3_email.png" alt="Structure of an e-mail" width="380">
+
+*Fig: Structure of an e-mail*
+
 - **Def (notes):** **Electronic mail (e-mail)** is the **medium of communication** that **sends and receives messages** through **specially designed computer networks**.
 - **Importance:** everyday **business dealings**, **ordinary activities**, sending information **within** and **outside** an organisation.
 - **Purpose:**
@@ -151,6 +166,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 ```
 
 ### Business Letters
+
+<img src="images/etc/u3_block_letter.png" alt="Business letter in block format" width="380">
+
+*Fig: Business letter in block format*
+
 - **Def:** A **business letter** is formal correspondence: an **important channel to send information outside an organisation**.
 - **Importance:**
   - Correspondence is an **instrument of decision making**.
@@ -196,6 +216,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - (🔍 search: block format business letter complaint sample)
 
 ### Business Proposals
+
+<img src="images/etc/u3_proposal_types.png" alt="Types of proposals" width="380">
+
+*Fig: Types of proposals*
+
 - **Def (notes):** A **proposal** is a **systematic, factual, formal and persuasive description** of a **course of action** or a set of **recommendations or suggestions**.
   - Proposals **initiate new projects, provide fresh ideas, solve problems**, or reinforce and prompt **innovative strategies**.
   - A proposal is a **method of persuading people** to agree to the writer's view.
@@ -225,6 +250,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
   - **Stress reader benefits**.
 
 ### Report Writing (format, features, types)
+
+<img src="images/etc/u3_report_structure.png" alt="Structure of a formal report" width="380">
+
+*Fig: Structure of a formal report*
+
 - **Def (notes):** **Report writing** is a **formal style of writing elaborately on a topic**; the **tone is always formal**. Its purpose is to **inform the reader** about a topic **minus one's opinion**: **simply a portrayal of facts**.
 - **Features (notes):**
   - **formal tone**; written **with much analysis**
@@ -285,6 +315,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - **Publication ethics** *(suppl.; not in the notes)*: **originality / no plagiarism**, proper **citation**, **no fabrication or falsification** of data, honest **authorship**, **no duplicate submission**, **acknowledge** help and funding.
 
 ### Statement of Purpose (SOP)
+
+<img src="images/etc/u3_sop.png" alt="SOP outline" width="380">
+
+*Fig: SOP outline*
+
 - **Def (NPTEL notes):** The **SOP** is required when **applying to graduate schools** (Masters, PhD). It is also called an **application essay**; abroad it is called a **cover letter**. In it you state your **objective for pursuing higher studies**.
 - **The SOP answers:**
   - **Why this particular school?**
@@ -357,6 +392,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 ## Unit 4: Digital Communication
 
 ### Digital Communication
+
+<img src="images/etc/u4_sync_async.png" alt="Synchronous and asynchronous communication" width="380">
+
+*Fig: Synchronous and asynchronous communication*
+
 - **Def (notes):** **Digital communication** is the procedure of **exchanging information, messages and ideas via digital technologies and platforms**. It involves the **transmission and reception of data through electronic devices and networks**. It enables **real-time interaction, instant messaging, video conferencing and sharing of multimedia content** across vast distances.
 - **Why it is important:** its potential came to light during the **pandemic** (video conferences and emails became the norm). Also:
   - a) **better engagement of workers**
@@ -430,6 +470,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - **Tips** *(suppl.)*: a complete **profile**, **personalised connection requests**, **engage** (comment, share), **follow up**, be **genuine**.
 
 ### Video Conferencing Skills, Online Meeting Protocol and Etiquette
+
+<img src="images/etc/u4_online_meeting.png" alt="Online meeting etiquette" width="380">
+
+*Fig: Online meeting etiquette*
+
 - **Def:** **Video conferencing tools** like **Google Meet, Zoom and Microsoft Teams** have **transformed remote communication** by allowing **face-to-face interactions and virtual meetings** (notes). This is **synchronous** communication.
 - **Etiquette** *(suppl.)*:
   - **Before**: test the **internet, camera and mic**; good **lighting**, a **quiet background**; **join on time**; read the **agenda**.
@@ -537,6 +582,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - Give a **title, labels and legend**; check for **accuracy and completeness** *(suppl.)*.
 
 ### Presentations: Importance and the 4 Ps
+
+<img src="images/etc/u5_4ps.png" alt="4 Ps and 3 Ts of a presentation" width="380">
+
+*Fig: 4 Ps and 3 Ts of a presentation*
+
 - **Importance (notes):**
   - **Effective presentation skills are a part of communication**: you need them to present your **ideas, projects, plans, strategies, products and proposals** to an audience, a team, or **venture capitalists**, **online and offline**.
   - They need **technical and non-technical** skills. They help the message be **broadcast meaningfully** to target audiences and customers.
@@ -628,6 +678,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
   - **Breathe deeply, evenly and slowly**.
 
 ### Visual Aids in a Presentation
+
+<img src="images/etc/u5_visual_aids.png" alt="Types of visual aids" width="380">
+
+*Fig: Types of visual aids*
+
 - **Def (notes):** **Visual aids** are "a **visual support** to you standing up and speaking": **handouts, slides, moving pictures, posters, models, objects**. They **reinforce your main message** and are **vital** when information **can only be described visually** (e.g. plans for a new building).
 - **Types (notes):**
   - **A. Three-dimensional:** **objects, models, people**
@@ -657,6 +712,15 @@ Senior Manager, R D Technologies Pvt. Ltd.
 5. Retention: **10% heard, 20% read, 80% seen**.
 
 **Q. Distinguish between a pie chart and a bar graph.**
+
+<img src="images/etc/u5_bar_graph.png" alt="Bar graph" width="380">
+
+*Fig: Bar graph*
+
+<img src="images/etc/u5_pie_chart.png" alt="Pie chart of the same data" width="380">
+
+*Fig: Pie chart of the same data*
+
 1. **Pie chart:** data in a **circular graph**; slices are **proportional to the fraction of the whole**.
 2. **Bar graph:** data shown with **bars or strips** on **two axes**.
 3. Pie shows **percentages / proportions** (whole = 100%); bar shows **comparative analysis** of distinct categories.
@@ -664,6 +728,15 @@ Senior Manager, R D Technologies Pvt. Ltd.
 5. Both are **visual devices** that make data easy to understand.
 
 **Q. Explain flow charts and tree diagrams with examples.**
+
+<img src="images/etc/u5_flowchart.png" alt="Flow chart symbols and example" width="380">
+
+*Fig: Flow chart symbols and example*
+
+<img src="images/etc/u5_tree_diagram.png" alt="Tree diagram: People's Dwellings" width="380">
+
+*Fig: Tree diagram: People's Dwellings*
+
 1. **Flow chart:** a **graphical or symbolic representation of a process**; steps are symbols linked by **arrows**.
 2. Symbols: **terminator, process, decision, data, document, connector**; e.g. the process of a coal-based thermal plant.
 3. **Tree diagram:** a **hierarchy diagram**; one item **branches into two or more**.
@@ -691,6 +764,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - *"Purposive symbolic interchange resulting in workable understanding and agreement between the sender and the receiver"*: **George T. Vardaman**.
 
 ### Process of Communication
+
+<img src="images/etc/u1_process.png" alt="Two-way process of communication" width="380">
+
+*Fig: Two-way process of communication*
+
 - **Def:** The process of communication (introduced by **Shannon, 1948**) is the transmission of a message between **two parties**, the **sender** and the **receiver**.
 - **Model:** **Sender → Encoding → Message → Channel → Receiver → Decoding → Feedback**; **noise** disturbs the channel.
 - **Two-way process (6 stages):**
@@ -709,6 +787,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - **Importance:** it is targeted at a **specific audience and objective**; its information is **purely technical and factual**; it makes employees **tech-savvy**; it ensures the **quality and quantity of information flow** in an organisation; it is used for **training, promoting technology and documentation**.
 
 ### Characteristics: the ABC of Technical Communication
+
+<img src="images/etc/u1_abc.png" alt="ABC of technical communication" width="380">
+
+*Fig: ABC of technical communication*
+
 - **Def:** Good technical communication is **accurate, clear, concise (brief), coherent and appropriate**.
 - **Accuracy** (conforming to truth or fact). Its 3 aspects:
   - **document accuracy**: proper coverage of the topics
@@ -769,6 +852,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - **General vs technical communication:** general content and vocabulary vs **technical content and vocabulary**; formal or informal vs **always formal**; factual or non-factual vs **always factual**; subjective vs **objective**; not always structured vs **logically organised**; any audience vs a **specific audience**; graphics optional vs **involves graphics**.
 
 ### Types of Technical Communication: Oral vs Written
+
+<img src="images/etc/u1_oral_written.png" alt="Oral and written communication" width="380">
+
+*Fig: Oral and written communication*
+
 | Oral (verbal) | Written |
 |---|---|
 | Face-to-face, speeches, telephone | Memos, letters, reports |
@@ -783,6 +871,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - 📝 The notes label written communication "non-verbal". In textbooks, **verbal** = words (oral **and** written) and **non-verbal** = gestures, expressions, posture.
 
 ### Group Communication: Channels and Advantages
+
+<img src="images/etc/u1_channels.png" alt="Formal channels of communication" width="380">
+
+*Fig: Formal channels of communication*
+
 - **Def:** **Group (organisational) communication** is the flow of information among the members of an organisation through **channels**.
 - **Formal communication** flows through the **official channels** of the organisational chart; it is **recorded and filed**.
   - **Vertical**: **upward** (subordinate → superior: leave application, progress report, loan request) and **downward** (superior → subordinate: meeting notice, delegating work, policies)
@@ -792,6 +885,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - **Advantages** *(suppl.)*: **better decisions**, **shared knowledge**, **coordination**, **creativity**, **team spirit**, **instant feedback**.
 
 ### Communication Barriers
+
+<img src="images/etc/u1_barriers.png" alt="Barriers between sender and receiver" width="380">
+
+*Fig: Barriers between sender and receiver*
+
 - **Def (notes):** **Communication barriers** may **prevent communication or carry an incorrect meaning**, creating misunderstandings. A manager must identify them and overcome them.
 - **Semantic**: problems in **encoding and decoding**: wrong words, faulty translation, different interpretations. E.g. an English-speaking manager and Hindi-speaking workers.
 - **Psychological / emotional**: the state of mind (a worried sender, an angry receiver), **lack of trust**.
@@ -846,6 +944,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 ## Unit 2: Reading Technical Texts
 
 ### Reading: a Communicative Process
+
+<img src="images/etc/u2_reading_process.png" alt="Process of reading" width="380">
+
+*Fig: Process of reading*
+
 - **Def:** **Reading** is a **complex communicative process** of **receiving and interpreting the written word**. According to **Lord Bacon**, reading skills are probably the **most important language skills** for academic and professional purposes.
 - **Process of reading:**
   1. **Decoding**: reading letters and changing the **coded message into information**
@@ -927,6 +1030,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - 📝 The CIE notes list the sub-skills as **decoding, comprehension, interpretation, retention**, and the methods as **skimming, scanning, intensive, extensive, critical and speed reading**.
 
 ### Reading Strategies for Scientific and Technical Texts
+
+<img src="images/etc/u2_reading_stages.png" alt="Three stages of reading" width="380">
+
+*Fig: Three stages of reading*
+
 - **Def:** **Reading strategies** happen in **three stages** (Skills of Reading PPT).
 1. **Pre-reading:** **prepare** for reading → **scan** the text → **skim** the text.
 2. **During reading:**
@@ -938,6 +1046,11 @@ Senior Manager, R D Technologies Pvt. Ltd.
 - *(Strategies & Methods notes)*: **skim** (gist) · **scan** (specific facts) · **active / intensive** (annotate, question) · **analytical** (identify, assess, recognise bias, compare).
 
 ### Reading Methods: ERRQ and SQ3R
+
+<img src="images/etc/u2_sq3r_errq.png" alt="SQ3R and ERRQ methods" width="380">
+
+*Fig: SQ3R and ERRQ methods*
+
 - **Def:** Reading scientific and technical texts effectively depends on an **efficient, systematic method**. The two methods are **ERRQ** and **SQ3R**.
 - **ERRQ** (developed by **Dorothy Watson, 1985**), 4 stages:
   1. **Estimate**: what the text will be like (using **rapid reading**)
