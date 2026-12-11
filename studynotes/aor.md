@@ -132,6 +132,15 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 ## A3. Unit 3 — Transportation & Assignment Problems
 
 ### 3.0 Transportation Problem — Theory (teacher's notes)
+
+<img src="images/aor/u3_tp_network.png" alt="Transportation network" width="380">
+
+*Fig: Transportation network*
+
+<img src="images/aor/u3_tp_steps.png" alt="Steps to solve a transportation problem" width="380">
+
+*Fig: Steps to solve a transportation problem*
+
 **Def:** A **special LPP** that finds the **most economical way** of distributing a product from **m sources** (supply $a_i$) to **n destinations** (demand $b_j$) at **minimum total cost**. Transportation technique gives a feasible solution, which is improved in subsequent steps till the **optimum (best) feasible solution** is reached.
 - **Applications:**
   1. Minimising **shipping costs** from plants to warehouses/distribution centres
@@ -175,6 +184,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 | S3 | 8 | 3 | 3 | 2 | 500 |
 | Demand | 250 | 350 | 400 | 200 | |
 
+<img src="images/aor/u3_tp_solution.png" alt="Optimal shipping plan (total ₹2850)" width="380">
+
+*Fig: Optimal shipping plan (total ₹2850)*
+
 ✍️ **Solution (write like this):**
 - **Step 1 — Balance check:** total supply = 300 + 400 + 500 = **1200**; total demand = 250 + 350 + 400 + 200 = **1200**. Since demand = supply, **the given TP is balanced**.
 - **Step 2 — IBFS by VAM.** Penalty = difference of the two lowest costs in each row/column.
@@ -217,6 +230,11 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 - **Step 6 — Optimality:** all $d_{ij}>0$, so **the solution is optimal** (and **unique**, since no $d_{ij}=0$).
 - **Answer:** S1→D2 = 300, S2→D1 = 250, S2→D3 = 150, S3→D2 = 50, S3→D3 = 250, S3→D4 = 200. **Minimum transportation cost = ₹2850.**
 - ⚠️ If any $d_{ij}$ is negative, draw a loop from the most negative cell and shift θ. Practice: from NWC, $d_{21}=-6$, so you would have to iterate.
+
+<img src="images/aor/u3_closed_loop.png" alt="Closed loop in MODI – Example 3.1 started from NWC" width="380">
+
+*Fig: Closed loop in MODI – Example 3.1 started from NWC*
+
 - Teacher's own VAM + MODI problems (checked): costs (3 6 8 5 / 6 1 2 5 / 7 8 3 9), supply 20, 28, 17, demand 15, 19, 13, 18 → optimal **₹209**; 3×5 (18 12 6 7 9 / …) → optimal **₹1070**.
 
 ### 🧮 Example 3.2 — Maximisation TP [E-5648 Q4, 2023]
@@ -249,6 +267,11 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 - 📝 **Unbalanced TP** (teacher's style): demand 380 < supply 400 → add a **dummy column D5 with demand 20** and **0 cost**, then solve normally. **Prohibited route** (H10461 Q4b): put **M** in that cell; that paper's demand row is blank, so assume the data.
 
 ### 3.3 Assignment Problem — Theory (teacher's notes)
+
+<img src="images/aor/u3_hungarian_steps.png" alt="Hungarian method flowchart" width="380">
+
+*Fig: Hungarian method flowchart*
+
 **Def:** The objective is to **assign a number of jobs to an equal number of facilities** (machines, persons or destinations) at **minimum cost or maximum profit**; each facility is assigned **one and only one job**.
 - **Methods:** 1. **Enumeration**, 2. **Simplex**, 3. **Transportation**, 4. **Hungarian**. The **Hungarian method is the best**; enumeration checks all **n!** assignments, which is unsuitable when n is not small.
 
@@ -401,6 +424,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 | E | 5 | 2 | 7 | 8 | – | 4 |
 | F | 6 | 3 | 11 | 5 | 4 | – |
 
+<img src="images/aor/u3_tsp_tour.png" alt="Optimal tour of the salesman" width="380">
+
+*Fig: Optimal tour of the salesman*
+
 ✍️ **Solution:**
 - **Step 1:** the problem is of **minimisation type**; put ∞ on the diagonal.
 - **Step 2 — Reduce:** **row reduction** (minima 4, 3, 3, 4, 2, 3), then **column reduction** (column minima 1, 0, 5, 2, 0, 0):
@@ -433,6 +460,11 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 ## A4. Unit 4 — Replacement Models & Game Theory
 
 ### 4.0 Replacement — Theory (teacher's notes)
+
+<img src="images/aor/u4_replacement_curve.png" alt="Replacement – cost curves" width="380">
+
+*Fig: Replacement – cost curves*
+
 **Def:** Organisations must decide whether to **retain or replace** assets. With time, the **quality of service falls** and the **operating and maintenance costs increase**. Replacement theory finds **when** to replace so that the **average total cost is minimum**.
 1. **Need/reasons:** rising **maintenance/running cost**, falling **efficiency**, **sudden failure**, **obsolescence**.
 2. **Terms:** **C** = capital (purchase) cost; **S** = salvage/residual/scrap/resale value; **depreciation = C − S**; **R** = running/maintenance cost.
@@ -448,6 +480,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 |---|---|---|---|---|---|---|---|---|
 | Maintenance R | 800 | 1200 | 1700 | 2000 | 2600 | 3500 | 4600 | 5800 |
 | Resale S | 3500 | 2000 | 1100 | 600 | 600 | 400 | 400 | 400 |
+
+<img src="images/aor/u4_atc_graph.png" alt="Average total cost for each year" width="380">
+
+*Fig: Average total cost for each year*
 
 ✍️ **Solution (teacher's table format):**
 - **Given:** C = ₹8000; money value is **constant** (no interest rate given).
@@ -512,6 +548,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 ### 🧮 Example 4.3 — Group Replacement [F-13947 Q6, 2024 = G-5049 Q6, 2025] ★
 **Q.** 9000 resistors; individual replacement ₹2 each; group replacement ₹0.45 each. Survival %: 100, 97, 90, 70, 30, 15, 0 → $p_1..p_6$ = 0.03, 0.07, 0.20, 0.40, 0.15, 0.15. Find the optimal plan.
 
+<img src="images/aor/u4_group_replacement.png" alt="Group replacement cost per month" width="380">
+
+*Fig: Group replacement cost per month*
+
 ✍️ **Solution:**
 - **Step 1 — Mean life** $=\sum t\,p_t=1(0.03)+2(0.07)+3(0.20)+4(0.40)+5(0.15)+6(0.15)=$ **4.02 months**.
 - **Step 2 — Individual cost** per month $=\dfrac{9000\times2}{4.02}=$ **₹4477.61**.
@@ -534,6 +574,11 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 - Practice: QB practical 3 (10,000 resistors, ₹10 individual, ₹3.50 group, same survival %) → individual **₹24,875.6**/month; group minimum at **t = 3, ₹21,837.6** → **group replacement every 3 months**.
 
 ### 4.4 Game Theory — Theory (teacher's notes)
+
+<img src="images/aor/u4_game_steps.png" alt="How to solve a game" width="380">
+
+*Fig: How to solve a game*
+
 **Def:** "Game theory is a type of **decision theory** in which one's choice of action is determined **after taking into consideration all possible alternatives available to an opponent** playing the same game." **Father: John von Neumann.** It is based on the **minimax principle**: each competitor acts to **minimise his maximum loss or maximise his minimum gain**.
 - **Terminology:**
   1. **Game:** an activity between two or more persons.
@@ -623,6 +668,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 | 1 | 3 | 0 | 6 | −1 | 7 |
 | 2 | −1 | 5 | −2 | 2 | 1 |
 
+<img src="images/aor/u4_graphical_game.png" alt="Graphical solution of the 2×5 game" width="380">
+
+*Fig: Graphical solution of the 2×5 game*
+
 ✍️ **Solution:**
 - **Step 1:** row minima −1, −2 → maximin = −1; column maxima 3, 5, 6, 2, 7 → minimax = 2 → **no saddle point**. A has only 2 strategies, so use the **graphical method**.
 - **Step 2 — B's lines** (A plays $P_1$, $P_2=1-P_1$):
@@ -677,6 +726,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 | Printing (M₁) | 20 | 90 | 80 | 20 | 120 | 15 | 65 |
 | Binding (M₂) | 25 | 60 | 75 | 30 | 90 | 35 | 50 |
 
+<img src="images/aor/u5_gantt_2machines.png" alt="Gantt chart – 2 machines" width="380">
+
+*Fig: Gantt chart – 2 machines*
+
 ✍️ **Solution (Johnson's rule):**
 - Smallest = **15** (book 6, M₁) → **left** → **6** _ _ _ _ _ _
 - Next = **20** (books 1 and 4, M₁; tie, either order) → 6 **1 4** _ _ _ _
@@ -711,6 +764,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 | B | 3 | 4 | 5 | 2 | 1 | 6 |
 | C | 8 | 7 | 6 | 9 | 10 | 9 |
 
+<img src="images/aor/u5_gantt_3machines.png" alt="Gantt chart – 3 machines" width="380">
+
+*Fig: Gantt chart – 3 machines*
+
 ✍️ **Solution:**
 - **Step 1 — Condition:** min A = 1, max B = 6, min C = 6. Since **min C (6) ≥ max B (6)**, the problem can be converted to two **imaginary machines G and H**.
 - **Step 2:** G = A + B, H = B + C:
@@ -743,6 +800,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 ### 🧮 Example 5.3 — 2 Jobs × m Machines, Graphical (own example) [F-13094 Q17b, QB-E 3]
 **Q.** Job 1: A(2) → B(3) → C(4) → D(6); Job 2: C(4) → A(5) → D(3) → B(2).
 
+<img src="images/aor/u5_two_jobs_graph.png" alt="Graphical method – 2 jobs, 4 machines" width="380">
+
+*Fig: Graphical method – 2 jobs, 4 machines*
+
 ✍️ **Steps to write:**
 1. Draw **job 1 on the x-axis** (A 0–2, B 2–5, C 5–9, D 9–15) and **job 2 on the y-axis** (C 0–4, A 4–9, D 9–12, B 12–14).
 2. **Shade rectangles** where both jobs need the **same machine** (A×A, B×B, C×C, D×D), because both cannot be processed together.
@@ -754,6 +815,11 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 (🔍 search: 2 jobs m machines graphical method sequencing)
 
 ### 5.4 Queuing Theory — Theory (teacher's notes)
+
+<img src="images/aor/u5_queue_system.png" alt="Single-server queuing system" width="380">
+
+*Fig: Single-server queuing system*
+
 **Def:** Queuing theory is the **mathematical study of the formation, function and congestion of waiting lines (queues)**. Waiting cannot be eliminated, because service facilities are costly, so we **strike a balance between the cost of offering service and the cost of waiting**. Measures used: **average queue length, average waiting time, facility utilisation**.
 1. **Elements:** **customers** and **server**. Customers arrive from a **source**; on arrival they are served at once or **wait in the queue**; when service ends, the facility pulls the next customer; an empty queue means the facility is **idle**.
 2. **Queue size:** may be finite. **Queue discipline:** **FIFO, LIFO, SIRO** (and priority).
@@ -797,6 +863,11 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
   - Teacher's banking office (one arrival per 10 min, service 6 min) → λ = 6, μ = 10 per hr; ρ = **0.6**; P(idle) = **0.4**; idle time = 0.4 × 60 = **24 min per hour**, or 0.4 × 8 = **3.2 hrs per 8-hr day**.
 
 ### 5.5 Birth–Death Process & Finite Queue
+
+<img src="images/aor/u5_birth_death.png" alt="Birth–death state transition diagram" width="380">
+
+*Fig: Birth–death state transition diagram*
+
 **Def:** **Arrival = birth**, **departure = death**; in state n, the arrival rate is $\lambda_n$ and the service rate is $\mu_n$.
 - Steady-state balance: $\lambda_{n-1}P_{n-1}+\mu_{n+1}P_{n+1}=(\lambda_n+\mu_n)P_n$.
 - $P_n=\dfrac{\lambda_0\lambda_1\cdots\lambda_{n-1}}{\mu_1\mu_2\cdots\mu_n}P_0$; with constant λ, μ this gives the **M/M/1** model, $P_n=\rho^n(1-\rho)$.
@@ -806,6 +877,10 @@ Format: **Question** → (answer to write). [code] = past paper; **[QB]** = teac
 
 ### 🧮 Example 5.5 — Finite Queue [H10461 Q6a, 2026]
 **Q.** One train handled at a time; the yard holds 2 waiting trains. λ = 6/hr, μ = 12/hr. Find the steady-state probabilities and the average number of trains in the system.
+
+<img src="images/aor/u5_finite_queue.png" alt="State diagram of the train yard" width="380">
+
+*Fig: State diagram of the train yard*
 
 ✍️ **Solution:**
 - **Given:** maximum in system **N = 1 + 2 = 3**; $\rho=6/12=0.5$; model **(M/M/1):(3/FIFO)**.
@@ -921,6 +996,11 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 ## B3. Unit 1 — Introduction to OR & Linear Programming
 
 ### 1.0 OR — Definition, Characteristics, Phases, Models
+
+<img src="images/aor/u1_or_phases.png" alt="Phases of OR" width="380">
+
+*Fig: Phases of OR*
+
 **Def (OR Society of Great Britain):** **Operations Research** is the **application of scientific methods** to complex problems arising in the direction and management of large systems of **men, machines, materials and money** in industry, business, government and defence.
 - **ORSA:** scientifically deciding how to **best design and operate man–machine systems**, usually requiring **allocation of scarce resources**.
 - **Characteristics:** **decision making**, **inter-disciplinary team**, **scientific approach**, **wholistic (system) approach**, **objective (optimal) approach**.
@@ -932,6 +1012,11 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 - **Limitations:** some factors cannot be **quantified**, needs **computers**, **costly and time-consuming**.
 
 ### 1.1 Linear Programming — Basics
+
+<img src="images/aor/u1_lpp_cases.png" alt="Four graphical cases of an LPP" width="380">
+
+*Fig: Four graphical cases of an LPP*
+
 **Def:** **LPP** = **optimisation (max/min) of a linear objective function** of decision variables subject to **linear constraints** and **non-negativity**.
 - **Components:** **decision variables**, **objective function**, **constraints**, **non-negativity**.
 - **Assumptions:** **proportionality, additivity, divisibility, certainty**.
@@ -941,6 +1026,10 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 
 ### 🧮 Example 1.1 — Graphical Method [H10461 Q2a, 2026] ★
 **Q.** Max $Z=15x_1+10x_2$; $4x_1+6x_2\le360$, $3x_1\le180$, $5x_2\le200$, $x_1,x_2\ge0$.
+
+<img src="images/aor/u1_graphical_method.png" alt="Graphical solution" width="380">
+
+*Fig: Graphical solution*
 
 ✍️ **Solution:**
 - **Step 1 — Convert the constraints to equations and find the intercepts:**
@@ -962,6 +1051,11 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 - **Answer:** $x_1=60$, $x_2=20$, **$Z_{max}=1100$** (unique optimum at corner B).
 
 ### 1.2 Simplex Method — Algorithm (Dantzig, 1947)
+
+<img src="images/aor/u1_simplex_flow.png" alt="Simplex method flowchart" width="380">
+
+*Fig: Simplex method flowchart*
+
 1. **Min → Max:** Min Z = −Max(−Z); make all **$b_i\ge0$**.
 2. Add **slack** (≤), **surplus** (≥), **artificial** (≥, =) → **standard form**; slacks form the **initial basis**.
 3. Compute **$\Delta_j=Z_j-C_j$**; if **all $\Delta_j\ge0$** → **optimal**.
@@ -1031,6 +1125,10 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 ### 🧮 Example 1.3 — Big-M Method [E-5648 Q2, 2023] ★
 **Q.** Max $Z=3x_1-x_2$; $2x_1+x_2\le2$, $x_1+3x_2\ge3$, $x_2\le4$, $x_1,x_2\ge0$.
 
+<img src="images/aor/u1_bigm_graph.png" alt="Graph check of the Big-M answer" width="380">
+
+*Fig: Graph check of the Big-M answer*
+
 ✍️ **Solution:**
 - **Step 1:** the given objective function is of **maximisation type**, and all $b_i\ge0$.
 - **Step 2:** constraint 2 is **≥**, so **subtract a surplus variable $s_2$ and add an artificial variable $A_1$**; constraints 1 and 3 get **slacks** $s_1$, $s_3$:
@@ -1076,6 +1174,11 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 - Practice: F-13947 Q3, Min $20x_1+10x_2$ (convert to Max −Z; two ≥ constraints → two surplus + two artificial variables) → **Z = 100** at (5/3, 20/3); alternate optimum (0, 10).
 
 ### 1.4 Degeneracy, Unbounded, Infeasible, Alternate Optima
+
+<img src="images/aor/u1_lpp_cases.png" alt="Four graphical cases of an LPP" width="380">
+
+*Fig: Four graphical cases of an LPP*
+
 | Case | How to detect in simplex | Graph |
 |---|---|---|
 | **Degeneracy** | A **basic variable = 0**; **tie in min ratio** | 3+ lines through one corner |
@@ -1090,6 +1193,11 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 ## B4. Unit 2 — Duality & Network Analysis
 
 ### 2.0 Duality — Theory (teacher's notes)
+
+<img src="images/aor/u2_duality.png" alt="Primal to dual conversion" width="380">
+
+*Fig: Primal to dual conversion*
+
 **Def:** Every LPP (**primal**) has an associated **"mirror image"** problem (**dual**) built from the **same data**; the dual is unique.
 1. **Max primal:** make all constraints **≤** (Min primal: all **≥**), multiplying by −1 where needed.
 2. **Objective:** Max ↔ Min.
@@ -1173,6 +1281,11 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 - **Simplex vs dual simplex:** simplex goes feasible → optimal and **chooses the entering variable first**; dual simplex goes optimal → feasible and **chooses the leaving variable first**.
 
 ### 2.2 Network Analysis — Terms (teacher's notes)
+
+<img src="images/aor/u2_network_terms.png" alt="Merge, burst and dummy activities" width="380">
+
+*Fig: Merge, burst and dummy activities*
+
 - **Activity** (consumes time, arrow), **event/node** (start/finish point, no time), **merge event** (several activities end), **burst event** (several start).
 - **Dummy activity:** **zero time**, **dotted arrow**; used so that no two activities share both start and end nodes, and to show **logical dependency**.
 - **Dangling activity:** has no successor; join it to the end node with a dummy.
@@ -1183,6 +1296,10 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 
 ### 🧮 Example 2.3 — CPM (own example)
 **Q.** A(1-2, 3), B(1-3, 4), C(2-4, 6), D(3-4, 2), E(3-5, 5), F(4-5, 4) days.
+
+<img src="images/aor/u2_cpm_network.png" alt="CPM network with E and L values" width="380">
+
+*Fig: CPM network with E and L values*
 
 ✍️ **Solution:**
 - **Forward pass:** $E_1=0$, $E_2=3$, $E_3=4$, $E_4=\max(3+6,\ 4+2)=9$, $E_5=\max(9+4,\ 4+5)=13$.
@@ -1202,6 +1319,10 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 ### 🧮 Example 2.4 — PERT Probability (own example)
 **Q.** Critical activities A(1, 3, 5), C(3, 6, 9), F(2, 4, 6) as $(t_o,t_m,t_p)$. Find the probability of finishing in 15 days.
 
+<img src="images/aor/u2_pert_curve.png" alt="Normal curve for PERT probability" width="380">
+
+*Fig: Normal curve for PERT probability*
+
 ✍️ **Solution:**
 - $t_e=\dfrac{t_o+4t_m+t_p}{6}$: A = 18/6 = 3, C = 36/6 = 6, F = 24/6 = 4 → **$T_E=13$**.
 - $\sigma^2=\left(\dfrac{t_p-t_o}{6}\right)^2$: A = 0.444, C = 1, F = 0.444 → sum = 1.889 → **$\sigma=1.374$**.
@@ -1209,6 +1330,10 @@ Checked by script (linprog, enumeration or exact fractions). Solve each yourself
 
 ### 🧮 Example 2.5 — Crashing (own example)
 **Q.** Paths A–C and B–D. (Normal time / crash time in days, cost slope in ₹/day): A 4/2, 100; C 5/3, 150; B 3/2, 80; D 4/3, 60. Normal direct cost ₹2000; indirect cost ₹200/day.
+
+<img src="images/aor/u2_crashing.png" alt="Crashing – cost against duration" width="380">
+
+*Fig: Crashing – cost against duration*
 
 ✍️ **Solution:**
 - **Cost slope** $=\dfrac{CC-NC}{NT-CT}$ (given).
