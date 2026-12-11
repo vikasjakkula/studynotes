@@ -37,6 +37,15 @@
 - **Code converters (notes):** logic circuits whose **inputs are bit patterns representing numbers in one code** and whose **outputs are the corresponding representations in a different code** — binary-to-Gray, Gray-to-binary, binary-to-BCD, BCD-to-Excess-3, Excess-3-to-BCD.
 - **4-bit binary to Gray (notes):** $G_3 = B_3$, $G_2 = B_3\oplus B_2$, $G_1 = B_2\oplus B_1$, $G_0 = B_1\oplus B_0$.
 
+<img src="images/lst/u3_binary_to_gray.png" alt="Binary to Gray Code Converter" width="380">
+
+*Fig: Binary to Gray Code Converter*
+
+<img src="images/lst/u3_gray_to_binary.png" alt="Gray to Binary Code Converter" width="380">
+
+*Fig: Gray to Binary Code Converter*
+
+
 **Example — BCD to Excess-3 code converter:**
 1. Inputs ABCD (BCD 0–9); outputs wxyz = input + 3; 1010–1111 are don't-cares.
 
@@ -55,25 +64,76 @@
 - A decoder provides the **$2^n$ minterms** of n input variables ⇒ any combinational circuit with n inputs and m outputs = **n-to-$2^n$ line decoder + m OR gates**.
 - **Applications:** binary-to-octal conversion, BCD-to-decimal conversion, **memory address decoder**.
 - **2-to-4 line decoder** (inputs x, y): $Y_0 = x'y'$, $Y_1 = x'y$, $Y_2 = xy'$, $Y_3 = xy$. **Active-low output** decoder: one output is **low** for each input combination and all others are **high**.
+
+<img src="images/lst/u3_decoder_2to4.png" alt="2-to-4 Line Decoder" width="380">
+
+*Fig: 2-to-4 Line Decoder*
+
+<img src="images/lst/u3_decoder_2to4_enable.png" alt="2-to-4 Decoder with Enable" width="380">
+
+*Fig: 2-to-4 Decoder with Enable*
+
 - The **enable** input allows **expansion**: 3-to-8 from two 2-to-4; 4-to-16 from two 3-to-8 or five 2-to-4.
+
+<img src="images/lst/u3_decoder_3to8.png" alt="3-to-8 Line Decoder" width="380">
+
+*Fig: 3-to-8 Line Decoder*
+
+<img src="images/lst/u3_decoder_3to8_from_2to4.png" alt="3-to-8 Decoder using two 2-to-4 Decoders" width="380">
+
+*Fig: 3-to-8 Decoder using two 2-to-4 Decoders*
+
 - **BCD-to-7-segment decoder:** a 7-segment display (LED segments a–g) shows decimal numerals 0–9 (calculators, watches); 4 BCD inputs ABCD, 7 outputs a–g, 1010–1111 as don't-cares. (🔍 search: BCD to seven segment decoder K-map)
+
+<img src="images/lst/u3_bcd_7segment_block.png" alt="BCD to 7-Segment Decoder — Block Diagram" width="380">
+
+*Fig: BCD to 7-Segment Decoder — Block Diagram*
+
+<img src="images/lst/u3_bcd_7segment_logic.png" alt="BCD to 7-Segment Decoder — Logic Circuit" width="380">
+
+*Fig: BCD to 7-Segment Decoder — Logic Circuit*
+
 
 **Example — full adder with a 3-to-8 decoder (decoder + OR gates implement any function):**
 1. A, B, Cin drive the decoder inputs; its outputs $D_0..D_7$ are the minterms.
 2. $S = \Sigma(1,2,4,7)$ ⇒ S = OR of $D_1, D_2, D_4, D_7$; $C_{out} = \Sigma(3,5,6,7)$ ⇒ Cout = OR of $D_3, D_5, D_6, D_7$.
 3. Hardware: one 3-to-8 decoder + two 4-input OR gates.
 
+<img src="images/lst/u3_full_adder_using_decoder.png" alt="Full Adder using 3-to-8 Decoder" width="380">
+
+*Fig: Full Adder using 3-to-8 Decoder*
+
+
 ### Encoders
 **Def (notes):** An **encoder** is a digital circuit with **m ($\le 2^n$) input lines and n output lines**; the **output lines generate the binary code corresponding to the input value** (inverse of a decoder).
 - **8-to-3 encoder (octal-to-binary):** it is **assumed that only one input has a value of 1 at any given time**; $Y_0 = D_1+D_3+D_5+D_7$, $Y_1 = D_2+D_3+D_6+D_7$, $Y_2 = D_4+D_5+D_6+D_7$.
+
+<img src="images/lst/u3_octal_to_binary_encoder.png" alt="Octal-to-Binary (8-to-3) Encoder" width="380">
+
+*Fig: Octal-to-Binary (8-to-3) Encoder*
+
 - **Decimal-to-BCD encoder:** 10 input lines (one per decimal digit) and 4 outputs giving the BCD code of the input that is 1.
 - **Priority encoder (notes):** if **two or more inputs are equal to 1 at the same time, the input having the highest priority takes precedence**.
 - **4-to-2 line priority encoder** ($D_3$ highest): $Y_1 = D_2 + D_3$, $Y_0 = D_3 + D_1D_2'$, **V (valid output indicator)** $= D_0+D_1+D_2+D_3$ (V = 0 ⇒ no input active, outputs X).
+
+<img src="images/lst/u3_priority_encoder_4to2.png" alt="4-to-2 Priority Encoder — Logic Circuit" width="380">
+
+*Fig: 4-to-2 Priority Encoder — Logic Circuit*
+
 
 ### Multiplexers (and demux)
 **Def (notes):** A **multiplexer** is a **combinational circuit that selects binary information from one of many input lines and directs it to a single output line**; the selection is **controlled by a set of selection lines**.
 - **$2^n$ input lines, n selection lines, 1 output line** ⇒ named a **$2^n \times 1$ multiplexer**; also called a **data selector** (it selects one of many inputs and steers it to the output).
 - 4×1 (4 inputs, 2 select lines): $Y = S_1'S_0'I_0 + S_1'S_0I_1 + S_1S_0'I_2 + S_1S_0I_3$.
+
+<img src="images/lst/u3_mux_4x1.png" alt="4×1 Multiplexer" width="380">
+
+*Fig: 4×1 Multiplexer*
+
+<img src="images/lst/u3_mux_8x1.png" alt="8×1 Multiplexer" width="380">
+
+*Fig: 8×1 Multiplexer*
+
 - **Function on a MUX:** an n-variable function on a $2^{n-1}\times1$ MUX — n−1 variables drive the selects; each data input is 0, 1, A or A′ of the remaining variable (notes also show gates, e.g. XNOR on a 4×1 MUX with inputs 1, 0, 0, 1).
 
 **Example ★ (notes) — $F(A,B,C,D) = \Sigma m(0,1,3,4,8,9,15)$ on an 8×1 MUX (selects B C D, A as input):**
@@ -88,23 +148,95 @@
 
 3. Connect B, C, D to $S_2S_1S_0$; tie the data inputs as in the last row (A′ via an inverter).
 
+<img src="images/lst/u3_mux_function_example.png" alt="F = Σm(0,1,3,4,8,9,15) using an 8×1 MUX" width="380">
+
+*Fig: F = Σm(0,1,3,4,8,9,15) using an 8×1 MUX*
+
+
 **Demultiplexer (notes):** a **combinational circuit that takes input from a single input line and transmits it to one of several output lines**; the output line is **controlled by the selection lines**. **$2^n$ outputs, n selection lines, 1 input** ⇒ **$1\times2^n$ demultiplexer**; also called a **data distributor**. **Decoder with enable = demux.**
+
+<img src="images/lst/u3_demux_1x4.png" alt="1×4 Demultiplexer" width="380">
+
+*Fig: 1×4 Demultiplexer*
+
+<img src="images/lst/u3_demux_1x8.png" alt="1×8 Demultiplexer" width="380">
+
+*Fig: 1×8 Demultiplexer*
+
 
 ### Binary adders
 **Def (notes):** A **half adder** is a combinational logic circuit that **can add two one-bit numbers and produces two outputs, sum and carry**. A **full adder** is a combinational logic circuit which **adds two bits along with a carry bit, i.e. it adds three bits and produces outputs sum and carry**.
 - **HA:** $S = A\overline{B} + \overline{A}B = A\oplus B$, $C_o = AB$ (HA with NAND only = 5 NANDs; with NOR only = 5 NORs).
+
+<img src="images/lst/u3_half_adder.png" alt="Half Adder" width="380">
+
+*Fig: Half Adder*
+
+<img src="images/lst/u3_half_adder_nand.png" alt="Half Adder using NAND Gates only" width="380">
+
+*Fig: Half Adder using NAND Gates only*
+
 - **Drawback of half adder:** in the second and higher columns, the **two bits plus the carry from the previous column** must be added — not possible with a half adder, so a **full adder** is used.
 - **FA:** $S = A\oplus B\oplus C_{in}$, $C_{out} = AB+AC_{in}+BC_{in}$; **FA = 2 HA + OR**; NAND-only = **9 gates**.
+
+<img src="images/lst/u3_full_adder.png" alt="Full Adder — Logic Circuit" width="380">
+
+*Fig: Full Adder — Logic Circuit*
+
+<img src="images/lst/u3_full_adder_two_half_adders.png" alt="Full Adder using Two Half Adders" width="380">
+
+*Fig: Full Adder using Two Half Adders*
+
+<img src="images/lst/u3_full_adder_nand.png" alt="Full Adder using NAND Gates only (9 gates)" width="380">
+
+*Fig: Full Adder using NAND Gates only (9 gates)*
+
+<img src="images/lst/u3_full_adder_nor.png" alt="Full Adder using NOR Gates only" width="380">
+
+*Fig: Full Adder using NOR Gates only*
+
 - FA derivation: S = Σ(1,2,4,7) is a K-map **checkerboard** ⇒ 3-input XOR; Cout = Σ(3,5,6,7) has pairs (6,7) = AB, (5,7) = $AC_{in}$, (3,7) = $BC_{in}$.
 - **FA on 4×1 MUXes** (selects A, B): S inputs = $C, C', C', C$; Cout inputs = $0, C, C, 1$.
 - **Parallel adder (notes):** a digital circuit that **adds two binary numbers at a time and produces sum and carry**; a 4-bit parallel adder is built by **cascading 4 full adders**; the **carry-out of each FA is the carry-in of the next** ⇒ also known as the **ripple carry adder**. Two 4-bit parallel adders cascade to an 8-bit adder.
+
+<img src="images/lst/u3_ripple_carry_adder_4bit.png" alt="4-bit Parallel (Ripple-Carry) Adder" width="380">
+
+*Fig: 4-bit Parallel (Ripple-Carry) Adder*
+
 - **Look-ahead carry adder (notes):** in a parallel adder the speed is governed by the **time for the carries to propagate (ripple) through all stages**; in a look-ahead carry adder the **carry-in bits for all stages are generated simultaneously** by examining all input bits, using **carry propagate $P_i = A_i\oplus B_i$** and **carry generate $G_i = A_iB_i$**: $C_i = G_i + P_iC_{i-1}$, $S_i = P_i\oplus C_{i-1}$ ($C_{-1}$ = input carry). (🔍 search: 4-bit carry look ahead adder)
+
+<img src="images/lst/u3_carry_lookahead_generator.png" alt="Look-Ahead Carry Generator Circuit" width="380">
+
+*Fig: Look-Ahead Carry Generator Circuit*
+
+<img src="images/lst/u3_carry_lookahead_adder.png" alt="4-bit Adder with Look-Ahead Carry" width="380">
+
+*Fig: 4-bit Adder with Look-Ahead Carry*
+
 
 ### Binary subtraction
 **Def (notes):** A **half subtractor** is a combinational logic circuit that **subtracts one bit (B) from one bit (A) and produces outputs difference (d) and borrow (b)**. A **full subtractor** **subtracts three 1-bit numbers A, B and $b_i$ (minuend, subtrahend and borrow) and produces outputs difference (d) and borrow ($b_o$)**.
 - **Half subtractor:** $d = A\oplus B$, $b = \overline{A}B$; **full subtractor:** $d = A\oplus B\oplus b_i$, $b_o = \overline{A}B + \overline{A}b_i + Bb_i$.
+
+<img src="images/lst/u3_half_subtractor.png" alt="Half Subtractor" width="380">
+
+*Fig: Half Subtractor*
+
+<img src="images/lst/u3_full_subtractor.png" alt="Full Subtractor — Logic Circuit" width="380">
+
+*Fig: Full Subtractor — Logic Circuit*
+
+<img src="images/lst/u3_full_subtractor_two_half_subtractors.png" alt="Full Subtractor using Two Half Subtractors" width="380">
+
+*Fig: Full Subtractor using Two Half Subtractors*
+
 - Subtraction by addition: $A - B = A + (-B) = A + (\text{2's complement of } B) = A + (\text{1's complement of } B + 1)$.
 - **4-bit 2's complement parallel adder/subtractor (notes):** an **EX-OR gate with each full adder**, controlled by the signal $\overline{A}/S$. **$\overline{A}/S = 0$ → adder** (XOR outputs = B bits, carry-in = 0, $S = A + B$); **$\overline{A}/S = 1$ → subtractor** (XOR outputs = complemented B bits, carry-in = 1 ⇒ 2's complement of B, $D = A - B$). The **final carry ($C_3$) is neglected**. (Supp.: **overflow** $V = C_n \oplus C_{n-1}$.) (🔍 search: 4-bit adder subtractor circuit)
+
+<img src="images/lst/u3_adder_subtractor_4bit.png" alt="4-bit Binary Adder-Subtractor" width="380">
+
+*Fig: 4-bit Binary Adder-Subtractor*
+
 
 **Example ★ — full subtractor ($A - B - b_i$):**
 
@@ -149,13 +281,60 @@
 **Def (notes):** A **latch** is a sequential logic circuit which **stores 1 bit of information based on the triggering inputs at that instant**; in a latch the inputs are **asynchronous** (no clock). Latches are **level-sensitive**; flip-flops that do not use a clock pulse are referred to as latches.
 - **1-bit memory cell (notes):** a logic circuit which **stores one bit of information** — **two inverters connected back to back** store the true value (Q) and the complement value (Q′).
 - **SR latch:** 2 cross-coupled NOR (or NAND) gates, inputs S (set) and R (reset), outputs Q, Q′; it is the basic building block of all flip-flops.
+
+<img src="images/lst/u4_sr_latch_nand.png" alt="SR Latch using NAND Gates" width="380">
+
+*Fig: SR Latch using NAND Gates*
+
+<img src="images/lst/u4_sr_latch_nor.png" alt="SR Latch using NOR Gates" width="380">
+
+*Fig: SR Latch using NOR Gates*
+
 - **SR latch:** S = 1, R = 0 → $Q_{n+1}=1$ (set); S = 0, R = 1 → 0 (reset); S = R = 0 → $Q_n$ (no change); **S = R = 1 → undetermined (not valid)**.
 - **Gated SR latch:** the output changes with the change in input **only when enable E = 1**; E = 0 → $Q_n$ (no change). **D latch (notes):** a sequential logic circuit **whose output at any instant changes with the change in input D**: $Q_{n+1} = D$ — the output is the same as the input **with the delay of the latch**; **gated D latch** responds only when E = 1. (🔍 search: gated SR latch NAND gates)
+
+<img src="images/lst/u4_gated_sr_latch_nand.png" alt="Gated SR Latch using NAND Gates" width="380">
+
+*Fig: Gated SR Latch using NAND Gates*
+
+<img src="images/lst/u4_gated_sr_latch_and_nor.png" alt="Gated SR Latch using AND & NOR Gates" width="380">
+
+*Fig: Gated SR Latch using AND & NOR Gates*
+
+<img src="images/lst/u4_gated_d_latch_nand.png" alt="Gated D Latch using NAND Gates" width="380">
+
+*Fig: Gated D Latch using NAND Gates*
+
+<img src="images/lst/u4_gated_d_latch_and_nor.png" alt="Gated D Latch using AND & NOR Gates" width="380">
+
+*Fig: Gated D Latch using AND & NOR Gates*
+
 
 ### Flip-flops
 **Def (notes):** A **flip-flop** is a sequential logic circuit **in which the output changes with the inputs in synchronous with the clock signal**; its inputs are **synchronous** — the output changes only when the clock signal is present (the clock acts as the **trigger input**). It is a **1-bit memory element** with **two stable states** used to store binary data.
 - **Triggering:** **level trigger** (+ve level: output changes while the clock is HIGH; −ve level: while LOW) and **edge trigger** (+ve / −ve edge).
 - **JK FF:** an **improved version of the SR FF** in which the **undefined state of SR is eliminated by providing feedback**. **T FF:** single-input version of JK (**J and K connected together**); named **Toggle** FF because it complements its state. **D FF:** also called **data / delay** FF.
+
+<img src="images/lst/u4_sr_flipflop.png" alt="SR Flip-Flop — Symbol and NAND Logic Diagram" width="380">
+
+*Fig: SR Flip-Flop — Symbol and NAND Logic Diagram*
+
+<img src="images/lst/u4_jk_flipflop.png" alt="JK Flip-Flop — Symbol and NAND Logic Diagram" width="380">
+
+*Fig: JK Flip-Flop — Symbol and NAND Logic Diagram*
+
+<img src="images/lst/u4_jk_timing.png" alt="JK Flip-Flop — Timing Diagram" width="380">
+
+*Fig: JK Flip-Flop — Timing Diagram*
+
+<img src="images/lst/u4_d_flipflop.png" alt="D Flip-Flop — Symbol and Logic Diagram" width="380">
+
+*Fig: D Flip-Flop — Symbol and Logic Diagram*
+
+<img src="images/lst/u4_t_flipflop.png" alt="T Flip-Flop — Symbol and NAND Logic Diagram" width="380">
+
+*Fig: T Flip-Flop — Symbol and NAND Logic Diagram*
+
 - Notation in the notes: $Q_n$ = present state, $Q_{n+1}$ = next state (written $Q^+$ below).
 
 | S | R | $Q^+$ | | J | K | $Q^+$ |
@@ -183,8 +362,26 @@
 
 - **Characteristic table** = next state $Q_{n+1}$ for given inputs and $Q_n$; **excitation table (notes):** for a given combination of **present state $Q_n$ and next state $Q_{n+1}$**, it tells the **inputs required**.
 - **Race-around condition (notes):** in a JK FF with **J = K = 1**, if the clock stays high for a longer time, the output **keeps on toggling** (Q = 0 → 1 → 0 … after every **Δt**, the propagation delay of the gates); at the end of the clock pulse **Q is uncertain**. It occurs because the **inputs change during the clock pulse due to the feedback path**; it exists when $t_p \ge \Delta t$.
+
+<img src="images/lst/u4_race_around.png" alt="Race-Around Condition (J = K = 1)" width="380">
+
+*Fig: Race-Around Condition (J = K = 1)*
+
 - **Avoiding it:** keep the clock pulse width $t_p < \Delta t$ (or make the FF delay greater than the pulse) — not practical (delays are in ns, slows the system); the **most practical way is the master-slave mode**.
 - **Master-slave JK (pulse-triggered):** **two JK FFs connected in series** — one **master**, one **slave**; master outputs drive the slave inputs and **slave outputs are fed back to the master inputs**; the clock goes directly to the master and through an **inverter (NOT gate)** to the slave ⇒ master is **positive-level triggered**, slave **negative-level triggered**; the output changes only once per clock ⇒ **eliminates race-around**. (🔍 search: master slave JK flip flop NAND)
+
+<img src="images/lst/u4_master_slave_jk_block.png" alt="Master-Slave JK Flip-Flop — Block Diagram" width="380">
+
+*Fig: Master-Slave JK Flip-Flop — Block Diagram*
+
+<img src="images/lst/u4_master_slave_jk_circuit.png" alt="Master-Slave JK Flip-Flop — NAND Logic Diagram" width="380">
+
+*Fig: Master-Slave JK Flip-Flop — NAND Logic Diagram*
+
+<img src="images/lst/u4_master_slave_jk_timing.png" alt="Master-Slave JK Flip-Flop — Timing Diagram" width="380">
+
+*Fig: Master-Slave JK Flip-Flop — Timing Diagram*
+
 - **Timing parameters:** **setup time** $t_{setup}$ (data stable *before* the triggering edge), **hold time** $t_{hold}$ (data stable *after* the edge), **propagation delay** $t_{PLH}$ (to the LOW→HIGH 50 % output point) and $t_{PHL}$ (HIGH→LOW).
 - **Applications of FFs (notes):** **memory (storage) element** (parallel / serial data storage); **data transfer & conversions** (serial-to-parallel, parallel-to-serial); **delay element**; **frequency division** (a single FF divides the input frequency by 2); **basic building block of counters and registers**. **Preset / clear** = direct asynchronous set/reset.
 
@@ -243,8 +440,35 @@
 **Def (notes):** A **register** is a group of FFs sharing a **common clock**, each storing one bit — an **n-bit register** has n FFs; the simplest uses only **D FFs** (no gates), with a common **clear** to reset to all 0s.
 - **Buffer register:** simplest register; on the clock edge the stored word becomes the input word, $Q_4Q_3Q_2Q_1 = X_4X_3X_2X_1$ (**Q = X**).
 - **Shift register:** shifts bits **left** (extreme left bit lost) or **right** (extreme right bit lost); operations: shift left, shift right, **parallel load**, **no change/hold**. **4 types:** **SISO, SIPO, PISO, PIPO** (PE = parallel-enable AND gates); also rotate left/right.
+
+<img src="images/lst/u4_siso.png" alt="Serial-In Serial-Out (SISO) Shift Register" width="380">
+
+*Fig: Serial-In Serial-Out (SISO) Shift Register*
+
+<img src="images/lst/u4_sipo.png" alt="Serial-In Parallel-Out (SIPO) Shift Register" width="380">
+
+*Fig: Serial-In Parallel-Out (SIPO) Shift Register*
+
+<img src="images/lst/u4_piso.png" alt="Parallel-In Serial-Out (PISO) Shift Register" width="380">
+
+*Fig: Parallel-In Serial-Out (PISO) Shift Register*
+
+<img src="images/lst/u4_pipo.png" alt="Parallel-In Parallel-Out (PIPO) Shift Register" width="380">
+
+*Fig: Parallel-In Parallel-Out (PIPO) Shift Register*
+
 - **Bidirectional shift register:** mode **M = 1 → right shift**, **M = 0 → left shift** (AND-OR gates select). Left shift = **×2** (11 → 110: 3 → 6), right shift = **÷2**.
+
+<img src="images/lst/u4_bidirectional_shift_register.png" alt="Bidirectional Shift Register" width="380">
+
+*Fig: Bidirectional Shift Register*
+
 - **Universal shift register:** shifts both ways **and** parallel load — four D FFs, each fed by a **4×1 MUX**: $S_1S_0$ = **00 no change, 01 shift right, 10 shift left, 11 parallel load**.
+
+<img src="images/lst/u4_universal_shift_register.png" alt="4-bit Universal Shift Register (4×1 MUX)" width="380">
+
+*Fig: 4-bit Universal Shift Register (4×1 MUX)*
+
 - **Applications:** **time delay** $\Delta t = N\times\frac{1}{f_c}$ (SISO, N stages); **serial→parallel** (SIPO), **parallel→serial** (PISO); **ring counter** ($Q_0$ fed back to serial input; n states); **twisted-ring / Johnson / Moebius counter** ($\overline{Q_0}$ fed back; **2n states**); **sequence generator**. (🔍 search: 4-bit universal shift register 4x1 mux)
 - **Timing example:** a 4-bit shift-right register (serial in → $Q_3 → Q_2 → Q_1 → Q_0$), cleared to 0000, with 1011 entered LSB first (1, 1, 0, 1): CLK1 = 1000, CLK2 = 1100, CLK3 = 0110, CLK4 = 1011 → the word is stored after **4 clocks** (read in parallel = SIPO); 4 more clocks shift it out serially (SISO).
 
@@ -263,9 +487,40 @@
 | e.g. ring, Johnson counter | e.g. ripple up, ripple down counter |
 
 **Def (synchronous):** All FFs share **one clock**; logic on the FF inputs sets the count sequence.
+
+<img src="images/lst/u4_ring_counter.png" alt="4-bit Ring Counter" width="380">
+
+*Fig: 4-bit Ring Counter*
+
+<img src="images/lst/u4_ring_counter_timing.png" alt="Ring Counter — Timing Diagram" width="380">
+
+*Fig: Ring Counter — Timing Diagram*
+
+<img src="images/lst/u4_johnson_counter.png" alt="4-bit Johnson (Twisted-Ring) Counter" width="380">
+
+*Fig: 4-bit Johnson (Twisted-Ring) Counter*
+
+<img src="images/lst/u4_johnson_counter_timing.png" alt="Johnson Counter — Timing Diagram" width="380">
+
+*Fig: Johnson Counter — Timing Diagram*
+
 - **Up counter (T/JK):** $T_0=1$, $T_1=Q_0$, $T_i = Q_0Q_1\cdots Q_{i-1}$.
+
+<img src="images/lst/u4_sync_up_counter_3bit.png" alt="3-bit Synchronous Up Counter (JK)" width="380">
+
+*Fig: 3-bit Synchronous Up Counter (JK)*
+
 - **Mod-8 up counter with D** ★: $D_0 = Q_0'$, $D_1 = Q_1\oplus Q_0$, $D_2 = Q_2\oplus Q_1Q_0$.
 - **Mod-N** (5, 10, 12): $2^n \ge N$, unused states = X; **BCD counter = mod-10**. (🔍 search: 3-bit synchronous counter JK)
+
+<img src="images/lst/u4_mod10_sync_counter.png" alt="Mod-10 (BCD) Synchronous Counter" width="380">
+
+*Fig: Mod-10 (BCD) Synchronous Counter*
+
+<img src="images/lst/u4_mod10_sync_timing.png" alt="Mod-10 Synchronous Counter — Timing Diagram" width="380">
+
+*Fig: Mod-10 Synchronous Counter — Timing Diagram*
+
 
 **Example ★ — mod-6 counter (0 → 5) with JK FFs:**
 
@@ -283,10 +538,34 @@
 
 ### Ripple (asynchronous) counter
 **Def:** The clock drives only the **LSB FF**; each FF's output clocks the next one (FFs in **toggle mode**).
+
+<img src="images/lst/u4_ripple_counter_2bit.png" alt="2-bit Ripple (Asynchronous) Counter" width="380">
+
+*Fig: 2-bit Ripple (Asynchronous) Counter*
+
+<img src="images/lst/u4_ripple_up_counter_3bit.png" alt="3-bit Ripple (Asynchronous) Up Counter" width="380">
+
+*Fig: 3-bit Ripple (Asynchronous) Up Counter*
+
 - n FFs give **mod-$2^n$** (2-bit = **divide-by-4 / mod-4 ripple counter**); Q → next clock gives an **up** counter, Q′ gives a **down** counter; for **mod-N**, a NAND detects N and **clears** the FFs.
+
+<img src="images/lst/u4_mod6_async_counter.png" alt="Mod-6 Asynchronous Counter" width="380">
+
+*Fig: Mod-6 Asynchronous Counter*
+
 - **Asynchronous up/down counter (notes):** a **mode control input M** selects up or down counting; a small combinational circuit (AND-OR) passes Q or Q′ to the next FF's clock.
+
+<img src="images/lst/u4_async_up_down_counter.png" alt="3-bit Asynchronous Up/Down Counter" width="380">
+
+*Fig: 3-bit Asynchronous Up/Down Counter*
+
 - **Cumulative delay** $n\,t_{pd}$ makes it slower than a synchronous counter, but it needs less logic. (🔍 search: 4-bit ripple counter JK)
 - **Timing example (3-bit, negative-edge, J = K = 1):** $Q_0$ toggles on every clock ↓, $Q_1$ on every ↓ of $Q_0$, $Q_2$ on every ↓ of $Q_1$ → count 000 … 111 → 000; $Q_0, Q_1, Q_2$ run at f/2, f/4, f/8 (**frequency divider**). Going 011 → 100 passes briefly through 010 and 000 (**ripple glitch**, delay $3t_{pd}$).
+
+<img src="images/lst/u4_ripple_up_counter_3bit_timing.png" alt="3-bit Ripple Up Counter — Timing Diagram" width="380">
+
+*Fig: 3-bit Ripple Up Counter — Timing Diagram*
+
 
 #### 2-mark quick hits
 - **Latch vs FF?** → Latch: inputs asynchronous, level-sensitive (no clock); FF: inputs synchronous, output changes only with the clock signal.
@@ -341,6 +620,19 @@ State table (one input X, one output Y, FFs A, B):
 ### Moore & Mealy models
 **Def (notes):** **Moore circuit:** the output **depends only on the present state of the flip-flops** (not on the input). **Mealy circuit:** the output **depends on both the present state of the FFs and on the input(s)**.
 
+<img src="images/lst/u5_moore_model_block.png" alt="Moore Model — Block Diagram" width="380">
+
+*Fig: Moore Model — Block Diagram*
+
+<img src="images/lst/u5_moore_model_output_decoder.png" alt="Moore Model with Output Decoder — Block Diagram" width="380">
+
+*Fig: Moore Model with Output Decoder — Block Diagram*
+
+<img src="images/lst/u5_mealy_model_block.png" alt="Mealy Model — Block Diagram" width="380">
+
+*Fig: Mealy Model — Block Diagram*
+
+
 | Moore | Mealy |
 |---|---|
 | Z = f(state) | Z = f(state, input) |
@@ -349,6 +641,15 @@ State table (one input X, one output Y, FFs A, B):
 | Output changes only at the clock | Can glitch with the input |
 
 (🔍 search: Mealy vs Moore state diagram)
+
+<img src="images/lst/u5_mealy_state_diagram.png" alt="Mealy Circuit — State Diagram" width="380">
+
+*Fig: Mealy Circuit — State Diagram*
+
+<img src="images/lst/u5_moore_state_diagram.png" alt="Moore Circuit — State Diagram" width="380">
+
+*Fig: Moore Circuit — State Diagram*
+
 
 ### State minimization (state reduction)
 **Def (notes):** Two present states are **equivalent** if, for **both** input combinations (X = 0 and X = 1), they give **exactly the same output and the same next state**; one of them is removed and replaced by the other — this **reduces circuit design and cost**.
@@ -408,6 +709,11 @@ State table (one input X, one output Y, FFs A, B):
 
 **Example (notes) — Mealy 101 detector (overlapping), states a, b, c:**
 
+<img src="images/lst/u5_mealy_101_detector.png" alt="Mealy 101 Sequence Detector (overlapping) — State Diagram" width="380">
+
+*Fig: Mealy 101 Sequence Detector (overlapping) — State Diagram*
+
+
 | PS | NS X=0 | NS X=1 | Z X=0 | Z X=1 |
 |---|---|---|---|---|
 | a | a | b | 0 | 0 |
@@ -418,6 +724,11 @@ State table (one input X, one output Y, FFs A, B):
 - e.g. X = 0011011100101011 → Z = 0000010000001010 (overlap allowed).
 
 **Example (notes) — Moore 101 detector, states a/0, b/0, c/0, d/1:**
+
+<img src="images/lst/u5_moore_101_detector.png" alt="Moore 101 Sequence Detector — State Diagram" width="380">
+
+*Fig: Moore 101 Sequence Detector — State Diagram*
+
 
 | PS | NS X=0 | NS X=1 | Z |
 |---|---|---|---|
@@ -473,8 +784,18 @@ State table (one input X, one output Y, FFs A, B):
 **Def (notes):** An **Algorithmic State Machine (ASM) chart** is a flowchart of a **digital hardware algorithm**; it describes the **sequence of events** and the **timing relationship between states**.
 - Information in a digital system is **data** (processed by the **datapath**: adders, decoders, MUX, counters, shift registers…) or **control** (command signals from the **control logic**, which receives **status conditions** back) ⇒ design = **datapath subsystem + control subsystem**.
 - **3 basic elements:** **state box** (rectangle — state name at the left, FF code at the top right, register operations / Moore outputs inside, e.g. Z = 1); **decision box** (diamond — input condition, two exit paths 0/1); **conditional box** (oval — **Mealy outputs**, entered only from a decision-box exit path).
+
+<img src="images/lst/u5_asm_symbols.png" alt="ASM Chart Symbols — State, Decision and Conditional Boxes" width="380">
+
+*Fig: ASM Chart Symbols — State, Decision and Conditional Boxes*
+
 - **ASM block** = one state box + all decision and conditional boxes on its exit path; **one entrance, any number of exit paths**; it describes the system during **one clock pulse** ⇒ **each block = one state**. A **link path** runs from entrance to exit.
 - **Rules:** exactly **one exit path** for every valid input combination; **no internal feedback** inside a block; parallel paths may lead to the same exit. Mealy diagram → use conditional boxes; Moore diagram → outputs in the state boxes, no conditional boxes. (🔍 search: ASM chart state box decision box conditional box)
+
+<img src="images/lst/u5_asm_chart_mealy_example.png" alt="ASM Chart for a Mealy State Diagram" width="380">
+
+*Fig: ASM Chart for a Mealy State Diagram*
+
 
 **Example ★ — ASM chart of a JK FF (in words):**
 1. Two **state boxes**: $S_0$ (Q = 0) and $S_1$ (Q = 1), with the Moore output Q written inside.
@@ -587,6 +908,15 @@ Result: $0001\ 0101\ 0010\ 1001 = 1529$ ✔.
 - **Truth-table outputs for AB = 00, 01, 10, 11:** AND 0001 · OR 0111 · NAND 1110 · NOR 1000 · XOR 0110 · XNOR 1001. **EX-NOR (notes):** output is high if an **even number of its inputs are high**; EX-OR is high for an odd number.
 - **NAND and NOR are universal gates**: either one alone can build any function.
 - NAND-only: NOT = inputs tied; AND = NAND + NOT; OR = NAND with inverted inputs. (🔍 search: basic gates using NAND only)
+
+<img src="images/lst/u1_universal_gates_nand.png" alt="Basic Gates using NAND only" width="380">
+
+*Fig: Basic Gates using NAND only*
+
+<img src="images/lst/u1_universal_gates_nor.png" alt="Basic Gates using NOR only" width="380">
+
+*Fig: Basic Gates using NOR only*
+
 - **XNOR = 5 NAND gates** (4 for XOR + 1 inverter); **propagation delay** = time from an input change to the output change. (🔍 search: XNOR using NAND gates only)
 
 ### Boolean algebra — basic identities
@@ -718,9 +1048,19 @@ Result: $0001\ 0101\ 0010\ 1001 = 1529$ ✔.
 - **NAND** = **invert-OR** (OR with bubbled inputs); **NOR** = **invert-AND** (AND with bubbled inputs).
 - These equivalents (DeMorgan) are what make bubble-pushing work. (🔍 search: alternate logic gate symbols bubbled)
 
+<img src="images/lst/u2_alternate_gate_symbols.png" alt="Alternate (Bubbled) Gate Symbols" width="380">
+
+*Fig: Alternate (Bubbled) Gate Symbols*
+
+
 ### Multilevel NAND circuits
 **Def:** Convert a multilevel AND-OR circuit to NAND by **bubble pushing**.
 - Notes' 4-step method: **Step 1** draw the AND-OR circuit → **Step 2** AND → NAND, OR → invert-OR, insert inverters where a bubble is unmatched → **Step 3** replace every symbol by a NAND → **Step 4** realize inverters/complemented inputs with single-input NANDs.
+
+<img src="images/lst/u2_nand_multilevel_steps.png" alt="AND-OR to NAND-NAND Conversion (Steps 1–3)" width="380">
+
+*Fig: AND-OR to NAND-NAND Conversion (Steps 1–3)*
+
 - Notes' examples: $F = AB + CD$ (3 NANDs); $F = xy' + x'y + z$; $F = A(CD + B) + BC'$; $F = (AB' + A'B)\,E\,(C + D')$.
 - Replace AND with **AND-invert** and OR with **invert-OR**; two bubbles on a line cancel.
 - Where a single bubble remains, insert a **NOT (1-input NAND)** or complement the literal. (🔍 search: multilevel NAND circuit Mano)
@@ -746,7 +1086,21 @@ Result: $0001\ 0101\ 0010\ 1001 = 1529$ ✔.
 **Def (notes):** A **parity bit** is an **extra bit included along with the binary information word in the MSB bit to detect the errors that occur during the transmission of information**.
 - **Even parity bit:** a parity bit included such that the **total number of 1s in the information word along with the parity bit is even**. **Odd parity bit:** such that the total is **odd** — e.g. word 10001 → even **0**10001, odd **1**10001.
 - **Even parity bit generator:** a logic circuit which **generates P = 1 if the information word consists of an odd number of 1s, otherwise P = 0** ⇒ for word ABCD, $P = A\oplus B\oplus C\oplus D$ (three XOR gates). **Odd parity bit generator:** **P = 1 if the word consists of an even number of 1s**, otherwise 0 ⇒ $P = (A\oplus B\oplus C\oplus D)'$.
+
+<img src="images/lst/u2_even_parity_generator.png" alt="Even Parity Generator (4-bit)" width="380">
+
+*Fig: Even Parity Generator (4-bit)*
+
+<img src="images/lst/u2_odd_parity_generator.png" alt="Odd Parity Generator (4-bit)" width="380">
+
+*Fig: Odd Parity Generator (4-bit)*
+
 - **Even parity bit checker:** a logic circuit which **detects whether the information word along with the parity bit consists of an even number of 1s or not**; if not, it detects an **error, C = 1**, otherwise **no error, C = 0** ⇒ $C = P\oplus X\oplus Y\oplus Z$. **Odd parity bit checker:** same test for an **odd** number of 1s (XNOR form), C = 1 ⇒ error. (🔍 search: even parity generator XOR gates)
+
+<img src="images/lst/u2_even_parity_checker.png" alt="Even Parity Checker" width="380">
+
+*Fig: Even Parity Checker*
+
 
 **Example ★ — 3-bit even-parity generator:**
 1. P = 1 when the message has an odd number of 1s (rows 001, 010, 100, 111) ⇒ $P = \Sigma(1,2,4,7)$; the K-map is a **checkerboard**, so nothing groups.
@@ -769,6 +1123,11 @@ Result: $0001\ 0101\ 0010\ 1001 = 1529$ ✔.
 - Implement $\Sigma(0,1,3,4,8,9,15)$ with a MUX · decoder vs encoder vs MUX vs demux · hierarchy, simulation, synthesis · HDL for FA/decoder/MUX.
 
 **Q. Explain the look-ahead carry adder.**
+
+<img src="images/lst/u3_carry_lookahead_adder.png" alt="4-bit Adder with Look-Ahead Carry" width="380">
+
+*Fig: 4-bit Adder with Look-Ahead Carry*
+
 1. In a **parallel (ripple carry) adder**, the speed is governed by the **time required for the carries to propagate or ripple through all the stages**.
 2. In a **look-ahead carry adder**, the **carry-in bits for all the stages are generated simultaneously** by examining all the input bits simultaneously.
 3. It uses two functions of the full adder: **carry propagate $P_i = A_i\oplus B_i$** (propagates the carry from $C_{i-1}$ to $C_i$) and **carry generate $G_i = A_iB_i$** (a carry is generated when $A_i = B_i = 1$).
@@ -781,6 +1140,11 @@ Result: $0001\ 0101\ 0010\ 1001 = 1529$ ✔.
 - Combinational vs sequential · latch vs FF · race-around · JK → D · shift registers · sync vs async counters.
 
 **Q. Explain the race-around condition and how to avoid it.**
+
+<img src="images/lst/u4_race_around.png" alt="Race-Around Condition (J = K = 1)" width="380">
+
+*Fig: Race-Around Condition (J = K = 1)*
+
 1. It occurs in a **JK FF** when **J = K = 1** and the clock pulse stays high for a longer duration.
 2. Starting from Q = 0, after a time **Δt** (propagation delay) Q becomes 1, after another Δt it returns to 0 — the output **keeps on toggling** while the clock is present, because the inputs change during the pulse through the **feedback path**.
 3. At the end of the clock pulse **Q is uncertain** — this is the **race-around condition**; it exists when $t_p \ge \Delta t$.

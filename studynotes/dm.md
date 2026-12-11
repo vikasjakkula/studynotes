@@ -83,7 +83,7 @@ All T ⟹ **tautology** (**hypothetical syllogism**).
 
 **Example ★** PDNF of $p\lor(\lnot p\to(q\lor(\lnot q\to r)))$:
 1. $\lnot q\to r\equiv q\lor r$ ⟹ inner $\equiv q\lor r$; $\lnot p\to(q\lor r)\equiv p\lor q\lor r$.
-2. Whole $\equiv p\lor q\lor r$: F only at $p=q=r=$F ⟹ **PCNF** $=(p\lor q\lor r)$.
+2. Whole $\equiv p\lor q\lor r$: F only at $p=q=r=F$ ⟹ **PCNF** $=(p\lor q\lor r)$.
 3. **PDNF** = other 7 minterms: $(p q r)\lor(p q\lnot r)\lor(p\lnot q r)\lor(p\lnot q\lnot r)\lor(\lnot p q r)\lor(\lnot p q\lnot r)\lor(\lnot p\lnot q r)$ (juxtaposition = $\land$).
 
 **Example ★ (PDNF + PCNF by truth table)** $(\lnot P\to R)\land(P\to Q)\equiv(P\lor R)\land(\lnot P\lor Q)$ (this is its **CNF**):

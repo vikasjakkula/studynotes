@@ -11,6 +11,11 @@
 ### Unit 3 — Feedback Amplifiers & Oscillators (20)
 
 **Q1. Explain negative feedback with block diagram and obtain expression for its closed-loop gain.** (🔍 search: feedback amplifier block diagram source mixer sampler)
+
+![Negative Feedback Amplifier — Block Diagram](images/be/u3_q1_negative_feedback_block.png)
+
+*Fig: Negative Feedback Amplifier — Block Diagram*
+
 1. **Feedback** = injecting a fraction of the output energy back to the input. In **negative feedback** the feedback voltage/current is **out of phase** with the input and **opposes** it.
 2. **Blocks:** **signal source** ($V_s$ with $R_s$, or $I_s$ with $R_s$) → **mixer/comparator** (series or shunt) → **basic amplifier** (open-loop gain $A=V_o/V_i$) → **sampling network** (voltage or current) → **feedback network** (β = $V_f/V_o$, made of R, L, C) → back to the mixer.
 3. The feedback network gives $V_f=\beta V_o$. For negative feedback the mixer subtracts it: $V_i=V_s-V_f=V_s-\beta V_o$.
@@ -19,6 +24,11 @@
 6. Since $1+A\beta>1$, $A_f<A$: the gain falls, but it becomes **stable** (if $A\beta\gg1$, $A_f\approx1/\beta$).
 
 **Q2. Explain positive feedback with block diagram and obtain expression for its closed-loop gain.** (🔍 search: positive feedback amplifier block diagram)
+
+![Positive Feedback Amplifier — Block Diagram](images/be/u3_q2_positive_feedback_block.png)
+
+*Fig: Positive Feedback Amplifier — Block Diagram*
+
 1. In **positive feedback** the fed-back voltage/current is **in phase** with the input and **aids** it.
 2. **Blocks:** the same as Q1 (source, mixer, basic amplifier A, sampler, feedback network β).
 3. The mixer adds: $V_i=V_s+V_f=V_s+\beta V_o$.
@@ -62,6 +72,23 @@
 | Noise | Decreases | Decreases | Decreases | Decreases |
 
 **Q6. Draw negative feedback topology block diagrams.** (🔍 search: voltage series voltage shunt current series current shunt feedback block diagrams)
+
+![Voltage-Series Feedback](images/be/u3_q6_voltage_series.png)
+
+*Fig: Voltage-Series Feedback*
+
+![Voltage-Shunt Feedback](images/be/u3_q6_voltage_shunt.png)
+
+*Fig: Voltage-Shunt Feedback*
+
+![Current-Series Feedback](images/be/u3_q6_current_series.png)
+
+*Fig: Current-Series Feedback*
+
+![Current-Shunt Feedback](images/be/u3_q6_current_shunt.png)
+
+*Fig: Current-Shunt Feedback*
+
 1. **Voltage-series** (**shunt-driven series-fed**, parallel-series): the feedback network is in **shunt with the output** and in **series with the input**, so $R_o$↓ and $R_i$↑.
 2. **Voltage-shunt** (**shunt-driven shunt-fed**, parallel-parallel): **shunt** at the output and **shunt** at the input, so $R_o$↓ and $R_i$↓.
 3. **Current-series** (**series-driven series-fed**, series-series): **series** at the output and **series** at the input, so $R_o$↑ and $R_i$↑.
@@ -87,6 +114,11 @@
 5. In practice $\lvert A\beta\rvert$ is kept slightly above 1; noise and switch-on transients start the oscillation.
 
 **Q9. Draw the circuit of Colpitts oscillator and explain the working.** (🔍 search: Colpitts oscillator transistor circuit)
+
+![Colpitts Oscillator](images/be/u3_q9_colpitts_oscillator.png)
+
+*Fig: Colpitts Oscillator*
+
 1. **Construction:** $R_1$, $R_2$, $R_e$ give the **bias**; $C_e$ gives an ac ground and temperature stabilisation; $C_c$, $C_b$ block dc; the **RFC** passes dc and blocks RF.
 2. **Tank circuit:** two capacitors **$C_1$, $C_2$** in series with an inductor **L** across them; the $C_1$–$C_2$ junction is earthed. The voltage across $C_1$ gives the **regenerative feedback**.
 3. **Operation:** at switch-on a transient current starts **oscillations** in the tank; the ac voltage across $C_1$ is applied to the base–emitter and appears amplified at the collector, supplying the tank losses.
@@ -96,6 +128,11 @@
 - **Example (be_all_units):** $C_1$=30 pF, $C_2$=60 pF, L=10 µH → $C_T$=20 pF → $f=\frac{1}{2\pi\sqrt{10\mu\times20\text{p}}}=$ **11.25 MHz**.
 
 **Q10. Describe the construction of RC phase-shift oscillator and explain its working.** (🔍 search: RC phase shift oscillator using transistor)
+
+![RC Phase-Shift Oscillator](images/be/u3_q10_rc_phase_shift.png)
+
+*Fig: RC Phase-Shift Oscillator*
+
 1. **Principle:** in one RC section, the output across R **leads** the input by an angle φ (90° if R → 0). In practice R is chosen to give **60°** per section.
 2. **Construction:** a **single-transistor CE amplifier** plus an **RC phase-shift network of three RC sections** ($R_1=R_2=R_3=R$, $C_1=C_2=C_3=C$).
 3. **Operation:** at $f_o$ each section shifts by **60°**, so the network gives **180°**. The CE amplifier gives another **180°**, so the loop totals **360°** (positive feedback).
@@ -104,6 +141,11 @@
 - *Remark (textbook): for the transistor circuit the exact result is $f=\frac{1}{2\pi RC\sqrt{6+4k}}$ with $k=R_C/R$, and it needs $h_{fe}\ge44.5$. The formula $\frac{1}{2\pi RC\sqrt6}$ (gain ≥ 29) is for the ideal or op-amp version. Write the notes' formula in the exam.*
 
 **Q11. Explain about crystal oscillator.** (🔍 search: transistor crystal oscillator circuit)
+
+![Crystal Oscillator](images/be/u3_q11_crystal_oscillator.png)
+
+*Fig: Crystal Oscillator*
+
 1. **Need:** in RC and LC oscillators, R, L and C change with temperature, supply and load, so the frequency drifts. **Piezo-electric crystals** give high **frequency stability**.
 2. **Piezo-electric effect:** mechanical stress across one pair of crystal faces produces a potential difference across the opposite faces, and vice versa. Shown by **quartz, Rochelle salt, tourmaline**; quartz is the most used (cheap, strong).
 3. **Circuit:** $R_1$, $R_2$, $R_E$ form the **voltage-divider bias**; the **RFC** keeps oscillations out of the supply; the crystal works with $C_1$, $C_2$.
@@ -112,6 +154,11 @@
 6. **Advantages:** very high **frequency stability**, very **high Q**, compact and low cost. **Disadvantages:** fragile, low power only, frequency cannot be changed much. **Applications:** clocks, microprocessors, communication, GPS, phones.
 
 **Q12. Draw the circuit of Hartley oscillator and explain the working.** (🔍 search: Hartley oscillator transistor circuit)
+
+![Hartley Oscillator](images/be/u3_q12_hartley_oscillator.png)
+
+*Fig: Hartley Oscillator*
+
 1. **Construction:** $R_1$, $R_2$, $R_e$ give the bias; $C_e$ gives ac ground; $C_c$, $C_b$ block dc; the **RFC** gives a dc load and keeps ac out of the supply. It is a popular **local oscillator in radio receivers**.
 2. **Tank circuit:** inductors **$L_1$, $L_2$** (inductively coupled, forming an **auto-transformer**) with a variable capacitor **C**; the $L_1$–$L_2$ junction is earthed.
 3. **Operation:** at switch-on a transient current starts oscillations in the tank; the ac voltage across the coil is fed back to the base.
@@ -121,6 +168,11 @@
 - **Example (be_all_units):** $L_2$=0.04 mH, C=0.004 µF, f=150 kHz → $L_T=\frac{1}{(2\pi f)^2C}=281.44$ µH → $L_1=L_T-L_2=$ **241.44 µH**. ⚠ The printed question says $L_2$=0.4 mH, but the solution uses 0.04 mH (0.4 mH would make $L_1$ negative).
 
 **Q13. Draw the circuit of Wien bridge oscillator and explain the working.** (🔍 search: Wien bridge oscillator two transistor circuit)
+
+![Wien Bridge Oscillator (two-transistor)](images/be/u3_q13_wien_bridge.png)
+
+*Fig: Wien Bridge Oscillator (two-transistor)*
+
 1. **Construction:** a **two-stage amplifier** with an **RC bridge**; the bridge arms are **$R_1C_1$ (series)**, **$R_3$**, **$R_2C_2$ (parallel)** and a **tungsten lamp $L_p$**.
 2. **Transistor T1** works as the oscillator and amplifier; **T2** works as an **inverter** (180°). Together they give **360°**.
 3. **Positive feedback** goes through $R_1C_1$ and $C_2R_2$ to T1; **negative feedback** goes through the voltage divider ($R_3$, $L_p$) to T2.
@@ -130,6 +182,15 @@
 - *(textbook) In the op-amp version the network gives β = 1/3 at $f_0$, so the gain must be ≥ 3.*
 
 **Q14. Draw equivalent circuit diagram of crystal.** (🔍 search: quartz crystal symbol and equivalent circuit reactance curve)
+
+![Crystal — Symbol and Equivalent Circuit](images/be/u3_q14_crystal_symbol_equivalent.png)
+
+*Fig: Crystal — Symbol and Equivalent Circuit*
+
+![Crystal — Reactance vs Frequency Curve](images/be/u3_q14_crystal_reactance_curve.png)
+
+*Fig: Crystal — Reactance vs Frequency Curve*
+
 1. **Equivalent circuit:** a **series R-L-C** branch in **parallel with $C_m$** (mounting capacitance). When the crystal is not vibrating, it is just $C_m$.
 2. **Significance:** **R** = internal friction losses, **L** = inertia (mass), **C** = stiffness (elasticity).
 3. **Series resonance** ($X_L=X_C$, impedance = R): $f_s=\frac{1}{2\pi\sqrt{LC}}$.
@@ -145,6 +206,11 @@
 6. **All four** reduce gain, distortion and noise, and increase bandwidth. **Applications:** regulated power supplies, wide-band amplifiers.
 
 **Q16. Derive an expression for the overall gain of a voltage-series feedback amplifier.** (🔍 search: voltage series feedback amplifier Thevenin model)
+
+![Voltage-Series Feedback Amplifier — Equivalent Circuit](images/be/u3_q16_voltage_series_model.png)
+
+*Fig: Voltage-Series Feedback Amplifier — Equivalent Circuit*
+
 1. **Circuit:** the amplifier is modelled as $R_i$ at the input and source $A_vV_i$ with $R_o$ at the output; the feedback network samples $V_o$ (shunt) and puts $V_f=\beta V_o$ **in series** with $V_s$.
 2. **Gain without feedback** (including the load): $V_o=\frac{A_vV_iR_L}{R_o+R_L}=A_VV_i$, so $A_V=\frac{A_vR_L}{R_o+R_L}$.
 3. **KVL at the input:** $V_s=V_i+V_f=V_i+\beta V_o$.
@@ -161,6 +227,11 @@
 6. Divide by $(R_o+R_L)$: **$R'_{of}=\frac{R'_o}{1+\beta A_V}$**, where $R'_o=\frac{R_oR_L}{R_o+R_L}$ and $A_V=\frac{A_vR_L}{R_o+R_L}$.
 
 **Q18. Derive the expression for $R_i$ and $R_o$ of voltage-shunt feedback amplifier.** (🔍 search: voltage shunt feedback amplifier input output resistance)
+
+![Voltage-Shunt Feedback — Circuits for Ri and Ro](images/be/u3_q18_voltage_shunt_ri_ro.png)
+
+*Fig: Voltage-Shunt Feedback — Circuits for Ri and Ro*
+
 1. **Transresistance amplifier:** $V_o$ ∝ $I_s$; the input current is $I_i=I_s-I_f$. **$R_{if}=V_i/I_s$**.
 2. KCL at the input: $I_s=I_i+I_f=I_i+\beta V_o$; and $V_o=R_MI_i$, where $R_M$ is the transresistance with the load.
 3. So $I_s=I_i(1+\beta R_M)$ and **$R_{if}=\frac{V_i}{I_i(1+\beta R_M)}=\frac{R_i}{1+\beta R_M}$** (decreases).
@@ -170,6 +241,11 @@
 - ⚠ The notes write $R_M=\frac{R_mR_o}{R_o+R_L}$ and "$R'_{of}=R'_o(1+\beta R_M)$". The correct forms are $R_M=\frac{R_mR_L}{R_o+R_L}$ (voltage divider of $R_o$ and $R_L$) and $R'_{of}=\frac{R'_o}{1+\beta R_M}$.
 
 **Q19. Derive the expression for $R_i$ and $R_o$ of current-series feedback amplifier.** (🔍 search: current series feedback amplifier input output resistance)
+
+![Current-Series Feedback — Circuits for Ri and Ro](images/be/u3_q19_current_series_ri_ro.png)
+
+*Fig: Current-Series Feedback — Circuits for Ri and Ro*
+
 1. **Transconductance amplifier:** $I_o$ ∝ $V_s$; $V_f=\beta I_o$ is added in series at the input. **$R_{if}=V_s/I_i$**.
 2. KVL at the input: $V_s-I_iR_i-V_f=0$, so $V_s=I_iR_i+\beta I_o$. With $I_o=G_MV_i=G_MI_iR_i$, where $G_M=\frac{G_mR_o}{R_o+R_L}$.
 3. $V_s=I_iR_i(1+\beta G_M)$, so **$R_{if}=R_i(1+\beta G_M)$** (increases).
@@ -189,6 +265,15 @@
 ### Unit 4 — Operational Amplifier (14)
 
 **Q1. Define op-amp and draw its circuit diagram.** (🔍 search: op amp symbol and IC 741 pin diagram)
+
+![Op-Amp Symbol](images/be/u4_q1_opamp_symbol.png)
+
+*Fig: Op-Amp Symbol*
+
+![IC 741 Pin Diagram](images/be/u4_q1_ic741_pin_diagram.png)
+
+*Fig: IC 741 Pin Diagram*
+
 1. **Op-amp:** a **direct-coupled, high-gain amplifier** made of one or more **differential amplifiers**, followed by a **level translator** and an **output stage**.
 2. It was designed to perform **mathematical operations**: addition, subtraction, multiplication, integration, differentiation.
 3. An op-amp is basically a **differential amplifier**: it amplifies the voltage difference between its two inputs, **inverting (−)** and **non-inverting (+)**. It has a **differential input, single-ended output**.
@@ -196,6 +281,11 @@
 5. **IC 741 pins:** 2 inverting input, 3 non-inverting input, 6 output, 7 $+V_{CC}$, 4 $-V_{EE}$, 1 and 5 offset null, 8 NC.
 
 **Q2. Draw the block diagram of operational amplifier and explain each block.** (🔍 search: op amp block diagram four stages)
+
+![Op-Amp Block Diagram](images/be/u4_q2_opamp_block_diagram.png)
+
+*Fig: Op-Amp Block Diagram*
+
 1. **Input stage:** a **dual-input, balanced-output differential amplifier** (inverting and non-inverting inputs). It provides **most of the voltage gain** and **decides the input resistance $R_i$**.
 2. **Intermediate stage:** another differential amplifier, driven by the input stage: **dual-input, unbalanced-output**.
 3. **Level-shifting stage:** because of **direct coupling**, the signal has a **non-zero dc level**; this stage brings the dc level back to **zero volts** with respect to ground.
@@ -226,6 +316,19 @@
 5. **Example (notes):** −9 V → +9 V in 1 µs → SR = **18 V/µs**. Exercise: −8 V → +7 V in 0.75 µs → SR = 15/0.75 = **20 V/µs**.
 
 **Q6. Draw the inverting, non-inverting and differential amplifier circuits of op-amp in closed-loop configuration. Obtain the closed-loop gain.** (🔍 search: op amp inverting non inverting difference amplifier circuits)
+
+![Inverting Amplifier](images/be/u4_q6_inverting_amplifier.png)
+
+*Fig: Inverting Amplifier*
+
+![Non-Inverting Amplifier](images/be/u4_q6_non_inverting_amplifier.png)
+
+*Fig: Non-Inverting Amplifier*
+
+![Differential Amplifier / Subtractor](images/be/u4_q6_q7_differential_subtractor.png)
+
+*Fig: Differential Amplifier / Subtractor*
+
 1. **Inverting:** $V_i$ enters (−) through $R_i$, $R_f$ is from output to (−), and (+) is grounded. By the **virtual short**, $V_-=V_+=0$. KCL: $\frac{0-V_i}{R_i}+\frac{0-V_o}{R_f}=0$, so **$A_v=-\frac{R_f}{R_i}$** (output **180°** out of phase).
 2. **Non-inverting (notes' labels):** $V_i$ goes to (+); $R_1$ is from output to (−) and $R_2$ from (−) to ground. By the virtual short, $V_-=V_i$.
 3. KCL at (−): $\frac{V_i-V_o}{R_1}+\frac{V_i-0}{R_2}=0$, so **$A_v=1+\frac{R_1}{R_2}$** (in phase).
@@ -235,6 +338,15 @@
 7. With **all resistors equal**, $v_0=v_2-v_1$.
 
 **Q7. Explain with a neat circuit diagram the application of op-amp as adder and subtractor, and obtain the expression.** (🔍 search: op amp summing amplifier and difference amplifier)
+
+![Adder (Inverting Summing Amplifier)](images/be/u4_q7_adder.png)
+
+*Fig: Adder (Inverting Summing Amplifier)*
+
+![Differential Amplifier / Subtractor](images/be/u4_q6_q7_differential_subtractor.png)
+
+*Fig: Differential Amplifier / Subtractor*
+
 1. **Adder (summing amplifier):** $V_1$, $V_2$ enter (−) through $R_1$, $R_2$; $R_f$ is the feedback; (+) is grounded. By the virtual short, $V_-=0$.
 2. KCL at (−): $\frac{0-V_1}{R_1}+\frac{0-V_2}{R_2}+\frac{0-V_0}{R_f}=0$, so **$V_0=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)$**.
 3. With $R_f=R_1=R_2=R$: **$V_0=-(V_1+V_2)$**. The minus sign means a **180°** phase difference (inverting summer). With $R_f=R/n$ for n inputs it is an **averager**.
@@ -258,6 +370,11 @@
 5. **Check:** $V_1$: (12/4)(20/20) = +3; $V_2$: −20/10 = −2; $V_3$: (12/3)(20/20) = +4 ✓. (Optional bias-compensation resistor at (+) = parallel of that stage's resistors.)
 
 **Q10. With the help of neat circuit diagram, explain the application of op-amp as a differentiator. Derive the output voltage.** (🔍 search: op amp differentiator circuit and waveforms)
+
+![Differentiator — Circuit and Waveforms](images/be/u4_q10_differentiator.png)
+
+*Fig: Differentiator — Circuit and Waveforms*
+
 1. **Differentiator:** the output is proportional to the **time derivative** of the input. It has a **capacitor C from $V_{in}$ to (−)** and a **resistor R from output to (−)**; (+) is grounded.
 2. The inverting node is at 0 V (virtual ground), so the current through C equals the current through R: $I_1=I_f$, with $I_f=-\frac{V_{out}}{R}$.
 3. The charge on C is $Q=CV_{in}$, so $I_1=\frac{dQ}{dt}=C\frac{dV_{in}}{dt}$.
@@ -266,6 +383,11 @@
 6. **Practical differentiator (be_all_units):** the gain rises with frequency, so it picks up high-frequency noise. A series R with C and a C across $R_f$ are added; works properly for $T\ge R_fC$.
 
 **Q11. With the help of neat circuit diagram, explain the application of op-amp as an integrator. Derive the output voltage.** (🔍 search: op amp integrator circuit and waveforms)
+
+![Integrator — Circuit and Waveforms](images/be/u4_q11_integrator.png)
+
+*Fig: Integrator — Circuit and Waveforms*
+
 1. **Integrator:** the output is proportional to the **time integral** of the input. It has a **resistor $R_1$ from $V_{in}$ to (−)** and a **capacitor C from output to (−)**; (+) is grounded.
 2. KCL at node $V_2$: $I_1=I_f$, i.e. $\frac{V_{in}-V_2}{R_1}=C\frac{d}{dt}(V_2-V_o)$.
 3. With $V_1=V_2=0$ (virtual ground): $\frac{V_{in}}{R_1}=-C\frac{dV_o}{dt}$.
@@ -282,6 +404,15 @@
 6. **Applications:** **AC voltmeters, peak detectors, signal demodulation**, audio processing, **medical instruments (ECG)**.
 
 **Q13. Explain the operation of Schmitt trigger using op-amp with the help of neat sketch.** (🔍 search: inverting Schmitt trigger op amp circuit hysteresis curve)
+
+![Schmitt Trigger (Inverting) — Circuit](images/be/u4_q13_schmitt_trigger_circuit.png)
+
+*Fig: Schmitt Trigger (Inverting) — Circuit*
+
+![Schmitt Trigger — Hysteresis (Transfer) Curve](images/be/u4_q13_hysteresis_curve.png)
+
+*Fig: Schmitt Trigger — Hysteresis (Transfer) Curve*
+
 1. **Schmitt trigger** (Otto H. Schmitt, 1934): a **comparator with hysteresis**, made by applying **positive feedback** to the non-inverting input. It removes **noise/jitter** and gives a clean, stable output.
 2. **Inverting Schmitt circuit (notes):** $V_{in}$ goes to (−); $R_1$ is from (+) to ground and $R_2$ from output to (+). KCL at (+): $\frac{V}{R_1}+\frac{V-V_{out}}{R_2}=0$, so $V=\frac{R_1}{R_1+R_2}V_{out}$.
 3. **Thresholds:** switching happens when $V_{in}=V$, so **$V_{UT}=\frac{R_1}{R_1+R_2}(+V_{sat})$** and **$V_{LT}=\frac{R_1}{R_1+R_2}(-V_{sat})$**.
@@ -300,6 +431,11 @@
 ### Unit 5 — Data Acquisition Systems & Data Converters (15)
 
 **Q1. Define transducer.**
+
+![Transducer — Block Diagram](images/be/u5_q1_transducer_block.png)
+
+*Fig: Transducer — Block Diagram*
+
 1. An **electrical transducer** is a device that converts a **physical quantity** (pressure, level, temperature, displacement, …) into a **proportional electrical quantity** (voltage or current).
 2. Its output is electrical and **equivalent to the measured quantity**.
 3. **Two main parts:** the **sensing element (sensor)**, which gives a measurable response to a physical change, and the **transduction element**, which converts the sensor output into electrical form.
@@ -307,6 +443,11 @@
 5. A transducer is more than a sensor: it is a **sensor plus signal conditioning**, and its output is always meaningful (be_all_units). (🔍 search: transducer block diagram sensing element transduction element)
 
 **Q2. Explain classification of transducers.**
+
+![Classification of Transducers](images/be/u5_q2_transducer_classification.png)
+
+*Fig: Classification of Transducers*
+
 1. **By principle of transduction:** **resistive, inductive, capacitive**, depending on whether the input is converted into a change of R, L or C.
 2. **Primary and secondary:** a **primary** transducer (mechanical device) changes the physical input into a **mechanical signal**; a **secondary** transducer converts that mechanical signal into an **electrical signal**.
 3. **Active and passive:** **passive** needs an **external power supply** (R, L, C transducers); **active** is **self-generating** (piezoelectric crystal, photovoltaic cell, tacho-generator, thermocouple).
@@ -343,6 +484,11 @@
 - **Example:** n = 4, $V_{Ref}$ = 15 V → resolution = 15/15 = **1 V per step**.
 
 **Q7. Explain construction and working of LVDT.** (🔍 search: LVDT construction and output vs displacement)
+
+![LVDT — Construction and Output vs Displacement](images/be/u5_q7_lvdt.png)
+
+*Fig: LVDT — Construction and Output vs Displacement*
+
 1. **LVDT (Linear Variable Differential Transformer):** the most widely used **inductive transducer**; it converts **linear motion into an electrical signal**. The output is the **difference** of two secondary voltages.
 2. **Construction:** one **primary** and **two secondary windings** (equal turns, one on each side of the primary) on a **hollow cylindrical former**. A movable **soft-iron core** (high permeability) is attached to the object being measured. The secondaries are in **series opposition**. A **stainless-steel housing** gives shielding.
 3. **Principle (mutual inductance):** AC on the primary induces $e_1$ in $S_1$ and $e_2$ in $S_2$; the output is **$e_{out}=e_1-e_2$**.
@@ -351,6 +497,11 @@
 6. **Advantages:** high range (**1.25–250 mm**), **no frictional loss**, high sensitivity (~40 V/mm), low hysteresis, low power (~1 W). **Disadvantages:** sensitive to **stray magnetic fields**, affected by vibration and temperature.
 
 **Q8. Explain how thermocouple is used for temperature measurement.** (🔍 search: thermocouple temperature measurement circuit)
+
+![Thermocouple Circuit](images/be/u5_q8_thermocouple.png)
+
+*Fig: Thermocouple Circuit*
+
 1. **Thermocouple:** a junction of **two dissimilar metals (or semiconductors)** that produces a small voltage (mV range), about **50 µV/°C**. It is an **active** transducer.
 2. **Circuit:** **two junctions**, each made by **welding** the two metals: a **sensing (hot) junction** and a **reference (cold) junction** kept at a fixed temperature, usually **0 °C**.
 3. The **output voltage depends on the temperature of the sensing junction** relative to the reference. *(textbook: this is the Seebeck effect.)*
@@ -358,6 +509,11 @@
 5. **Advantages:** cheaper than other temperature sensors, **fast response**, **wide range**. **Disadvantages:** **low accuracy**, recalibration is difficult.
 
 **Q9. Explain the operation of R-2R ladder DAC.** (🔍 search: 3 bit R-2R ladder DAC op amp circuit)
+
+![3-bit R-2R Ladder DAC](images/be/u5_q9_r2r_ladder_dac.png)
+
+*Fig: 3-bit R-2R Ladder DAC*
+
 1. **R-2R ladder DAC:** produces an analog output almost equal to the digital input, using an **R-2R ladder** in an **inverting adder** circuit.
 2. **3-bit input $b_2b_1b_0$** ($b_2$ = MSB, $b_0$ = LSB). Each switch connects to **ground** for bit 0 and to **$-V_R$** for bit 1.
 3. By **Thevenin's theorem and superposition**, each bit contributes a binary-weighted voltage: $b_2$ → $V_R/2$, $b_1$ → $V_R/4$, $b_0$ → $V_R/8$.
@@ -365,6 +521,11 @@
 5. **Advantages:** only **two resistor values (R and 2R)**, so accurate resistors are easy to choose; more bits just need more R-2R sections. (R is typically 2.5–10 kΩ.)
 
 **Q10. Write about successive approximation method ADC.** (🔍 search: successive approximation ADC block diagram)
+
+![Successive Approximation ADC](images/be/u5_q10_sar_adc.png)
+
+*Fig: Successive Approximation ADC*
+
 1. **Principle:** the unknown analog input is approximated against an n-bit digital value **one bit at a time, starting with the MSB**, halving the range at each step. It is the **most widely used** ADC; conversion time is **constant** and ∝ number of bits.
 2. **Blocks:** **successive approximation register (SAR)**, **n-bit DAC** and **comparator**. The DAC output $V_D$ goes to the comparator's (+) input and the unknown $V_A$ to the other input; the comparator output drives the SAR logic.
 3. **Steps:** on start, the SAR sets **MSB = 1** and the others 0 (trial code 1000). If $V_A>V_D$ the bit is **kept**, otherwise it is **reset to 0**. The next bit is then set to 1 and compared.
@@ -372,6 +533,11 @@
 5. **Advantages:** small, **constant conversion time** independent of $V_A$; faster than counter type; good speed/power; compact and cheap compared with flash. **Disadvantages:** complex circuit; slower than flash. **Use:** data acquisition at > 10 kHz sampling.
 
 **Q11. Explain flash type ADC.** (🔍 search: 2 bit and 3 bit flash ADC circuit)
+
+![2-bit Flash ADC](images/be/u5_q11_flash_adc.png)
+
+*Fig: 2-bit Flash ADC*
+
 1. **Principle:** **compares the analog input with a set of reference voltages** at the same time. It is also called a **parallel ADC**. An n-bit output needs **$2^n-1$ comparators**.
 2. **2-bit circuit:** **3 op-amp comparators**. $V_A$ goes to all **non-inverting** inputs; the **inverting** inputs get **V/4, 2V/4, 3V/4** from a **resistive divider** on +V.
 3. A comparator gives **logic 1** (positive saturation) when $V_A$ exceeds its reference, else 0. E.g. $V_A<V/4$ → $C_1C_2C_3=000$ → coding circuit/**encoder** → $B_1B_0=00$.
@@ -379,6 +545,11 @@
 5. **Advantages:** **fastest** (≤ 100 ns), simple. **Disadvantages:** not suitable for many bits; comparators double per added bit.
 
 **Q12. Explain the construction and operation of strain gauge.** (🔍 search: unbonded strain gauge Wheatstone bridge and bonded strain gauge)
+
+![Strain Gauge — Unbonded and Bonded Types](images/be/u5_q12_strain_gauge.png)
+
+*Fig: Strain Gauge — Unbonded and Bonded Types*
+
 1. **Principle:** when a metal conductor is **stretched or compressed**, its resistance changes because of changes in **length, cross-section** and **resistivity** (**piezo-resistive effect**). It is a **passive** transducer; sensitivity is given by the **gauge factor** $G=\frac{\Delta R/R}{\Delta l/l}$.
 2. **Unbonded gauge:** **four equal resistance wires** on a platform, moved by a **force rod**. Under force, elements **A and D lengthen** and **B and C shorten**.
 3. The four wires form a **Wheatstone bridge** (balanced when $R_AR_C=R_BR_D$). The force unbalances the bridge and gives an output voltage **∝ pressure/force**.
@@ -386,6 +557,11 @@
 5. **Applications:** residual stress, vibration, torque, bending/deflection, compression/tension and strain measurement.
 
 **Q13. Write the block diagram of instrumentation system.** (🔍 search: generalized instrumentation system block diagram)
+
+![Instrumentation System — Block Diagram](images/be/u5_q13_instrumentation_block.png)
+
+*Fig: Instrumentation System — Block Diagram*
+
 1. **Instrumentation system:** instruments used to **record, monitor, indicate and control** physical parameters (pressure, temperature, …).
 2. **Primary sensing element (sensor):** a transducer senses the physical quantity and converts it into an analog signal. **Variable conversion element:** converts it into a suitable form **without changing the information** (secondary transducer).
 3. **Variable manipulation element:** **changes the numerical value** (amplifies/attenuates) to bring the signal into a suitable range.
@@ -489,6 +665,11 @@
 - **Diode equation:** $I=I_0(e^{V/\eta V_T}-1)$, $V_T=T/11600\approx26$ mV; **cut-in voltage** Si 0.7 V, Ge 0.3 V.
 
 **Q. Explain the V-I characteristics of p-n junction diode.** ★ (🔍 search: PN junction diode VI characteristics Si Ge)
+
+![PN Junction Diode — V-I Characteristics](images/be/u1_pn_diode_vi.png)
+
+*Fig: PN Junction Diode — V-I Characteristics*
+
 1. **Forward bias** (anode +, cathode −): the external voltage cancels the **potential barrier**.
 2. Below the **cut-in voltage** (Si 0.7 V, Ge 0.3 V) the current is very small; above it the current rises **rapidly (exponentially)**.
 3. **Reverse bias** (anode −): the depletion region widens; only **minority carriers** flow, giving a constant **reverse saturation current** (µA, larger in Ge).
@@ -532,6 +713,11 @@
 - **Regulation** $=\frac{V_{NL}-V_{FL}}{V_{FL}}\times100=\frac{r_f}{R_L}\times100\%$. **PIV** = maximum reverse voltage a diode withstands while OFF.
 
 **Q. Draw and explain the half wave rectifier. Find ripple factor and efficiency.** ★ (🔍 search: half wave rectifier circuit and waveforms)
+
+![Half Wave Rectifier — Circuit and Waveforms](images/be/u1_half_wave_rectifier.png)
+
+*Fig: Half Wave Rectifier — Circuit and Waveforms*
+
 1. **Circuit:** step-down transformer, one diode and $R_L$ in series; input $v=V_m\sin\omega t$.
 2. **Positive half:** the diode is **forward biased** and conducts, so the output follows the input. **Negative half:** the diode is **reverse biased** and the output is 0.
 3. **Averages:** $I_{dc}=\frac{I_m}{\pi}$, $V_{dc}=\frac{V_m}{\pi}$, $I_{rms}=\frac{I_m}{2}$.
@@ -540,6 +726,11 @@
 6. **TUF** $=\frac{2\sqrt2}{\pi^2}=$ **0.287** (notes: 0.286); **PIV $=V_m$**. **Disadvantages:** high ripple, low η, low TUF.
 
 **Q. Describe the working of full wave rectifier and derive γ, η, TUF, % regulation, PIV.** ★ (🔍 search: full wave rectifier waveforms)
+
+![Full Wave Rectifier — Waveforms](images/be/u1_full_wave_waveforms.png)
+
+*Fig: Full Wave Rectifier — Waveforms*
+
 1. **Working:** both half cycles are used; one diode (or pair) conducts in each half, so the load current always flows in the same direction.
 2. **Averages:** $I_{dc}=\frac{2I_m}{\pi}$, $V_{dc}=\frac{2V_m}{\pi}=0.637V_m$, $I_{rms}=\frac{I_m}{\sqrt2}$.
 3. **Ripple:** $\gamma=\sqrt{(\pi/2\sqrt2)^2-1}=$ **0.482**.
@@ -549,6 +740,11 @@
 7. **PIV:** centre-tap **$2V_m$**, bridge **$V_m$**; ripple frequency **$2f$**.
 
 **Q. Draw the centre-tapped full wave rectifier and explain its working.** ★ (🔍 search: centre tapped full wave rectifier circuit)
+
+![Centre-Tapped Full Wave Rectifier](images/be/u1_centre_tap_fwr.png)
+
+*Fig: Centre-Tapped Full Wave Rectifier*
+
 1. **Circuit:** a **centre-tapped transformer**, two diodes D1 and D2, and $R_L$ connected between the centre tap and the joined cathodes.
 2. **Positive half:** the anode of D1 is +ve and of D2 is −ve, so **D1 conducts** and D2 is OFF.
 3. **Negative half:** **D2 conducts** and D1 is OFF; the current through $R_L$ is in the **same direction**.
@@ -556,6 +752,11 @@
 5. **Each diode's PIV is $2V_m$**. Drawback: needs a centre-tapped transformer.
 
 **Q. Explain the operation of bridge full wave rectifier with waveforms.** ★ (🔍 search: bridge rectifier circuit and waveforms)
+
+![Bridge Rectifier](images/be/u1_bridge_rectifier.png)
+
+*Fig: Bridge Rectifier*
+
 1. **Circuit:** four diodes D1–D4 in a closed-loop **bridge**; the AC goes to one diagonal and $R_L$ to the other. No centre tap is needed.
 2. **Positive half:** **D1 and D2 conduct in series**; D3 and D4 are reverse biased.
 3. **Negative half:** **D3 and D4 conduct**; D1 and D2 are OFF. The load current keeps the same direction.
@@ -587,6 +788,11 @@
 - **Def:** a **filter** removes the **AC ripple** so only DC remains. Types: **inductor, capacitor, LC (L-section), CLC (π)**. L-filter: $\gamma=\frac{R_L}{3\sqrt2\omega L}$.
 
 **Q. Explain the operation of a capacitor filter with full wave rectifier.** ★ (🔍 search: capacitor filter full wave rectifier waveform)
+
+![Capacitor Filter with Full Wave Rectifier](images/be/u1_capacitor_filter_fwr.png)
+
+*Fig: Capacitor Filter with Full Wave Rectifier*
+
 1. A large **C** is connected **across $R_L$** at the rectifier output.
 2. **Charging:** while the diodes conduct, C charges almost to $V_m$ quickly (only the small $r_f$ is in the path).
 3. **Discharging:** between peaks C discharges slowly through $R_L$ (discharge is about **100× longer** than charging), so the output stays high.
@@ -614,6 +820,11 @@
 5. Zener occurs at **low voltage (< 6 V)**. Normal diodes are damaged by breakdown; Zener diodes are designed to work in it.
 
 **Q. Zener diode as voltage regulator (short notes / how it acts).** ★ (🔍 search: zener diode voltage regulator circuit)
+
+![Zener Diode Voltage Regulator](images/be/u1_zener_regulator.png)
+
+*Fig: Zener Diode Voltage Regulator*
+
 1. **Voltage regulator** keeps the load voltage constant; the Zener is **reverse biased in parallel with $R_L$**, with a series $R_S$.
 2. In breakdown, $V_o=V_Z$; $I_S=I_Z+I_L$ and $R_S=\frac{V_{in}-V_Z}{I_Z+I_L}$.
 3. **Line regulation** ($R_L$ fixed, $V_{in}$ varies): $V_{in}$↑ → $I_Z$↑ → extra drop across $R_S$ → $V_o$ stays constant.
@@ -634,6 +845,11 @@
 - **Def:** a **CRO** displays waveforms (voltage vs time); its heart is the **CRT**.
 
 **Q. Explain the construction of CRT.** ★ (🔍 search: CRT construction diagram labelled)
+
+![CRT Construction](images/be/u1_crt_construction.png)
+
+*Fig: CRT Construction*
+
 1. **Electron gun** = **heater, cathode, control grid, accelerating anode, focusing anode**; the heated cathode emits electrons (**thermionic emission**).
 2. **Control grid** controls the electron flow, and therefore the **brightness** of the spot.
 3. **Accelerating anode** (high +ve voltage, up to ~20 kV) speeds up the electrons; the **focusing anode** makes a **narrow beam**.
@@ -641,6 +857,11 @@
 5. **Fluorescent screen** coated with **phosphor** (zinc silicate) glows where the beam strikes (**fluorescence**); everything is inside an **evacuated** glass tube.
 
 **Q. Draw the block diagram of CRO and explain.** ★ (🔍 search: CRO block diagram)
+
+![CRO Block Diagram](images/be/u1_cro_block_diagram.png)
+
+*Fig: CRO Block Diagram*
+
 1. **CRT:** produces the focused beam and displays the trace.
 2. **Vertical amplifier:** a wide-band amplifier for the input signal; its output drives the **vertical plates** through the **delay line** (which delays the signal so no part is lost).
 3. **Trigger circuit:** converts the input into uniform trigger pulses to **synchronise** the sweep with the signal.
@@ -670,6 +891,11 @@
 - In an NPN transistor, more than **95%** of the injected electrons cross into the collector; a few recombine in the base to form $I_B$. $I_E=I_C+I_B$; $I_C=\alpha I_E+I_{CBO}$; $I_C=\beta I_B+(1+\beta)I_{CBO}$.
 
 **Q. Justify the name transistor for BJT.** ★
+
+![BJT and JFET Symbols](images/be/u2_bjt_jfet_symbols.png)
+
+*Fig: BJT and JFET Symbols*
+
 1. **Transistor = "transfer" + "resistor"**.
 2. The input (E-B junction) is **forward biased**, so the input resistance is **low**.
 3. The output (C-B junction) is **reverse biased**, so the output resistance is **high**.
@@ -721,6 +947,11 @@
 5. FET, by contrast, is **voltage-controlled**: $V_{GS}$ controls $I_D$ with almost no gate current.
 
 **Q. Construction of PNP transistor with biasing; mention configurations.** (be_all_units) (🔍 search: PNP transistor construction and biasing)
+
+![PNP Transistor — Construction and Biasing](images/be/u2_pnp_construction_biasing.png)
+
+*Fig: PNP Transistor — Construction and Biasing*
+
 1. A thin **N-base** sits between the **P-emitter** and **P-collector**, forming junctions $J_E$ and $J_C$.
 2. **Biasing:** E-B **forward**, C-B **reverse**.
 3. Holes go from the emitter into the base; ~2–5% recombine (this is $I_B$) and the rest form $I_C$.
@@ -730,6 +961,11 @@
 ### Configurations CB / CE / CC
 
 **Q. Draw the CE configuration and explain its input and output characteristics.** ★ (🔍 search: CE configuration input output characteristics circuit)
+
+![CE Configuration — Circuit and Characteristics](images/be/u2_ce_configuration.png)
+
+*Fig: CE Configuration — Circuit and Characteristics*
+
 1. **Circuit:** the emitter is common; input between **B–E** ($V_{BB}$), output between **C–E** ($V_{CC}$), with meters for $I_B$, $V_{BE}$, $I_C$, $V_{CE}$.
 2. **Input characteristics:** $I_B$ vs $V_{BE}$ at constant $V_{CE}$. They look like a forward-biased diode (cut-in 0.7 V).
 3. As $V_{CE}$ rises the input curve **shifts right** (**Early effect**: base width shrinks).
@@ -737,6 +973,11 @@
 5. **Emitter hybrid parameters** (from the slopes): $h_{ie}=\frac{\Delta V_{BE}}{\Delta I_B}$ (500–2000 Ω), $h_{re}=\frac{\Delta V_{BE}}{\Delta V_{CE}}$ ($10^{-5}$–$10^{-4}$), $h_{fe}=\frac{\Delta I_C}{\Delta I_B}$ (20–200), $h_{oe}=\frac{\Delta I_C}{\Delta V_{CE}}$. DC gain is $\beta=I_C/I_B$.
 
 **Q. Draw the CB configuration and explain its input and output characteristics.** ★ (🔍 search: CB configuration input output characteristics circuit)
+
+![CB Configuration — Circuit and Characteristics](images/be/u2_cb_configuration.png)
+
+*Fig: CB Configuration — Circuit and Characteristics*
+
 1. **Circuit:** the base is common; input between **E–B** ($V_{EE}$), output between **C–B** ($V_{CC}$).
 2. **Input characteristics:** $I_E$ vs $V_{EB}$ at constant $V_{CB}$ (first $V_{CB}=0$, then higher values). The E-B junction is FB, so it acts as a **diode** and $I_E$ rises rapidly.
 3. **Output characteristics:** $I_C$ vs $V_{CB}$ at constant $I_E$. $I_C$ is **independent of $V_{CB}$**, so the curves are **parallel to the $V_{CB}$ axis** ($I_C\approx\alpha I_E$).
@@ -744,6 +985,11 @@
 5. DC gain is $\alpha=I_C/I_E$ (<1). **Base hybrid parameters** come from the slopes: $h_{ib}$ (20–50 Ω), $h_{fb}$ (0.9–1.0), $h_{rb}$ ($10^{-5}$–$10^{-4}$), $h_{ob}$.
 
 **Q. Draw the CC configuration and explain its input and output characteristics.** ★ (🔍 search: CC configuration common collector characteristics)
+
+![CC Configuration — Circuit and Characteristics](images/be/u2_cc_configuration.png)
+
+*Fig: CC Configuration — Circuit and Characteristics*
+
 1. **Circuit:** the collector is common; input between **B–C**, output between **E–C** (load in the emitter), also called an **emitter follower**.
 2. **Input characteristics:** $I_B$ vs $V_{BC}$ at constant $V_{CE}$ (repeated for higher $V_{CE}$).
 3. **Output characteristics:** $I_E$ vs $V_{EC}$ at constant $I_B$. $I_E$ is nearly independent of the output voltage, so the curves are **parallel to the $V_{EC}$ axis** (similar to CE). $h_{ic},h_{fc},h_{rc},h_{oc}$ come from the slopes.
@@ -767,6 +1013,11 @@
 - **Advantages of h-parameters:** real numbers up to radio frequencies; easy to **measure**; obtainable from the **static characteristics**; convenient for analysis; easily converted between configurations; supplied by manufacturers.
 
 **Q. How does a transistor act as an amplifier in CE configuration?** ★ (🔍 search: CE amplifier voltage divider bias circuit)
+
+![Single-Stage CE Amplifier](images/be/u2_ce_amplifier.png)
+
+*Fig: Single-Stage CE Amplifier*
+
 1. **Circuit elements:** $R_1$, $R_2$, $R_E$ provide **biasing & stabilisation** (Q-point in the **active region**); $C_{in}$ couples only the AC input; $C_E$ is the **emitter bypass** (low-reactance AC path); the output coupling C passes only AC.
 2. A small AC input changes $V_{BE}$, which changes $I_B$.
 3. $I_C=\beta I_B$, so $I_C$ changes **β times** more.
@@ -774,6 +1025,11 @@
 5. The output is **180° out of phase**, with $A_V\approx-\frac{h_{fe}R_L}{h_{ie}}$. **Frequency response:** gain is flat at mid frequencies and falls at the low and high ends; $f_L$ and $f_H$ are where gain $=A_M/\sqrt2$, and **BW $=f_H-f_L$**.
 
 **Q. CE amplifier — derive $A_I$, $R_i$, $A_V$, $R_o$ using hybrid model.** (be_all_units)
+
+![h-Parameter Models (CE, CB, CC)](images/be/u2_h_parameter_models.png)
+
+*Fig: h-Parameter Models (CE, CB, CC)*
+
 1. Replace the transistor with its **h-model**; load $R_L$, source resistance $R_s$.
 2. **$A_I=\frac{-h_{fe}}{1+h_{oe}R_L}$**.
 3. **$R_i=h_{ie}+h_{re}A_IR_L$**.
@@ -785,6 +1041,11 @@
 - **Shockley:** $I_D=I_{DSS}(1-V_{GS}/V_P)^2$. **Pinch-off $V_P$** is where the channel closes and $I_D$ saturates. $g_m=\frac{\Delta I_D}{\Delta V_{GS}}$, $r_d=\frac{\Delta V_{DS}}{\Delta I_D}$, $\mu=g_mr_d$.
 
 **Q. Construction & working of N-channel (P-channel) JFET with drain and transfer characteristics.** (be_all_units) (🔍 search: N channel JFET drain and transfer characteristics)
+
+![N-Channel JFET — Drain and Transfer Characteristics](images/be/u2_jfet_characteristics.png)
+
+*Fig: N-Channel JFET — Drain and Transfer Characteristics*
+
 1. **Construction:** an N-bar channel with two tied **P+ gates**; contacts **S** and **D**.
 2. With $V_{GS}=0$: $I_D$ rises linearly (**ohmic region**), then the channel **pinches off** and $I_D=I_{DSS}$ (**saturation**).
 3. As $V_{GS}$ goes more negative the channel narrows; at $V_{GS}=V_P$, $I_D=0$ (**cut-off**).
