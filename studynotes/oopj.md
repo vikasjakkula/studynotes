@@ -1,5 +1,1821 @@
 # OOP using Java
 
+## Unit 1 - OOP Concepts, Java Basics, Inheritance, Polymorphism
+
+### OOP principles (imp)
+
+<img src="images/oopj/u1_oop_pillars.png" alt="Four principles of OOP" width="380">
+
+*Fig: Four principles of OOP*
+
+**Def:** **OOP** (Object Oriented Programming) is a programming paradigm in which every program follows the concept of object. It is a way of writing programs based on objects.
+
+1. **Encapsulation:** process of combining data and code into a single unit (class). Data = variables, code = methods. Variables are made `private` and accessed by public methods (data hiding). Ex: a capsule.
+2. **Inheritance:** process of acquiring the properties and behaviours of one class into another class, using `extends`. Giver = parent / base / super class. Receiver = child / derived / sub class. Base class never receives anything from the derived class.
+3. **Polymorphism:** process of defining the same method with different implementation (poly = many, morph = forms). Done by **method overloading** (same name, different parameters) and **method overriding** (same name, same parameters).
+4. **Abstraction:** hiding the internal details and showing only essential functionality. Ex: we drive a car without knowing how the brake system works.
+
+**Object:** real world entity which has state (data) and behaviour (methods). Ex: student, car.
+
+**Class:** blueprint from which objects are created.
+
+**Message passing:** objects communicate by calling each other's methods.
+
+**Q. Differentiate procedure oriented and object oriented programming.**
+
+| POP | OOP |
+|---|---|
+| Program divided into functions | Program divided into objects |
+| Top-down approach | Bottom-up approach |
+| Data moves freely, less secure | Data is hidden, more secure |
+| No access specifiers | private, public, protected |
+| No inheritance, no overloading | Has inheritance, overloading, overriding |
+| Ex: C, Pascal, FORTRAN | Ex: Java, C++, Python |
+
+### Benefits of OOP
+
+**Definition:** Object oriented programming (OOP) is a programming method that organises a program around objects (data and the methods that work on it). Its benefits over procedure oriented programming are given below.
+
+1. **Reusability:** inheritance removes redundant code, so development time is saved and productivity is high.
+2. **Data security:** data hiding helps to build secure programs.
+3. **Modularity:** program is broken into bit-sized problems (one object at a time), so easy to test and to partition the work.
+4. Easily upgraded from small to large systems; less maintenance cost, better quality.
+5. Multiple objects can co-exist without interference.
+6. Objects of the problem domain map directly to objects in the program.
+7. Message passing makes the interface with external systems simple.
+8. Data-centered design captures more details of the model.
+
+### Java buzzwords
+
+Java was developed by **James Gosling** and team at **Sun Microsystems** in 1991 (first name Oak), released in 1995.
+
+**Def:** The list of key features of Java given by the Java team is called **Java buzzwords** (11).
+
+1. **Simple:** syntax like C, OOP like C++. Pointers, operator overloading, structures, unions are removed.
+2. **Secure:** no pointers; applet cannot access other parts of the computer, so no virus.
+3. **Portable:** runs on any computer or OS; size of data types is fixed (int is always 4 bytes).
+4. **Object-oriented:** everything is in classes and objects; primitives become objects using wrapper classes.
+5. **Robust:** strong memory management (garbage collector), strictly typed, exception handling.
+6. **Architecture-neutral (platform independent):** because of JVM. "Write once, run anywhere, any time, forever".
+7. **Multi-threaded:** does multiple operations simultaneously.
+8. **Interpreted:** compiled to bytecode, which the JVM interprets to machine code.
+9. **High performance:** JIT (Just In Time) compiler.
+10. **Distributed:** supports TCP/IP and RMI (Remote Method Invocation: calling methods across a network).
+11. **Dynamic:** classes are loaded at run time; memory is allocated and freed dynamically.
+
+Note: Java is not 100% pure OOP because primitive data types are not objects.
+
+### Bytecode and execution of a Java program (imp)
+
+<img src="images/oopj/u1_execution.png" alt="Compilation and execution of a Java program" width="380">
+
+*Fig: Compilation and execution of a Java program*
+
+<img src="images/oopj/u1_jdk_jre_jvm.png" alt="JDK, JRE and JVM" width="380">
+
+*Fig: JDK, JRE and JVM*
+
+**Def:** **Bytecode** is the intermediate code produced by the Java compiler (`javac`). It is stored in the `.class` file and executed by the JVM.
+
+**Steps:**
+
+1. Create the source code: `Simple.java`
+2. Compile: `javac Simple.java` gives `Simple.class` (bytecode)
+3. Run: `java Simple`
+
+- Every OS has its own JVM, so the same bytecode runs anywhere. ∴ Java is **platform independent** (but JVM is platform dependent).
+- **JVM** (Java Virtual Machine): executes bytecode. Parts: class loader, bytecode verifier, interpreter / JIT.
+- **JRE** (Java Runtime Environment) = JVM + library classes. Needed to run programs.
+- **JDK** (Java Development Kit) = JRE + tools (javac, java, javadoc, appletviewer). Needed to develop programs.
+
+```java
+class Simple {
+    public static void main(String args[]) {
+        System.out.println("Hello Java");
+    }
+}
+```
+
+**Q. Explain `public static void main(String args[])`.**
+
+- `public`: JVM can call it from outside the class.
+- `static`: JVM calls it without creating an object (saves memory).
+- `void`: returns nothing.
+- `main`: starting point of the program.
+- `String args[]`: stores command-line arguments.
+- `System.out.println()`: System is a class, out is an object of PrintStream, println() prints and goes to next line.
+
+### Applet and application program
+
+**Applet:** special program embedded in a web page to generate dynamic content. Runs inside the browser at client side.
+
+**Application:** stand-alone program which starts from `main()`.
+
+| Applet | Application |
+|---|---|
+| No main(); uses init(), start(), paint(), stop(), destroy() | Starts from main() |
+| Runs in browser / appletviewer | Runs by `java` command |
+| Extends Applet class | Any class |
+| Restricted (sandbox), no file access | Full access to system |
+
+- Advantages of applet: less response time (client side), secured, runs on many platforms (Linux, Windows, Mac OS).
+- Drawback: plugin is required at the client browser.
+
+```java
+import java.applet.Applet;
+import java.awt.Graphics;
+/* <applet code="HelloApplet" width=300 height=100></applet> */
+public class HelloApplet extends Applet {
+    public void paint(Graphics g) {
+        g.drawString("Hello from Applet", 50, 50);
+    }
+}
+// javac HelloApplet.java   then   appletviewer HelloApplet.java
+```
+
+### Tokens
+
+**Def:** The smallest individual units of a program are called **tokens**.
+
+**Types of tokens:**
+
+1. **Keywords:** reserved words with fixed meaning: class, int, if, while (50 keywords).
+2. **Identifiers:** names given to classes, variables and methods: sum, Student.
+3. **Literals:** constant values: 10, 3.5, 'A', "Hello", true.
+4. **Operators:** symbols that do operations: +, ==, &&, =.
+5. **Separators:** ( ) { } [ ] ; , .
+6. **Comments** are not tokens; the compiler ignores them.
+
+**Identifier rules:** letters, digits, underscore and dollar sign allowed; must not start with a digit; cannot be a keyword; case sensitive.
+
+### Data types, variables, arrays
+
+<img src="images/oopj/u1_data_types.png" alt="Data types in Java" width="380">
+
+*Fig: Data types in Java*
+
+**Data type:** category of data stored in a variable.
+
+- **Primitive:** built-in; tells the type of value and memory size.
+- **Non-primitive:** reference or user-created types; default value `null`. Ex: String, Array, Class, Interface, List, Queue, Stack.
+
+| Type | Size | Range | Default |
+|---|---|---|---|
+| byte | 1 byte | -128 to 127 | 0 |
+| short | 2 bytes | -32768 to 32767 | 0 |
+| int | 4 bytes | about -2.1 to 2.1 billion | 0 |
+| long | 8 bytes | very large (100L) | 0L |
+| float | 4 bytes | 6-7 decimal digits (3.5f) | 0.0f |
+| double | 8 bytes | about 15 decimal digits | 0.0 |
+| char | 2 bytes | 0 to 65535 (Unicode) | '\u0000' |
+| boolean | 1 bit | true / false | false |
+
+char is 2 bytes because Java uses Unicode.
+
+**Variable:** named memory location used to store a data value.
+
+| Variable | Declared | Copies | Default value |
+|---|---|---|---|
+| Local | inside a method / block | created at each call | no, must be initialised |
+| Instance | inside class, outside methods | one per object | yes |
+| Static (class) | with `static` | one per class | yes |
+| Final | with `final` | constant, assigned only once | - |
+
+**Array:** collection of similar data values with a single name, accessed by index (0 to size-1). Arrays are objects created using `new`.
+
+- One dimensional: `int a[] = new int[5];` or `int list[] = {10, 20, 30};`
+- Multi dimensional (arrays of arrays): `int m[][] = new int[3][3];`
+- Jagged array: rows of different length, `int j[][] = new int[3][];`
+- Wrong index gives ArrayIndexOutOfBoundsException.
+
+**Q. Write a program to find the sum and largest element of an array.**
+
+```java
+class ArrayDemo {
+    public static void main(String[] args) {
+        int[] a = {12, 45, 7, 89, 23};
+        int sum = 0, max = a[0];
+        for (int x : a) {
+            sum = sum + x;
+            if (x > max) max = x;
+        }
+        System.out.println("Sum = " + sum);
+        System.out.println("Largest = " + max);
+
+        int[][] m = { {1, 2, 3}, {4, 5, 6} };     // two dimensional
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 3; j++)
+                System.out.print(m[i][j] + " ");
+            System.out.println();
+        }
+    }
+}
+```
+
+```text
+Sum = 176
+Largest = 89
+1 2 3
+4 5 6
+```
+
+### Operators and expressions (imp)
+
+**Operator:** symbol used to perform arithmetic and logical operations.
+
+**Operand:** value on which the operator works.
+
+**Expression:** collection of operators and operands that represents a specific value.
+
+| Type | Operators | Example |
+|---|---|---|
+| Arithmetic | + - * / % | 7 / 2 = 3, 7 % 3 = 1 |
+| Relational | < > <= >= == != | 5 > 3 is true |
+| Logical | && (and), ! (not), or | (a > 0 && b > 0) |
+| Assignment | = += -= *= /= | a += 5 is a = a + 5 |
+| Unary | ++ -- | a++, --b |
+| Bitwise | & ^ ~ << >> and or | see below |
+| Conditional | ? : | max = (a > b) ? a : b; |
+
+**Bitwise example:** A = 25 (11001), B = 20 (10100)
+
+```text
+A & B = 16  (10000)      A | B = 29  (11101)
+A ^ B = 13  (01101)      ~A    = -26
+A << 2 = 100             A >> 2 = 6
+```
+
+**Pre and post increment:**
+
+```java
+// fragment
+int a = 5;
+int b = a++;     // b = 5, then a = 6
+int c = ++a;     // a = 7, then c = 7
+```
+
+**Precedence:** decides which operator is evaluated first. `10 + 4 * 2 = 18`. Order: ( ) , ++ -- ! , * / % , + - , < > , == != , && , or , ?: , =
+
+**Associativity:** order when precedence is equal. Left to right; assignment is right to left (`a = b = 5`).
+
+### Control statements
+
+<img src="images/oopj/u1_loops.png" alt="Flowcharts of while, do-while and for" width="380">
+
+*Fig: Flowcharts of while, do-while and for*
+
+**Def:** Statements which change the normal sequential flow of the program.
+
+1. **Selection:** if, if-else, nested if, if-else-if, switch
+2. **Iterative (loops):** while, do-while, for, for-each
+3. **Jump:** break, continue, return
+
+| while | do-while |
+|---|---|
+| Entry control loop | Exit control loop |
+| Condition checked first | Condition checked last |
+| May run 0 times | Runs at least once |
+| `while(cond) { }` | `do { } while(cond);` |
+
+| break | continue |
+|---|---|
+| Ends the loop or switch | Skips only the current iteration |
+| Control goes out of the loop | Control goes to next iteration |
+| Used in loops and switch | Used only in loops |
+
+- **for:** used when number of iterations is known. `for(init; condition; update)`
+- **for-each (enhanced for):** from Java 5, visits every element of array / collection, cannot skip any element. `for(int x : a)`
+
+```java
+class ControlDemo {
+    public static void main(String[] args) {
+        int marks = 78;
+        if (marks >= 90)      System.out.println("Grade A");
+        else if (marks >= 75) System.out.println("Grade B");
+        else                  System.out.println("Grade C");
+
+        int day = 2;
+        switch (day) {
+            case 1: System.out.println("Monday"); break;
+            case 2: System.out.println("Tuesday"); break;
+            default: System.out.println("Invalid day");
+        }
+        for (int n = 1; n <= 10; n++) {
+            if (n == 5) continue;      // skip 5
+            if (n == 8) break;         // stop at 8
+            System.out.print(n + " ");
+        }
+    }
+}
+```
+
+```text
+Grade B
+Tuesday
+1 2 3 4 6 7
+```
+
+Without `break`, switch control falls to the next case (fall through).
+
+### Type casting and type conversion (imp)
+
+<img src="images/oopj/u1_widening.png" alt="Widening and narrowing" width="380">
+
+*Fig: Widening and narrowing*
+
+**Definition:** Changing a value of one data type into another data type is called type conversion (automatic, widening) or type casting (explicit, by the programmer, narrowing).
+
+| Type casting | Type conversion |
+|---|---|
+| Done by the programmer using casting operator ( ) | Done automatically by the compiler |
+| During program design | At compile time |
+| Destination may be smaller: **narrowing** | Destination cannot be smaller: **widening** |
+| Compatible and incompatible types | Only compatible types |
+| Data may be lost | No data loss |
+| `int i = (int) 9.7;` gives 9 | `int x = 30; float y = x;` gives 30.0 |
+
+> byte → short → int → long → float → double
+
+- Syntax: `destination_datatype = (target_datatype) variable;`
+- `byte b = (byte) 300;` gives 44 (300 % 256). `char c = (char) 65;` gives A.
+- **Type promotion:** byte, short, char are promoted to int in an expression. `byte z = x + y;` is an error.
+
+### Classes and objects (imp)
+
+<img src="images/oopj/u1_class_object.png" alt="Class and its objects" width="380">
+
+*Fig: Class and its objects*
+
+**Class:** template / blueprint that describes the behaviour and state of its objects.
+
+**Object:** instance of a class, has states and behaviours. Ex: Dog: colour, name, breed (states); barking, wagging tail, eating (behaviours).
+
+**3 steps to create an object:** `Student s1 = new Student();`
+
+1. Declaration: `Student s1`
+2. Instantiation: `new`
+3. Initialization: constructor call `Student()`
+
+```java
+class Student {
+    int rollNo;
+    String name;
+    void display() {
+        System.out.println(rollNo + " " + name);
+    }
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.rollNo = 101;
+        s1.name = "Ravi";
+        s1.display();              // 101 Ravi
+    }
+}
+```
+
+**Method:** block of statements under a name that executes only when it is called. Advantage: code re-usability.
+
+- Syntax: `accessModifier returnType methodName(parameters) { }`
+- Java uses **call by value** only.
+- **Variable arguments:** method which accepts any number of arguments of same type. `void sum(int... a)`
+
+### Constructors (imp)
+
+<img src="images/oopj/u1_constructor_chain.png" alt="Constructor chaining with this( )" width="380">
+
+*Fig: Constructor chaining with this( )*
+
+**Def:** A **constructor** initializes an object when it is created. Same name as class, no return type.
+
+**Rules:**
+
+1. Name must be same as the class name.
+2. No return type, not even void.
+3. Called automatically by `new`.
+4. It can be overloaded. It cannot be static, final or abstract.
+
+**Types:**
+
+1. **Default / no-argument:** if we don't write any, the compiler gives one (sets members to zero / null).
+2. **Parameterized:** takes values.
+3. **Copy constructor:** copies another object of the same class (we have to write it).
+
+**Constructor overloading:** more than one constructor with different parameter lists.
+
+```java
+class Box {
+    double w, h, d;
+    Box() { w = h = d = 1; }                        // no-argument
+    Box(double w, double h, double d) {             // parameterized
+        this.w = w; this.h = h; this.d = d;
+    }
+    Box(Box b) { this(b.w, b.h, b.d); }             // copy, calls the above one
+    double volume() { return w * h * d; }
+
+    public static void main(String[] args) {
+        Box b1 = new Box();
+        Box b2 = new Box(2, 3, 4);
+        Box b3 = new Box(b2);
+        System.out.println(b1.volume() + " " + b2.volume() + " " + b3.volume());
+    }
+}
+```
+
+```text
+1.0 24.0 24.0
+```
+
+| Constructor | Method |
+|---|---|
+| Same name as class | Any name |
+| No return type | Must have a return type or void |
+| Called automatically with new | Called by us |
+| Initializes the object | Performs a task |
+| Not inherited | Inherited |
+
+- **Constructor chaining:** one constructor calling another by `this()` (same class) or `super()` (parent). Must be the first statement.
+- **Instance initializer block** `{ }`: runs for every object, before the constructor body.
+- Order: static block, then instance block, then constructor.
+
+### Access control (imp)
+
+<img src="images/oopj/u1_access.png" alt="Access modifiers" width="380">
+
+*Fig: Access modifiers*
+
+**Def:** **Access specifiers (modifiers)** restrict the scope or accessibility of a class, constructor, variable, method. There are four: private, default, protected, public.
+
+| Modifier | Same class | Same package | Child in other package | Other package |
+|---|---|---|---|---|
+| private | Yes | No | No | No |
+| default | Yes | Yes | No | No |
+| protected | Yes | Yes | Yes | No |
+| public | Yes | Yes | Yes | Yes |
+
+- A class cannot be private unless it is an inner class.
+- private data + public methods = encapsulation.
+
+```java
+class Person {
+    private String name;                          // hidden
+    public void setName(String n) { name = n; }
+    public String getName() { return name; }
+}
+// p.name = "Ravi";      error, name is private
+// p.setName("Ravi");    correct
+```
+
+### this keyword (imp)
+
+**Def:** **this** is a reference variable that refers to the current object.
+
+**6 uses:**
+
+1. Refer current class instance variable.
+2. Invoke current class method.
+3. `this()` invokes current class constructor (must be first statement).
+4. Pass as argument in a method call.
+5. Pass as argument in a constructor call.
+6. Return the current class object.
+
+```java
+class Student {
+    int rollno;
+    String name, course;
+    float fee;
+    Student(int rollno, String name, String course) {
+        this.rollno = rollno;          // instance variable = parameter
+        this.name = name;
+        this.course = course;
+    }
+    Student(int rollno, String name, String course, float fee) {
+        this(rollno, name, course);    // reusing constructor
+        this.fee = fee;
+    }
+    void display() { System.out.println(rollno + " " + name + " " + course + " " + fee); }
+    public static void main(String args[]) {
+        new Student(111, "ankit", "java").display();
+        new Student(112, "sumit", "java", 6000f).display();
+    }
+}
+```
+
+```text
+111 ankit java 0.0
+112 sumit java 6000.0
+```
+
+Without `this` (`rollno = rollno;`) the output is `0 null 0.0`.
+
+### Garbage collection (imp)
+
+<img src="images/oopj/u1_gc.png" alt="Garbage collection" width="380">
+
+*Fig: Garbage collection*
+
+**Def:** Garbage means unreferenced objects. **Garbage collection** is the process of reclaiming the runtime unused memory automatically. (C uses free(), C++ uses delete.)
+
+**Ways to make an object unreferenced:**
+
+1. By nulling: `e = null;`
+2. By assigning to another: `e1 = e2;`
+3. Anonymous object: `new Employee();`
+
+- Advantages: memory efficient, done automatically by the **garbage collector** (a daemon thread of JVM).
+- `gc()`: in System and Runtime classes, requests the JVM to run the collector.
+- `finalize()`: method of Object class, called before the object is collected, for cleanup (deprecated now).
+
+```java
+public class TestGarbage1 {
+    public void finalize() { System.out.println("object is garbage collected"); }
+    public static void main(String args[]) {
+        TestGarbage1 s1 = new TestGarbage1();
+        s1 = null;
+        System.gc();
+    }
+}
+```
+
+### Method overloading (imp)
+
+**Def:** When a class has two or more methods with the same name but different parameters, it is **method overloading**. It is compile-time (ad hoc) polymorphism. It makes the program readable.
+
+1. Methods have the **same name** in the same class.
+2. Parameters must differ in **number, type or order**.
+3. Changing only the return type is not overloading (error).
+4. The compiler decides which method to call by the arguments, so it is **static binding**.
+5. Constructors can also be overloaded.
+6. Ex: `println()` is overloaded for int, double, String.
+
+```java
+class ExampleOverloading {
+    static int min(int a, int b)          { return (a < b) ? a : b; }
+    static double min(double a, double b) { return (a < b) ? a : b; }
+    public static void main(String[] args) {
+        System.out.println(min(11, 6));
+        System.out.println(min(7.3, 9.4));
+    }
+}
+```
+
+**Output:**
+
+```text
+6
+7.3
+```
+
+### static keyword (imp)
+
+<img src="images/oopj/u1_static.png" alt="Static variable shared by all objects" width="380">
+
+*Fig: Static variable shared by all objects*
+
+**Def:** **static** is used for memory management. Static members belong to the class, not to objects. Used with variable, method, block, nested class.
+
+1. **Static variable:** common property of all objects (college name). Gets memory only once, at class loading.
+2. **Static method:** called without object (class name). Cannot use non-static members directly; cannot use `this` and `super`.
+3. **Static block:** used to initialize static data; runs once at class loading, before main().
+
+```java
+class Counter {
+    static int count = 0;
+    static { System.out.println("static block"); }
+    Counter() { count++; }
+    static void show() { System.out.println("Objects = " + count); }
+    public static void main(String args[]) {
+        new Counter(); new Counter(); new Counter();
+        Counter.show();
+    }
+}
+```
+
+```text
+static block
+Objects = 3
+```
+
+| Static variable | Instance variable |
+|---|---|
+| One copy for the class | One copy for each object |
+| Memory when class is loaded | Memory when object is created |
+| `Student.college` | `s1.rollNo` |
+
+**Q. Can we execute a program without main()?** No. Till JDK 1.6 it was possible by a static block; from JDK 1.7 it is not.
+
+### final keyword (imp)
+
+**Definition:** `final` is a non-access modifier used to restrict a variable, method or class: the value, the method or the class cannot be changed later.
+
+- **final variable:** constant, value cannot change. `final double PI = 3.14;`
+- **final method:** cannot be overridden.
+- **final class:** cannot be inherited. Ex: String, Math.
+- **Blank final variable:** final variable not initialised at declaration; must be initialised in the constructor.
+
+| final | finally | finalize |
+|---|---|---|
+| keyword | block | method |
+| stops change / overriding / inheritance | always runs after try-catch | called before garbage collection |
+
+### Nested and inner classes
+
+<img src="images/oopj/u1_inner_classes.png" alt="Nested and inner classes" width="380">
+
+*Fig: Nested and inner classes*
+
+**Def:** A class defined within another class is a **nested class**. It groups classes used in one place, increases encapsulation, gives readable and maintainable code. It can access private members of the outer class.
+
+**Types:** static nested class, and inner class (non-static). Special inner classes: **local** (inside a method) and **anonymous** (no name).
+
+| Inner class | Static nested class |
+|---|---|
+| Needs outer object | No outer object needed |
+| `outer.new Inner()` | `new Outer.Nested()` |
+| Uses static and non-static members of outer | Uses only static members directly |
+| Cannot have main() (older Java) | Can have main() |
+
+```java
+class Outer {
+    static int x = 10;
+    private int y = 20;
+    static class Nested {
+        void show() { System.out.println("x = " + x); }
+    }
+    class Inner {
+        void show() { System.out.println("y = " + y); }
+    }
+    public static void main(String[] args) {
+        Outer.Nested n = new Outer.Nested();
+        n.show();                                  // x = 10
+        Outer o = new Outer();
+        Outer.Inner in = o.new Inner();
+        in.show();                                 // y = 20
+        Runnable r = new Runnable() {              // anonymous inner class
+            public void run() { System.out.println("no name class"); }
+        };
+        r.run();
+    }
+}
+```
+
+### String class
+
+<img src="images/oopj/u1_string_pool.png" alt="String pool and heap" width="380">
+
+*Fig: String pool and heap*
+
+**Def:** A **string** is a sequence of characters surrounded by double quotes. It is an object of class `String` (java.lang), which implements Serializable, Comparable, CharSequence. String objects are **immutable** (cannot be changed).
+
+**Two ways:** literal `String s = "Java";` and constructor `new String("Java")`.
+
+Let s = "Hello Java"
+
+| Method | Use | Result |
+|---|---|---|
+| s.length() | number of characters | 10 |
+| s.charAt(1) | character at index | e |
+| s.substring(0, 5) | part of string | Hello |
+| s.indexOf("Java") | first position | 6 |
+| s.toUpperCase() | capitals | HELLO JAVA |
+| s.equals("hello java") | compare content | false |
+| s.equalsIgnoreCase("hello java") | ignore case | true |
+| "A".compareTo("B") | 0 if equal | -1 |
+| "Hi".concat("!") | join | Hi! |
+| " hi ".trim() | remove end spaces | hi |
+| s.replace('a', 'o') | replace | Hello Jovo |
+| "a,b".split(",") | break into array | a b |
+
+**== and equals():** `==` compares references, `equals()` compares content.
+
+```java
+// fragment
+String a = "Java", b = "Java";
+String c = new String("Java");
+System.out.println(a == b);        // true  (same pool object)
+System.out.println(a == c);        // false (different objects)
+System.out.println(a.equals(c));   // true  (same content)
+```
+
+| String | StringBuffer | StringBuilder |
+|---|---|---|
+| Immutable | Mutable | Mutable |
+| Thread-safe | Thread-safe (synchronized) | Not thread-safe |
+| Slow for many changes | Slower than builder | Fastest |
+
+Note: a String is never modified; a new String object is created.
+
+### Command-line arguments
+
+**Def:** Information that directly follows the program's name on the command line when it is executed. Stored as strings in the String array passed to `main()`.
+
+1. They are passed when the program is run: `java Sum 10 20`.
+2. They are stored in `String args[]` of `main()`: args[0] = "10", args[1] = "20".
+3. `args.length` gives the number of arguments.
+4. They are strings, so numbers are converted using `Integer.parseInt()`.
+5. If an argument is missing, `ArrayIndexOutOfBoundsException` occurs.
+
+```java
+class Sum {
+    public static void main(String args[]) {
+        int a = Integer.parseInt(args[0]);
+        int b = Integer.parseInt(args[1]);
+        System.out.println("Sum = " + (a + b));
+    }
+}
+```
+
+Compile with `javac Sum.java` and run with `java Sum 10 20`.
+
+**Output:**
+
+```text
+Sum = 30
+```
+
+### Inheritance (imp)
+
+<img src="images/oopj/u1_inheritance_types.png" alt="Types of inheritance" width="380">
+
+*Fig: Types of inheritance*
+
+**Def:** **Inheritance** is the process of acquiring the properties of one class to another class, using `extends`. Advantage: code re-usability. It is an IS-A relationship (Dog IS-A Animal).
+
+**5 types:**
+
+1. **Single (simple):** one child from one parent.
+2. **Multi-level:** child from an already derived class (A, B, C).
+3. **Hierarchical:** two or more children from one parent.
+4. **Multiple:** one child from many parents. Not supported in Java with classes.
+5. **Hybrid:** mix of two or more types.
+
+**Q. Why is multiple inheritance not supported in Java?** Because of ambiguity (diamond problem): if both parents have the same method, the compiler cannot decide which one to call. It is achieved by interfaces.
+
+```java
+class Animal {
+    void eat() { System.out.println("eating"); }
+}
+class Dog extends Animal {                  // single
+    void bark() { System.out.println("barking"); }
+}
+class Puppy extends Dog {                   // multi-level
+    void weep() { System.out.println("weeping"); }
+}
+class Cat extends Animal {                  // hierarchical (Dog and Cat)
+    void meow() { System.out.println("meowing"); }
+}
+class InheritDemo {
+    public static void main(String[] args) {
+        Puppy p = new Puppy();
+        p.eat(); p.bark(); p.weep();
+        new Cat().meow();
+    }
+}
+```
+
+```text
+eating
+barking
+weeping
+meowing
+```
+
+**Member access rules:**
+
+| Parent member | In child class |
+|---|---|
+| private | Not accessible |
+| default | Only if same package |
+| protected | Accessible in any package |
+| public | Accessible everywhere |
+
+Constructors are not inherited, but the parent constructor runs first (parent to child order).
+
+### super keyword (imp)
+
+<img src="images/oopj/u1_super.png" alt="this and super" width="380">
+
+*Fig: this and super*
+
+**Def:** **super** refers to the immediate parent class object.
+
+1. `super.variable`: parent data member (when names are same).
+2. `super.method()`: parent method.
+3. `super()`: parent constructor, must be first statement. Default constructor is called automatically, parameterized one must be called by `super(...)`.
+
+```java
+class Person {
+    String name = "Person";
+    Person(String n) { System.out.println("Person : " + n); }
+    void show() { System.out.println("Person show()"); }
+}
+class Student extends Person {
+    String name = "Student";
+    Student() { super("Ravi"); }          // parent constructor
+    void show() {
+        super.show();                     // parent method
+        System.out.println(super.name);   // parent variable
+        System.out.println(name);
+    }
+    public static void main(String[] args) { new Student().show(); }
+}
+```
+
+```text
+Person : Ravi
+Person show()
+Person
+Student
+```
+
+| this | super |
+|---|---|
+| Current class object | Parent class object |
+| this() calls current class constructor | super() calls parent constructor |
+| Cannot be used in static context | Cannot be used in static context |
+
+### Polymorphism, method overriding, dynamic binding (imp)
+
+<img src="images/oopj/u1_dynamic_dispatch.png" alt="Dynamic method dispatch" width="380">
+
+*Fig: Dynamic method dispatch*
+
+**Definition:** Polymorphism means "many forms": the same method name behaves differently for different objects. Compile-time polymorphism is overloading; run-time polymorphism is overriding.
+
+**Method overriding:** re-defining in the child class a method already defined in the parent class.
+
+**Dynamic binding / dynamic method dispatch:** call to an overridden method is decided at run time, based on the object, not the reference type. Also called **late binding**, run-time or pure polymorphism.
+
+**Upcasting:** parent reference pointing to child object. `Shape s = new Circle();`
+
+```java
+class Shape {
+    void draw() { System.out.println("Drawing shape"); }
+}
+class Circle extends Shape {
+    void draw() { System.out.println("Drawing circle"); }
+}
+class Rectangle extends Shape {
+    void draw() { System.out.println("Drawing rectangle"); }
+}
+class DispatchDemo {
+    public static void main(String[] args) {
+        Shape s = new Circle();       // parent reference, child object
+        s.draw();
+        s = new Rectangle();
+        s.draw();
+    }
+}
+```
+
+```text
+Drawing circle
+Drawing rectangle
+```
+
+| Overloading | Overriding |
+|---|---|
+| Same class, parameters differ | Parent and child, parameters same |
+| Ad hoc / compile-time polymorphism | Pure / run-time polymorphism |
+| Early (static) binding | Late (dynamic) binding |
+| Inheritance not needed | Inheritance needed |
+| Return type can differ | Return type same |
+| static methods can be overloaded | static methods cannot be overridden |
+
+**10 rules for overriding:**
+
+1. Static methods cannot be overridden.
+2. Final methods cannot be overridden.
+3. Private methods cannot be overridden.
+4. Constructors cannot be overridden.
+5. Abstract method must be overridden.
+6. Use `super` to call the overridden method of the parent.
+7. Return type must be same (or a child type, called covariant).
+8. Visibility can increase but not decrease.
+9. If parent method throws no exception, child can throw only unchecked exceptions.
+10. If parent method throws an exception, child can throw the same, a subclass exception, or none.
+
+### Abstract classes and methods (imp)
+
+<img src="images/oopj/u1_abstract.png" alt="Abstract class and its subclasses" width="380">
+
+*Fig: Abstract class and its subclasses*
+
+**Abstract class:** class created using the `abstract` keyword.
+
+**Abstract method:** method without body. `abstract double area();`
+
+**8 rules:**
+
+1. Must be created with `abstract` keyword.
+2. Can be created without any abstract method.
+3. May have abstract and non-abstract methods.
+4. May have final methods (cannot be overridden).
+5. May have static methods, but an abstract method cannot be static.
+6. May have a constructor (runs when child object is created).
+7. Child must override every abstract method, otherwise child is also abstract.
+8. **Cannot be instantiated but can be referenced.** `Shape obj = new Rectangle();`
+
+```java
+abstract class Shape {
+    abstract void printArea();                       // no body
+    void info() { System.out.println("I am a shape"); }
+}
+class Rectangle extends Shape {
+    int l = 4, b = 5;
+    void printArea() { System.out.println("Rectangle area = " + (l * b)); }
+}
+class Circle extends Shape {
+    double r = 2;
+    void printArea() { System.out.println("Circle area = " + (3.14 * r * r)); }
+}
+class AbstractDemo {
+    public static void main(String[] args) {
+        Shape obj = new Rectangle();    // base reference
+        obj.info();
+        obj.printArea();
+        obj = new Circle();
+        obj.printArea();
+    }
+}
+```
+
+```text
+I am a shape
+Rectangle area = 20
+Circle area = 12.56
+```
+
+### 2 mark questions
+
+1. **What is bytecode?** Intermediate code produced by `javac`, stored in .class file, executed by the JVM.
+2. **Why is main static?** JVM calls it without creating an object.
+3. **Type casting and type conversion?** Casting: by programmer, narrowing, needs cast operator. Conversion: by compiler, automatic, widening.
+4. **Uses of this?** Current instance variable, current method, this() constructor, pass as argument, return current object.
+5. **What is pure polymorphism?** Method overriding; binding at run time (late binding).
+6. **What is garbage?** Unreferenced objects; removed by the garbage collector.
+7. **Full forms:** JVM Java Virtual Machine, JRE Java Runtime Environment, JDK Java Development Kit, JIT Just In Time, WORA Write Once Run Anywhere, RMI Remote Method Invocation.
+8. **How many primitive types?** 8: byte, short, int, long, float, double, char, boolean.
+9. **What is a wrapper class?** Class which converts a primitive into an object. Ex: Integer, Character, Float.
+10. **What is constructor chaining?** Calling one constructor from another by this() or super().
+11. **Why is String immutable?** Its value cannot be changed; any change creates a new object. Strings in the pool can be shared safely.
+12. **What is encapsulation?** Combining data and methods into a single unit, class.
+13. **What is early and late binding?** Early: method call decided at compile time (overloading). Late: at run time (overriding).
+14. **What is an abstract class?** Class declared with abstract, cannot be instantiated, may have abstract methods.
+
+## Unit 2 - Interfaces, Packages, Exception Handling, Multithreading
+
+### Interfaces (imp)
+
+<img src="images/oopj/u2_interface_multiple.png" alt="Multiple inheritance using interfaces" width="380">
+
+*Fig: Multiple inheritance using interfaces*
+
+**Def:** An **interface** is a specification of method prototypes. It contains zero or more abstract methods. Once it is written, any third party vendor can implement it.
+
+**Syntax:**
+
+```java
+// syntax
+interface InterfaceName {
+    type CONSTANT = value;            // public static final
+    returnType method(parameters);    // public abstract
+}
+class A extends B implements I1, I2 { }
+```
+
+**Points:**
+
+1. All methods are `public abstract` by default.
+2. All variables are `public static final` by default (constants).
+3. We cannot create an object to an interface, but we can create a reference variable.
+4. The class must implement **all** the methods as `public`. If any one is not implemented, the class must be abstract (**partial implementation**).
+5. An interface cannot implement another interface, but can extend another interface.
+6. A class can implement many interfaces, so **multiple inheritance** is possible.
+7. No constructors in an interface.
+8. From Java 8, it can have `default` and `static` methods with body.
+
+**Advantages:** full abstraction, multiple inheritance, common standard for unrelated classes, loose coupling.
+
+**Q. Write a program to implement an interface.**
+
+```java
+interface Shape {
+    double pi = 3.14;
+    void area();
+}
+class Circle implements Shape {
+    double r;
+    Circle(double radius) { r = radius; }
+    public void area() { System.out.println("Area of circle : " + pi * r * r); }
+}
+class Rectangle implements Shape {
+    double l, b;
+    Rectangle(double length, double breadth) { l = length; b = breadth; }
+    public void area() { System.out.println("Area of rectangle : " + l * b); }
+}
+class InterfaceDemo {
+    public static void main(String args[]) {
+        Shape s = new Circle(10);         // interface reference
+        s.area();
+        s = new Rectangle(12, 20);
+        s.area();
+    }
+}
+```
+
+```text
+Area of circle : 314.0
+Area of rectangle : 240.0
+```
+
+**Multiple inheritance:**
+
+```java
+interface Printable { void print(); }
+interface Showable { void show(); }
+class Document implements Printable, Showable {
+    public void print() { System.out.println("Printing document"); }
+    public void show()  { System.out.println("Showing document"); }
+    public static void main(String[] args) {
+        Document d = new Document();
+        d.print();
+        d.show();
+    }
+}
+```
+
+**Q. Differentiate class and interface.**
+
+| Class | Interface |
+|---|---|
+| Keyword `class` | Keyword `interface` |
+| Instance variables and methods with body | Abstract methods and final constants |
+| Inherited with `extends` | Inherited with `implements` |
+| Variables can have any access specifier | Variables are public static final |
+| Multiple inheritance not possible | Multiple inheritance possible |
+| May or may not be abstract | Fully abstract |
+
+**Q. Differentiate abstract class and interface.**
+
+| Abstract class | Interface |
+|---|---|
+| Keyword `abstract`, used by `extends` | Keyword `interface`, used by `implements` |
+| Abstract and normal methods | Only abstract methods (default, static from Java 8) |
+| Any type of variables | Only public static final |
+| Can have constructors | No constructors |
+| Class extends only one | Class implements many |
+| 0 to 100% abstraction | 100% abstraction |
+| Used when some features are common to all objects | Used when all features have different implementation |
+
+### Extending interfaces
+
+<img src="images/oopj/u2_interface_extends.png" alt="One interface extending another" width="380">
+
+*Fig: One interface extending another*
+
+**Def:** One interface can inherit another by `extends`. The class must implement all the methods in the interface inheritance chain, otherwise compile-time error.
+
+```java
+interface A { void meth1(); void meth2(); }
+interface B extends A { void meth3(); }
+class MyClass implements B {
+    public void meth1() { System.out.println("Implement meth1()."); }
+    public void meth2() { System.out.println("Implement meth2()."); }
+    public void meth3() { System.out.println("Implement meth3()."); }
+}
+class IFExtend {
+    public static void main(String args[]) {
+        MyClass ob = new MyClass();
+        ob.meth1(); ob.meth2(); ob.meth3();
+    }
+}
+```
+
+| From | To | Keyword |
+|---|---|---|
+| class | class | extends (only one) |
+| class | interface | implements (many) |
+| interface | interface | extends (many) |
+| interface | class | not possible |
+
+- **Nested (member) interface:** interface declared inside a class or another interface. Can be public, private or protected. Used as `A.NestedIF nif = new B();`
+- **Variables in interfaces:** interface with only variables gives **shared constants** to many classes (like #define in C). Ex: `interface SharedConstants { int NO = 0; int YES = 1; }`
+- **Applying interfaces:** `interface IntStack { void push(int item); int pop(); }` can be implemented by a fixed stack and a growable stack.
+
+### Packages (imp)
+
+<img src="images/oopj/u2_package_tree.png" alt="Package folder structure" width="380">
+
+*Fig: Package folder structure*
+
+**Def:** A **package** is a container of classes and interfaces. It represents a directory that contains a related group of classes and interfaces. Ex: in `import java.io.*;` java is a directory, io is a sub directory, * means all classes.
+
+**Advantages:**
+
+1. Arranges related classes and interfaces into a group.
+2. Hides classes in a separate sub directory, so no accidental deletion.
+3. Classes of one package are isolated from another, so same names are allowed (Date in java.util and java.sql).
+4. Group of packages is a **library**: re-usability.
+
+**Types:**
+
+1. **Built-in packages:**
+
+| Package | Contains |
+|---|---|
+| java.lang | String, Math, System, Thread, wrapper classes (imported automatically) |
+| java.util | Scanner, Stack, Vector, ArrayList, Date |
+| java.io | streams, File |
+| java.awt | GUI (Button, Frame); java.awt.event for events |
+| javax.swing | extended package of awt (JFrame, JButton) |
+| java.net | client-server programming, sockets |
+| java.applet | Applet class |
+| java.text | DateFormat, NumberFormat |
+| java.sql | database connection (JDBC) |
+
+2. **User-defined packages:** created by the programmer.
+
+**Q. Write a program to create a package and use it.**
+
+**Step 1:** create, first statement must be `package`.
+
+```java
+package pack;
+public class Addition {
+    private double d1, d2;
+    public Addition(double a, double b) { d1 = a; d2 = b; }
+    public void sum() { System.out.println("Sum is : " + (d1 + d2)); }
+}
+```
+
+**Step 2:** compile `javac -d . Addition.java` (-d creates the package directory, . means current directory)
+
+**Step 3:** import and use
+
+```java
+import pack.Addition;
+class Use {
+    public static void main(String args[]) {
+        Addition obj = new Addition(10, 20);
+        obj.sum();                         // Sum is : 30.0
+    }
+}
+```
+
+**3 ways of accessing a package:**
+
+1. Import a single class: `import pack.Addition;`
+2. Import entire package: `import pack.*;`
+3. Fully qualified name: `pack.Addition obj = new pack.Addition(10, 20);`
+
+- **Sub package:** `package pack1.pack2;`
+- Order in a file: package statement, import statements, class.
+- **CLASSPATH:** environment variable that tells the Java compiler where to look for class files. `set classpath=e:\sub;.;%CLASSPATH%` ( . = current directory, %CLASSPATH% = keep the old path)
+
+**Access protection:**
+
+- private: within the class only (**class scope**)
+- default: within the package only (**package scope**)
+- protected: package + subclasses in other packages
+- public: anywhere (**global scope**)
+
+### Exception handling
+
+<img src="images/oopj/u2_exception_hierarchy.png" alt="Exception hierarchy" width="380">
+
+*Fig: Exception hierarchy*
+
+**Def:** An **exception** is an abnormal condition that occurs during the execution of a program and disturbs the normal flow. It is an object of class Throwable's child.
+
+**Exception handling:** mechanism to handle run-time errors so that the normal flow of the program is maintained.
+
+**Benefits:**
+
+1. Maintains normal flow, program does not terminate suddenly.
+2. Separates error-handling code from regular code.
+3. Propagates errors up the call stack.
+4. Groups error types (class hierarchy).
+5. Gives meaningful error messages.
+
+| Error | Exception |
+|---|---|
+| Serious system problem | Problem in program or input |
+| Cannot be handled | Can be handled |
+| OutOfMemoryError, StackOverflowError | ArithmeticException, IOException |
+
+**Q. Differentiate checked and unchecked exceptions.**
+
+| Checked | Unchecked |
+|---|---|
+| Checked at compile time | Occur at run time |
+| Must be caught or declared by `throws` | Handling is optional |
+| Children of Exception (not RuntimeException) | Children of RuntimeException |
+| Due to file, network, database | Due to programming mistakes |
+| IOException, SQLException, ClassNotFoundException, InterruptedException | ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException |
+
+### try, catch, throw, throws, finally
+
+<img src="images/oopj/u2_try_flow.png" alt="Flow of try, catch and finally" width="380">
+
+*Fig: Flow of try, catch and finally*
+
+**Definition:** Exception handling is the mechanism to handle run-time errors so that the normal flow of the program continues. Java uses five keywords for it.
+
+**5 keywords:**
+
+- **try:** contains the code where exception may occur.
+- **catch:** handles the exception. After catch, execution continues after the try-catch block.
+- **finally:** always executes, for cleanup (closing files, connections). Not executed only if System.exit() is called.
+- **throw:** throws an exception object explicitly.
+- **throws:** declares the exceptions in method signature.
+
+**Q. Write a program with multiple catch, nested try and finally.**
+
+```java
+class TryDemo {
+    public static void main(String[] args) {
+        try {
+            try {                                   // nested try
+                int c = 10 / 0;
+            } catch (ArithmeticException e) {
+                System.out.println("Inner : " + e.getMessage());
+            }
+            int[] a = new int[2];
+            a[3] = 5;
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Outer : index error");
+        } catch (Exception e) {                     // general one at last
+            System.out.println("Some other exception");
+        } finally {
+            System.out.println("finally block");
+        }
+        System.out.println("End");
+    }
+}
+```
+
+```text
+Inner : / by zero
+Outer : index error
+finally block
+End
+```
+
+- In multiple catch, subclass first and `Exception` last, otherwise error (unreachable).
+- `e.getMessage()` message only, `e.toString()` name + message, `e.printStackTrace()` name + message + line numbers.
+- **try-with-resources:** `try (FileReader fr = new FileReader("a.txt")) { }` closes the file automatically.
+
+**throw and throws:**
+
+<img src="images/oopj/u2_throw_throws.png" alt="throw and throws" width="380">
+
+*Fig: throw and throws*
+
+| throw | throws |
+|---|---|
+| Throws an exception explicitly | Declares exceptions |
+| Inside the method | In method signature |
+| Followed by an object | Followed by class names |
+| One exception at a time | Many, with commas |
+| `throw new IOException("error");` | `void m() throws IOException, SQLException` |
+
+```java
+import java.io.*;
+class ThrowDemo {
+    static void check(int age) throws IOException {     // declares
+        if (age < 18)
+            throw new IOException("Not eligible");      // throws
+        System.out.println("Eligible");
+    }
+    public static void main(String[] args) {
+        try {
+            check(20);
+            check(15);
+        } catch (IOException e) {
+            System.out.println("Caught : " + e.getMessage());
+        }
+    }
+}
+```
+
+```text
+Eligible
+Caught : Not eligible
+```
+
+### Rethrowing an exception
+
+<img src="images/oopj/u2_rethrow.png" alt="Rethrowing an exception" width="380">
+
+*Fig: Rethrowing an exception*
+
+**Def:** Catching an exception and throwing the same exception again (`throw e;`), so that the calling method also can handle it.
+
+1. The exception is caught in a catch block of the called method.
+2. Some work is done there (like printing a message).
+3. The same object is thrown again by `throw e;`.
+4. The calling method (main) catches it in its own try-catch.
+5. Use: when both methods must know about the error.
+
+```java
+class RethrowDemo {
+    static void divide(int a, int b) {
+        try {
+            System.out.println(a / b);
+        } catch (ArithmeticException e) {
+            System.out.println("Caught in divide()");
+            throw e;                                  // rethrow
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            divide(10, 0);
+        } catch (ArithmeticException e) {
+            System.out.println("Caught again in main()");
+        }
+    }
+}
+```
+
+```text
+Caught in divide()
+Caught again in main()
+```
+
+### Built-in exceptions
+
+**Definition:** Built-in exceptions are the exception classes already defined in the Java library (mostly in java.lang); they are thrown automatically by the JVM when the error occurs.
+
+| Exception | When it occurs |
+|---|---|
+| ArithmeticException | divide by zero |
+| NullPointerException | using a null reference |
+| ArrayIndexOutOfBoundsException | wrong array index |
+| NumberFormatException | `Integer.parseInt("abc")` |
+| ClassCastException | wrong object casting |
+| NegativeArraySizeException | array with negative size |
+| IOException (checked) | input/output fails |
+| FileNotFoundException (checked) | file not present |
+| ClassNotFoundException (checked) | class not found |
+| InterruptedException (checked) | sleeping thread is interrupted |
+| SQLException (checked) | database error |
+
+### Own exception subclasses (user-defined exception)
+
+**Def:** Exception class created by the programmer by extending `Exception` (checked) or `RuntimeException` (unchecked).
+
+**Steps:**
+
+1. Create a class that extends Exception.
+2. Constructor passes the message by `super(message)`.
+3. Throw it using `throw` when the wrong condition happens.
+4. Declare it using `throws` in the method header (for checked exceptions).
+5. Handle it using try-catch.
+6. Printing the object shows the class name and the message.
+
+```java
+class InvalidAgeException extends Exception {
+    InvalidAgeException(String msg) { super(msg); }
+}
+class Vote {
+    static void check(int age) throws InvalidAgeException {
+        if (age < 18) throw new InvalidAgeException("Not eligible");
+        System.out.println("Eligible");
+    }
+    public static void main(String[] a) {
+        try { check(15); }
+        catch (InvalidAgeException e) { System.out.println(e); }
+    }
+}
+```
+
+```text
+InvalidAgeException: Not eligible
+```
+
+### Multithreading and thread model
+
+<img src="images/oopj/u2_thread_life_cycle.png" alt="Life cycle of a thread" width="380">
+
+*Fig: Life cycle of a thread*
+
+**Process:** program in execution, has its own memory.
+
+**Thread:** lightweight sub-process, smallest unit of execution in a process.
+
+**Multithreading:** executing multiple threads within a single process. Threads share the heap, each has its own stack.
+
+**Multiprocessing:** executing multiple processes at the same time, each has separate memory. Ex: Eclipse, browser, music player.
+
+**Context switching:** saving the state of current thread and loading another thread's state, so that the CPU can switch between them.
+
+| Process | Thread |
+|---|---|
+| Heavyweight | Lightweight |
+| Separate memory | Shared memory of the process |
+| Creation is slow | Creation is fast |
+| Context switch is costly | Context switch is cheap |
+
+**Why is a thread lightweight?** It shares the process memory; it needs only its own stack and registers; so creation, termination and switching are fast.
+
+**Advantages of multithreading:** better CPU use, program stays responsive, less memory, fast on multi-core.
+
+**Life cycle of a thread (imp):**
+
+1. **New:** thread object created, start() not called.
+2. **Runnable:** after start(), ready to run or running.
+3. **Blocked:** waiting to get a lock.
+4. **Waiting:** waits without time limit: wait(), join(). **Timed waiting:** for some time: sleep(t), join(t).
+5. **Terminated (dead):** run() is completed. Cannot be started again.
+
+**Methods of Thread class:**
+
+| Method | Use |
+|---|---|
+| start() | starts the thread, JVM calls run() |
+| run() | code of the thread |
+| sleep(ms) | pauses the thread (static) |
+| join() | waits for the thread to finish |
+| isAlive() | true if still running |
+| getName(), setName() | name of the thread |
+| getPriority(), setPriority() | priority 1 to 10 |
+| currentThread() | reference to running thread (static) |
+| yield() | gives chance to other threads |
+
+### Main thread
+
+**Def:** The thread which begins running when a Java program starts is called the **main thread**.
+
+1. It is created **automatically by the JVM**.
+2. All child threads are created from it.
+3. Its default name is **main** and priority is **5**.
+4. It is often the last thread to finish, because it does the shut down work.
+5. Its reference is got by `Thread.currentThread()`.
+6. Its name can be changed by `setName()` and read by `getName()`.
+
+```java
+class MainThreadDemo {
+    public static void main(String[] args) {
+        Thread t = Thread.currentThread();
+        System.out.println("Current thread : " + t.getName());
+        t.setName("MyMainThread");
+        System.out.println("After rename : " + t.getName());
+        System.out.println("Priority : " + t.getPriority());
+    }
+}
+```
+
+```text
+Current thread : main
+After rename : MyMainThread
+Priority : 5
+```
+
+### Creating threads (imp)
+
+<img src="images/oopj/u2_thread_creation.png" alt="Two ways to create a thread" width="380">
+
+*Fig: Two ways to create a thread*
+
+**Definition:** A thread is created by giving the task in a `run()` method and starting it with `start()`. Java gives two ways to create a thread.
+
+**Two ways:** extend the **Thread** class, or implement the **Runnable** interface.
+
+1. Create a class that extends Thread (or implements Runnable).
+2. Override `run()` with the task.
+3. Create an object (for Runnable pass it to `new Thread(obj)`).
+4. Call `start()`.
+
+```java
+class MyThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) System.out.println("Child: " + i);
+    }
+}
+class MyRun implements Runnable {
+    public void run() { System.out.println("Runnable thread"); }
+}
+public class Main {
+    public static void main(String[] args) {
+        MyThread t1 = new MyThread();
+        t1.start();
+        Thread t2 = new Thread(new MyRun());
+        t2.start();
+        for (int i = 1; i <= 5; i++) System.out.println("Main: " + i);
+    }
+}
+```
+
+Output: lines of Main, Child and Runnable come in any order.
+
+| Extending Thread | Implementing Runnable |
+|---|---|
+| Cannot extend any other class | Can extend another class |
+| Each thread has separate object | Same object shared by many threads |
+| `t.start()` | `new Thread(obj).start()` |
+| Less flexible | Preferred way |
+
+| start() | run() |
+|---|---|
+| Creates a new thread | No new thread, runs as a normal method |
+| Calls run() internally | Contains the task |
+| Second call gives IllegalThreadStateException | Can be called many times |
+
+### Multiple threads
+
+**Definition:** A program can create more than one child thread; all of them run at the same time (concurrently) along with the main thread.
+
+**Q. Write a program to create multiple threads.**
+
+```java
+class NewThread implements Runnable {
+    String name;
+    NewThread(String name) {
+        this.name = name;
+        new Thread(this, name).start();
+    }
+    public void run() {
+        try {
+            for (int i = 3; i > 0; i--) {
+                System.out.println(name + " : " + i);
+                Thread.sleep(1000);
+            }
+        } catch (InterruptedException e) { }
+        System.out.println(name + " exiting");
+    }
+}
+class MultiThreadDemo {
+    public static void main(String[] args) {
+        new NewThread("One");
+        new NewThread("Two");
+        new NewThread("Three");
+    }
+}
+```
+
+Output: One : 3, Two : 3, Three : 3, One : 2, ... (order may change).
+
+### isAlive() and join()
+
+<img src="images/oopj/u2_join.png" alt="start(), join() and isAlive()" width="380">
+
+*Fig: start(), join() and isAlive()*
+
+**Def:** isAlive() and join() are methods of the Thread class used to know whether a thread has finished.
+
+1. **isAlive():** returns true if the thread is started and not yet finished; else false.
+2. Syntax: `final boolean isAlive()`.
+3. **join():** the calling thread waits until that thread terminates.
+4. Syntax: `final void join() throws InterruptedException`.
+5. `join(long ms)` waits at most the given milliseconds.
+6. Use: main thread uses join() so that it finishes **last**.
+
+```java
+class Worker extends Thread {
+    public void run() {
+        for (int i = 1; i <= 3; i++) System.out.println(getName() + " : " + i);
+    }
+}
+class JoinDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Worker t1 = new Worker();
+        t1.setName("T1");
+        t1.start();
+        t1.join();
+        System.out.println("T1 alive? " + t1.isAlive());
+        System.out.println("Main finished last");
+    }
+}
+```
+
+```text
+T1 : 1
+T1 : 2
+T1 : 3
+T1 alive? false
+Main finished last
+```
+
+### Thread priorities
+
+<img src="images/oopj/u2_priority.png" alt="Thread priorities" width="380">
+
+*Fig: Thread priorities*
+
+**Def:** Thread priority is an integer from 1 to 10 that tells the scheduler how important a thread is compared with others.
+
+1. Higher priority thread gets the CPU first, but it depends on the OS.
+2. `Thread.MIN_PRIORITY` = 1
+3. `Thread.NORM_PRIORITY` = 5 (default)
+4. `Thread.MAX_PRIORITY` = 10
+5. `setPriority(int)` sets and `getPriority()` returns the priority.
+6. A new thread gets the priority of its parent thread.
+7. A value outside 1 to 10 gives `IllegalArgumentException`.
+
+```java
+class PriorityDemo extends Thread {
+    public void run() { System.out.println(getName() + " priority = " + getPriority()); }
+    public static void main(String[] args) {
+        PriorityDemo low = new PriorityDemo();
+        PriorityDemo high = new PriorityDemo();
+        low.setName("Low");   high.setName("High");
+        low.setPriority(Thread.MIN_PRIORITY);
+        high.setPriority(Thread.MAX_PRIORITY);
+        low.start();
+        high.start();
+    }
+}
+```
+
+Output: High priority = 10, Low priority = 1 (order may change).
+
+### Synchronization (imp)
+
+<img src="images/oopj/u2_synchronization.png" alt="Synchronization" width="380">
+
+*Fig: Synchronization*
+
+**Race condition:** when two or more threads change the same shared data at the same time, the result may be wrong. Ex: two persons withdrawing from the same account.
+
+**Synchronization:** allows only one thread at a time to use a shared resource. Every object has one **lock (monitor)**; the thread which enters gets the lock, others wait.
+
+**Critical section:** part of code that uses the shared resource.
+
+1. Synchronized method: `synchronized void m() { }`
+2. Synchronized block: `synchronized(obj) { }` (only part of the method)
+3. Static synchronization: locks the class.
+
+```java
+class Account {
+    int balance = 1000;
+    synchronized void withdraw(String name, int amt) {
+        if (balance >= amt) {
+            balance = balance - amt;
+            System.out.println(name + " took " + amt + ", balance = " + balance);
+        } else
+            System.out.println(name + " : insufficient balance");
+    }
+}
+class SyncDemo {
+    public static void main(String[] args) {
+        Account acc = new Account();
+        new Thread(() -> acc.withdraw("Ravi", 800)).start();
+        new Thread(() -> acc.withdraw("Sita", 800)).start();
+    }
+}
+```
+
+```text
+Ravi took 800, balance = 200
+Sita : insufficient balance
+```
+
+### Inter-thread communication, producer-consumer (imp)
+
+<img src="images/oopj/u2_producer_consumer.png" alt="Producer-consumer problem" width="380">
+
+*Fig: Producer-consumer problem*
+
+**Def:** Synchronized threads communicate with each other using wait(), notify(), notifyAll() (methods of **Object** class), instead of polling.
+
+- **wait():** releases the lock and waits until another thread calls notify.
+- **notify():** wakes up one waiting thread.
+- **notifyAll():** wakes up all waiting threads; they must get the lock again.
+- Must be called inside synchronized method / block, otherwise IllegalMonitorStateException.
+
+**Producer-consumer:** one thread produces log messages, another consumes them through one shared String.
+
+- message == null: slot is empty, producer writes, consumer waits.
+- message != null: slot is full, consumer reads and clears, producer waits.
+
+```java
+class SharedMessage {
+    String message = null;                              // null = empty
+    synchronized void produce(String log) throws InterruptedException {
+        while (message != null) wait();                 // full, producer waits
+        message = log;
+        System.out.println("Produced: " + log);
+        notifyAll();
+    }
+    synchronized void consume() throws InterruptedException {
+        while (message == null) wait();                 // empty, consumer waits
+        System.out.println("Consumed: " + message);
+        message = null;                                 // slot cleared
+        notifyAll();
+    }
+}
+class Producer extends Thread {
+    SharedMessage shared;
+    Producer(SharedMessage s) { shared = s; }
+    public void run() {
+        try {
+            for (int i = 1; i <= 3; i++) shared.produce("Log-" + i);
+        } catch (InterruptedException e) { }
+    }
+}
+class Consumer extends Thread {
+    SharedMessage shared;
+    Consumer(SharedMessage s) { shared = s; }
+    public void run() {
+        try {
+            for (int i = 1; i <= 3; i++) shared.consume();
+        } catch (InterruptedException e) { }
+    }
+}
+public class PC {
+    public static void main(String[] args) {
+        SharedMessage shared = new SharedMessage();     // one shared object
+        new Producer(shared).start();
+        new Consumer(shared).start();
+    }
+}
+```
+
+```text
+Produced: Log-1
+Consumed: Log-1
+Produced: Log-2
+Consumed: Log-2
+Produced: Log-3
+Consumed: Log-3
+```
+
+- **Why while, not if?** Condition must be checked again after waking, because another thread may have changed it (or spurious wakeup).
+- **Why coordinate?** A fast producer may overwrite Log-1 with Log-2 before it is read, so the message is lost.
+
+| wait() | sleep() |
+|---|---|
+| Method of Object class | Static method of Thread class |
+| Releases the lock | Does not release the lock |
+| Only inside synchronized | Can be called anywhere |
+| Wakes by notify() / notifyAll() | Wakes after the time is over |
+
+### Deadlock (imp)
+
+<img src="images/oopj/u2_deadlock.png" alt="Deadlock" width="380">
+
+*Fig: Deadlock*
+
+**Def:** Situation where two or more threads are blocked forever, each waiting for a lock held by the other.
+
+**Conditions (4):**
+
+1. **Mutual exclusion:** only one thread can hold a resource.
+2. **Hold and wait:** holds one lock and waits for another.
+3. **No pre-emption:** lock cannot be taken by force.
+4. **Circular wait:** T1 waits for T2, T2 waits for T1.
+
+**To avoid deadlock:**
+
+1. Take the locks in the **same order** in all threads.
+2. Avoid nested locks (lock inside lock).
+3. Lock only what is needed, for the shortest time.
+4. Use timeout (`tryLock`) so a thread gives up waiting.
+5. Use `join()` carefully.
+
+```java
+class DeadlockDemo {
+    public static void main(String[] args) {
+        Object lockA = new Object(), lockB = new Object();
+        Thread t1 = new Thread(() -> {
+            synchronized (lockA) {
+                System.out.println("T1 locked A");
+                try { Thread.sleep(100); } catch (InterruptedException e) { }
+                synchronized (lockB) { System.out.println("T1 locked B"); }
+            }
+        });
+        Thread t2 = new Thread(() -> {
+            synchronized (lockB) {
+                System.out.println("T2 locked B");
+                try { Thread.sleep(100); } catch (InterruptedException e) { }
+                synchronized (lockA) { System.out.println("T2 locked A"); }
+            }
+        });
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+Output: T1 locked A, T2 locked B, then the program hangs (deadlock).
+
+### 2 mark questions
+
+1. **Interface variables are?** `public static final`.
+2. **throw and throws?** throw raises an exception object; throws declares exceptions in the method signature.
+3. **What is finally?** Block which always executes, used for cleanup.
+4. **start() and run()?** start() creates a new thread; run() executes in the same thread.
+5. **wait() and sleep()?** wait() releases the lock and needs notify; sleep() keeps the lock and wakes after time.
+6. **What is deadlock?** Threads blocked forever, waiting for each other's locks.
+7. **What is a package?** Container of related classes and interfaces, represents a directory.
+8. **What is CLASSPATH?** Environment variable that tells the compiler where to find class files.
+9. **What is rethrowing?** Catching an exception and throwing it again to the caller.
+10. **Range of thread priority?** 1 to 10; MIN 1, NORM 5, MAX 10.
+11. **What is a race condition?** Two threads change the same data at the same time and the result is wrong.
+12. **What is a monitor?** Lock of an object; only one thread can hold it at a time.
+13. **What is partial implementation?** Class which does not implement all the interface methods; must be abstract.
+14. **Root class of all exceptions?** `java.lang.Throwable`.
+15. **What is multitasking?** Doing many tasks at the same time. Process-based (multiprocessing) and thread-based (multithreading).
+
 ## Unit 3 - Collections, Legacy Classes, Utility Classes, Java I/O
 
 ### Overview of the Java Collections Framework
@@ -750,6 +2566,8 @@ public class SerializableDemo {
 `static` fields are also not saved, because they belong to the class.
 
 ### Queue, Comparator and other utility classes
+
+**Definition:** Utility classes are ready-made classes of java.util (Queue, PriorityQueue, ArrayDeque, Comparator, Collections, Arrays) that make storing and processing groups of objects easy.
 
 - **PriorityQueue:** queue in which objects are processed based on their priority (not FIFO); default natural ordering, or a Comparator; unbounded, default initial capacity 11; no NULL; head = least element; `poll()` returns the head; not thread-safe; O(log n) add/poll.
 - **ArrayDeque:** implements Queue and Deque; `add()`, `addFirst()`, `addLast()`, `getFirst()`, `getLast()`, `peek()`, `peekFirst()`, `peekLast()`, `remove()`, `removeFirst()`, `removeLast()`.
@@ -2361,1743 +4179,6 @@ public class SessionServlet extends HttpServlet {
 - **JSP session directive**: JSP has session tracking enabled by default; disable with `<%@ page session="false" %>`; the implicit `session` object needs no `getSession()`.
 - **Servlet-servlet communication & annotations**: `getServletContext().getRequestDispatcher("/we").forward(req, res)`; `@WebServlet(urlPatterns={"/hello","/welcome"})` replaces web.xml mapping (Tomcat 7+).
 
-## Unit 1 - OOP Concepts, Java Basics, Inheritance, Polymorphism
-
-### OOP principles (imp)
-
-<img src="images/oopj/u1_oop_pillars.png" alt="Four principles of OOP" width="380">
-
-*Fig: Four principles of OOP*
-
-**Def:** **OOP** (Object Oriented Programming) is a programming paradigm in which every program follows the concept of object. It is a way of writing programs based on objects.
-
-1. **Encapsulation:** process of combining data and code into a single unit (class). Data = variables, code = methods. Variables are made `private` and accessed by public methods (data hiding). Ex: a capsule.
-2. **Inheritance:** process of acquiring the properties and behaviours of one class into another class, using `extends`. Giver = parent / base / super class. Receiver = child / derived / sub class. Base class never receives anything from the derived class.
-3. **Polymorphism:** process of defining the same method with different implementation (poly = many, morph = forms). Done by **method overloading** (same name, different parameters) and **method overriding** (same name, same parameters).
-4. **Abstraction:** hiding the internal details and showing only essential functionality. Ex: we drive a car without knowing how the brake system works.
-
-**Object:** real world entity which has state (data) and behaviour (methods). Ex: student, car.
-
-**Class:** blueprint from which objects are created.
-
-**Message passing:** objects communicate by calling each other's methods.
-
-**Q. Differentiate procedure oriented and object oriented programming.**
-
-| POP | OOP |
-|---|---|
-| Program divided into functions | Program divided into objects |
-| Top-down approach | Bottom-up approach |
-| Data moves freely, less secure | Data is hidden, more secure |
-| No access specifiers | private, public, protected |
-| No inheritance, no overloading | Has inheritance, overloading, overriding |
-| Ex: C, Pascal, FORTRAN | Ex: Java, C++, Python |
-
-### Benefits of OOP
-
-1. **Reusability:** inheritance removes redundant code, so development time is saved and productivity is high.
-2. **Data security:** data hiding helps to build secure programs.
-3. **Modularity:** program is broken into bit-sized problems (one object at a time), so easy to test and to partition the work.
-4. Easily upgraded from small to large systems; less maintenance cost, better quality.
-5. Multiple objects can co-exist without interference.
-6. Objects of the problem domain map directly to objects in the program.
-7. Message passing makes the interface with external systems simple.
-8. Data-centered design captures more details of the model.
-
-### Java buzzwords
-
-Java was developed by **James Gosling** and team at **Sun Microsystems** in 1991 (first name Oak), released in 1995.
-
-**Def:** The list of key features of Java given by the Java team is called **Java buzzwords** (11).
-
-1. **Simple:** syntax like C, OOP like C++. Pointers, operator overloading, structures, unions are removed.
-2. **Secure:** no pointers; applet cannot access other parts of the computer, so no virus.
-3. **Portable:** runs on any computer or OS; size of data types is fixed (int is always 4 bytes).
-4. **Object-oriented:** everything is in classes and objects; primitives become objects using wrapper classes.
-5. **Robust:** strong memory management (garbage collector), strictly typed, exception handling.
-6. **Architecture-neutral (platform independent):** because of JVM. "Write once, run anywhere, any time, forever".
-7. **Multi-threaded:** does multiple operations simultaneously.
-8. **Interpreted:** compiled to bytecode, which the JVM interprets to machine code.
-9. **High performance:** JIT (Just In Time) compiler.
-10. **Distributed:** supports TCP/IP and RMI (Remote Method Invocation: calling methods across a network).
-11. **Dynamic:** classes are loaded at run time; memory is allocated and freed dynamically.
-
-Note: Java is not 100% pure OOP because primitive data types are not objects.
-
-### Bytecode and execution of a Java program (imp)
-
-<img src="images/oopj/u1_execution.png" alt="Compilation and execution of a Java program" width="380">
-
-*Fig: Compilation and execution of a Java program*
-
-<img src="images/oopj/u1_jdk_jre_jvm.png" alt="JDK, JRE and JVM" width="380">
-
-*Fig: JDK, JRE and JVM*
-
-**Def:** **Bytecode** is the intermediate code produced by the Java compiler (`javac`). It is stored in the `.class` file and executed by the JVM.
-
-**Steps:**
-
-1. Create the source code: `Simple.java`
-2. Compile: `javac Simple.java` gives `Simple.class` (bytecode)
-3. Run: `java Simple`
-
-- Every OS has its own JVM, so the same bytecode runs anywhere. ∴ Java is **platform independent** (but JVM is platform dependent).
-- **JVM** (Java Virtual Machine): executes bytecode. Parts: class loader, bytecode verifier, interpreter / JIT.
-- **JRE** (Java Runtime Environment) = JVM + library classes. Needed to run programs.
-- **JDK** (Java Development Kit) = JRE + tools (javac, java, javadoc, appletviewer). Needed to develop programs.
-
-```java
-class Simple {
-    public static void main(String args[]) {
-        System.out.println("Hello Java");
-    }
-}
-```
-
-**Q. Explain `public static void main(String args[])`.**
-
-- `public`: JVM can call it from outside the class.
-- `static`: JVM calls it without creating an object (saves memory).
-- `void`: returns nothing.
-- `main`: starting point of the program.
-- `String args[]`: stores command-line arguments.
-- `System.out.println()`: System is a class, out is an object of PrintStream, println() prints and goes to next line.
-
-### Applet and application program
-
-**Applet:** special program embedded in a web page to generate dynamic content. Runs inside the browser at client side.
-
-**Application:** stand-alone program which starts from `main()`.
-
-| Applet | Application |
-|---|---|
-| No main(); uses init(), start(), paint(), stop(), destroy() | Starts from main() |
-| Runs in browser / appletviewer | Runs by `java` command |
-| Extends Applet class | Any class |
-| Restricted (sandbox), no file access | Full access to system |
-
-- Advantages of applet: less response time (client side), secured, runs on many platforms (Linux, Windows, Mac OS).
-- Drawback: plugin is required at the client browser.
-
-```java
-import java.applet.Applet;
-import java.awt.Graphics;
-/* <applet code="HelloApplet" width=300 height=100></applet> */
-public class HelloApplet extends Applet {
-    public void paint(Graphics g) {
-        g.drawString("Hello from Applet", 50, 50);
-    }
-}
-// javac HelloApplet.java   then   appletviewer HelloApplet.java
-```
-
-### Tokens
-
-**Def:** The smallest individual units of a program are called **tokens**.
-
-- Keywords (class, int, if), identifiers (names), literals (10, 'A', "Hello"), operators (+, ==), separators ( ; { } ).
-- **Identifier rules:** letters, digits, underscore and dollar sign allowed; must not start with a digit; cannot be a keyword; case sensitive.
-
-### Data types, variables, arrays
-
-<img src="images/oopj/u1_data_types.png" alt="Data types in Java" width="380">
-
-*Fig: Data types in Java*
-
-**Data type:** category of data stored in a variable.
-
-- **Primitive:** built-in; tells the type of value and memory size.
-- **Non-primitive:** reference or user-created types; default value `null`. Ex: String, Array, Class, Interface, List, Queue, Stack.
-
-| Type | Size | Range | Default |
-|---|---|---|---|
-| byte | 1 byte | -128 to 127 | 0 |
-| short | 2 bytes | -32768 to 32767 | 0 |
-| int | 4 bytes | about -2.1 to 2.1 billion | 0 |
-| long | 8 bytes | very large (100L) | 0L |
-| float | 4 bytes | 6-7 decimal digits (3.5f) | 0.0f |
-| double | 8 bytes | about 15 decimal digits | 0.0 |
-| char | 2 bytes | 0 to 65535 (Unicode) | '\u0000' |
-| boolean | 1 bit | true / false | false |
-
-char is 2 bytes because Java uses Unicode.
-
-**Variable:** named memory location used to store a data value.
-
-| Variable | Declared | Copies | Default value |
-|---|---|---|---|
-| Local | inside a method / block | created at each call | no, must be initialised |
-| Instance | inside class, outside methods | one per object | yes |
-| Static (class) | with `static` | one per class | yes |
-| Final | with `final` | constant, assigned only once | - |
-
-**Array:** collection of similar data values with a single name, accessed by index (0 to size-1). Arrays are objects created using `new`.
-
-- One dimensional: `int a[] = new int[5];` or `int list[] = {10, 20, 30};`
-- Multi dimensional (arrays of arrays): `int m[][] = new int[3][3];`
-- Jagged array: rows of different length, `int j[][] = new int[3][];`
-- Wrong index gives ArrayIndexOutOfBoundsException.
-
-**Q. Write a program to find the sum and largest element of an array.**
-
-```java
-class ArrayDemo {
-    public static void main(String[] args) {
-        int[] a = {12, 45, 7, 89, 23};
-        int sum = 0, max = a[0];
-        for (int x : a) {
-            sum = sum + x;
-            if (x > max) max = x;
-        }
-        System.out.println("Sum = " + sum);
-        System.out.println("Largest = " + max);
-
-        int[][] m = { {1, 2, 3}, {4, 5, 6} };     // two dimensional
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 3; j++)
-                System.out.print(m[i][j] + " ");
-            System.out.println();
-        }
-    }
-}
-```
-
-```text
-Sum = 176
-Largest = 89
-1 2 3
-4 5 6
-```
-
-### Operators and expressions (imp)
-
-**Operator:** symbol used to perform arithmetic and logical operations.
-
-**Operand:** value on which the operator works.
-
-**Expression:** collection of operators and operands that represents a specific value.
-
-| Type | Operators | Example |
-|---|---|---|
-| Arithmetic | + - * / % | 7 / 2 = 3, 7 % 3 = 1 |
-| Relational | < > <= >= == != | 5 > 3 is true |
-| Logical | && (and), ! (not), or | (a > 0 && b > 0) |
-| Assignment | = += -= *= /= | a += 5 is a = a + 5 |
-| Unary | ++ -- | a++, --b |
-| Bitwise | & ^ ~ << >> and or | see below |
-| Conditional | ? : | max = (a > b) ? a : b; |
-
-**Bitwise example:** A = 25 (11001), B = 20 (10100)
-
-```text
-A & B = 16  (10000)      A | B = 29  (11101)
-A ^ B = 13  (01101)      ~A    = -26
-A << 2 = 100             A >> 2 = 6
-```
-
-**Pre and post increment:**
-
-```java
-// fragment
-int a = 5;
-int b = a++;     // b = 5, then a = 6
-int c = ++a;     // a = 7, then c = 7
-```
-
-**Precedence:** decides which operator is evaluated first. `10 + 4 * 2 = 18`. Order: ( ) , ++ -- ! , * / % , + - , < > , == != , && , or , ?: , =
-
-**Associativity:** order when precedence is equal. Left to right; assignment is right to left (`a = b = 5`).
-
-### Control statements
-
-<img src="images/oopj/u1_loops.png" alt="Flowcharts of while, do-while and for" width="380">
-
-*Fig: Flowcharts of while, do-while and for*
-
-**Def:** Statements which change the normal sequential flow of the program.
-
-1. **Selection:** if, if-else, nested if, if-else-if, switch
-2. **Iterative (loops):** while, do-while, for, for-each
-3. **Jump:** break, continue, return
-
-| while | do-while |
-|---|---|
-| Entry control loop | Exit control loop |
-| Condition checked first | Condition checked last |
-| May run 0 times | Runs at least once |
-| `while(cond) { }` | `do { } while(cond);` |
-
-| break | continue |
-|---|---|
-| Ends the loop or switch | Skips only the current iteration |
-| Control goes out of the loop | Control goes to next iteration |
-| Used in loops and switch | Used only in loops |
-
-- **for:** used when number of iterations is known. `for(init; condition; update)`
-- **for-each (enhanced for):** from Java 5, visits every element of array / collection, cannot skip any element. `for(int x : a)`
-
-```java
-class ControlDemo {
-    public static void main(String[] args) {
-        int marks = 78;
-        if (marks >= 90)      System.out.println("Grade A");
-        else if (marks >= 75) System.out.println("Grade B");
-        else                  System.out.println("Grade C");
-
-        int day = 2;
-        switch (day) {
-            case 1: System.out.println("Monday"); break;
-            case 2: System.out.println("Tuesday"); break;
-            default: System.out.println("Invalid day");
-        }
-        for (int n = 1; n <= 10; n++) {
-            if (n == 5) continue;      // skip 5
-            if (n == 8) break;         // stop at 8
-            System.out.print(n + " ");
-        }
-    }
-}
-```
-
-```text
-Grade B
-Tuesday
-1 2 3 4 6 7
-```
-
-Without `break`, switch control falls to the next case (fall through).
-
-### Type casting and type conversion (imp)
-
-<img src="images/oopj/u1_widening.png" alt="Widening and narrowing" width="380">
-
-*Fig: Widening and narrowing*
-
-| Type casting | Type conversion |
-|---|---|
-| Done by the programmer using casting operator ( ) | Done automatically by the compiler |
-| During program design | At compile time |
-| Destination may be smaller: **narrowing** | Destination cannot be smaller: **widening** |
-| Compatible and incompatible types | Only compatible types |
-| Data may be lost | No data loss |
-| `int i = (int) 9.7;` gives 9 | `int x = 30; float y = x;` gives 30.0 |
-
-> byte → short → int → long → float → double
-
-- Syntax: `destination_datatype = (target_datatype) variable;`
-- `byte b = (byte) 300;` gives 44 (300 % 256). `char c = (char) 65;` gives A.
-- **Type promotion:** byte, short, char are promoted to int in an expression. `byte z = x + y;` is an error.
-
-### Classes and objects (imp)
-
-<img src="images/oopj/u1_class_object.png" alt="Class and its objects" width="380">
-
-*Fig: Class and its objects*
-
-**Class:** template / blueprint that describes the behaviour and state of its objects.
-
-**Object:** instance of a class, has states and behaviours. Ex: Dog: colour, name, breed (states); barking, wagging tail, eating (behaviours).
-
-**3 steps to create an object:** `Student s1 = new Student();`
-
-1. Declaration: `Student s1`
-2. Instantiation: `new`
-3. Initialization: constructor call `Student()`
-
-```java
-class Student {
-    int rollNo;
-    String name;
-    void display() {
-        System.out.println(rollNo + " " + name);
-    }
-    public static void main(String[] args) {
-        Student s1 = new Student();
-        s1.rollNo = 101;
-        s1.name = "Ravi";
-        s1.display();              // 101 Ravi
-    }
-}
-```
-
-**Method:** block of statements under a name that executes only when it is called. Advantage: code re-usability.
-
-- Syntax: `accessModifier returnType methodName(parameters) { }`
-- Java uses **call by value** only.
-- **Variable arguments:** method which accepts any number of arguments of same type. `void sum(int... a)`
-
-### Constructors (imp)
-
-<img src="images/oopj/u1_constructor_chain.png" alt="Constructor chaining with this( )" width="380">
-
-*Fig: Constructor chaining with this( )*
-
-**Def:** A **constructor** initializes an object when it is created. Same name as class, no return type.
-
-**Rules:**
-
-1. Name must be same as the class name.
-2. No return type, not even void.
-3. Called automatically by `new`.
-4. It can be overloaded. It cannot be static, final or abstract.
-
-**Types:**
-
-1. **Default / no-argument:** if we don't write any, the compiler gives one (sets members to zero / null).
-2. **Parameterized:** takes values.
-3. **Copy constructor:** copies another object of the same class (we have to write it).
-
-**Constructor overloading:** more than one constructor with different parameter lists.
-
-```java
-class Box {
-    double w, h, d;
-    Box() { w = h = d = 1; }                        // no-argument
-    Box(double w, double h, double d) {             // parameterized
-        this.w = w; this.h = h; this.d = d;
-    }
-    Box(Box b) { this(b.w, b.h, b.d); }             // copy, calls the above one
-    double volume() { return w * h * d; }
-
-    public static void main(String[] args) {
-        Box b1 = new Box();
-        Box b2 = new Box(2, 3, 4);
-        Box b3 = new Box(b2);
-        System.out.println(b1.volume() + " " + b2.volume() + " " + b3.volume());
-    }
-}
-```
-
-```text
-1.0 24.0 24.0
-```
-
-| Constructor | Method |
-|---|---|
-| Same name as class | Any name |
-| No return type | Must have a return type or void |
-| Called automatically with new | Called by us |
-| Initializes the object | Performs a task |
-| Not inherited | Inherited |
-
-- **Constructor chaining:** one constructor calling another by `this()` (same class) or `super()` (parent). Must be the first statement.
-- **Instance initializer block** `{ }`: runs for every object, before the constructor body.
-- Order: static block, then instance block, then constructor.
-
-### Access control (imp)
-
-<img src="images/oopj/u1_access.png" alt="Access modifiers" width="380">
-
-*Fig: Access modifiers*
-
-**Def:** **Access specifiers (modifiers)** restrict the scope or accessibility of a class, constructor, variable, method. There are four: private, default, protected, public.
-
-| Modifier | Same class | Same package | Child in other package | Other package |
-|---|---|---|---|---|
-| private | Yes | No | No | No |
-| default | Yes | Yes | No | No |
-| protected | Yes | Yes | Yes | No |
-| public | Yes | Yes | Yes | Yes |
-
-- A class cannot be private unless it is an inner class.
-- private data + public methods = encapsulation.
-
-```java
-class Person {
-    private String name;                          // hidden
-    public void setName(String n) { name = n; }
-    public String getName() { return name; }
-}
-// p.name = "Ravi";      error, name is private
-// p.setName("Ravi");    correct
-```
-
-### this keyword (imp)
-
-**Def:** **this** is a reference variable that refers to the current object.
-
-**6 uses:**
-
-1. Refer current class instance variable.
-2. Invoke current class method.
-3. `this()` invokes current class constructor (must be first statement).
-4. Pass as argument in a method call.
-5. Pass as argument in a constructor call.
-6. Return the current class object.
-
-```java
-class Student {
-    int rollno;
-    String name, course;
-    float fee;
-    Student(int rollno, String name, String course) {
-        this.rollno = rollno;          // instance variable = parameter
-        this.name = name;
-        this.course = course;
-    }
-    Student(int rollno, String name, String course, float fee) {
-        this(rollno, name, course);    // reusing constructor
-        this.fee = fee;
-    }
-    void display() { System.out.println(rollno + " " + name + " " + course + " " + fee); }
-    public static void main(String args[]) {
-        new Student(111, "ankit", "java").display();
-        new Student(112, "sumit", "java", 6000f).display();
-    }
-}
-```
-
-```text
-111 ankit java 0.0
-112 sumit java 6000.0
-```
-
-Without `this` (`rollno = rollno;`) the output is `0 null 0.0`.
-
-### Garbage collection (imp)
-
-<img src="images/oopj/u1_gc.png" alt="Garbage collection" width="380">
-
-*Fig: Garbage collection*
-
-**Def:** Garbage means unreferenced objects. **Garbage collection** is the process of reclaiming the runtime unused memory automatically. (C uses free(), C++ uses delete.)
-
-**Ways to make an object unreferenced:**
-
-1. By nulling: `e = null;`
-2. By assigning to another: `e1 = e2;`
-3. Anonymous object: `new Employee();`
-
-- Advantages: memory efficient, done automatically by the **garbage collector** (a daemon thread of JVM).
-- `gc()`: in System and Runtime classes, requests the JVM to run the collector.
-- `finalize()`: method of Object class, called before the object is collected, for cleanup (deprecated now).
-
-```java
-public class TestGarbage1 {
-    public void finalize() { System.out.println("object is garbage collected"); }
-    public static void main(String args[]) {
-        TestGarbage1 s1 = new TestGarbage1();
-        s1 = null;
-        System.gc();
-    }
-}
-```
-
-### Method overloading (imp)
-
-**Def:** When a class has two or more methods with the same name but different parameters, it is **method overloading**. It is compile-time (ad hoc) polymorphism. It makes the program readable.
-
-- Parameters must differ in number, type or order.
-- Changing only the return type is not overloading (error).
-
-```java
-class ExampleOverloading {
-    static int min(int a, int b)          { return (a < b) ? a : b; }
-    static double min(double a, double b) { return (a < b) ? a : b; }
-    public static void main(String[] args) {
-        System.out.println(min(11, 6));       // 6
-        System.out.println(min(7.3, 9.4));    // 7.3
-    }
-}
-```
-
-### static keyword (imp)
-
-<img src="images/oopj/u1_static.png" alt="Static variable shared by all objects" width="380">
-
-*Fig: Static variable shared by all objects*
-
-**Def:** **static** is used for memory management. Static members belong to the class, not to objects. Used with variable, method, block, nested class.
-
-1. **Static variable:** common property of all objects (college name). Gets memory only once, at class loading.
-2. **Static method:** called without object (class name). Cannot use non-static members directly; cannot use `this` and `super`.
-3. **Static block:** used to initialize static data; runs once at class loading, before main().
-
-```java
-class Counter {
-    static int count = 0;
-    static { System.out.println("static block"); }
-    Counter() { count++; }
-    static void show() { System.out.println("Objects = " + count); }
-    public static void main(String args[]) {
-        new Counter(); new Counter(); new Counter();
-        Counter.show();
-    }
-}
-```
-
-```text
-static block
-Objects = 3
-```
-
-| Static variable | Instance variable |
-|---|---|
-| One copy for the class | One copy for each object |
-| Memory when class is loaded | Memory when object is created |
-| `Student.college` | `s1.rollNo` |
-
-**Q. Can we execute a program without main()?** No. Till JDK 1.6 it was possible by a static block; from JDK 1.7 it is not.
-
-### final keyword (imp)
-
-- **final variable:** constant, value cannot change. `final double PI = 3.14;`
-- **final method:** cannot be overridden.
-- **final class:** cannot be inherited. Ex: String, Math.
-- **Blank final variable:** final variable not initialised at declaration; must be initialised in the constructor.
-
-| final | finally | finalize |
-|---|---|---|
-| keyword | block | method |
-| stops change / overriding / inheritance | always runs after try-catch | called before garbage collection |
-
-### Nested and inner classes
-
-<img src="images/oopj/u1_inner_classes.png" alt="Nested and inner classes" width="380">
-
-*Fig: Nested and inner classes*
-
-**Def:** A class defined within another class is a **nested class**. It groups classes used in one place, increases encapsulation, gives readable and maintainable code. It can access private members of the outer class.
-
-**Types:** static nested class, and inner class (non-static). Special inner classes: **local** (inside a method) and **anonymous** (no name).
-
-| Inner class | Static nested class |
-|---|---|
-| Needs outer object | No outer object needed |
-| `outer.new Inner()` | `new Outer.Nested()` |
-| Uses static and non-static members of outer | Uses only static members directly |
-| Cannot have main() (older Java) | Can have main() |
-
-```java
-class Outer {
-    static int x = 10;
-    private int y = 20;
-    static class Nested {
-        void show() { System.out.println("x = " + x); }
-    }
-    class Inner {
-        void show() { System.out.println("y = " + y); }
-    }
-    public static void main(String[] args) {
-        Outer.Nested n = new Outer.Nested();
-        n.show();                                  // x = 10
-        Outer o = new Outer();
-        Outer.Inner in = o.new Inner();
-        in.show();                                 // y = 20
-        Runnable r = new Runnable() {              // anonymous inner class
-            public void run() { System.out.println("no name class"); }
-        };
-        r.run();
-    }
-}
-```
-
-### String class
-
-<img src="images/oopj/u1_string_pool.png" alt="String pool and heap" width="380">
-
-*Fig: String pool and heap*
-
-**Def:** A **string** is a sequence of characters surrounded by double quotes. It is an object of class `String` (java.lang), which implements Serializable, Comparable, CharSequence. String objects are **immutable** (cannot be changed).
-
-**Two ways:** literal `String s = "Java";` and constructor `new String("Java")`.
-
-Let s = "Hello Java"
-
-| Method | Use | Result |
-|---|---|---|
-| s.length() | number of characters | 10 |
-| s.charAt(1) | character at index | e |
-| s.substring(0, 5) | part of string | Hello |
-| s.indexOf("Java") | first position | 6 |
-| s.toUpperCase() | capitals | HELLO JAVA |
-| s.equals("hello java") | compare content | false |
-| s.equalsIgnoreCase("hello java") | ignore case | true |
-| "A".compareTo("B") | 0 if equal | -1 |
-| "Hi".concat("!") | join | Hi! |
-| " hi ".trim() | remove end spaces | hi |
-| s.replace('a', 'o') | replace | Hello Jovo |
-| "a,b".split(",") | break into array | a b |
-
-**== and equals():** `==` compares references, `equals()` compares content.
-
-```java
-// fragment
-String a = "Java", b = "Java";
-String c = new String("Java");
-System.out.println(a == b);        // true  (same pool object)
-System.out.println(a == c);        // false (different objects)
-System.out.println(a.equals(c));   // true  (same content)
-```
-
-| String | StringBuffer | StringBuilder |
-|---|---|---|
-| Immutable | Mutable | Mutable |
-| Thread-safe | Thread-safe (synchronized) | Not thread-safe |
-| Slow for many changes | Slower than builder | Fastest |
-
-Note: a String is never modified; a new String object is created.
-
-### Command-line arguments
-
-**Def:** Information that directly follows the program's name on the command line when it is executed. Stored as strings in the String array passed to `main()`.
-
-```java
-class Sum {
-    public static void main(String args[]) {
-        int a = Integer.parseInt(args[0]);
-        int b = Integer.parseInt(args[1]);
-        System.out.println("Sum = " + (a + b));
-    }
-}
-// javac Sum.java
-// java Sum 10 20      gives  Sum = 30
-```
-
-### Inheritance (imp)
-
-<img src="images/oopj/u1_inheritance_types.png" alt="Types of inheritance" width="380">
-
-*Fig: Types of inheritance*
-
-**Def:** **Inheritance** is the process of acquiring the properties of one class to another class, using `extends`. Advantage: code re-usability. It is an IS-A relationship (Dog IS-A Animal).
-
-**5 types:**
-
-1. **Single (simple):** one child from one parent.
-2. **Multi-level:** child from an already derived class (A, B, C).
-3. **Hierarchical:** two or more children from one parent.
-4. **Multiple:** one child from many parents. Not supported in Java with classes.
-5. **Hybrid:** mix of two or more types.
-
-**Q. Why is multiple inheritance not supported in Java?** Because of ambiguity (diamond problem): if both parents have the same method, the compiler cannot decide which one to call. It is achieved by interfaces.
-
-```java
-class Animal {
-    void eat() { System.out.println("eating"); }
-}
-class Dog extends Animal {                  // single
-    void bark() { System.out.println("barking"); }
-}
-class Puppy extends Dog {                   // multi-level
-    void weep() { System.out.println("weeping"); }
-}
-class Cat extends Animal {                  // hierarchical (Dog and Cat)
-    void meow() { System.out.println("meowing"); }
-}
-class InheritDemo {
-    public static void main(String[] args) {
-        Puppy p = new Puppy();
-        p.eat(); p.bark(); p.weep();
-        new Cat().meow();
-    }
-}
-```
-
-```text
-eating
-barking
-weeping
-meowing
-```
-
-**Member access rules:**
-
-| Parent member | In child class |
-|---|---|
-| private | Not accessible |
-| default | Only if same package |
-| protected | Accessible in any package |
-| public | Accessible everywhere |
-
-Constructors are not inherited, but the parent constructor runs first (parent to child order).
-
-### super keyword (imp)
-
-<img src="images/oopj/u1_super.png" alt="this and super" width="380">
-
-*Fig: this and super*
-
-**Def:** **super** refers to the immediate parent class object.
-
-1. `super.variable`: parent data member (when names are same).
-2. `super.method()`: parent method.
-3. `super()`: parent constructor, must be first statement. Default constructor is called automatically, parameterized one must be called by `super(...)`.
-
-```java
-class Person {
-    String name = "Person";
-    Person(String n) { System.out.println("Person : " + n); }
-    void show() { System.out.println("Person show()"); }
-}
-class Student extends Person {
-    String name = "Student";
-    Student() { super("Ravi"); }          // parent constructor
-    void show() {
-        super.show();                     // parent method
-        System.out.println(super.name);   // parent variable
-        System.out.println(name);
-    }
-    public static void main(String[] args) { new Student().show(); }
-}
-```
-
-```text
-Person : Ravi
-Person show()
-Person
-Student
-```
-
-| this | super |
-|---|---|
-| Current class object | Parent class object |
-| this() calls current class constructor | super() calls parent constructor |
-| Cannot be used in static context | Cannot be used in static context |
-
-### Polymorphism, method overriding, dynamic binding (imp)
-
-<img src="images/oopj/u1_dynamic_dispatch.png" alt="Dynamic method dispatch" width="380">
-
-*Fig: Dynamic method dispatch*
-
-**Method overriding:** re-defining in the child class a method already defined in the parent class.
-
-**Dynamic binding / dynamic method dispatch:** call to an overridden method is decided at run time, based on the object, not the reference type. Also called **late binding**, run-time or pure polymorphism.
-
-**Upcasting:** parent reference pointing to child object. `Shape s = new Circle();`
-
-```java
-class Shape {
-    void draw() { System.out.println("Drawing shape"); }
-}
-class Circle extends Shape {
-    void draw() { System.out.println("Drawing circle"); }
-}
-class Rectangle extends Shape {
-    void draw() { System.out.println("Drawing rectangle"); }
-}
-class DispatchDemo {
-    public static void main(String[] args) {
-        Shape s = new Circle();       // parent reference, child object
-        s.draw();
-        s = new Rectangle();
-        s.draw();
-    }
-}
-```
-
-```text
-Drawing circle
-Drawing rectangle
-```
-
-| Overloading | Overriding |
-|---|---|
-| Same class, parameters differ | Parent and child, parameters same |
-| Ad hoc / compile-time polymorphism | Pure / run-time polymorphism |
-| Early (static) binding | Late (dynamic) binding |
-| Inheritance not needed | Inheritance needed |
-| Return type can differ | Return type same |
-| static methods can be overloaded | static methods cannot be overridden |
-
-**10 rules for overriding:**
-
-1. Static methods cannot be overridden.
-2. Final methods cannot be overridden.
-3. Private methods cannot be overridden.
-4. Constructors cannot be overridden.
-5. Abstract method must be overridden.
-6. Use `super` to call the overridden method of the parent.
-7. Return type must be same (or a child type, called covariant).
-8. Visibility can increase but not decrease.
-9. If parent method throws no exception, child can throw only unchecked exceptions.
-10. If parent method throws an exception, child can throw the same, a subclass exception, or none.
-
-### Abstract classes and methods (imp)
-
-<img src="images/oopj/u1_abstract.png" alt="Abstract class and its subclasses" width="380">
-
-*Fig: Abstract class and its subclasses*
-
-**Abstract class:** class created using the `abstract` keyword.
-
-**Abstract method:** method without body. `abstract double area();`
-
-**8 rules:**
-
-1. Must be created with `abstract` keyword.
-2. Can be created without any abstract method.
-3. May have abstract and non-abstract methods.
-4. May have final methods (cannot be overridden).
-5. May have static methods, but an abstract method cannot be static.
-6. May have a constructor (runs when child object is created).
-7. Child must override every abstract method, otherwise child is also abstract.
-8. **Cannot be instantiated but can be referenced.** `Shape obj = new Rectangle();`
-
-```java
-abstract class Shape {
-    abstract void printArea();                       // no body
-    void info() { System.out.println("I am a shape"); }
-}
-class Rectangle extends Shape {
-    int l = 4, b = 5;
-    void printArea() { System.out.println("Rectangle area = " + (l * b)); }
-}
-class Circle extends Shape {
-    double r = 2;
-    void printArea() { System.out.println("Circle area = " + (3.14 * r * r)); }
-}
-class AbstractDemo {
-    public static void main(String[] args) {
-        Shape obj = new Rectangle();    // base reference
-        obj.info();
-        obj.printArea();
-        obj = new Circle();
-        obj.printArea();
-    }
-}
-```
-
-```text
-I am a shape
-Rectangle area = 20
-Circle area = 12.56
-```
-
-### 2 mark questions
-
-1. **What is bytecode?** Intermediate code produced by `javac`, stored in .class file, executed by the JVM.
-2. **Why is main static?** JVM calls it without creating an object.
-3. **Type casting and type conversion?** Casting: by programmer, narrowing, needs cast operator. Conversion: by compiler, automatic, widening.
-4. **Uses of this?** Current instance variable, current method, this() constructor, pass as argument, return current object.
-5. **What is pure polymorphism?** Method overriding; binding at run time (late binding).
-6. **What is garbage?** Unreferenced objects; removed by the garbage collector.
-7. **Full forms:** JVM Java Virtual Machine, JRE Java Runtime Environment, JDK Java Development Kit, JIT Just In Time, WORA Write Once Run Anywhere, RMI Remote Method Invocation.
-8. **How many primitive types?** 8: byte, short, int, long, float, double, char, boolean.
-9. **What is a wrapper class?** Class which converts a primitive into an object. Ex: Integer, Character, Float.
-10. **What is constructor chaining?** Calling one constructor from another by this() or super().
-11. **Why is String immutable?** Its value cannot be changed; any change creates a new object. Strings in the pool can be shared safely.
-12. **What is encapsulation?** Combining data and methods into a single unit, class.
-13. **What is early and late binding?** Early: method call decided at compile time (overloading). Late: at run time (overriding).
-14. **What is an abstract class?** Class declared with abstract, cannot be instantiated, may have abstract methods.
-
-## Unit 2 - Interfaces, Packages, Exception Handling, Multithreading
-
-### Interfaces (imp)
-
-<img src="images/oopj/u2_interface_multiple.png" alt="Multiple inheritance using interfaces" width="380">
-
-*Fig: Multiple inheritance using interfaces*
-
-**Def:** An **interface** is a specification of method prototypes. It contains zero or more abstract methods. Once it is written, any third party vendor can implement it.
-
-**Syntax:**
-
-```java
-// syntax
-interface InterfaceName {
-    type CONSTANT = value;            // public static final
-    returnType method(parameters);    // public abstract
-}
-class A extends B implements I1, I2 { }
-```
-
-**Points:**
-
-1. All methods are `public abstract` by default.
-2. All variables are `public static final` by default (constants).
-3. We cannot create an object to an interface, but we can create a reference variable.
-4. The class must implement **all** the methods as `public`. If any one is not implemented, the class must be abstract (**partial implementation**).
-5. An interface cannot implement another interface, but can extend another interface.
-6. A class can implement many interfaces, so **multiple inheritance** is possible.
-7. No constructors in an interface.
-8. From Java 8, it can have `default` and `static` methods with body.
-
-**Advantages:** full abstraction, multiple inheritance, common standard for unrelated classes, loose coupling.
-
-**Q. Write a program to implement an interface.**
-
-```java
-interface Shape {
-    double pi = 3.14;
-    void area();
-}
-class Circle implements Shape {
-    double r;
-    Circle(double radius) { r = radius; }
-    public void area() { System.out.println("Area of circle : " + pi * r * r); }
-}
-class Rectangle implements Shape {
-    double l, b;
-    Rectangle(double length, double breadth) { l = length; b = breadth; }
-    public void area() { System.out.println("Area of rectangle : " + l * b); }
-}
-class InterfaceDemo {
-    public static void main(String args[]) {
-        Shape s = new Circle(10);         // interface reference
-        s.area();
-        s = new Rectangle(12, 20);
-        s.area();
-    }
-}
-```
-
-```text
-Area of circle : 314.0
-Area of rectangle : 240.0
-```
-
-**Multiple inheritance:**
-
-```java
-interface Printable { void print(); }
-interface Showable { void show(); }
-class Document implements Printable, Showable {
-    public void print() { System.out.println("Printing document"); }
-    public void show()  { System.out.println("Showing document"); }
-    public static void main(String[] args) {
-        Document d = new Document();
-        d.print();
-        d.show();
-    }
-}
-```
-
-**Q. Differentiate class and interface.**
-
-| Class | Interface |
-|---|---|
-| Keyword `class` | Keyword `interface` |
-| Instance variables and methods with body | Abstract methods and final constants |
-| Inherited with `extends` | Inherited with `implements` |
-| Variables can have any access specifier | Variables are public static final |
-| Multiple inheritance not possible | Multiple inheritance possible |
-| May or may not be abstract | Fully abstract |
-
-**Q. Differentiate abstract class and interface.**
-
-| Abstract class | Interface |
-|---|---|
-| Keyword `abstract`, used by `extends` | Keyword `interface`, used by `implements` |
-| Abstract and normal methods | Only abstract methods (default, static from Java 8) |
-| Any type of variables | Only public static final |
-| Can have constructors | No constructors |
-| Class extends only one | Class implements many |
-| 0 to 100% abstraction | 100% abstraction |
-| Used when some features are common to all objects | Used when all features have different implementation |
-
-### Extending interfaces
-
-<img src="images/oopj/u2_interface_extends.png" alt="One interface extending another" width="380">
-
-*Fig: One interface extending another*
-
-**Def:** One interface can inherit another by `extends`. The class must implement all the methods in the interface inheritance chain, otherwise compile-time error.
-
-```java
-interface A { void meth1(); void meth2(); }
-interface B extends A { void meth3(); }
-class MyClass implements B {
-    public void meth1() { System.out.println("Implement meth1()."); }
-    public void meth2() { System.out.println("Implement meth2()."); }
-    public void meth3() { System.out.println("Implement meth3()."); }
-}
-class IFExtend {
-    public static void main(String args[]) {
-        MyClass ob = new MyClass();
-        ob.meth1(); ob.meth2(); ob.meth3();
-    }
-}
-```
-
-| From | To | Keyword |
-|---|---|---|
-| class | class | extends (only one) |
-| class | interface | implements (many) |
-| interface | interface | extends (many) |
-| interface | class | not possible |
-
-- **Nested (member) interface:** interface declared inside a class or another interface. Can be public, private or protected. Used as `A.NestedIF nif = new B();`
-- **Variables in interfaces:** interface with only variables gives **shared constants** to many classes (like #define in C). Ex: `interface SharedConstants { int NO = 0; int YES = 1; }`
-- **Applying interfaces:** `interface IntStack { void push(int item); int pop(); }` can be implemented by a fixed stack and a growable stack.
-
-### Packages (imp)
-
-<img src="images/oopj/u2_package_tree.png" alt="Package folder structure" width="380">
-
-*Fig: Package folder structure*
-
-**Def:** A **package** is a container of classes and interfaces. It represents a directory that contains a related group of classes and interfaces. Ex: in `import java.io.*;` java is a directory, io is a sub directory, * means all classes.
-
-**Advantages:**
-
-1. Arranges related classes and interfaces into a group.
-2. Hides classes in a separate sub directory, so no accidental deletion.
-3. Classes of one package are isolated from another, so same names are allowed (Date in java.util and java.sql).
-4. Group of packages is a **library**: re-usability.
-
-**Types:**
-
-1. **Built-in packages:**
-
-| Package | Contains |
-|---|---|
-| java.lang | String, Math, System, Thread, wrapper classes (imported automatically) |
-| java.util | Scanner, Stack, Vector, ArrayList, Date |
-| java.io | streams, File |
-| java.awt | GUI (Button, Frame); java.awt.event for events |
-| javax.swing | extended package of awt (JFrame, JButton) |
-| java.net | client-server programming, sockets |
-| java.applet | Applet class |
-| java.text | DateFormat, NumberFormat |
-| java.sql | database connection (JDBC) |
-
-2. **User-defined packages:** created by the programmer.
-
-**Q. Write a program to create a package and use it.**
-
-**Step 1:** create, first statement must be `package`.
-
-```java
-package pack;
-public class Addition {
-    private double d1, d2;
-    public Addition(double a, double b) { d1 = a; d2 = b; }
-    public void sum() { System.out.println("Sum is : " + (d1 + d2)); }
-}
-```
-
-**Step 2:** compile `javac -d . Addition.java` (-d creates the package directory, . means current directory)
-
-**Step 3:** import and use
-
-```java
-import pack.Addition;
-class Use {
-    public static void main(String args[]) {
-        Addition obj = new Addition(10, 20);
-        obj.sum();                         // Sum is : 30.0
-    }
-}
-```
-
-**3 ways of accessing a package:**
-
-1. Import a single class: `import pack.Addition;`
-2. Import entire package: `import pack.*;`
-3. Fully qualified name: `pack.Addition obj = new pack.Addition(10, 20);`
-
-- **Sub package:** `package pack1.pack2;`
-- Order in a file: package statement, import statements, class.
-- **CLASSPATH:** environment variable that tells the Java compiler where to look for class files. `set classpath=e:\sub;.;%CLASSPATH%` ( . = current directory, %CLASSPATH% = keep the old path)
-
-**Access protection:**
-
-- private: within the class only (**class scope**)
-- default: within the package only (**package scope**)
-- protected: package + subclasses in other packages
-- public: anywhere (**global scope**)
-
-### Exception handling
-
-<img src="images/oopj/u2_exception_hierarchy.png" alt="Exception hierarchy" width="380">
-
-*Fig: Exception hierarchy*
-
-**Def:** An **exception** is an abnormal condition that occurs during the execution of a program and disturbs the normal flow. It is an object of class Throwable's child.
-
-**Exception handling:** mechanism to handle run-time errors so that the normal flow of the program is maintained.
-
-**Benefits:**
-
-1. Maintains normal flow, program does not terminate suddenly.
-2. Separates error-handling code from regular code.
-3. Propagates errors up the call stack.
-4. Groups error types (class hierarchy).
-5. Gives meaningful error messages.
-
-| Error | Exception |
-|---|---|
-| Serious system problem | Problem in program or input |
-| Cannot be handled | Can be handled |
-| OutOfMemoryError, StackOverflowError | ArithmeticException, IOException |
-
-**Q. Differentiate checked and unchecked exceptions.**
-
-| Checked | Unchecked |
-|---|---|
-| Checked at compile time | Occur at run time |
-| Must be caught or declared by `throws` | Handling is optional |
-| Children of Exception (not RuntimeException) | Children of RuntimeException |
-| Due to file, network, database | Due to programming mistakes |
-| IOException, SQLException, ClassNotFoundException, InterruptedException | ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException |
-
-### try, catch, throw, throws, finally
-
-<img src="images/oopj/u2_try_flow.png" alt="Flow of try, catch and finally" width="380">
-
-*Fig: Flow of try, catch and finally*
-
-**5 keywords:**
-
-- **try:** contains the code where exception may occur.
-- **catch:** handles the exception. After catch, execution continues after the try-catch block.
-- **finally:** always executes, for cleanup (closing files, connections). Not executed only if System.exit() is called.
-- **throw:** throws an exception object explicitly.
-- **throws:** declares the exceptions in method signature.
-
-**Q. Write a program with multiple catch, nested try and finally.**
-
-```java
-class TryDemo {
-    public static void main(String[] args) {
-        try {
-            try {                                   // nested try
-                int c = 10 / 0;
-            } catch (ArithmeticException e) {
-                System.out.println("Inner : " + e.getMessage());
-            }
-            int[] a = new int[2];
-            a[3] = 5;
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Outer : index error");
-        } catch (Exception e) {                     // general one at last
-            System.out.println("Some other exception");
-        } finally {
-            System.out.println("finally block");
-        }
-        System.out.println("End");
-    }
-}
-```
-
-```text
-Inner : / by zero
-Outer : index error
-finally block
-End
-```
-
-- In multiple catch, subclass first and `Exception` last, otherwise error (unreachable).
-- `e.getMessage()` message only, `e.toString()` name + message, `e.printStackTrace()` name + message + line numbers.
-- **try-with-resources:** `try (FileReader fr = new FileReader("a.txt")) { }` closes the file automatically.
-
-**throw and throws:**
-
-<img src="images/oopj/u2_throw_throws.png" alt="throw and throws" width="380">
-
-*Fig: throw and throws*
-
-| throw | throws |
-|---|---|
-| Throws an exception explicitly | Declares exceptions |
-| Inside the method | In method signature |
-| Followed by an object | Followed by class names |
-| One exception at a time | Many, with commas |
-| `throw new IOException("error");` | `void m() throws IOException, SQLException` |
-
-```java
-import java.io.*;
-class ThrowDemo {
-    static void check(int age) throws IOException {     // declares
-        if (age < 18)
-            throw new IOException("Not eligible");      // throws
-        System.out.println("Eligible");
-    }
-    public static void main(String[] args) {
-        try {
-            check(20);
-            check(15);
-        } catch (IOException e) {
-            System.out.println("Caught : " + e.getMessage());
-        }
-    }
-}
-```
-
-```text
-Eligible
-Caught : Not eligible
-```
-
-### Rethrowing an exception
-
-<img src="images/oopj/u2_rethrow.png" alt="Rethrowing an exception" width="380">
-
-*Fig: Rethrowing an exception*
-
-**Def:** Catching an exception and throwing the same exception again (`throw e;`), so that the calling method also can handle it.
-
-```java
-class RethrowDemo {
-    static void divide(int a, int b) {
-        try {
-            System.out.println(a / b);
-        } catch (ArithmeticException e) {
-            System.out.println("Caught in divide()");
-            throw e;                                  // rethrow
-        }
-    }
-    public static void main(String[] args) {
-        try {
-            divide(10, 0);
-        } catch (ArithmeticException e) {
-            System.out.println("Caught again in main()");
-        }
-    }
-}
-```
-
-```text
-Caught in divide()
-Caught again in main()
-```
-
-### Built-in exceptions
-
-| Exception | When it occurs |
-|---|---|
-| ArithmeticException | divide by zero |
-| NullPointerException | using a null reference |
-| ArrayIndexOutOfBoundsException | wrong array index |
-| NumberFormatException | `Integer.parseInt("abc")` |
-| ClassCastException | wrong object casting |
-| NegativeArraySizeException | array with negative size |
-| IOException (checked) | input/output fails |
-| FileNotFoundException (checked) | file not present |
-| ClassNotFoundException (checked) | class not found |
-| InterruptedException (checked) | sleeping thread is interrupted |
-| SQLException (checked) | database error |
-
-### Own exception subclasses (user-defined exception)
-
-**Def:** Exception class created by the programmer by extending `Exception` (checked) or `RuntimeException` (unchecked).
-
-**Steps:**
-
-1. Create a class that extends Exception.
-2. Constructor passes the message by `super(message)`.
-3. Throw it using `throw`.
-4. Handle it using try-catch.
-
-```java
-class InvalidAgeException extends Exception {
-    InvalidAgeException(String msg) { super(msg); }
-}
-class Vote {
-    static void check(int age) throws InvalidAgeException {
-        if (age < 18) throw new InvalidAgeException("Not eligible");
-        System.out.println("Eligible");
-    }
-    public static void main(String[] a) {
-        try { check(15); }
-        catch (InvalidAgeException e) { System.out.println(e); }
-    }
-}
-```
-
-```text
-InvalidAgeException: Not eligible
-```
-
-### Multithreading and thread model
-
-<img src="images/oopj/u2_thread_life_cycle.png" alt="Life cycle of a thread" width="380">
-
-*Fig: Life cycle of a thread*
-
-**Process:** program in execution, has its own memory.
-
-**Thread:** lightweight sub-process, smallest unit of execution in a process.
-
-**Multithreading:** executing multiple threads within a single process. Threads share the heap, each has its own stack.
-
-**Multiprocessing:** executing multiple processes at the same time, each has separate memory. Ex: Eclipse, browser, music player.
-
-**Context switching:** saving the state of current thread and loading another thread's state, so that the CPU can switch between them.
-
-| Process | Thread |
-|---|---|
-| Heavyweight | Lightweight |
-| Separate memory | Shared memory of the process |
-| Creation is slow | Creation is fast |
-| Context switch is costly | Context switch is cheap |
-
-**Why is a thread lightweight?** It shares the process memory; it needs only its own stack and registers; so creation, termination and switching are fast.
-
-**Advantages of multithreading:** better CPU use, program stays responsive, less memory, fast on multi-core.
-
-**Life cycle of a thread (imp):**
-
-1. **New:** thread object created, start() not called.
-2. **Runnable:** after start(), ready to run or running.
-3. **Blocked:** waiting to get a lock.
-4. **Waiting:** waits without time limit: wait(), join(). **Timed waiting:** for some time: sleep(t), join(t).
-5. **Terminated (dead):** run() is completed. Cannot be started again.
-
-**Methods of Thread class:**
-
-| Method | Use |
-|---|---|
-| start() | starts the thread, JVM calls run() |
-| run() | code of the thread |
-| sleep(ms) | pauses the thread (static) |
-| join() | waits for the thread to finish |
-| isAlive() | true if still running |
-| getName(), setName() | name of the thread |
-| getPriority(), setPriority() | priority 1 to 10 |
-| currentThread() | reference to running thread (static) |
-| yield() | gives chance to other threads |
-
-### Main thread
-
-**Def:** The thread which begins running when a Java program starts. Created automatically by JVM. All child threads are created from it. Name **main**, priority **5**.
-
-```java
-class MainThreadDemo {
-    public static void main(String[] args) {
-        Thread t = Thread.currentThread();
-        System.out.println("Current thread : " + t.getName());
-        t.setName("MyMainThread");
-        System.out.println("After rename : " + t.getName());
-        System.out.println("Priority : " + t.getPriority());
-    }
-}
-```
-
-```text
-Current thread : main
-After rename : MyMainThread
-Priority : 5
-```
-
-### Creating threads (imp)
-
-<img src="images/oopj/u2_thread_creation.png" alt="Two ways to create a thread" width="380">
-
-*Fig: Two ways to create a thread*
-
-**Two ways:** extend the **Thread** class, or implement the **Runnable** interface.
-
-1. Create a class that extends Thread (or implements Runnable).
-2. Override `run()` with the task.
-3. Create an object (for Runnable pass it to `new Thread(obj)`).
-4. Call `start()`.
-
-```java
-class MyThread extends Thread {
-    public void run() {
-        for (int i = 1; i <= 5; i++) System.out.println("Child: " + i);
-    }
-}
-class MyRun implements Runnable {
-    public void run() { System.out.println("Runnable thread"); }
-}
-public class Main {
-    public static void main(String[] args) {
-        MyThread t1 = new MyThread();
-        t1.start();
-        Thread t2 = new Thread(new MyRun());
-        t2.start();
-        for (int i = 1; i <= 5; i++) System.out.println("Main: " + i);
-    }
-}
-```
-
-Output: lines of Main, Child and Runnable come in any order.
-
-| Extending Thread | Implementing Runnable |
-|---|---|
-| Cannot extend any other class | Can extend another class |
-| Each thread has separate object | Same object shared by many threads |
-| `t.start()` | `new Thread(obj).start()` |
-| Less flexible | Preferred way |
-
-| start() | run() |
-|---|---|
-| Creates a new thread | No new thread, runs as a normal method |
-| Calls run() internally | Contains the task |
-| Second call gives IllegalThreadStateException | Can be called many times |
-
-### Multiple threads
-
-**Q. Write a program to create multiple threads.**
-
-```java
-class NewThread implements Runnable {
-    String name;
-    NewThread(String name) {
-        this.name = name;
-        new Thread(this, name).start();
-    }
-    public void run() {
-        try {
-            for (int i = 3; i > 0; i--) {
-                System.out.println(name + " : " + i);
-                Thread.sleep(1000);
-            }
-        } catch (InterruptedException e) { }
-        System.out.println(name + " exiting");
-    }
-}
-class MultiThreadDemo {
-    public static void main(String[] args) {
-        new NewThread("One");
-        new NewThread("Two");
-        new NewThread("Three");
-    }
-}
-```
-
-Output: One : 3, Two : 3, Three : 3, One : 2, ... (order may change).
-
-### isAlive() and join()
-
-<img src="images/oopj/u2_join.png" alt="start(), join() and isAlive()" width="380">
-
-*Fig: start(), join() and isAlive()*
-
-- **isAlive():** returns true if the thread is started and not yet finished.
-- **join():** the calling thread waits until that thread terminates. Throws InterruptedException.
-
-```java
-class Worker extends Thread {
-    public void run() {
-        for (int i = 1; i <= 3; i++) System.out.println(getName() + " : " + i);
-    }
-}
-class JoinDemo {
-    public static void main(String[] args) throws InterruptedException {
-        Worker t1 = new Worker();
-        t1.setName("T1");
-        t1.start();
-        t1.join();                                   // main waits for T1
-        System.out.println("T1 alive? " + t1.isAlive());
-        System.out.println("Main finished last");
-    }
-}
-```
-
-```text
-T1 : 1
-T1 : 2
-T1 : 3
-T1 alive? false
-Main finished last
-```
-
-### Thread priorities
-
-<img src="images/oopj/u2_priority.png" alt="Thread priorities" width="380">
-
-*Fig: Thread priorities*
-
-Every thread has a priority from 1 to 10. Higher priority thread is preferred, but it depends on the OS.
-
-- `Thread.MIN_PRIORITY` = 1, `Thread.NORM_PRIORITY` = 5 (default), `Thread.MAX_PRIORITY` = 10
-- `setPriority(int)`, `getPriority()`. New thread gets the priority of its parent thread.
-
-```java
-class PriorityDemo extends Thread {
-    public void run() { System.out.println(getName() + " priority = " + getPriority()); }
-    public static void main(String[] args) {
-        PriorityDemo low = new PriorityDemo();
-        PriorityDemo high = new PriorityDemo();
-        low.setName("Low");   high.setName("High");
-        low.setPriority(Thread.MIN_PRIORITY);
-        high.setPriority(Thread.MAX_PRIORITY);
-        low.start();
-        high.start();
-    }
-}
-```
-
-Output: High priority = 10, Low priority = 1 (order may change).
-
-### Synchronization (imp)
-
-<img src="images/oopj/u2_synchronization.png" alt="Synchronization" width="380">
-
-*Fig: Synchronization*
-
-**Race condition:** when two or more threads change the same shared data at the same time, the result may be wrong. Ex: two persons withdrawing from the same account.
-
-**Synchronization:** allows only one thread at a time to use a shared resource. Every object has one **lock (monitor)**; the thread which enters gets the lock, others wait.
-
-**Critical section:** part of code that uses the shared resource.
-
-1. Synchronized method: `synchronized void m() { }`
-2. Synchronized block: `synchronized(obj) { }` (only part of the method)
-3. Static synchronization: locks the class.
-
-```java
-class Account {
-    int balance = 1000;
-    synchronized void withdraw(String name, int amt) {
-        if (balance >= amt) {
-            balance = balance - amt;
-            System.out.println(name + " took " + amt + ", balance = " + balance);
-        } else
-            System.out.println(name + " : insufficient balance");
-    }
-}
-class SyncDemo {
-    public static void main(String[] args) {
-        Account acc = new Account();
-        new Thread(() -> acc.withdraw("Ravi", 800)).start();
-        new Thread(() -> acc.withdraw("Sita", 800)).start();
-    }
-}
-```
-
-```text
-Ravi took 800, balance = 200
-Sita : insufficient balance
-```
-
-### Inter-thread communication, producer-consumer (imp)
-
-<img src="images/oopj/u2_producer_consumer.png" alt="Producer-consumer problem" width="380">
-
-*Fig: Producer-consumer problem*
-
-**Def:** Synchronized threads communicate with each other using wait(), notify(), notifyAll() (methods of **Object** class), instead of polling.
-
-- **wait():** releases the lock and waits until another thread calls notify.
-- **notify():** wakes up one waiting thread.
-- **notifyAll():** wakes up all waiting threads; they must get the lock again.
-- Must be called inside synchronized method / block, otherwise IllegalMonitorStateException.
-
-**Producer-consumer:** one thread produces log messages, another consumes them through one shared String.
-
-- message == null: slot is empty, producer writes, consumer waits.
-- message != null: slot is full, consumer reads and clears, producer waits.
-
-```java
-class SharedMessage {
-    String message = null;                              // null = empty
-    synchronized void produce(String log) throws InterruptedException {
-        while (message != null) wait();                 // full, producer waits
-        message = log;
-        System.out.println("Produced: " + log);
-        notifyAll();
-    }
-    synchronized void consume() throws InterruptedException {
-        while (message == null) wait();                 // empty, consumer waits
-        System.out.println("Consumed: " + message);
-        message = null;                                 // slot cleared
-        notifyAll();
-    }
-}
-class Producer extends Thread {
-    SharedMessage shared;
-    Producer(SharedMessage s) { shared = s; }
-    public void run() {
-        try {
-            for (int i = 1; i <= 3; i++) shared.produce("Log-" + i);
-        } catch (InterruptedException e) { }
-    }
-}
-class Consumer extends Thread {
-    SharedMessage shared;
-    Consumer(SharedMessage s) { shared = s; }
-    public void run() {
-        try {
-            for (int i = 1; i <= 3; i++) shared.consume();
-        } catch (InterruptedException e) { }
-    }
-}
-public class PC {
-    public static void main(String[] args) {
-        SharedMessage shared = new SharedMessage();     // one shared object
-        new Producer(shared).start();
-        new Consumer(shared).start();
-    }
-}
-```
-
-```text
-Produced: Log-1
-Consumed: Log-1
-Produced: Log-2
-Consumed: Log-2
-Produced: Log-3
-Consumed: Log-3
-```
-
-- **Why while, not if?** Condition must be checked again after waking, because another thread may have changed it (or spurious wakeup).
-- **Why coordinate?** A fast producer may overwrite Log-1 with Log-2 before it is read, so the message is lost.
-
-| wait() | sleep() |
-|---|---|
-| Method of Object class | Static method of Thread class |
-| Releases the lock | Does not release the lock |
-| Only inside synchronized | Can be called anywhere |
-| Wakes by notify() / notifyAll() | Wakes after the time is over |
-
-### Deadlock (imp)
-
-<img src="images/oopj/u2_deadlock.png" alt="Deadlock" width="380">
-
-*Fig: Deadlock*
-
-**Def:** Situation where two or more threads are blocked forever, each waiting for a lock held by the other.
-
-**Conditions (4):**
-
-1. **Mutual exclusion:** only one thread can hold a resource.
-2. **Hold and wait:** holds one lock and waits for another.
-3. **No pre-emption:** lock cannot be taken by force.
-4. **Circular wait:** T1 waits for T2, T2 waits for T1.
-
-**To avoid:** take locks in same order, avoid nested locks, use timeout.
-
-```java
-class DeadlockDemo {
-    public static void main(String[] args) {
-        Object lockA = new Object(), lockB = new Object();
-        Thread t1 = new Thread(() -> {
-            synchronized (lockA) {
-                System.out.println("T1 locked A");
-                try { Thread.sleep(100); } catch (InterruptedException e) { }
-                synchronized (lockB) { System.out.println("T1 locked B"); }
-            }
-        });
-        Thread t2 = new Thread(() -> {
-            synchronized (lockB) {
-                System.out.println("T2 locked B");
-                try { Thread.sleep(100); } catch (InterruptedException e) { }
-                synchronized (lockA) { System.out.println("T2 locked A"); }
-            }
-        });
-        t1.start();
-        t2.start();
-    }
-}
-```
-
-Output: T1 locked A, T2 locked B, then the program hangs (deadlock).
-
-### 2 mark questions
-
-1. **Interface variables are?** `public static final`.
-2. **throw and throws?** throw raises an exception object; throws declares exceptions in the method signature.
-3. **What is finally?** Block which always executes, used for cleanup.
-4. **start() and run()?** start() creates a new thread; run() executes in the same thread.
-5. **wait() and sleep()?** wait() releases the lock and needs notify; sleep() keeps the lock and wakes after time.
-6. **What is deadlock?** Threads blocked forever, waiting for each other's locks.
-7. **What is a package?** Container of related classes and interfaces, represents a directory.
-8. **What is CLASSPATH?** Environment variable that tells the compiler where to find class files.
-9. **What is rethrowing?** Catching an exception and throwing it again to the caller.
-10. **Range of thread priority?** 1 to 10; MIN 1, NORM 5, MAX 10.
-11. **What is a race condition?** Two threads change the same data at the same time and the result is wrong.
-12. **What is a monitor?** Lock of an object; only one thread can hold it at a time.
-13. **What is partial implementation?** Class which does not implement all the interface methods; must be abstract.
-14. **Root class of all exceptions?** `java.lang.Throwable`.
-15. **What is multitasking?** Doing many tasks at the same time. Process-based (multiprocessing) and thread-based (multithreading).
-
 ## Important questions
 
 ### Unit 3
@@ -4369,5 +4450,9 @@ Output: T1 locked A, T2 locked B, then the program hangs (deadlock).
 6. **Nested interface & variables**: an interface declared as a member of a class/interface (used via fully qualified name); interface variables give shared constants to all implementing classes.
 
 ### Also practise
-- **Unit 2:** exception keywords program, checked vs unchecked + custom exception, thread creation & life cycle, synchronization, producer-consumer with wait()/notifyAll(), deadlock.
-- **Unit 3:** legacy classes, utility classes, streams, File, serialization.
+1. Exception keywords program (try, catch, throw, throws, finally).
+2. Checked vs unchecked exceptions and a custom exception.
+3. Thread creation (two ways) and thread life cycle.
+4. Synchronization and producer-consumer with wait() / notifyAll().
+5. Deadlock.
+6. Legacy classes, utility classes, streams, File and serialization (Unit 3).

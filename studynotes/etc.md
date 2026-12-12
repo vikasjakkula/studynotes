@@ -1,5 +1,655 @@
 # Effective Technical Communication in English
 
+## Unit 1 - Introduction to Technical Communication
+
+### Communication
+
+**Def:** **Communication** is a multidimensional interactive process of sharing a common set of **signs, symbols and language** from one person to another so that a suitable **response** results.
+
+**Other definitions:**
+
+1. "Any behaviour that results in an exchange of meaning." - American Management Association
+2. "Purposive symbolic interchange resulting in workable understanding and agreement between the sender and the receiver." - George T. Vardaman
+
+**Features of communication:**
+
+1. It is a **two-way process**: sender and receiver.
+2. It is **continuous**: it goes on all the time.
+3. It needs a **common language** (signs, symbols, words) understood by both.
+4. It can be **verbal** (spoken, written) or **non-verbal** (gestures, charts).
+5. It is complete only when there is **feedback** (response).
+6. Its aim is **understanding**, not only sending information.
+
+### Process of Communication (imp)
+
+<img src="images/etc/u1_process.png" alt="Two-way process of communication" width="380">
+
+*Fig: Two-way process of communication*
+
+**Def:** The transmission of a message between two parties, the **sender** and the **receiver**, is the process of communication. It was introduced by **Shannon in 1948**.
+
+Sender → Encoding → Message → Channel → Receiver → Decoding → Feedback. **Noise** disturbs the channel.
+
+Two-way process (6 stages):
+1. **Sender (idea)** - an idea comes in the sender's mind. He decides how to send it: oral, phone, writing, e-mail.
+2. **Encoding** - putting the idea into symbols known to both.
+3. **Medium** - the actual transmission through a channel. It links the sender and receiver.
+4. **Decoding** - the receiver interprets the symbols. It is the **most important stage**.
+5. **Response** - the receiver reacts. If he has not understood, the sender explains again.
+6. **Feedback** - it measures the success of the message.
+
+Barriers can come at any stage.
+
+### Technical Communication (imp)
+
+**Def:** **Technical communication** is the delivery of **clear, consistent and factual** information, often from complex concepts, for safe and efficient use and effective comprehension by users.
+
+- It is a **user-centred approach** which gives the right information, in the right way, at the right time.
+- It is the transmission of scientific and technical information to a specific audience with a specific purpose.
+- "The process of defining, creating and delivering information products for the safe, efficient and effective use of products." - European Association
+- Ex: instruction manual, lab report, driving directions, description of a machine.
+
+Importance:
+1. Gives information about technical processes and helps to solve complex problems.
+2. Aimed at a specific audience with a specific objective.
+3. Information is purely technical and factual.
+4. Makes employees tech-savvy and up to date.
+5. Ensures quality and quantity of information flow in an organisation.
+6. Used for training, promoting technology and documentation.
+
+### Characteristics: ABC of Technical Communication (imp)
+
+<img src="images/etc/u1_abc.png" alt="ABC of technical communication" width="380">
+
+*Fig: ABC of technical communication*
+
+**Definition:** The ABC of technical communication are its basic qualities: Accuracy, Brevity and Clarity (also coherence and appropriateness).
+
+Good technical communication is **accurate, brief, clear, coherent and appropriate**.
+
+**1. Accuracy** - conforming to truth or fact. Three aspects:
+- document accuracy - proper coverage of the topic
+- stylistic accuracy - precise use of language
+- technical accuracy - mastery of the subject and its terms
+- No errors of grammar, spelling or punctuation.
+
+**2. Brevity (conciseness)** - maximum information in minimum words.
+- Narrow the scope, make an outline, remove unnecessary matter and repetition.
+- Ex: "A computer performs several important functions, which include performing fast and accurate calculations." (13 words) → "A computer performs fast and accurate calculations." (7 words)
+- Blow one's own trumpet → self praise; broadly speaking → generally.
+
+**3. Clarity** - easy to understand, no double meaning. Three kinds:
+- structural - headings, graphs, problem statements
+- stylistic - simple, direct language
+- contextual - purpose and background are told
+- Ex: "I will contact you later" is not clear. Contact by call or mail? Later when?
+
+**4. Precision** - being exact and definite.
+- Simple and familiar words: "mix" not "amalgamate".
+- Exact words: all together (united) / altogether (thoroughly).
+- No jargon: "They ignite even if retained unenclosed in the air" → "They catch fire even if kept open".
+
+**5. Coherence** - ideas hang together and are easy to follow. Give a road map, use the expected organisation, logical paragraphs, linking words ("this process", "the first component").
+
+**6. Appropriateness** - content and examples suit the purpose and audience.
+
+**7 Cs of communication:**
+1. **Clear** - easy to understand
+2. **Concise** - few words
+3. **Concrete** - exact facts and figures
+4. **Correct** - no grammar or fact errors
+5. **Considerate** - think from the reader's side
+6. **Courteous** - polite
+7. **Complete** - nothing missing
+
+### Features of Technical Communication (imp)
+
+**Definition:** Technical communication is the communication of technical or specialised information to a particular audience for a specific purpose. Its main features are given below.
+
+1. **Audience:**
+   - technical - engineers, scientists, doctors
+   - semi-technical - staff and technicians with some training
+   - non-technical - general public, customers
+2. **Objective language:** plain, no emotion. Purpose is to **inform, instruct and persuade**.
+3. **Precision and relevance:** exact words, and only what the audience needs.
+4. **Format:** makes a document easy to read at a glance. It is decided by audience, type of information and purpose.
+5. **Style:** the way of expressing ideas in language.
+6. **Visual aids:** tables, graphs, charts, maps.
+7. **Verb tense and voice:**
+   - **Passive voice** keeps the focus on the experiment, not the researcher. Ex: "The frog was dissected" not "I dissected the frog".
+   - No second person ("you") in reports.
+   - Present tense for what you know, future for what you will do, past for what you found.
+8. **Organising information:** logical order, made with an **outline**.
+
+**Format - different documents:**
+
+| Use | Format |
+|---|---|
+| Reports | Lab report, evaluation report |
+| Record keeping forms | Service report |
+| Instructions | Manuals |
+| Correspondence | Letters, e-mails |
+| Internal communication | IOM, notice, reports |
+| External communication | Manuals, reports, proposals |
+| Data explanation | Presentations |
+
+**Style:** "Style is the distinctive mode or manner of expressing ideas in language." It is how something is said, not what is said. It means choosing proper:
+- words and phrases (formal, informal, technical)
+- sentence structure (simple, compound, complex)
+- sentence type (affirmative, negative, question)
+- discourse technique (description, narration, explanation, comparison)
+- logical organisation
+
+Technical style must be **attractive, brief and clear**.
+
+Factors which decide style:
+- **Audience** - to superiors: diplomatic and tactful; to subordinates: direct and forceful.
+- **Context** - giving routine information or making a request.
+- **Purpose** - good news or bad news.
+
+### Visual Aids
+**Def:** Visual aids are an integral part of technical communication. Text and pictures are **complementary**.
+
+1. **Tables** - systematic arrangement of numbers, words or phrases in rows and columns.
+   - dependent: each column depends on the other
+   - independent: each column stands alone
+   - phrase: has words and phrases
+2. **Graphs** - line (performance over years), bar (comparison), pie (segments), scatter (relation of two variables), pictorial (by pictures), surface (area of land).
+3. **Charts** - organisational (levels in an organisation), flow chart (steps of a process).
+4. **Drawings and diagrams** - objects, processes, circuits; normal, sectional or cut-away view.
+5. **Photographs** - realistic view; used in feasibility, recommendation and evaluation reports.
+6. **Maps** - show location and spatial relationship, used for navigation.
+
+### General Writing and Technical Writing (imp)
+
+**Definition:** General writing is creative writing for the general public (stories, articles); technical writing is factual writing that explains technical information to a particular audience (manuals, reports).
+
+| Aspect | Technical writing | General writing |
+|---|---|---|
+| Document type | Business letters, e-mails, reports | Poetry, prose, newspaper articles |
+| Style | Familiar, simple, clear, precise | Poetic and personal |
+| Skills | Got by practice | Inborn, creative |
+| Format | Organised, well-designed | No set pattern |
+| Language | Simple, objective, scientific | Elegant, creative, literary |
+| Words | Technical words with explanation | Descriptive and literary |
+| Content | Preplanned from collected information | Spontaneous |
+| Profession | Pertains to profession | Relates to society in general |
+| Function | Instructs, informs, persuades | Amuses, inspires, educates |
+| Diction | Simple and effective | Complex but meaning is clear |
+
+### General Communication and Technical Communication (imp)
+
+**Definition:** General communication is everyday exchange of information on general topics; technical communication is the formal exchange of technical information for a specific purpose and audience.
+
+| General | Technical |
+|---|---|
+| General content | Technical content |
+| General vocabulary | Technical vocabulary |
+| Usually no formal elements | Formal elements |
+| Formal or informal style | Always formal |
+| Factual or non-factual | Always factual |
+| Objective or subjective | Objective |
+| Not always structured | Logically organised |
+| No special explaining techniques | Complex, important techniques |
+| Not always for specific audience | Always for specific audience |
+| May or may not have graphics | Involves graphics |
+
+### Types: Oral and Written Communication (imp)
+
+<img src="images/etc/u1_oral_written.png" alt="Oral and written communication" width="380">
+
+*Fig: Oral and written communication*
+
+**Definition:** Oral communication is the exchange of messages through spoken words; written communication is the exchange of messages through written or printed words.
+
+| Oral | Written |
+|---|---|
+| Face-to-face, speeches, telephone | Memos, letters, reports |
+| More scope for understanding | Less scope for understanding |
+| Immediate feedback | Feedback takes time |
+| No permanent record | Permanent record |
+| Personal touch | Impersonal |
+| Gestures, facial expressions, tone | No such scope |
+| Message can be changed during talk | Sender cannot change the message |
+| Less preferred in business | More preferred in business |
+| Choice of appropriate form | No such scope |
+| No scope for pictures | Scope for images and pictures |
+
+Note: written communication is also verbal because it uses words. Non-verbal means gestures, expressions and signs.
+
+### Group Communication: Channels and Advantages
+
+<img src="images/etc/u1_channels.png" alt="Formal channels of communication" width="380">
+
+*Fig: Formal channels of communication*
+
+**Def:** **Group communication** is the exchange of information among the members of a group or organisation through different **channels**.
+
+**1. Formal communication** - flows through the official channels of the organisation chart; recorded and filed.
+- **Downward** - superior to subordinate. Ex: meeting notice, giving work, policies.
+- **Upward** - subordinate to superior. Ex: leave application, progress report, loan request.
+- **Horizontal (lateral)** - between same levels. Ex: production manager and finance manager.
+- **Diagonal** - between different levels of different departments.
+
+(Upward and downward together = **vertical** communication.)
+
+**2. Informal communication** - does not follow official channels. It is called the **grapevine** because it spreads in all directions without regard to levels.
+
+Digital channels: e-mail, video calls, chat groups.
+
+Advantages of group communication:
+1. Better decisions, many opinions
+2. Sharing of knowledge
+3. Coordination and team spirit
+4. New ideas (creativity)
+5. Instant feedback
+6. Problems are solved faster
+
+### Communication Barriers (imp)
+
+<img src="images/etc/u1_barriers.png" alt="Barriers between sender and receiver" width="380">
+
+*Fig: Barriers between sender and receiver*
+
+**Def:** **Communication barriers** are things which prevent communication or carry an incorrect meaning, so that misunderstandings are created.
+
+| Barrier | Meaning / example | How to overcome |
+|---|---|---|
+| Semantic | Wrong words, faulty translation. Ex: English manager and Hindi workers | Simple language, explain terms |
+| Psychological | Worried sender, angry receiver, no trust | Patience, trust |
+| Organisational | Rigid rules, centralised structure | Open communication, few levels |
+| Personal | Superior hides messages, subordinates don't give ideas | Open attitude, reward suggestions |
+| Physical | Noise, distance, bad network | Quiet place, good equipment |
+| Cultural | Different customs and language | Respect other cultures |
+| Gender | Different way of talking of men and women | Equal respect, neutral language |
+| Improper encoding | Message put in wrong words or symbols | Plan before sending |
+| Bypassing | Same word means different things to sender and receiver | Ask and confirm the meaning |
+| Frame of reference | Each person sees from his own background | Think from the other side |
+
+### Strategies to Improve Group Communication
+**Definition:** Group communication is the exchange of ideas among three or more people working towards a common goal. The following strategies make it effective.
+
+1. Set a **clear purpose and agenda**.
+2. Use **simple language**, explain technical terms.
+3. **Active listening** - listen without interrupting.
+4. Give and ask for **feedback**.
+5. **Equal participation** - let everyone speak.
+6. Choose the **right channel** (meeting, e-mail, chat).
+7. Build **trust** and respect all cultures.
+8. Control noise and time; use visual aids.
+9. **Record decisions** (minutes) and follow up.
+
+### Questions and Answers
+
+**Q. Define technical communication. Explain its features.**
+1. Delivery of clear, consistent, factual information for safe, efficient use by a specific audience.
+2. **Precision and relevance:** exact, needed information only; objective language (inform, instruct, persuade).
+3. **Format:** reports, forms, instructions, correspondence, presentations; easy to scan.
+4. **Style:** distinctive manner of expression decided by audience, purpose and context; attractive, brief, clear.
+5. **Visual aids:** tables, graphs, charts, diagrams, photographs, maps support the text.
+
+**Q. What are communication barriers? How can they be overcome?**
+1. Barriers prevent communication or carry an incorrect meaning.
+2. **Semantic:** wrong words, faulty translation → use simple words.
+3. **Psychological:** worry, anger, distrust → build trust.
+4. **Organisational:** rigid rules → open communication.
+5. **Personal, physical, cultural, gender, bypassing** → open attitude, quiet place, respect, confirm by feedback.
+
+**Q. Explain the process of communication.**
+1. Introduced by Shannon (1948): transmission of a message between sender and receiver. (Draw the figure.)
+2. Sender gets an idea → **encoding** into common symbols.
+3. **Medium / channel** carries the message; noise may disturb.
+4. Receiver does **decoding** (most important) → response.
+5. **Feedback** measures the success and completes the two-way cycle.
+
+### 2 Mark Questions
+- **What is communication?** → A process of sharing signs, symbols and language from one person to another so that a response results.
+- **What is technical communication?** → Delivery of clear, consistent, factual information for safe, efficient use and effective comprehension.
+- **What is encoding and decoding?** → Encoding = putting the idea into symbols. Decoding = interpreting the symbols by the receiver.
+- **What is feedback?** → The receiver's reaction; it measures the success of the message.
+- **What is noise?** → Anything that disturbs the message in the channel.
+- **ABC of technical communication?** → Accuracy, Brevity, Clarity.
+- **Three aspects of accuracy?** → Document, stylistic, technical.
+- **What is style?** → The distinctive mode or manner of expressing ideas in language.
+- **Three factors which decide style?** → Audience, context, purpose.
+- **Three types of audience?** → Technical, semi-technical, non-technical.
+- **What is jargon?** → Special technical words understood only by people of that field.
+- **7 Cs of communication?** → Clear, concise, concrete, correct, considerate, courteous, complete.
+- **What is grapevine?** → Informal communication that spreads in all directions without regard to authority.
+- **Two examples of upward communication?** → Leave application, progress report.
+- **What is bypassing?** → Sender and receiver give different meanings to the same word.
+- **What is a semantic barrier?** → Barrier due to wrong words, faulty translation or different interpretation.
+- **Types of tables?** → Dependent, independent, phrase tables.
+
+---
+
+## Unit 2 - Reading Technical Texts
+
+### Reading: a Communicative Process
+
+<img src="images/etc/u2_reading_process.png" alt="Process of reading" width="380">
+
+*Fig: Process of reading*
+
+**Def:** **Reading** is a complex communicative process of **receiving and interpreting the written word**. According to Lord Bacon, reading skills are probably the most important language skills for academic and professional purposes.
+
+Process of reading:
+1. **Decoding** - reading letters and changing the coded message into information
+2. **Comprehending** - interpreting the message, understanding its literal meaning
+3. **Text analysis** - critically examining and evaluating the message
+4. **Response** - the reader responds to the message
+
+**Importance of reading:**
+
+1. Academic performance depends on the quantity and quality of reading.
+2. It improves vocabulary, grammar and writing.
+3. It gives knowledge of new technology and research.
+4. It helps in understanding manuals, reports and instructions at work.
+5. It develops critical thinking.
+
+### Purpose of Reading
+**Definition:** Reading is the process of getting meaning from written text. The purpose of reading decides how a text is read.
+
+The basic purpose is to **extract information from various sources** (textbooks, research papers, journals, notices, web material, manuals, technical reports).
+
+1. get an introductory idea of a text
+2. get a broad understanding of the subject
+3. understand scientific ideas, theories and principles
+4. obtain specific information
+5. know new developments in a field
+6. broaden one's outlook
+7. discover the author's viewpoint
+8. seek evidence for one's own view
+
+| Efficient reading | Inefficient reading |
+|---|---|
+| Language is comprehensible | Not comprehensible |
+| Content is familiar | Content is unfamiliar |
+| Reader has background knowledge | No background knowledge |
+| Concentrates on important parts | Same attention to all parts |
+| Clear purpose | No clear purpose |
+| Different strategies for different texts | Same strategy for all texts |
+| Fast | Slow |
+
+### Reading Different Kinds of Texts
+**Definition:** Different kinds of texts are read in different ways depending on their purpose: for pleasure, for general awareness or for specific information.
+
+1. **Entertaining texts** (stories, novels) - most common, for relaxation, no need to concentrate.
+2. **General texts** (newspapers, magazines, encyclopedias) - broad and extensive reading, improves general awareness.
+3. **Reference materials** - focused reading for specific information, needs scanning.
+4. **Business documents** (reports, letters, memos, e-mails) - complete attention, interactive and productive, builds reader-writer relationship.
+5. **Scientific and technical texts** - complex process. Focus on subject content, understand linguistic and semantic patterns; needs visual, perceptual, vocabulary, skimming and critical reading skills and basic knowledge of the subject.
+
+### Understanding Technical Writing, Instructions, Manuals and Reports
+**Def:** **Technical documents** are lab reports, proposals, articles and manuals. They have a standard layout and concise language.
+
+How to read a technical document:
+1. **Know the layout.** Articles follow **IMRaD** = Introduction, Methods, Results and Discussion.
+2. **Look at the headings.** They give an overview, show the order of ideas and help selective reading.
+3. **Get an overview** before details.
+4. **Look up key terms.**
+5. **Take notes**, both broad and specific.
+6. **Stay in context.** Read abstract, introduction and conclusion first, then methods and results.
+
+Reading instructions and manuals (imp):
+1. Read quickly to identify the nature and purpose of instructions
+2. Scan any graphic information
+3. Recognise the main and focus point
+4. Skim to identify the sequence, number of steps and transition points
+5. Try to understand all the details
+6. Make a note of precautions and safety points
+
+**Manual** = a book of instructions which tells how to use, operate or repair a product. Also see its table of contents, index, symbols and troubleshooting part.
+
+Reading reports: read title, abstract, conclusions and recommendations first, then introduction and body, and check the tables and graphs.
+
+### Active and Passive Reading (imp)
+
+**Definition:** Active reading is reading with full attention, questions and notes to understand and remember; passive reading is reading without involvement, just going through the words.
+
+| Active reading | Passive reading |
+|---|---|
+| Attention to both content and style | Attention to either content or style |
+| Understands explicit and implicit meaning | Does not analyse what he reads |
+| Predicts and responds | Does not predict or respond |
+| Sees the writer's intention | Does not see the intention |
+| Separates facts from opinions | Cannot separate them |
+| Guesses unfamiliar words from context | Does not guess |
+| Interprets graphics | Does not interpret graphics |
+| Evaluates the writer's attitude, draws conclusions | Only literal meaning |
+
+### Reading Speed
+**Def:** **Reading speed** is measured in **words per minute (wpm)**.
+
+> $\text{Reading speed}=\dfrac{\text{number of words read}}{\text{time in minutes}}\ \text{wpm}$
+
+| Speed | Casual reading | Academic and professional |
+|---|---|---|
+| Very fast | 400+ wpm | 350+ wpm |
+| Fast | 300-400 | 250-350 |
+| Average | 200-300 | 150-250 |
+| Slow | below 200 | below 150 |
+
+Casual reading (novels, stories) is faster than academic reading. Speed should not be increased at the cost of efficiency.
+
+| Extensive reading | Intensive reading |
+|---|---|
+| To get general understanding | In-depth knowledge of finer details |
+| Large number of topics, wide reading | Selected topics, read thoroughly |
+| Faster | Slower |
+| For objective tests (true/false, MCQ) | For descriptive exams |
+| Ex: newspaper, novel | Ex: textbook, contract |
+
+### Reading Skills (imp)
+
+**Definition:** Reading skills are the abilities a reader uses to understand a text quickly and correctly, like vocabulary, comprehension and speed skills.
+
+| Skill | Purpose |
+|---|---|
+| Vocabulary skills | Know definitions; guess meaning from structure and context |
+| Visual perceptual skills | See words and phrases correctly; quick eye fixations |
+| Prediction (rapid reading) | Use index or chapter headings to guess the theme |
+| Scanning | Use graphics and language clues to find specific information |
+| Skimming | Find the pattern of writing and main ideas |
+| Intensive reading | Read for details, critical reading, draw conclusions |
+
+**Sub-skills of reading:** decoding, comprehension, interpretation, retention.
+
+### Skimming and Scanning (imp)
+
+**Definition:** Skimming is quick reading to get the general idea (gist) of a text; scanning is quick reading to find a particular fact or piece of information.
+
+| Skimming | Scanning |
+|---|---|
+| Quick reading to get the gist / main idea | Quick reading to find a particular piece of information |
+| Look at the whole text | Look only for keywords, dates, names, numbers |
+| Used to preview or refresh before exam | Used in index, dictionary, time table |
+| Ex: reading newspaper headlines | Ex: finding a phone number |
+| May miss finer points | Does not give full understanding |
+
+How to skim a chapter:
+1. Read the first paragraph line by line.
+2. Read all the headings in bold.
+3. Read the first sentence of every paragraph.
+4. Study pictures, graphs, charts and maps.
+5. Read the last paragraph.
+
+### Types of Reading Techniques
+**Definition:** Reading techniques are the different ways of reading a text, chosen according to the purpose of reading.
+
+1. **Skimming** - for the gist.
+2. **Scanning** - for specific facts.
+3. **Active / intensive reading** - read with questions, highlight, make notes. For difficult subjects.
+4. **Analytical (critical) reading** - judge the text.
+   - Identification: author's arguments and evidence
+   - Assessment: is it reliable?
+   - Recognition: bias and assumptions
+   - Comparison: with other sources
+
+**Close reading:** understanding a whole sentence or paragraph so that we know exactly what it all means. Ex: reading an important e-mail, choosing the correct answer. It takes time and concentration.
+
+**Topic sentence:** the sentence which tells the main idea of the paragraph. Topic sentence = **topic + idea**. Ex: "Child poverty was amongst the highest in Europe in 20th Century Ireland."
+
+Dealing with new words:
+1. Guess the meaning from the **context** (title, headings, words around it).
+2. See the form: is it a noun, verb or adjective?
+3. Try replacing it with a word you know (synonym).
+4. If it is not essential, move on. Underline it and look it up at the end.
+
+Vocabulary building: **read and listen, record** new words, **review** them regularly.
+
+### Reading Strategies for Scientific and Technical Texts (imp)
+
+<img src="images/etc/u2_reading_stages.png" alt="Three stages of reading" width="380">
+
+*Fig: Three stages of reading*
+
+**Definition:** Reading strategies are planned steps used before, during and after reading to understand and remember scientific and technical texts.
+
+1. **Pre-reading:** prepare for reading, scan the text, skim the text.
+2. **During reading:**
+   - read thoroughly, silently and with quick eye movement
+   - respond to the meaning of words and their relationships
+   - recognise **discourse markers** (however, therefore, for example) and sentence patterns
+   - turn back pages if needed
+3. **Post-reading:** make notes, review what you have read.
+
+### High-5 Reading Strategy
+**Def:** A simple approach with five strategies to improve the comprehension of students.
+1. **Activating background knowledge** - connect old knowledge with the new. Ex: "What do you know about ...?"
+2. **Questioning** - ask questions before and after reading:
+   - right now question - what are the facts here?
+   - analytical question - what does the author want me to understand?
+   - research question - what more can I find beyond the text?
+3. **Analysing text structure** - find the pattern: cause-effect, problem-solution, descriptive. Use subheadings, captions, tables.
+4. **Visualisation** - form pictures or diagrams in the mind.
+5. **Summarising** - say the main points in your own words.
+
+### ERRQ and SQ3R (imp)
+
+<img src="images/etc/u2_sq3r_errq.png" alt="SQ3R and ERRQ methods" width="380">
+
+*Fig: SQ3R and ERRQ methods*
+
+**ERRQ** - developed by **Dorothy Watson in 1985**. Four stages:
+1. **Estimate** - guess what the text will be like, by rapid reading
+2. **Read** - read the text carefully and thoroughly
+3. **Respond** - react to the text, connect with your own experience
+4. **Question** - ask questions about the text and analyse the responses
+
+Benefits: better comprehension, critical thinking, relating new information to old.
+
+**SQ3R** - developed by **F. P. Robinson in 1946** in his book *Effective Study*. Five stages:
+1. **Survey** - glance rapidly (5-10 minutes): introduction, headings, pictures, summary. Find the purpose and organisation.
+2. **Question** - turn each heading into a question. Ex: "A Limited Partnership" → "What is a limited partnership?"
+3. **Read** - read carefully to find the answers, make notes in your own words.
+4. **Recall (Recite)** - recall each part without seeing the book, correct your notes.
+5. **Revise (Review)** - check the accuracy of recall and review notes **within 24 hours**, otherwise 80% is forgotten.
+
+| ERRQ | SQ3R |
+|---|---|
+| Dorothy Watson, 1985 | F. P. Robinson, 1946 |
+| 4 stages | 5 stages |
+| Question comes last | Question comes before reading |
+| Stress on response and thinking | Stress on remembering and revision |
+
+### Summarising (imp)
+**Def:** **Summarising** is condensing information **without changing the original meaning and focus** of a passage. Summary means "summed up" or "condensed".
+
+Benefits: essential study skill, helps to remember, improves concise writing, helps in writing abstract, synopsis, precis or outline.
+
+Techniques:
+1. **Selection** - choose the theme / title, main idea of each paragraph and key terms.
+2. **Rejection** - remove repetitions, examples and illustrations, redundant expressions, minor details.
+3. **Substitution** -
+   - synthesis: combine many sentences into one
+   - sentence substitution: short sentence for a long one
+   - one-word substitution
+
+Ex. of one-word substitution: "a person who studies the stars" → astronomer.
+
+**Q. Read the passage and write a summary.**
+
+"The 21st century is witnessing an information revolution in which information processing and retrieval are being done at incredible speeds. Advances in information technology have provided us with a wide range of effective communication tools, which have made communication easier, faster and more reliable. The computer is the most effective communication tool. Today computers are found everywhere, in offices, banks, universities, shops and homes. There are several factors that have made computers popular. Firstly, they can store a large amount of data. Secondly, they can process data into meaningful information. Finally, they perform fast and accurate calculations."
+
+**Sol:**
+- Selection: communication tools, computer, store, process, calculate.
+- Rejection: list of places, "firstly, secondly", repetitions.
+- Substitution: join the last three points into one sentence.
+
+**Summary:** Advances in information technology have provided us with a wide range of effective communication tools, which have made communication easier, faster and more reliable. The computer is the most effective tool. With its ability to store and process data and perform fast and accurate calculations, it has revolutionised the modern age.
+
+### Reading and Interpreting Graphic Information
+**Definition:** Graphic information is information shown visually as tables, graphs, charts and diagrams. Interpreting it means reading the visual and explaining what it shows in words.
+
+- **Table** - organises data into groups
+- **Bar graph** - comparative analysis
+- **Tree diagram** - classificatory data
+- **Line graph** - relationship between two dimensions
+- **Flow diagram** - steps of a process
+- **Pie chart** - percentage / proportions
+
+### Questions and Answers
+
+**Q. Explain the ERRQ reading technique.**
+1. Developed by Dorothy Watson (1985) for reading technical texts. It has four stages.
+2. **Estimate:** predict what the text will be like, using rapid reading.
+3. **Read:** read the text carefully and thoroughly.
+4. **Respond:** react to the text and connect it to experience.
+5. **Question:** question the text and analyse the responses. It gives comprehension and critical thinking.
+
+**Q. Explain the SQ3R reading technique.**
+1. Developed by F. P. Robinson (1946) in *Effective Study*; widely used and well tried.
+2. **Survey:** glance through to find the purpose and organisation.
+3. **Question:** frame questions for each part, to give a purpose to reading.
+4. **Read:** read thoroughly, make notes after each section.
+5. **Recall** the content and correct the notes → **Revise** to check the accuracy.
+
+**Q. Differentiate active and passive reading.**
+Write the table given above with any five points.
+
+**Q. Explain the reading strategies for scientific and technical texts.**
+1. It is a complex process: needs subject knowledge and understanding of language patterns.
+2. **Pre-reading:** prepare, scan, skim.
+3. **During reading:** read thoroughly and silently with quick eye movement, note word meanings.
+4. Recognise discourse markers and sentence patterns, turn back if needed.
+5. **Post-reading:** make notes and review.
+
+**Q. Which reading practice will you use for the following?**
+
+| Material | Reading practice |
+|---|---|
+| E-mail message | Skim for the subject, then close reading for the action needed |
+| Enquiry letter | Scan for what is asked, then read carefully to reply |
+| Technical report | Skim abstract and conclusion, then intensive reading, study tables |
+| Journal article | SQ3R / analytical reading, IMRaD, make notes |
+| Short story | Extensive (casual) reading for pleasure |
+| Trip report | Skim for the main idea, scan for places, dates and cost |
+
+**Q. Expand these statements (write 2-3 lines each).**
+1. **"Reading is a complex communicative process of receiving and interpreting the written word."** The writer sends a message through words and the reader receives it. The reader decodes, comprehends, analyses and responds. So many skills work together and it is a two-way process.
+2. **"Decoding is changing the coded message into information."** The writer puts ideas in letters and symbols (code). The reader recognises them and gets the meaning. It is the first step of reading.
+3. **"Determining the overall purpose of reading is essential for effective reading."** The purpose decides the speed and strategy. For a phone number we scan, for a novel we read fast, for an exam we read intensively. Without purpose reading is slow and useless.
+4. **"Professional reading requires better concentration."** Reports, manuals and proposals have technical words, data and diagrams. A wrong understanding can cause loss. So it needs full attention and is slower than casual reading.
+
+### 2 Mark Questions
+- **What is reading?** → A complex communicative process of receiving and interpreting the written word.
+- **Four stages of reading process?** → Decoding, comprehending, text analysis, response.
+- **What is decoding in reading?** → Changing the coded message into information.
+- **Skimming and scanning?** → Skimming = reading quickly for main ideas. Scanning = reading quickly to find specific information.
+- **Extensive and intensive reading?** → Extensive = wide reading for general understanding. Intensive = reading in depth for details.
+- **Expand ERRQ.** → Estimate, Read, Respond, Question (Dorothy Watson, 1985).
+- **Expand SQ3R.** → Survey, Question, Read, Recall, Revise (F. P. Robinson, 1946).
+- **Expand IMRaD and wpm.** → Introduction, Methods, Results and Discussion; words per minute.
+- **What is prediction technique?** → Using the index or headings to guess the theme of the text.
+- **What is a topic sentence?** → The sentence which gives the main idea of a paragraph.
+- **What are discourse markers?** → Linking words which show the flow of ideas. Ex: however, therefore, for example.
+- **What is critical reading?** → Reading to judge the arguments, evidence and bias of the author.
+- **What is summarising?** → Condensing information without changing the original meaning.
+- **Three summarising techniques?** → Selection, rejection, substitution.
+
+---
+
 ## Unit 3 - Technical Writing
 
 ### Notice
@@ -1097,8 +1747,15 @@ Graphic aids and their purpose (imp):
 | Pie chart | Show percentage / proportions |
 
 ### Table
-- **Def:** A **table** is a systematic arrangement of numbers, words or phrases in **rows and columns**.
-- Types: dependent, independent, phrase tables.
+
+**Def:** A **table** is a systematic arrangement of numbers, words or phrases in **rows and columns**.
+
+1. **Types:** dependent tables (part of the text), independent tables (stand alone) and phrase tables (words instead of numbers).
+2. **Parts:** table number, title, column headings (box head), row headings (stub), body and source.
+3. Give every table a **number and a title** above it.
+4. Use units in the column headings, not in every cell.
+5. Keep it simple: only the needed rows and columns.
+6. **Advantages:** easy comparison, exact values, saves space compared with text.
 
 ### Bar Graph
 
@@ -1144,6 +1801,7 @@ Ex: bus 40 out of 100 → $\dfrac{40}{100}\times 360^\circ = 144^\circ$
 - Each step is a different symbol with a short description, linked by **arrows** showing the direction.
 - Symbols: terminator (oval) = start/end, process (rectangle), decision (diamond) = yes/no, data (parallelogram), document, connector (circle with letter).
 - Importance: easy to understand a process, finds mistakes, good for training and records.
+- Rules: start and end with an oval, one entry and one exit, arrows from top to bottom, use yes/no on decision branches.
 
 ### Tree Diagram
 
@@ -1155,8 +1813,12 @@ Ex: bus 40 out of 100 → $\dfrac{40}{100}\times 360^\circ = 144^\circ$
 - Also called systematic diagram, tree analysis, analytical tree or hierarchy diagram.
 - It looks like a tree with a trunk and branches.
 - It breaks broad categories into finer levels: from **generalities to specifics**.
+- **Uses:** to break a big goal into tasks, to show classification (types of a thing), to find causes of a problem.
+- **How to draw:** write the main topic at the top (or left), branch into main types, then branch each into sub-types.
 
 ### Non-verbal to Verbal (writing a paragraph)
+
+**Definition:** Non-verbal to verbal transfer is writing a paragraph in words that explains the information given in a table, graph or diagram.
 
 Steps:
 1. Read the title, labels and units.
@@ -1215,6 +1877,8 @@ Thus, a thermal plant harms land, water, air and living things. Therefore, filte
 **Sol:** The table shows the admissions in three branches in 2024 and 2025. CSE had the highest admissions in both years and it rose from 180 to 240. ECE remained the same at 120. Civil had the lowest and it fell from 60 to 40. The total increased from 360 to 400. Thus, more students now prefer CSE, while the demand for Civil is going down.
 
 ### Verbal to Non-verbal
+
+**Definition:** Verbal to non-verbal transfer is converting information given in words into a table, graph, chart or diagram.
 
 Steps:
 1. Read the passage and underline the main points and figures.
@@ -1296,6 +1960,8 @@ Importance of presentations:
 4. **Present** - tone, eye contact, body language
 
 ### 1. Planning
+**Definition:** Planning is the first stage of a presentation, in which the speaker decides the purpose, the audience and the main message.
+
 1. Know the audience
 2. **Define the purpose:** inform, persuade, demonstrate (also to entertain)
 3. Analyse the audience
@@ -1315,6 +1981,8 @@ Audience analysis = **AUDIENCE**:
 Know the venue: size of the hall, seating, distance from audience, lectern, lighting, noise, microphone and equipment working or not.
 
 ### 2. Preparing and organising
+**Definition:** Preparing is collecting the content and visual aids; organising is arranging them in a clear order of introduction, body and conclusion.
+
 Preparing: develop the central idea and main points, gather supporting material, plan the visual aids.
 
 The key to good organisation is **repetition of the main ideas**. Remember the **3 Ts**:
@@ -1344,6 +2012,8 @@ The key to good organisation is **repetition of the main ideas**. Remember the *
 - practice reduces nervousness
 
 ### 4. Present
+**Definition:** Presenting is delivering the prepared talk to the audience with confidence, clear voice and good body language.
+
 - **Rely on fundamentals** - know your subject, feel positive.
 - **First impression** - eye contact, confident body language, well groomed.
 - **Build rapport** - be sincere, say "we" not "you", involve the audience.
@@ -1355,6 +2025,8 @@ Don'ts: don't look unprepared, apologise, complain, ramble, read directly from n
 The audience is entitled to your best preparation, punctuality, keeping to time and sincerity.
 
 ### Effective Presentation Skills
+**Definition:** Presentation skills are the abilities needed to deliver a talk clearly and confidently so that the audience understands and remembers the message.
+
 Focus on your audience, not yourself. Tell them what they need to know, not all you know.
 
 How the audience receives the message: how it looks 50%, how it sounds 40%, what you say 10%.
@@ -1372,6 +2044,8 @@ To keep the audience interested:
 10. Be yourself
 
 ### Modes of Presentation Delivery (imp)
+**Definition:** Mode of delivery is the way a speaker presents a talk: without preparation, from notes, from a written script, or from memory.
+
 1. **Impromptu speaking** - without any preparation. Ex: vote of thanks asked suddenly. Natural, but may lose the order.
 2. **Extemporaneous speaking** - well prepared, spoken from short notes. Best method, natural with eye contact.
 3. **Speaking from a manuscript** - reading word by word. No mistakes, but no eye contact. Ex: news, official speech.
@@ -1470,611 +2144,6 @@ People remember about **10%** of what they hear, **20%** of what they read and *
 - **What is stage fright?** → Nervousness or anxiety about speaking before an audience.
 - **Three advantages of visual aids?** → Make the topic interesting, enhance the perception of the speaker, help the audience remember.
 - **2-D and 3-D visual aids?** → 2-D: drawings, maps, graphs, slides. 3-D: objects, models, people.
-
----
-
-## Unit 1 - Introduction to Technical Communication
-
-### Communication
-
-**Def:** **Communication** is a multidimensional interactive process of sharing a common set of **signs, symbols and language** from one person to another so that a suitable **response** results.
-
-- "Any behaviour that results in an exchange of meaning." - American Management Association
-- "Purposive symbolic interchange resulting in workable understanding and agreement between the sender and the receiver." - George T. Vardaman
-
-### Process of Communication (imp)
-
-<img src="images/etc/u1_process.png" alt="Two-way process of communication" width="380">
-
-*Fig: Two-way process of communication*
-
-**Def:** The transmission of a message between two parties, the **sender** and the **receiver**, is the process of communication. It was introduced by **Shannon in 1948**.
-
-Sender → Encoding → Message → Channel → Receiver → Decoding → Feedback. **Noise** disturbs the channel.
-
-Two-way process (6 stages):
-1. **Sender (idea)** - an idea comes in the sender's mind. He decides how to send it: oral, phone, writing, e-mail.
-2. **Encoding** - putting the idea into symbols known to both.
-3. **Medium** - the actual transmission through a channel. It links the sender and receiver.
-4. **Decoding** - the receiver interprets the symbols. It is the **most important stage**.
-5. **Response** - the receiver reacts. If he has not understood, the sender explains again.
-6. **Feedback** - it measures the success of the message.
-
-Barriers can come at any stage.
-
-### Technical Communication (imp)
-
-**Def:** **Technical communication** is the delivery of **clear, consistent and factual** information, often from complex concepts, for safe and efficient use and effective comprehension by users.
-
-- It is a **user-centred approach** which gives the right information, in the right way, at the right time.
-- It is the transmission of scientific and technical information to a specific audience with a specific purpose.
-- "The process of defining, creating and delivering information products for the safe, efficient and effective use of products." - European Association
-- Ex: instruction manual, lab report, driving directions, description of a machine.
-
-Importance:
-1. Gives information about technical processes and helps to solve complex problems.
-2. Aimed at a specific audience with a specific objective.
-3. Information is purely technical and factual.
-4. Makes employees tech-savvy and up to date.
-5. Ensures quality and quantity of information flow in an organisation.
-6. Used for training, promoting technology and documentation.
-
-### Characteristics: ABC of Technical Communication (imp)
-
-<img src="images/etc/u1_abc.png" alt="ABC of technical communication" width="380">
-
-*Fig: ABC of technical communication*
-
-Good technical communication is **accurate, brief, clear, coherent and appropriate**.
-
-**1. Accuracy** - conforming to truth or fact. Three aspects:
-- document accuracy - proper coverage of the topic
-- stylistic accuracy - precise use of language
-- technical accuracy - mastery of the subject and its terms
-- No errors of grammar, spelling or punctuation.
-
-**2. Brevity (conciseness)** - maximum information in minimum words.
-- Narrow the scope, make an outline, remove unnecessary matter and repetition.
-- Ex: "A computer performs several important functions, which include performing fast and accurate calculations." (13 words) → "A computer performs fast and accurate calculations." (7 words)
-- Blow one's own trumpet → self praise; broadly speaking → generally.
-
-**3. Clarity** - easy to understand, no double meaning. Three kinds:
-- structural - headings, graphs, problem statements
-- stylistic - simple, direct language
-- contextual - purpose and background are told
-- Ex: "I will contact you later" is not clear. Contact by call or mail? Later when?
-
-**4. Precision** - being exact and definite.
-- Simple and familiar words: "mix" not "amalgamate".
-- Exact words: all together (united) / altogether (thoroughly).
-- No jargon: "They ignite even if retained unenclosed in the air" → "They catch fire even if kept open".
-
-**5. Coherence** - ideas hang together and are easy to follow. Give a road map, use the expected organisation, logical paragraphs, linking words ("this process", "the first component").
-
-**6. Appropriateness** - content and examples suit the purpose and audience.
-
-**7 Cs of communication:**
-1. **Clear** - easy to understand
-2. **Concise** - few words
-3. **Concrete** - exact facts and figures
-4. **Correct** - no grammar or fact errors
-5. **Considerate** - think from the reader's side
-6. **Courteous** - polite
-7. **Complete** - nothing missing
-
-### Features of Technical Communication (imp)
-
-1. **Audience:**
-   - technical - engineers, scientists, doctors
-   - semi-technical - staff and technicians with some training
-   - non-technical - general public, customers
-2. **Objective language:** plain, no emotion. Purpose is to **inform, instruct and persuade**.
-3. **Precision and relevance:** exact words, and only what the audience needs.
-4. **Format:** makes a document easy to read at a glance. It is decided by audience, type of information and purpose.
-5. **Style:** the way of expressing ideas in language.
-6. **Visual aids:** tables, graphs, charts, maps.
-7. **Verb tense and voice:**
-   - **Passive voice** keeps the focus on the experiment, not the researcher. Ex: "The frog was dissected" not "I dissected the frog".
-   - No second person ("you") in reports.
-   - Present tense for what you know, future for what you will do, past for what you found.
-8. **Organising information:** logical order, made with an **outline**.
-
-**Format - different documents:**
-
-| Use | Format |
-|---|---|
-| Reports | Lab report, evaluation report |
-| Record keeping forms | Service report |
-| Instructions | Manuals |
-| Correspondence | Letters, e-mails |
-| Internal communication | IOM, notice, reports |
-| External communication | Manuals, reports, proposals |
-| Data explanation | Presentations |
-
-**Style:** "Style is the distinctive mode or manner of expressing ideas in language." It is how something is said, not what is said. It means choosing proper:
-- words and phrases (formal, informal, technical)
-- sentence structure (simple, compound, complex)
-- sentence type (affirmative, negative, question)
-- discourse technique (description, narration, explanation, comparison)
-- logical organisation
-
-Technical style must be **attractive, brief and clear**.
-
-Factors which decide style:
-- **Audience** - to superiors: diplomatic and tactful; to subordinates: direct and forceful.
-- **Context** - giving routine information or making a request.
-- **Purpose** - good news or bad news.
-
-### Visual Aids
-**Def:** Visual aids are an integral part of technical communication. Text and pictures are **complementary**.
-
-1. **Tables** - systematic arrangement of numbers, words or phrases in rows and columns.
-   - dependent: each column depends on the other
-   - independent: each column stands alone
-   - phrase: has words and phrases
-2. **Graphs** - line (performance over years), bar (comparison), pie (segments), scatter (relation of two variables), pictorial (by pictures), surface (area of land).
-3. **Charts** - organisational (levels in an organisation), flow chart (steps of a process).
-4. **Drawings and diagrams** - objects, processes, circuits; normal, sectional or cut-away view.
-5. **Photographs** - realistic view; used in feasibility, recommendation and evaluation reports.
-6. **Maps** - show location and spatial relationship, used for navigation.
-
-### General Writing and Technical Writing (imp)
-
-| Aspect | Technical writing | General writing |
-|---|---|---|
-| Document type | Business letters, e-mails, reports | Poetry, prose, newspaper articles |
-| Style | Familiar, simple, clear, precise | Poetic and personal |
-| Skills | Got by practice | Inborn, creative |
-| Format | Organised, well-designed | No set pattern |
-| Language | Simple, objective, scientific | Elegant, creative, literary |
-| Words | Technical words with explanation | Descriptive and literary |
-| Content | Preplanned from collected information | Spontaneous |
-| Profession | Pertains to profession | Relates to society in general |
-| Function | Instructs, informs, persuades | Amuses, inspires, educates |
-| Diction | Simple and effective | Complex but meaning is clear |
-
-### General Communication and Technical Communication (imp)
-
-| General | Technical |
-|---|---|
-| General content | Technical content |
-| General vocabulary | Technical vocabulary |
-| Usually no formal elements | Formal elements |
-| Formal or informal style | Always formal |
-| Factual or non-factual | Always factual |
-| Objective or subjective | Objective |
-| Not always structured | Logically organised |
-| No special explaining techniques | Complex, important techniques |
-| Not always for specific audience | Always for specific audience |
-| May or may not have graphics | Involves graphics |
-
-### Types: Oral and Written Communication (imp)
-
-<img src="images/etc/u1_oral_written.png" alt="Oral and written communication" width="380">
-
-*Fig: Oral and written communication*
-
-| Oral | Written |
-|---|---|
-| Face-to-face, speeches, telephone | Memos, letters, reports |
-| More scope for understanding | Less scope for understanding |
-| Immediate feedback | Feedback takes time |
-| No permanent record | Permanent record |
-| Personal touch | Impersonal |
-| Gestures, facial expressions, tone | No such scope |
-| Message can be changed during talk | Sender cannot change the message |
-| Less preferred in business | More preferred in business |
-| Choice of appropriate form | No such scope |
-| No scope for pictures | Scope for images and pictures |
-
-Note: written communication is also verbal because it uses words. Non-verbal means gestures, expressions and signs.
-
-### Group Communication: Channels and Advantages
-
-<img src="images/etc/u1_channels.png" alt="Formal channels of communication" width="380">
-
-*Fig: Formal channels of communication*
-
-**Def:** **Group communication** is the exchange of information among the members of a group or organisation through different **channels**.
-
-**1. Formal communication** - flows through the official channels of the organisation chart; recorded and filed.
-- **Downward** - superior to subordinate. Ex: meeting notice, giving work, policies.
-- **Upward** - subordinate to superior. Ex: leave application, progress report, loan request.
-- **Horizontal (lateral)** - between same levels. Ex: production manager and finance manager.
-- **Diagonal** - between different levels of different departments.
-
-(Upward and downward together = **vertical** communication.)
-
-**2. Informal communication** - does not follow official channels. It is called the **grapevine** because it spreads in all directions without regard to levels.
-
-Digital channels: e-mail, video calls, chat groups.
-
-Advantages of group communication:
-1. Better decisions, many opinions
-2. Sharing of knowledge
-3. Coordination and team spirit
-4. New ideas (creativity)
-5. Instant feedback
-6. Problems are solved faster
-
-### Communication Barriers (imp)
-
-<img src="images/etc/u1_barriers.png" alt="Barriers between sender and receiver" width="380">
-
-*Fig: Barriers between sender and receiver*
-
-**Def:** **Communication barriers** are things which prevent communication or carry an incorrect meaning, so that misunderstandings are created.
-
-| Barrier | Meaning / example | How to overcome |
-|---|---|---|
-| Semantic | Wrong words, faulty translation. Ex: English manager and Hindi workers | Simple language, explain terms |
-| Psychological | Worried sender, angry receiver, no trust | Patience, trust |
-| Organisational | Rigid rules, centralised structure | Open communication, few levels |
-| Personal | Superior hides messages, subordinates don't give ideas | Open attitude, reward suggestions |
-| Physical | Noise, distance, bad network | Quiet place, good equipment |
-| Cultural | Different customs and language | Respect other cultures |
-| Gender | Different way of talking of men and women | Equal respect, neutral language |
-| Improper encoding | Message put in wrong words or symbols | Plan before sending |
-| Bypassing | Same word means different things to sender and receiver | Ask and confirm the meaning |
-| Frame of reference | Each person sees from his own background | Think from the other side |
-
-### Strategies to Improve Group Communication
-1. Set a **clear purpose and agenda**.
-2. Use **simple language**, explain technical terms.
-3. **Active listening** - listen without interrupting.
-4. Give and ask for **feedback**.
-5. **Equal participation** - let everyone speak.
-6. Choose the **right channel** (meeting, e-mail, chat).
-7. Build **trust** and respect all cultures.
-8. Control noise and time; use visual aids.
-9. **Record decisions** (minutes) and follow up.
-
-### Questions and Answers
-
-**Q. Define technical communication. Explain its features.**
-1. Delivery of clear, consistent, factual information for safe, efficient use by a specific audience.
-2. **Precision and relevance:** exact, needed information only; objective language (inform, instruct, persuade).
-3. **Format:** reports, forms, instructions, correspondence, presentations; easy to scan.
-4. **Style:** distinctive manner of expression decided by audience, purpose and context; attractive, brief, clear.
-5. **Visual aids:** tables, graphs, charts, diagrams, photographs, maps support the text.
-
-**Q. What are communication barriers? How can they be overcome?**
-1. Barriers prevent communication or carry an incorrect meaning.
-2. **Semantic:** wrong words, faulty translation → use simple words.
-3. **Psychological:** worry, anger, distrust → build trust.
-4. **Organisational:** rigid rules → open communication.
-5. **Personal, physical, cultural, gender, bypassing** → open attitude, quiet place, respect, confirm by feedback.
-
-**Q. Explain the process of communication.**
-1. Introduced by Shannon (1948): transmission of a message between sender and receiver. (Draw the figure.)
-2. Sender gets an idea → **encoding** into common symbols.
-3. **Medium / channel** carries the message; noise may disturb.
-4. Receiver does **decoding** (most important) → response.
-5. **Feedback** measures the success and completes the two-way cycle.
-
-### 2 Mark Questions
-- **What is communication?** → A process of sharing signs, symbols and language from one person to another so that a response results.
-- **What is technical communication?** → Delivery of clear, consistent, factual information for safe, efficient use and effective comprehension.
-- **What is encoding and decoding?** → Encoding = putting the idea into symbols. Decoding = interpreting the symbols by the receiver.
-- **What is feedback?** → The receiver's reaction; it measures the success of the message.
-- **What is noise?** → Anything that disturbs the message in the channel.
-- **ABC of technical communication?** → Accuracy, Brevity, Clarity.
-- **Three aspects of accuracy?** → Document, stylistic, technical.
-- **What is style?** → The distinctive mode or manner of expressing ideas in language.
-- **Three factors which decide style?** → Audience, context, purpose.
-- **Three types of audience?** → Technical, semi-technical, non-technical.
-- **What is jargon?** → Special technical words understood only by people of that field.
-- **7 Cs of communication?** → Clear, concise, concrete, correct, considerate, courteous, complete.
-- **What is grapevine?** → Informal communication that spreads in all directions without regard to authority.
-- **Two examples of upward communication?** → Leave application, progress report.
-- **What is bypassing?** → Sender and receiver give different meanings to the same word.
-- **What is a semantic barrier?** → Barrier due to wrong words, faulty translation or different interpretation.
-- **Types of tables?** → Dependent, independent, phrase tables.
-
----
-
-## Unit 2 - Reading Technical Texts
-
-### Reading: a Communicative Process
-
-<img src="images/etc/u2_reading_process.png" alt="Process of reading" width="380">
-
-*Fig: Process of reading*
-
-**Def:** **Reading** is a complex communicative process of **receiving and interpreting the written word**. According to Lord Bacon, reading skills are probably the most important language skills for academic and professional purposes.
-
-Process of reading:
-1. **Decoding** - reading letters and changing the coded message into information
-2. **Comprehending** - interpreting the message, understanding its literal meaning
-3. **Text analysis** - critically examining and evaluating the message
-4. **Response** - the reader responds to the message
-
-Academic performance depends on the quantity and quality of reading.
-
-### Purpose of Reading
-The basic purpose is to **extract information from various sources** (textbooks, research papers, journals, notices, web material, manuals, technical reports).
-
-1. get an introductory idea of a text
-2. get a broad understanding of the subject
-3. understand scientific ideas, theories and principles
-4. obtain specific information
-5. know new developments in a field
-6. broaden one's outlook
-7. discover the author's viewpoint
-8. seek evidence for one's own view
-
-| Efficient reading | Inefficient reading |
-|---|---|
-| Language is comprehensible | Not comprehensible |
-| Content is familiar | Content is unfamiliar |
-| Reader has background knowledge | No background knowledge |
-| Concentrates on important parts | Same attention to all parts |
-| Clear purpose | No clear purpose |
-| Different strategies for different texts | Same strategy for all texts |
-| Fast | Slow |
-
-### Reading Different Kinds of Texts
-1. **Entertaining texts** (stories, novels) - most common, for relaxation, no need to concentrate.
-2. **General texts** (newspapers, magazines, encyclopedias) - broad and extensive reading, improves general awareness.
-3. **Reference materials** - focused reading for specific information, needs scanning.
-4. **Business documents** (reports, letters, memos, e-mails) - complete attention, interactive and productive, builds reader-writer relationship.
-5. **Scientific and technical texts** - complex process. Focus on subject content, understand linguistic and semantic patterns; needs visual, perceptual, vocabulary, skimming and critical reading skills and basic knowledge of the subject.
-
-### Understanding Technical Writing, Instructions, Manuals and Reports
-**Def:** **Technical documents** are lab reports, proposals, articles and manuals. They have a standard layout and concise language.
-
-How to read a technical document:
-1. **Know the layout.** Articles follow **IMRaD** = Introduction, Methods, Results and Discussion.
-2. **Look at the headings.** They give an overview, show the order of ideas and help selective reading.
-3. **Get an overview** before details.
-4. **Look up key terms.**
-5. **Take notes**, both broad and specific.
-6. **Stay in context.** Read abstract, introduction and conclusion first, then methods and results.
-
-Reading instructions and manuals (imp):
-1. Read quickly to identify the nature and purpose of instructions
-2. Scan any graphic information
-3. Recognise the main and focus point
-4. Skim to identify the sequence, number of steps and transition points
-5. Try to understand all the details
-6. Make a note of precautions and safety points
-
-**Manual** = a book of instructions which tells how to use, operate or repair a product. Also see its table of contents, index, symbols and troubleshooting part.
-
-Reading reports: read title, abstract, conclusions and recommendations first, then introduction and body, and check the tables and graphs.
-
-### Active and Passive Reading (imp)
-
-| Active reading | Passive reading |
-|---|---|
-| Attention to both content and style | Attention to either content or style |
-| Understands explicit and implicit meaning | Does not analyse what he reads |
-| Predicts and responds | Does not predict or respond |
-| Sees the writer's intention | Does not see the intention |
-| Separates facts from opinions | Cannot separate them |
-| Guesses unfamiliar words from context | Does not guess |
-| Interprets graphics | Does not interpret graphics |
-| Evaluates the writer's attitude, draws conclusions | Only literal meaning |
-
-### Reading Speed
-**Def:** **Reading speed** is measured in **words per minute (wpm)**.
-
-> $\text{Reading speed}=\dfrac{\text{number of words read}}{\text{time in minutes}}\ \text{wpm}$
-
-| Speed | Casual reading | Academic and professional |
-|---|---|---|
-| Very fast | 400+ wpm | 350+ wpm |
-| Fast | 300-400 | 250-350 |
-| Average | 200-300 | 150-250 |
-| Slow | below 200 | below 150 |
-
-Casual reading (novels, stories) is faster than academic reading. Speed should not be increased at the cost of efficiency.
-
-| Extensive reading | Intensive reading |
-|---|---|
-| To get general understanding | In-depth knowledge of finer details |
-| Large number of topics, wide reading | Selected topics, read thoroughly |
-| Faster | Slower |
-| For objective tests (true/false, MCQ) | For descriptive exams |
-| Ex: newspaper, novel | Ex: textbook, contract |
-
-### Reading Skills (imp)
-
-| Skill | Purpose |
-|---|---|
-| Vocabulary skills | Know definitions; guess meaning from structure and context |
-| Visual perceptual skills | See words and phrases correctly; quick eye fixations |
-| Prediction (rapid reading) | Use index or chapter headings to guess the theme |
-| Scanning | Use graphics and language clues to find specific information |
-| Skimming | Find the pattern of writing and main ideas |
-| Intensive reading | Read for details, critical reading, draw conclusions |
-
-**Sub-skills of reading:** decoding, comprehension, interpretation, retention.
-
-### Skimming and Scanning (imp)
-
-| Skimming | Scanning |
-|---|---|
-| Quick reading to get the gist / main idea | Quick reading to find a particular piece of information |
-| Look at the whole text | Look only for keywords, dates, names, numbers |
-| Used to preview or refresh before exam | Used in index, dictionary, time table |
-| Ex: reading newspaper headlines | Ex: finding a phone number |
-| May miss finer points | Does not give full understanding |
-
-How to skim a chapter:
-1. Read the first paragraph line by line.
-2. Read all the headings in bold.
-3. Read the first sentence of every paragraph.
-4. Study pictures, graphs, charts and maps.
-5. Read the last paragraph.
-
-### Types of Reading Techniques
-1. **Skimming** - for the gist.
-2. **Scanning** - for specific facts.
-3. **Active / intensive reading** - read with questions, highlight, make notes. For difficult subjects.
-4. **Analytical (critical) reading** - judge the text.
-   - Identification: author's arguments and evidence
-   - Assessment: is it reliable?
-   - Recognition: bias and assumptions
-   - Comparison: with other sources
-
-**Close reading:** understanding a whole sentence or paragraph so that we know exactly what it all means. Ex: reading an important e-mail, choosing the correct answer. It takes time and concentration.
-
-**Topic sentence:** the sentence which tells the main idea of the paragraph. Topic sentence = **topic + idea**. Ex: "Child poverty was amongst the highest in Europe in 20th Century Ireland."
-
-Dealing with new words:
-1. Guess the meaning from the **context** (title, headings, words around it).
-2. See the form: is it a noun, verb or adjective?
-3. Try replacing it with a word you know (synonym).
-4. If it is not essential, move on. Underline it and look it up at the end.
-
-Vocabulary building: **read and listen, record** new words, **review** them regularly.
-
-### Reading Strategies for Scientific and Technical Texts (imp)
-
-<img src="images/etc/u2_reading_stages.png" alt="Three stages of reading" width="380">
-
-*Fig: Three stages of reading*
-
-1. **Pre-reading:** prepare for reading, scan the text, skim the text.
-2. **During reading:**
-   - read thoroughly, silently and with quick eye movement
-   - respond to the meaning of words and their relationships
-   - recognise **discourse markers** (however, therefore, for example) and sentence patterns
-   - turn back pages if needed
-3. **Post-reading:** make notes, review what you have read.
-
-### High-5 Reading Strategy
-**Def:** A simple approach with five strategies to improve the comprehension of students.
-1. **Activating background knowledge** - connect old knowledge with the new. Ex: "What do you know about ...?"
-2. **Questioning** - ask questions before and after reading:
-   - right now question - what are the facts here?
-   - analytical question - what does the author want me to understand?
-   - research question - what more can I find beyond the text?
-3. **Analysing text structure** - find the pattern: cause-effect, problem-solution, descriptive. Use subheadings, captions, tables.
-4. **Visualisation** - form pictures or diagrams in the mind.
-5. **Summarising** - say the main points in your own words.
-
-### ERRQ and SQ3R (imp)
-
-<img src="images/etc/u2_sq3r_errq.png" alt="SQ3R and ERRQ methods" width="380">
-
-*Fig: SQ3R and ERRQ methods*
-
-**ERRQ** - developed by **Dorothy Watson in 1985**. Four stages:
-1. **Estimate** - guess what the text will be like, by rapid reading
-2. **Read** - read the text carefully and thoroughly
-3. **Respond** - react to the text, connect with your own experience
-4. **Question** - ask questions about the text and analyse the responses
-
-Benefits: better comprehension, critical thinking, relating new information to old.
-
-**SQ3R** - developed by **F. P. Robinson in 1946** in his book *Effective Study*. Five stages:
-1. **Survey** - glance rapidly (5-10 minutes): introduction, headings, pictures, summary. Find the purpose and organisation.
-2. **Question** - turn each heading into a question. Ex: "A Limited Partnership" → "What is a limited partnership?"
-3. **Read** - read carefully to find the answers, make notes in your own words.
-4. **Recall (Recite)** - recall each part without seeing the book, correct your notes.
-5. **Revise (Review)** - check the accuracy of recall and review notes **within 24 hours**, otherwise 80% is forgotten.
-
-| ERRQ | SQ3R |
-|---|---|
-| Dorothy Watson, 1985 | F. P. Robinson, 1946 |
-| 4 stages | 5 stages |
-| Question comes last | Question comes before reading |
-| Stress on response and thinking | Stress on remembering and revision |
-
-### Summarising (imp)
-**Def:** **Summarising** is condensing information **without changing the original meaning and focus** of a passage. Summary means "summed up" or "condensed".
-
-Benefits: essential study skill, helps to remember, improves concise writing, helps in writing abstract, synopsis, precis or outline.
-
-Techniques:
-1. **Selection** - choose the theme / title, main idea of each paragraph and key terms.
-2. **Rejection** - remove repetitions, examples and illustrations, redundant expressions, minor details.
-3. **Substitution** -
-   - synthesis: combine many sentences into one
-   - sentence substitution: short sentence for a long one
-   - one-word substitution
-
-Ex. of one-word substitution: "a person who studies the stars" → astronomer.
-
-**Q. Read the passage and write a summary.**
-
-"The 21st century is witnessing an information revolution in which information processing and retrieval are being done at incredible speeds. Advances in information technology have provided us with a wide range of effective communication tools, which have made communication easier, faster and more reliable. The computer is the most effective communication tool. Today computers are found everywhere, in offices, banks, universities, shops and homes. There are several factors that have made computers popular. Firstly, they can store a large amount of data. Secondly, they can process data into meaningful information. Finally, they perform fast and accurate calculations."
-
-**Sol:**
-- Selection: communication tools, computer, store, process, calculate.
-- Rejection: list of places, "firstly, secondly", repetitions.
-- Substitution: join the last three points into one sentence.
-
-**Summary:** Advances in information technology have provided us with a wide range of effective communication tools, which have made communication easier, faster and more reliable. The computer is the most effective tool. With its ability to store and process data and perform fast and accurate calculations, it has revolutionised the modern age.
-
-### Reading and Interpreting Graphic Information
-- **Table** - organises data into groups
-- **Bar graph** - comparative analysis
-- **Tree diagram** - classificatory data
-- **Line graph** - relationship between two dimensions
-- **Flow diagram** - steps of a process
-- **Pie chart** - percentage / proportions
-
-### Questions and Answers
-
-**Q. Explain the ERRQ reading technique.**
-1. Developed by Dorothy Watson (1985) for reading technical texts. It has four stages.
-2. **Estimate:** predict what the text will be like, using rapid reading.
-3. **Read:** read the text carefully and thoroughly.
-4. **Respond:** react to the text and connect it to experience.
-5. **Question:** question the text and analyse the responses. It gives comprehension and critical thinking.
-
-**Q. Explain the SQ3R reading technique.**
-1. Developed by F. P. Robinson (1946) in *Effective Study*; widely used and well tried.
-2. **Survey:** glance through to find the purpose and organisation.
-3. **Question:** frame questions for each part, to give a purpose to reading.
-4. **Read:** read thoroughly, make notes after each section.
-5. **Recall** the content and correct the notes → **Revise** to check the accuracy.
-
-**Q. Differentiate active and passive reading.**
-Write the table given above with any five points.
-
-**Q. Explain the reading strategies for scientific and technical texts.**
-1. It is a complex process: needs subject knowledge and understanding of language patterns.
-2. **Pre-reading:** prepare, scan, skim.
-3. **During reading:** read thoroughly and silently with quick eye movement, note word meanings.
-4. Recognise discourse markers and sentence patterns, turn back if needed.
-5. **Post-reading:** make notes and review.
-
-**Q. Which reading practice will you use for the following?**
-
-| Material | Reading practice |
-|---|---|
-| E-mail message | Skim for the subject, then close reading for the action needed |
-| Enquiry letter | Scan for what is asked, then read carefully to reply |
-| Technical report | Skim abstract and conclusion, then intensive reading, study tables |
-| Journal article | SQ3R / analytical reading, IMRaD, make notes |
-| Short story | Extensive (casual) reading for pleasure |
-| Trip report | Skim for the main idea, scan for places, dates and cost |
-
-**Q. Expand these statements (write 2-3 lines each).**
-1. **"Reading is a complex communicative process of receiving and interpreting the written word."** The writer sends a message through words and the reader receives it. The reader decodes, comprehends, analyses and responds. So many skills work together and it is a two-way process.
-2. **"Decoding is changing the coded message into information."** The writer puts ideas in letters and symbols (code). The reader recognises them and gets the meaning. It is the first step of reading.
-3. **"Determining the overall purpose of reading is essential for effective reading."** The purpose decides the speed and strategy. For a phone number we scan, for a novel we read fast, for an exam we read intensively. Without purpose reading is slow and useless.
-4. **"Professional reading requires better concentration."** Reports, manuals and proposals have technical words, data and diagrams. A wrong understanding can cause loss. So it needs full attention and is slower than casual reading.
-
-### 2 Mark Questions
-- **What is reading?** → A complex communicative process of receiving and interpreting the written word.
-- **Four stages of reading process?** → Decoding, comprehending, text analysis, response.
-- **What is decoding in reading?** → Changing the coded message into information.
-- **Skimming and scanning?** → Skimming = reading quickly for main ideas. Scanning = reading quickly to find specific information.
-- **Extensive and intensive reading?** → Extensive = wide reading for general understanding. Intensive = reading in depth for details.
-- **Expand ERRQ.** → Estimate, Read, Respond, Question (Dorothy Watson, 1985).
-- **Expand SQ3R.** → Survey, Question, Read, Recall, Revise (F. P. Robinson, 1946).
-- **Expand IMRaD and wpm.** → Introduction, Methods, Results and Discussion; words per minute.
-- **What is prediction technique?** → Using the index or headings to guess the theme of the text.
-- **What is a topic sentence?** → The sentence which gives the main idea of a paragraph.
-- **What are discourse markers?** → Linking words which show the flow of ideas. Ex: however, therefore, for example.
-- **What is critical reading?** → Reading to judge the arguments, evidence and bias of the author.
-- **What is summarising?** → Condensing information without changing the original meaning.
-- **Three summarising techniques?** → Selection, rejection, substitution.
 
 ---
 

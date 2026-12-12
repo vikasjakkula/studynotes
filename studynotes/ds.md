@@ -44,6 +44,8 @@ Ex: `ATN() { 1. read two numbers  2. add them  3. print result }`
 
 ### Performance analysis - time and space complexity
 
+**Definition:** Performance analysis is finding how much time and memory an algorithm needs, so that the better algorithm can be selected.
+
 If a problem has more than one algorithm, the better one is selected using 2 metrics: time and space.
 
 - **Time complexity:** CPU time needed to run the algorithm.
@@ -160,6 +162,8 @@ Def: A function **calling itself** to solve a big problem in terms of smaller on
 <img src="images/ds/u1_hanoi.png" alt="Towers of Hanoi with 3 disks (7 moves)" width="380">
 
 *Fig: Towers of Hanoi with 3 disks (7 moves)*
+
+**Definition:** Towers of Hanoi is a recursive problem of moving n disks from a source peg to a destination peg using an auxiliary peg, moving one disk at a time and never placing a larger disk on a smaller one.
 
 Problem: 3 pegs S (source), A (auxiliary), D (destination) and n disks on S, largest at the bottom. Move all to D.
 
@@ -482,6 +486,8 @@ Others: `A+B*C^D` → `ABCD^*+`, `A^B^C` → `ABC^^`, `(A+B)/B+(C+D)*E-F` → `A
 
 ### Infix to prefix
 
+**Definition:** In prefix (Polish) notation the operator is written before its operands, like $+ab$. An infix expression is converted to prefix using a stack.
+
 1. Reverse the infix and interchange `(` and `)`.
 2. Find its postfix (here pop only **higher** precedence operators, not equal; for `^` pop equal also).
 3. Reverse the result.
@@ -499,6 +505,8 @@ Reverse: **∴ Prefix = `-*+ABC/DE`**
 <img src="images/ds/u2_postfix_eval.png" alt="Stack while evaluating 2 5 3 1 ^ * + 5 −" width="380">
 
 *Fig: Stack while evaluating 2 5 3 1 ^ * + 5 −*
+
+**Definition:** A postfix (reverse Polish) expression has the operator after its operands, like $ab+$. It is evaluated from left to right using an operand stack, without any brackets or precedence rules.
 
 1. Scan from left to right with an **operand stack**.
 2. **Operand** → push.
@@ -525,6 +533,8 @@ Note: order matters for `-` and `/`. `8 2 -` is 8 − 2 = 6.
 <img src="images/ds/u2_balanced.png" alt="Checking balanced parentheses" width="380">
 
 *Fig: Checking balanced parentheses*
+
+**Definition:** Both are stack applications: a stack checks whether every opening bracket has a matching closing bracket in the correct order, and a stack reverses a string because the last character pushed is the first popped.
 
 Balanced parentheses:
 1. Opening bracket `( { [` → push.
@@ -575,10 +585,17 @@ void dequeue() {
 
 *Fig: Deque and priority queue*
 
-1. **Simple queue:** insert at rear, delete at front. Freed space not reused.
-2. **Circular queue:** last position is connected to the first, freed space reused.
-3. **Priority queue:** element with highest priority is removed first; same priority → FIFO.
-4. **Deque (double ended queue):** insertion and deletion at both ends.
+**Definition:** A queue is a linear data structure in which insertion is done at the **rear** end and deletion at the **front** end (FIFO). Based on how insertion and deletion are done, queues are of the following types.
+
+1. **Simple (linear) queue:** insert at rear, delete at front. Freed space at the front is not reused.
+2. **Circular queue:** the last position is connected to the first, so freed space is reused. rear = (rear + 1) % size.
+3. **Priority queue:** each element has a priority; the highest priority element is removed first; same priority follows FIFO.
+4. **Ascending / descending priority queue:** smallest / largest element is removed first.
+5. **Deque (double ended queue):** insertion and deletion at both ends.
+6. **Input restricted deque:** insertion at one end only, deletion at both ends.
+7. **Output restricted deque:** deletion at one end only, insertion at both ends.
+
+**Applications:** CPU scheduling (priority queue), printer spooling (simple queue), buffers (circular queue), undo-redo (deque).
 
 ### Circular queue
 
@@ -629,6 +646,8 @@ void dequeue() {
 | full: `rear == N-1` | full: `(rear+1)%N == front` |
 
 ### Applications of queues
+
+**Definition:** A queue is used wherever items must be processed in the order in which they arrive (FIFO).
 
 1. **CPU scheduling** (round robin uses circular queue)
 2. **Print spooling**
@@ -916,10 +935,15 @@ Def: **Hashing** is a searching technique in which a **hash function** converts 
 
 ### Hash functions
 
+**Definition:** A hash function maps a key to an index (address) of the hash table: h(key) = index. A good hash function is easy to compute, uses all of the table and gives few collisions.
+
+**Types:**
+
 1. **Division:** h(k) = k % m (m prime). Keys 42, 23, 34, 93, 77, m = 10 → 2, 3, 4, 3 (collision), 7.
 2. **Mid-square:** square the key, take the middle digits. $47^2=2209$ → **20**, $89^2=7921$ → **92**, $56^2=3136$ → **13**.
 3. **Digit folding:** break the key into parts and add. 12465512 → 124 + 655 + 12 = 791, 791 % 1000 = **791**.
 4. **Multiplicative:** A = 0.618033 (Knuth). m = 10: 34 → 0, 41 → 3, 7 → 3 (collision).
+5. **Collision:** when two keys get the same index (like 23 and 93 above); it is resolved by chaining or open addressing.
 
 > $h(k)=\lfloor (m\times k\times A) \bmod m \rfloor$
 
@@ -930,6 +954,8 @@ Note: $23^2=529$ is 3 digits; write 0529, middle digits are 52 (not 29).
 <img src="images/ds/u3_collision.png" alt="Separate chaining and linear probing" width="380">
 
 *Fig: Separate chaining and linear probing*
+
+**Definition:** When a key hashes to a bucket that is already full, it is called overflow (collision). Collision resolution is the method of finding another place for that key.
 
 | Method | Other name | Types |
 |---|---|---|
@@ -1134,6 +1160,8 @@ Properties (root at level 0):
 
 *Fig: Linked representation*
 
+**Definition:** A binary tree is stored in memory in two ways: (1) array (sequential) representation (2) linked representation.
+
 1. **Array:** root at index 0. Wastes space for skewed tree, best for complete tree.
 
 > $\text{left}=2i+1$
@@ -1142,9 +1170,10 @@ Properties (root at level 0):
 >
 > $\text{parent}=\lfloor (i-1)/2\rfloor$
 
-2. **Linked:** `struct Node { struct Node *left; int data; struct Node *right; };`
-
-- Operations: build (level order with a queue), copy, **mirror** (swap left and right of every node), delete (postorder), search.
+2. **Linked:** each node has three fields: left pointer, data and right pointer. A leaf has both pointers NULL.
+3. Array method needs no pointers but wastes space; a skewed tree of n nodes needs up to $2^n-1$ places.
+4. Linked method uses only the needed memory and insertion and deletion are easy, but extra space is used for pointers.
+5. **Operations:** build (level order with a queue), copy, **mirror** (swap left and right of every node), delete (postorder), search.
 
 ### Binary tree traversals
 
@@ -1497,15 +1526,22 @@ Sol: A → B → C → E → F (F goes to A, visited, so backtrack to C) → G �
 
 ### Spanning tree
 
-Def: **Spanning tree** has all **V vertices**, **V − 1 edges** and **no cycle**. The one with least total weight is the **Minimum Cost Spanning Tree (MST)**.
+**Definition:** A spanning tree of a connected graph G is a subgraph that has all **V vertices**, **V − 1 edges** and **no cycle**.
 
-**Greedy method:** take the best (cheapest) choice at each step. Kruskal's and Prim's both use it.
+1. A graph can have many spanning trees.
+2. The spanning tree with the least total edge weight is the **Minimum Cost Spanning Tree (MST)**.
+3. Adding one more edge to a spanning tree makes a cycle; removing one edge disconnects it.
+4. A complete graph with n vertices has $n^{n-2}$ spanning trees (Cayley).
+5. **Greedy method:** take the best (cheapest) choice at each step. Kruskal's and Prim's both use it.
+6. **Applications:** network cable layout, road and pipeline design, clustering.
 
 ### Kruskal's algorithm
 
 <img src="images/ds/u5_kruskal.png" alt="Kruskal's algorithm" width="380">
 
 *Fig: Kruskal's algorithm*
+
+**Definition:** Kruskal's algorithm finds the minimum cost spanning tree by adding edges in increasing order of weight, skipping any edge that forms a cycle.
 
 1. Treat every vertex as a separate tree (forest).
 2. **Sort all the edges** in ascending order of weight.
@@ -1533,6 +1569,8 @@ Ex: edges 0-1 10, 0-2 6, 0-3 5, 1-3 15, 2-3 4 → add 2-3 (4), 0-3 (5), reject 0
 <img src="images/ds/u5_prim.png" alt="Prim's algorithm" width="380">
 
 *Fig: Prim's algorithm*
+
+**Definition:** Prim's algorithm finds the minimum cost spanning tree by growing one tree from a starting vertex, each time adding the cheapest edge joining the tree to a new vertex.
 
 The graph must be **weighted, connected and undirected**.
 
@@ -1563,6 +1601,8 @@ Program uses arrays `key[]`, `parent[]`, `mstSet[]` and a function `minKey()`.
 | $O(V^2)$, dense graph | $O(E\log E)$, sparse graph |
 
 ### Sorting - basic terms
+
+**Definition:** Sorting is arranging the elements (records) in ascending or descending order of a key.
 
 - **Sorting:** arranging elements in ascending or descending order.
 - **Internal sorting:** all data in main memory. **External sorting:** data on disk.
@@ -1604,7 +1644,17 @@ Best $O(n)$ (already sorted), average and worst $O(n^2)$. Stable, in-place.
 
 *Fig: Selection sort of 7, 2, 4, 10, 3*
 
-Def: In each pass, find the **smallest** element of the unsorted part and **swap** it with the first element of that part.
+**Definition:** In each pass, find the **smallest** element of the unsorted part and **swap** it with the first element of that part.
+
+**Algorithm:**
+
+1. Start with i = 0.
+2. Assume a[i] is the minimum: min = i.
+3. Compare a[min] with every element from i + 1 to n − 1.
+4. If a smaller element is found, store its index in min.
+5. After the pass, swap a[i] and a[min].
+6. Increase i and repeat till i = n − 2.
+7. The array is now sorted in ascending order.
 
 ```c
 for (i = 0; i < n - 1; i++) {
@@ -1745,6 +1795,8 @@ Worst $O(n^2)$, in-place, not stable.
 
 *Fig: Decision tree for sorting a, b, c*
 
+**Definition:** The best computing time is the least number of comparisons any comparison-based sorting method must make in the worst case; it is $O(n\log n)$.
+
 Any comparison sort needs at least $n\log n$ comparisons in the worst case.
 
 Proof:
@@ -1783,6 +1835,8 @@ Hundreds: **2 24 45 66 75 90 170 802**
 
 *Fig: List sort and table sort*
 
+**Definition:** List and table sorts are used for large records: instead of moving records during sorting, only links (list sort) or table entries (table sort) are changed, and records are rearranged once at the end.
+
 Used when **records are large**, so that records are not moved again and again.
 
 - **List sort:** change only the **link fields**. At the end records are rearranged once.
@@ -1791,6 +1845,8 @@ Used when **records are large**, so that records are not moved again and again.
 Ex: keys 26, 5, 77, 1, 61. List: start = R4 → R2 → R1 → R5 → R3. Table: t = [4, 2, 1, 5, 3].
 
 ### Summary of internal sorting
+
+**Definition:** Internal sorting is sorting done with all the data in main memory. The table compares the methods by time, space and stability.
 
 | Method | Best | Average | Worst | Space | Stable |
 |---|---|---|---|---|---|
@@ -1915,7 +1971,16 @@ int binarySearch(int a[], int n, int x) {
 
 #### Full forms
 
-LIFO - Last In First Out, FIFO - First In First Out, ADT - Abstract Data Type, BST - Binary Search Tree, AVL - Adelson-Velsky and Landis, BFS / DFS - Breadth / Depth First Search, MST - Minimum Spanning Tree, CSR / CSC - Compressed Sparse Row / Column, KMP - Knuth-Morris-Pratt, MSD / LSD - Most / Least Significant Digit.
+1. LIFO - Last In First Out
+2. FIFO - First In First Out
+3. ADT - Abstract Data Type
+4. BST - Binary Search Tree
+5. AVL - Adelson-Velsky and Landis
+6. BFS / DFS - Breadth / Depth First Search
+7. MST - Minimum Spanning Tree
+8. CSR / CSC - Compressed Sparse Row / Column
+9. KMP - Knuth-Morris-Pratt
+10. MSD / LSD - Most / Least Significant Digit
 
 ---
 

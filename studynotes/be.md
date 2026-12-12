@@ -1,1214 +1,5 @@
 # Basic Electronics
 
-## CIE-2 Important Questions (Units 3, 4, 5)
-
-
-### Unit 3 - Feedback Amplifiers and Oscillators
-
-**Q1. Explain negative feedback with block diagram and obtain expression for its closed-loop gain.**
-
-<img src="images/be/u3_q1_negative_feedback_block.png" alt="Negative Feedback Amplifier - Block Diagram" width="380">
-
-*Fig: Negative Feedback Amplifier - Block Diagram*
-
-**Feedback:** the process of injecting a fraction of the output energy back to the input is called feedback.
-
-**Negative feedback:** if the feedback signal is **out of phase** with the input and opposes it, it is called negative feedback.
-
-**Blocks:**
-
-1. **Signal source:** voltage source $V_s$ with series $R_s$, or current source $I_s$ with parallel $R_s$.
-2. **Mixer (comparator):** mixes the source signal and feedback signal. It can be series or shunt.
-3. **Basic amplifier:** open loop gain $A=\dfrac{V_o}{V_i}$
-4. **Sampling network:** takes a part of the output (voltage sampling or current sampling).
-5. **Feedback network:** made of R, L, C. Feedback factor $\beta=\dfrac{V_f}{V_o}$
-
-**Closed loop gain:**
-
-Feedback voltage, $V_f=\beta V_o$
-
-For negative feedback, $V_i=V_s-V_f=V_s-\beta V_o$
-
-Output, $V_o=AV_i=A(V_s-\beta V_o)$
-
-$V_o+A\beta V_o=AV_s$
-
-$V_o(1+A\beta)=AV_s$
-
-> $A_f=\dfrac{V_o}{V_s}=\dfrac{A}{1+A\beta}$
-
-Here $A\beta$ = loop gain and $(1+A\beta)$ = desensitivity factor.
-
-Since $(1+A\beta)>1$, $A_f<A$. So the gain decreases but it becomes stable. If $A\beta\gg1$, $A_f\approx\dfrac1\beta$.
-
-**Q2. Explain positive feedback with block diagram and obtain expression for its closed-loop gain.**
-
-<img src="images/be/u3_q2_positive_feedback_block.png" alt="Positive Feedback Amplifier - Block Diagram" width="380">
-
-*Fig: Positive Feedback Amplifier - Block Diagram*
-
-**Positive feedback:** if the feedback signal is **in phase** with the input and aids it, it is called positive feedback.
-
-The blocks are the same as negative feedback: source, mixer, amplifier A, sampling network, feedback network β.
-
-**Closed loop gain:**
-
-$V_f=\beta V_o$
-
-For positive feedback, $V_i=V_s+V_f=V_s+\beta V_o$
-
-$V_o=A(V_s+\beta V_o)$
-
-$AV_s+A\beta V_o=V_o$
-
-$AV_s=V_o(1-A\beta)$
-
-> $A_f=\dfrac{V_o}{V_s}=\dfrac{A}{1-A\beta}$
-
-1. $A\beta$ is the loop gain. Here $A_f>A$, so the gain increases.
-2. If $A\beta=1$, then $A_f=\infty$. There is output without any input, so the amplifier works as an **oscillator**.
-
-**Q3. Explain the term negative feedback. What are the advantages of negative feedback?**
-
-1. **Negative feedback:** the feedback energy (voltage or current) is out of phase with the input and opposes it. $A_f=\dfrac{A}{1+A\beta}$
-2. **Need:** every high gain amplifier also amplifies noise (hum) caused by sudden temperature changes and stray electric and magnetic fields. Feeding back a part of the output in phase opposition reduces this noise.
-
-**Advantages:**
-
-1. Stability of gain is improved.
-2. Distortion is reduced.
-3. Noise is reduced.
-4. Bandwidth is increased.
-5. Input impedance increases and output impedance decreases (for voltage series).
-6. Range of uniform operation is increased.
-
-**Drawback:** gain is reduced by the factor $(1+A\beta)$.
-
-**Q4. Differentiate positive feedback and negative feedback.**
-
-| Parameter | Positive feedback | Negative feedback |
-|---|---|---|
-| Feedback vs input signal | In phase | Out of phase |
-| Overall phase shift | 0° or 360° | 180° |
-| Gain | $A/(1-A\beta)$, increases | $A/(1+A\beta)$, decreases |
-| Output voltage, noise | Increase | Decrease |
-| Stability | Becomes poor | Becomes better |
-| Applications | Oscillators | Amplifiers |
-
-**Q5. Classify negative feedback amplifiers. Compare their performance in a tabular column.**
-
-1. **Basic amplifiers (4 types):** **voltage amplifier** (ideal $R_i=\infty$, $R_o=0$); current amplifier ($R_i=0$, $R_o=\infty$); transconductance amplifier ($R_i=\infty$, $R_o=\infty$, output current ∝ input voltage); transresistance amplifier ($R_i=0$, $R_o=0$, output voltage ∝ input current).
-2. **Negative feedback topologies (4 types):** **voltage-series**, voltage-shunt, current-series, current-shunt.
-3. The first word is the **sampling** at the output: voltage = shunt connection; current = series connection.
-4. The second word is the **mixing** at the input: series or shunt.
-5. **Comparison:**
-
-| Characteristic | V-series | V-shunt | I-series | I-shunt |
-|---|---|---|---|---|
-| Voltage gain | Decreases | Decreases | Decreases | Decreases |
-| Bandwidth | Increases | Increases | Increases | Increases |
-| Input resistance | Increases | Decreases | Increases | Decreases |
-| Output resistance | Decreases | Decreases | Increases | Increases |
-| Harmonic distortion | Decreases | Decreases | Decreases | Decreases |
-| Noise | Decreases | Decreases | Decreases | Decreases |
-
-**Applications of negative feedback:** regulated power supply (RPS), and amplifiers where large bandwidth is needed.
-
-**Q6. Draw negative feedback topology block diagrams.**
-
-<img src="images/be/u3_q6_voltage_series.png" alt="Voltage-Series Feedback" width="380">
-
-*Fig: Voltage-Series Feedback*
-
-<img src="images/be/u3_q6_voltage_shunt.png" alt="Voltage-Shunt Feedback" width="380">
-
-*Fig: Voltage-Shunt Feedback*
-
-<img src="images/be/u3_q6_current_series.png" alt="Current-Series Feedback" width="380">
-
-*Fig: Current-Series Feedback*
-
-<img src="images/be/u3_q6_current_shunt.png" alt="Current-Shunt Feedback" width="380">
-
-*Fig: Current-Shunt Feedback*
-
-1. **Voltage-series** (**shunt-driven series-fed**, parallel-series): the feedback network is in shunt with the output and in series with the input, so $R_o$↓ and $R_i$↑.
-2. **Voltage-shunt** (**shunt-driven shunt-fed**, parallel-parallel): shunt at the output and shunt at the input, so $R_o$↓ and $R_i$↓.
-3. **Current-series** (**series-driven series-fed**, series-series): series at the output and series at the input, so $R_o$↑ and $R_i$↑.
-4. **Current-shunt** (**series-driven shunt-fed**, series-parallel): series at the output and shunt at the input, so $R_o$↑ and $R_i$↓.
-5. Each block diagram shows: source → mixer (Σ) → amplifier A → output sampled by network β → fed back to the mixer.
-Note: in current series and current shunt, the output **current** is sampled (not voltage).
-
-**Q7. Differentiate amplifier and oscillator.**
-
-| Amplifier | Oscillator |
-|---|---|
-| Increases the strength of the input signal | Generates a signal without any ac input |
-| Needs an external ac input | Needs only dc supply (converts dc → ac) |
-| Frequency, waveform and magnitude set by the input signal | Set by the circuit components themselves |
-| Uses negative feedback | Uses positive feedback |
-| Loop gain $\lvert A\beta\rvert<1$ | $\lvert A\beta\rvert=1$ (Barkhausen) |
-
-**Q8. State Barkhausen criterion for oscillation (conditions for oscillations).**
-
-1. Positive feedback alone is **not sufficient** to give oscillations of constant amplitude; two conditions are needed.
-2. **Condition 1 (magnitude):** the loop gain must be **unity**, $\lvert A\beta\rvert=1$ (amplifier gain × feedback-network gain = 1).
-3. **Condition 2 (phase):** the **phase shift around the loop** must be 0° or 360° (an integral multiple of 2π).
-4. If $\lvert A\beta\rvert>1$ the oscillations grow; if $\lvert A\beta\rvert<1$ they are **damped** (die out).
-5. In practice $\lvert A\beta\rvert$ is kept slightly above 1; noise and switch-on transients start the oscillation.
-
-> $\lvert A\beta\rvert=1\qquad\angle A\beta=0^\circ\text{ or }360^\circ$
-
-**Q9. Draw the circuit of Colpitts oscillator and explain the working.**
-
-<img src="images/be/u3_q9_colpitts_oscillator.png" alt="Colpitts Oscillator" width="380">
-
-*Fig: Colpitts Oscillator*
-
-1. **Construction:** $R_1$, $R_2$, $R_e$ give the **bias**; $C_e$ gives an ac ground and temperature stabilisation; $C_c$, $C_b$ block dc; the RFC passes dc and blocks RF.
-2. **Tank circuit:** two capacitors **$C_1$, $C_2$** in series with an inductor L across them; the $C_1$–$C_2$ junction is earthed. The voltage across $C_1$ gives the regenerative feedback.
-3. **Operation:** at switch-on a transient current starts **oscillations** in the tank; the ac voltage across $C_1$ is applied to the base–emitter and appears amplified at the collector, supplying the tank losses.
-4. Because the $C_1$–$C_2$ junction is grounded, the two ends of the tank are **180°** out of phase. The CE transistor adds **180°**, so the loop totals 360°. Oscillations are sustained when $\lvert\beta A\rvert\ge1$.
-5. **Frequency:** $f=\frac{1}{2\pi\sqrt{LC_T}}$, with $C_T=\frac{C_1C_2}{C_1+C_2}$.
-6. **Advantages:** very high frequencies, **high frequency stability**, few components. Applications: RF oscillator, local oscillator in radio receivers, mobile applications.
-
-> $f=\dfrac{1}{2\pi\sqrt{LC_T}},\quad C_T=\dfrac{C_1C_2}{C_1+C_2}$
-
-**Q.** Find the frequency of a Colpitts oscillator if $C_1$ = 30 pF, $C_2$ = 60 pF and L = 10 µH.
-
-**Sol:** $C_T=\dfrac{30\times60}{30+60}=20$ pF
-
-$f=\dfrac{1}{2\pi\sqrt{10\times10^{-6}\times20\times10^{-12}}}$
-
-**∴ f = 11.25 MHz**
-
-**Q10. Describe the construction of RC phase-shift oscillator and explain its working.**
-
-<img src="images/be/u3_q10_rc_phase_shift.png" alt="RC Phase-Shift Oscillator" width="380">
-
-*Fig: RC Phase-Shift Oscillator*
-
-1. **Principle:** in one RC section, the output across R **leads** the input by an angle φ (90° if R → 0). In practice R is chosen to give 60° per section.
-2. **Construction:** a **single-transistor CE amplifier** plus an RC phase-shift network of three RC sections ($R_1=R_2=R_3=R$, $C_1=C_2=C_3=C$).
-3. **Operation:** at $f_o$ each section shifts by **60°**, so the network gives 180°. The CE amplifier gives another 180°, so the loop totals 360° (positive feedback).
-4. **Frequency:** $f_o=\frac{1}{2\pi RC\sqrt6}$.
-5. **Advantages:** no transformers or inductors, very low frequencies possible, good frequency stability. **Disadvantages:** hard to start (small feedback), small output.
-
-> $f_o=\dfrac{1}{2\pi RC\sqrt6}$
-
-Note: for the transistor circuit the exact frequency is $f=\frac{1}{2\pi RC\sqrt{6+4k}}$ with $k=R_C/R$, and $h_{fe}\ge44.5$ is needed. The minimum gain of the ideal (op-amp) circuit is 29.
-
-**Q11. Explain about crystal oscillator.**
-
-<img src="images/be/u3_q11_crystal_oscillator.png" alt="Crystal Oscillator" width="380">
-
-*Fig: Crystal Oscillator*
-
-1. **Need:** in RC and LC oscillators, R, L and C change with temperature, supply and load, so the frequency drifts. **Piezo-electric crystals** give high frequency stability.
-2. **Piezo-electric effect:** mechanical stress across one pair of crystal faces produces a potential difference across the opposite faces, and vice versa. Shown by **quartz, Rochelle salt, tourmaline**; quartz is the most used (cheap, strong).
-3. **Circuit:** $R_1$, $R_2$, $R_E$ form the **voltage-divider bias**; the RFC keeps oscillations out of the supply; the crystal works with $C_1$, $C_2$.
-4. **Working:** at switch-on, noise increases $I_C$ and charges $C_1$, $C_2$; the discharge current makes the crystal **vibrate at its resonant frequency**. The crystal, $C_1$ and $C_2$ give 180° and the transistor 180°, so the loop totals 360°.
-5. **Frequency:** $f=\frac{1}{2\pi\sqrt{LC_T}}$, with $C_T=\frac{CC_m}{C+C_m}$.
-6. **Advantages:** very high **frequency stability**, very high Q, compact and low cost. Disadvantages: fragile, low power only, frequency cannot be changed much. Applications: clocks, microprocessors, communication, GPS, phones.
-
-> $f=\dfrac{1}{2\pi\sqrt{LC_T}},\quad C_T=\dfrac{C\,C_m}{C+C_m}$
-
-**Q12. Draw the circuit of Hartley oscillator and explain the working.**
-
-<img src="images/be/u3_q12_hartley_oscillator.png" alt="Hartley Oscillator" width="380">
-
-*Fig: Hartley Oscillator*
-
-1. **Construction:** $R_1$, $R_2$, $R_e$ give the bias; $C_e$ gives ac ground; $C_c$, $C_b$ block dc; the **RFC** gives a dc load and keeps ac out of the supply. It is a popular local oscillator in radio receivers.
-2. **Tank circuit:** inductors **$L_1$, $L_2$** (inductively coupled, forming an auto-transformer) with a variable capacitor C; the $L_1$–$L_2$ junction is earthed.
-3. **Operation:** at switch-on a transient current starts oscillations in the tank; the ac voltage across the coil is fed back to the base.
-4. The **CE transistor gives 180°** and the **auto-transformer gives another 180°**, so the loop totals 360° (positive feedback). Oscillations are sustained when $\lvert\beta A\rvert\ge1$, condition $h_{fe}\ge L_1/L_2$.
-5. **Frequency:** $f=\frac{1}{2\pi\sqrt{L_TC}}$, with $L_T=L_1+L_2+2M$ (M = mutual inductance).
-6. **Advantages:** one coil serves as an auto-transformer; frequency is variable with C or L; few parts. **Disadvantages:** cannot be a low-frequency oscillator; has harmonic distortion.
-
-> $f=\dfrac{1}{2\pi\sqrt{L_TC}},\quad L_T=L_1+L_2+2M$
-
-**Q.** In a Hartley oscillator $L_2$ = 0.04 mH, C = 0.004 µF and f = 150 kHz. Find $L_1$ (neglect M).
-
-**Sol:** $L_T=\dfrac{1}{(2\pi f)^2C}=\dfrac{1}{(2\pi\times150\times10^3)^2\times0.004\times10^{-6}}=281.44$ µH
-
-$L_1=L_T-L_2=281.44-40$
-
-**∴ $L_1$ = 241.44 µH**
-
-Note: the question is printed with $L_2$ = 0.4 mH, but then $L_1$ becomes negative. Take 0.04 mH.
-
-**Q.** Find f of a Hartley oscillator with $L_1$ = 100 µH, $L_2$ = 1 mH, C = 20 pF.
-
-**Sol:** $L_T=0.1+1=1.1$ mH
-
-$f=\dfrac{1}{2\pi\sqrt{1.1\times10^{-3}\times20\times10^{-12}}}$
-
-**∴ f = 1.07 MHz**
-
-**Q13. Draw the circuit of Wien bridge oscillator and explain the working.**
-
-<img src="images/be/u3_q13_wien_bridge.png" alt="Wien Bridge Oscillator (two-transistor)" width="380">
-
-*Fig: Wien Bridge Oscillator (two-transistor)*
-
-1. **Construction:** a **two-stage amplifier** with an RC bridge; the bridge arms are $R_1C_1$ (series), $R_3$, $R_2C_2$ (parallel) and a tungsten lamp $L_p$.
-2. **Transistor T1** works as the oscillator and amplifier; **T2** works as an inverter (180°). Together they give 360°.
-3. **Positive feedback** goes through $R_1C_1$ and $C_2R_2$ to T1; **negative feedback** goes through the voltage divider ($R_3$, $L_p$) to T2.
-4. **Amplitude stabilisation:** the lamp's resistance rises with current. If the output grows, negative feedback rises and pulls the output back.
-5. **Frequency:** $f=\frac{1}{2\pi\sqrt{R_1C_1R_2C_2}}$; with $R_1=R_2=R$ and $C_1=C_2=C$, $f=\frac{1}{2\pi RC}$.
-6. **Advantages:** good frequency stability, constant output, easy tuning, high gain. **Disadvantages:** no very high frequencies; needs two transistors and more parts.
-Note: in the op-amp circuit β = 1/3 at $f_0$, so the gain must be ≥ 3.
-
-> $f=\dfrac{1}{2\pi RC}\quad(R_1=R_2=R,\;C_1=C_2=C)$
-
-**Q.** R = 10 kΩ and C = 0.01 µF. Find the frequency of (i) Wien bridge (ii) RC phase shift oscillator.
-
-**Sol:** (i) $f=\dfrac{1}{2\pi\times10^4\times10^{-8}}=$ **1.59 kHz**
-
-(ii) $f=\dfrac{1.59}{\sqrt6}=$ **650 Hz**
-
-**Q14. Draw equivalent circuit diagram of crystal.**
-
-<img src="images/be/u3_q14_crystal_symbol_equivalent.png" alt="Crystal - Symbol and Equivalent Circuit" width="380">
-
-*Fig: Crystal - Symbol and Equivalent Circuit*
-
-<img src="images/be/u3_q14_crystal_reactance_curve.png" alt="Crystal - Reactance vs Frequency Curve" width="380">
-
-*Fig: Crystal - Reactance vs Frequency Curve*
-
-1. **Equivalent circuit:** a **series R-L-C** branch in parallel with $C_m$ (mounting capacitance). When the crystal is not vibrating, it is just $C_m$.
-2. **Significance:** **R** = internal friction losses, L = inertia (mass), C = stiffness (elasticity).
-3. **Series resonance** ($X_L=X_C$, impedance = R): $f_s=\frac{1}{2\pi\sqrt{LC}}$.
-4. **Parallel resonance** (R-L-C branch reactance = reactance of $C_m$, very high impedance): $f_p=\frac{1}{2\pi\sqrt{LC_T}}$, with $C_T=\frac{CC_m}{C+C_m}$.
-5. $C_m\gg C$, so $C_T\approx C$ and $f_s\approx f_p$: two **closely spaced** resonant frequencies.
-
-> $f_s=\dfrac{1}{2\pi\sqrt{LC}}\qquad f_p=\dfrac{1}{2\pi\sqrt{LC_T}}$
-
-**Q15. How many types of feedback are there? In detail explain the types of negative feedback.**
-
-1. **Two types of feedback:** **positive** (feedback in phase, aids the input, used in oscillators) and negative (out of phase, opposes the input, used in amplifiers).
-2. **Voltage-series:** a fraction of the **output voltage** is applied in series with the input (shunt-driven series-fed); $R_i$↑, $R_o$↓; a stable voltage amplifier.
-3. **Voltage-shunt:** a fraction of the **output voltage** is applied in parallel with the input (shunt-driven shunt-fed); $R_i$↓, $R_o$↓; a transresistance amplifier.
-4. **Current-series:** the **output current** is sampled (in series) and a voltage is fed in series with the input (series-driven series-fed); $R_i$↑, $R_o$↑; a transconductance amplifier.
-5. **Current-shunt:** the **output current** is sampled and fed in parallel with the input (series-driven shunt-fed); $R_i$↓, $R_o$↑; a current amplifier.
-6. **All four** reduce gain, distortion and noise, and increase bandwidth. **Applications:** regulated power supplies, wide-band amplifiers.
-
-**Q16. Derive an expression for the overall gain of a voltage-series feedback amplifier.**
-
-<img src="images/be/u3_q16_voltage_series_model.png" alt="Voltage-Series Feedback Amplifier - Equivalent Circuit" width="380">
-
-*Fig: Voltage-Series Feedback Amplifier - Equivalent Circuit*
-
-1. **Circuit:** the amplifier is modelled as $R_i$ at the input and source $A_vV_i$ with $R_o$ at the output; the feedback network samples $V_o$ (shunt) and puts $V_f=\beta V_o$ **in series** with $V_s$.
-2. **Gain without feedback** (including the load): $V_o=\frac{A_vV_iR_L}{R_o+R_L}=A_VV_i$, so $A_V=\frac{A_vR_L}{R_o+R_L}$.
-3. **KVL at the input:** $V_s=V_i+V_f=V_i+\beta V_o$.
-4. Substitute $V_i=V_o/A_V$: $V_s=V_o\left(\frac{1}{A_V}+\beta\right)=V_o\frac{1+\beta A_V}{A_V}$.
-5. **Overall gain:** $A_{Vf}=\frac{V_o}{V_s}=\frac{A_V}{1+\beta A_V}$.
-6. If $\beta A_V\gg1$, $A_{Vf}\approx\frac{1}{\beta}$, independent of transistor parameters (**stable gain**).
-
-> $A_{Vf}=\dfrac{A_V}{1+\beta A_V}$
-
-**Q17. Derive the expression for $R_i$ and $R_o$ of voltage-series feedback amplifier.**
-
-1. **$R_{if}$:** $R_{if}=V_s/I_i$. KVL at the input: $V_s=I_iR_i+V_f=I_iR_i+\beta V_o$.
-2. $V_o=A_VV_i=A_VI_iR_i$, so $V_s=I_iR_i+\beta A_VI_iR_i$ and **$R_{if}=R_i(1+\beta A_V)$** (increases).
-3. **$R_{of}$:** remove $R_L$ ($R_L=\infty$), set $V_s=0$, apply V at the output; then $I=\frac{V-A_vV_i}{R_o}$.
-4. With $V_s=0$, $V_i=-V_f=-\beta V$, so $I=\frac{V(1+\beta A_v)}{R_o}$ and **$R_{of}=\frac{V}{I}=\frac{R_o}{1+\beta A_v}$** (decreases).
-5. **Including $R_L$:** $R'_{of}=R_{of}\parallel R_L=\frac{R_oR_L}{R_o+R_L+\beta A_vR_L}$.
-6. Divide by $(R_o+R_L)$: **$R'_{of}=\frac{R'_o}{1+\beta A_V}$**, where $R'_o=\frac{R_oR_L}{R_o+R_L}$ and $A_V=\frac{A_vR_L}{R_o+R_L}$.
-
-> $R_{if}=R_i(1+\beta A_V)\qquad R_{of}=\dfrac{R_o}{1+\beta A_v}$
-
-**Q.** A voltage series feedback amplifier has A = 1000, β = 0.01, $R_i$ = 2 kΩ, $R_o$ = 50 Ω, BW = 20 kHz. Find the values with feedback.
-
-**Sol:** $1+A\beta=1+1000\times0.01=11$
-
-$A_f=\dfrac{1000}{11}=$ **90.9**
-
-$R_{if}=2\times11=$ **22 kΩ**
-
-$R_{of}=\dfrac{50}{11}=$ **4.55 Ω**
-
-$BW_f=20\times11=$ **220 kHz**
-
-**Q18. Derive the expression for $R_i$ and $R_o$ of voltage-shunt feedback amplifier.**
-
-<img src="images/be/u3_q18_voltage_shunt_ri_ro.png" alt="Voltage-Shunt Feedback - Circuits for Ri and Ro" width="380">
-
-*Fig: Voltage-Shunt Feedback - Circuits for Ri and Ro*
-
-1. **Transresistance amplifier:** $V_o$ ∝ $I_s$; the input current is $I_i=I_s-I_f$. **$R_{if}=V_i/I_s$**.
-2. KCL at the input: $I_s=I_i+I_f=I_i+\beta V_o$; and $V_o=R_MI_i$, where $R_M$ is the transresistance with the load.
-3. So $I_s=I_i(1+\beta R_M)$ and **$R_{if}=\frac{V_i}{I_i(1+\beta R_M)}=\frac{R_i}{1+\beta R_M}$** (decreases).
-4. **$R_{of}$:** set $I_s=0$, remove $R_L$, apply V. KVL: $R_mI_i+IR_o-V=0$, so $I=\frac{V-R_mI_i}{R_o}$, with $I_i=-I_f=-\beta V$.
-5. $I=\frac{V(1+\beta R_m)}{R_o}$, so **$R_{of}=\frac{R_o}{1+\beta R_m}$** (decreases); $R_m$ = open-circuit transresistance.
-6. **With load:** $R'_{of}=R_{of}\parallel R_L=\frac{R'_o}{1+\beta R_M}$, with $R'_o=\frac{R_oR_L}{R_o+R_L}$ and $R_M=\frac{R_mR_L}{R_o+R_L}$.
-Note: $R_M=\frac{R_mR_L}{R_o+R_L}$ because $R_o$ and $R_L$ form a voltage divider.
-
-> $R_{if}=\dfrac{R_i}{1+\beta R_M}\qquad R_{of}=\dfrac{R_o}{1+\beta R_m}$
-
-**Q19. Derive the expression for $R_i$ and $R_o$ of current-series feedback amplifier.**
-
-<img src="images/be/u3_q19_current_series_ri_ro.png" alt="Current-Series Feedback - Circuits for Ri and Ro" width="380">
-
-*Fig: Current-Series Feedback - Circuits for Ri and Ro*
-
-1. **Transconductance amplifier:** $I_o$ ∝ $V_s$; $V_f=\beta I_o$ is added in series at the input. **$R_{if}=V_s/I_i$**.
-2. KVL at the input: $V_s-I_iR_i-V_f=0$, so $V_s=I_iR_i+\beta I_o$. With $I_o=G_MV_i=G_MI_iR_i$, where $G_M=\frac{G_mR_o}{R_o+R_L}$.
-3. $V_s=I_iR_i(1+\beta G_M)$, so **$R_{if}=R_i(1+\beta G_M)$** (increases).
-4. **$R_{of}$:** set $V_s=0$, remove $R_L$, apply V. KCL: $I=\frac{V}{R_o}-G_mV_i$, with $V_i=-V_f=-\beta I_o=\beta I$ (since $I_o=-I$).
-5. $\frac{V}{R_o}=I(1+\beta G_m)$, so **$R_{of}=R_o(1+\beta G_m)$** (increases).
-6. **With load:** $R'_{of}=R_{of}\parallel R_L=\frac{R'_o(1+\beta G_m)}{1+\beta G_M}$, with $R'_o=\frac{R_oR_L}{R_o+R_L}$.
-
-> $R_{if}=R_i(1+\beta G_M)\qquad R_{of}=R_o(1+\beta G_m)$
-
-**Q20. Derive the expression for $R_i$ and $R_o$ of current-shunt feedback amplifier.**
-
-<img src="images/be/u3_q20_current_shunt.png" alt="Current shunt feedback amplifier" width="380">
-
-*Fig: Current shunt feedback amplifier*
-
-1. **Current amplifier:** $I_o$ ∝ $I_s$; $I_f=\beta I_o$ is fed **in shunt** at the input, so $I_s=I_i+I_f$. $R_{if}=V_i/I_s$.
-2. With the load, $I_o=A_II_i$, where $A_I=\frac{A_iR_o}{R_o+R_L}$ ($A_i$ = short-circuit current gain).
-3. $I_s=I_i+\beta A_II_i=I_i(1+\beta A_I)$, so **$R_{if}=\frac{R_i}{1+\beta A_I}$** (decreases).
-4. **$R_{of}$:** set $I_s=0$, remove $R_L$, apply V. KCL: $I=\frac{V}{R_o}-A_iI_i$, with $I_i=-I_f=-\beta I_o=\beta I$.
-5. $\frac{V}{R_o}=I(1+\beta A_i)$, so **$R_{of}=R_o(1+\beta A_i)$** (increases).
-6. **With load:** $R'_{of}=R_{of}\parallel R_L=\frac{R'_o(1+\beta A_i)}{1+\beta A_I}$, with $R'_o=\frac{R_oR_L}{R_o+R_L}$.
-
-> $R_{if}=\dfrac{R_i}{1+\beta A_I}\qquad R_{of}=R_o(1+\beta A_i)$
-
-### Unit 4 - Operational Amplifier
-
-**Q1. Define op-amp and draw its circuit diagram.**
-
-<img src="images/be/u4_q1_opamp_symbol.png" alt="Op-Amp Symbol" width="380">
-
-*Fig: Op-Amp Symbol*
-
-<img src="images/be/u4_q1_ic741_pin_diagram.png" alt="IC 741 Pin Diagram" width="380">
-
-*Fig: IC 741 Pin Diagram*
-
-1. **Op-amp:** a **direct-coupled, high-gain amplifier** made of one or more differential amplifiers, followed by a level translator and an output stage.
-2. It was designed to perform **mathematical operations**: addition, subtraction, multiplication, integration, differentiation.
-3. An op-amp is basically a **differential amplifier**: it amplifies the voltage difference between its two inputs, **inverting (−)** and non-inverting (+). It has a differential input, single-ended output.
-4. **Symbol:** a triangle with − and + inputs, one output, and supplies $+V_{CC}$, $-V_{EE}$. Open-loop $V_o=A_{OL}(V_+-V_-)$.
-5. **IC 741 pins:** 2 inverting input, 3 non-inverting input, 6 output, 7 $+V_{CC}$, 4 $-V_{EE}$, 1 and 5 offset null, 8 NC.
-
-**Q2. Draw the block diagram of operational amplifier and explain each block.**
-
-<img src="images/be/u4_q2_opamp_block_diagram.png" alt="Op-Amp Block Diagram" width="380">
-
-*Fig: Op-Amp Block Diagram*
-
-1. **Input stage:** a **dual-input, balanced-output differential amplifier** (inverting and non-inverting inputs). It provides most of the voltage gain and decides the input resistance $R_i$.
-2. **Intermediate stage:** another differential amplifier, driven by the input stage: **dual-input, unbalanced-output**.
-3. **Level-shifting stage:** because of **direct coupling**, the signal has a non-zero dc level; this stage brings the dc level back to zero volts with respect to ground.
-4. **Output stage:** a **complementary output stage**. It increases the voltage swing, raises the current-supplying capability, and keeps the output resistance low.
-5. **Signal flow:** input stage → intermediate stage → level shifter → output stage.
-
-**Q3. List the ideal characteristics of an op-amp.**
-
-1. **Infinite input resistance**, $R_i=\infty$.
-2. **Zero output resistance**, $R_o=0$.
-3. **Infinite voltage gain** ($A_V=\infty$) and **infinite bandwidth** ($BW=\infty$).
-4. **Infinite CMRR** and **infinite slew rate**.
-5. **Zero offset:** $V_o=0$ when $V_1=V_2$.
-6. Characteristics **do not drift with temperature**.
-
-**Q4. Explain/define AC and DC characteristics of op-amp.**
-
-**DC characteristics:**
-
-1. **Input offset voltage ($V_{io}$):** the small voltage applied between the two input terminals of op-amp to make the output zero ($V_o=0$). It is 2 mV or less, ideal value 0. Cause: slight mismatch of $V_{BE}$ in the input stage. It drifts by 5 to 50 µV/°C.
-2. **Output offset voltage:** if $V_1=V_2$ then ideally $V_o=0$. Practically $V_o\ne0$. This voltage, caused by the mismatching of the two input terminals, is called output offset voltage.
-3. **Input offset current ($I_{io}$):** the difference between the two bias currents. It is about 10 times smaller than $I_B$.
-
-> $I_{io}=\lvert I_{B1}-I_{B2}\rvert$
-
-4. **Input bias current ($I_B$):** the average of the currents flowing through the inverting and non-inverting terminals.
-
-> $I_B=\dfrac{I_{B1}+I_{B2}}{2}$
-
-5. **Output voltage swing ($V_{omax}$):** the parameter which represents the positive and negative saturation voltages ($+V_{sat}$ to $-V_{sat}$).
-
-**AC characteristics:**
-
-1. **CMRR (Common Mode Rejection Ratio):** ratio of differential gain to common mode gain.
-
-> $CMRR=\dfrac{A_d}{A_{cm}}$
-
-2. **PSRR (Power Supply Rejection Ratio):** ratio of change in input offset voltage to the change in power supply.
-
-> $PSRR=\dfrac{\Delta V_{io}}{\Delta V}$
-
-3. **Slew rate (SR):** maximum rate of change of output voltage per unit time. Unit: V/µs.
-
-> $SR=\dfrac{dV_o}{dt}\Big\vert_{max}$
-
-4. **Gain bandwidth product:** the bandwidth of op-amp when the gain is 1. It is also called unity gain bandwidth.
-
-**Other parameters:**
-
-1. **Differential input impedance:** resistance between the inverting and non-inverting inputs. **Common mode input impedance:** resistance between each input and ground.
-2. **Output impedance:** resistance seen from the output terminal.
-3. **Common mode input voltage range:** range of voltage which, applied to both inputs, gives no clipping. It is ±10 V for ±15 V supply.
-4. **Open loop voltage gain ($A_{OL}$):** gain without any external components. It is up to 2,00,000.
-
-**Q5. Define CMRR, slew rate.**
-
-**CMRR:** the ratio of differential voltage gain to the common mode voltage gain. It is the ability of op-amp to reject common mode signals (noise, 50 Hz ripple).
-
-> $CMRR=\dfrac{A_d}{A_{cm}}\qquad CMRR(dB)=20\log_{10}\dfrac{A_d}{A_{cm}}$
-
-Here $A_d=\dfrac{V_o}{V_d}$ and $A_{cm}=\dfrac{V_{ocm}}{V_{cm}}$. Ideal CMRR = ∞, i.e. output is zero for equal inputs.
-
-**Q.** Open loop gain is 100,000 and common mode gain is 0.25. Find CMRR in dB.
-
-**Sol:** $CMRR=\dfrac{100000}{0.25}=400000$
-
-$20\log_{10}(400000)=$ **112 dB**
-
-**Slew rate:** the maximum rate of change of output voltage in response to a step input. Unit: V/µs. It is measured with a unity gain non-inverting connection.
-
-> $SR=\dfrac{\Delta V_{out}}{\Delta t}\qquad \Delta V_{out}=+V_{max}-(-V_{max})$
-
-**Q.** Output goes from −9 V to +9 V in 1 µs. Find the slew rate.
-
-**Sol:** $SR=\dfrac{9-(-9)}{1}=$ **18 V/µs**
-
-**Q.** Output goes from −8 V to +7 V in 0.75 µs.
-
-**Sol:** $SR=\dfrac{7-(-8)}{0.75}=\dfrac{15}{0.75}=$ **20 V/µs**
-
-Highest frequency without distortion: $f_{max}=\dfrac{SR}{2\pi V_m}$. For IC 741, SR = 0.5 V/µs.
-
-**Q6. Draw the inverting, non-inverting and differential amplifier circuits of op-amp in closed-loop configuration. Obtain the closed-loop gain.**
-
-<img src="images/be/u4_q6_inverting_amplifier.png" alt="Inverting Amplifier" width="380">
-
-*Fig: Inverting Amplifier*
-
-<img src="images/be/u4_q6_non_inverting_amplifier.png" alt="Non-Inverting Amplifier" width="380">
-
-*Fig: Non-Inverting Amplifier*
-
-<img src="images/be/u4_q6_q7_differential_subtractor.png" alt="Differential Amplifier / Subtractor" width="380">
-
-*Fig: Differential Amplifier / Subtractor*
-
-1. **Inverting:** $V_i$ enters (−) through $R_i$, $R_f$ is from output to (−), and (+) is grounded. By the **virtual short**, $V_-=V_+=0$. KCL: $\frac{0-V_i}{R_i}+\frac{0-V_o}{R_f}=0$, so $A_v=-\frac{R_f}{R_i}$ (output 180° out of phase).
-2. **Non-inverting:** $V_i$ goes to (+); $R_1$ is from output to (−) and $R_2$ from (−) to ground. By the virtual short, $V_-=V_i$.
-3. KCL at (−): $\frac{V_i-V_o}{R_1}+\frac{V_i-0}{R_2}=0$, so **$A_v=1+\frac{R_1}{R_2}$** (in phase).
-4. **Differential (subtractor):** $v_1$ goes through $R_1$ to (−) with $R_2$ feedback; $v_2$ goes through $R_3$ to (+) with $R_4$ to ground. KCL at node 1: $v_0=\left(1+\frac{R_2}{R_1}\right)v-\frac{R_2}{R_1}v_1$.
-5. At node 2: $v'=v_2\frac{R_4}{R_3+R_4}$; with $v=v'$: $v_0=\left(1+\frac{R_2}{R_1}\right)\frac{R_4}{R_3+R_4}v_2-\frac{R_2}{R_1}v_1$.
-6. **Common-mode rejection** needs $R_1=R_3$ and $R_2=R_4$, giving **$v_0=\frac{R_2}{R_1}(v_2-v_1)$**.
-7. With **all resistors equal**, $v_0=v_2-v_1$.
-
-> Inverting: $A_v=-\dfrac{R_f}{R_i}$ $\quad$ Non-inverting: $A_v=1+\dfrac{R_1}{R_2}$
-
-**Q.** $R_i$ = 1 kΩ, $R_f$ = 10 kΩ, $V_i$ = 0.5 V. Find $V_o$ for both amplifiers.
-
-**Sol:** Inverting: $V_o=-\dfrac{10}{1}\times0.5=$ **−5 V**
-
-Non-inverting: $V_o=\left(1+\dfrac{10}{1}\right)\times0.5=$ **5.5 V**
-
-**Q7. Explain with a neat circuit diagram the application of op-amp as adder and subtractor, and obtain the expression.**
-
-<img src="images/be/u4_q7_adder.png" alt="Adder (Inverting Summing Amplifier)" width="380">
-
-*Fig: Adder (Inverting Summing Amplifier)*
-
-<img src="images/be/u4_q6_q7_differential_subtractor.png" alt="Differential Amplifier / Subtractor" width="380">
-
-*Fig: Differential Amplifier / Subtractor*
-
-1. **Adder (summing amplifier):** $V_1$, $V_2$ enter (−) through $R_1$, $R_2$; $R_f$ is the feedback; (+) is grounded. By the virtual short, $V_-=0$.
-2. KCL at (−): $\frac{0-V_1}{R_1}+\frac{0-V_2}{R_2}+\frac{0-V_0}{R_f}=0$, so **$V_0=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)$**.
-3. With $R_f=R_1=R_2=R$: **$V_0=-(V_1+V_2)$**. The minus sign means a **180°** phase difference (inverting summer). With $R_f=R/n$ for n inputs it is an averager.
-4. **Non-inverting summer:** inputs go to (+) through equal R; the output = average of inputs × $(1+R_f/R_1)$. If $(1+R_f/R_1)=3$ for 3 inputs, $V_o=V_a+V_b+V_c$.
-5. **Subtractor:** see Q6 steps 4–7: $v_0=\frac{R_2}{R_1}(v_2-v_1)$ for $R_1=R_3$, $R_2=R_4$; all equal gives $v_0=v_2-v_1$.
-
-> Adder: $V_0=-(V_1+V_2)$ $\quad$ Subtractor: $V_0=V_2-V_1$
-
-**Q8. Sketch the circuit of a summer using op-amp to get $V_o=-(-V_1+2V_2-3V_3)$.**
-
-<img src="images/be/u4_q8_summer.png" alt="Two stage summer for Vo = V1 - 2V2 + 3V3" width="380">
-
-*Fig: Two stage summer for Vo = V1 - 2V2 + 3V3*
-
-1. **Required:** $V_o=-(-V_1+2V_2-3V_3)=V_1-2V_2+3V_3$. A single inverting summer gives only negative coefficients, so **two op-amps** are used.
-2. **Stage 1 (inverting summer):** $V'=-(V_1+3V_3)$. Choose $R_f=30$ kΩ, $V_1$ through **30 kΩ** (gain 1), $V_3$ through 10 kΩ (gain 3).
-3. **Stage 2 (inverting summer):** $R_f=20$ kΩ; $V'$ through **20 kΩ** (gain 1), $V_2$ through 10 kΩ (gain 2).
-4. **Output:** $V_o=-(V'+2V_2)=-(-V_1-3V_3+2V_2)=V_1-2V_2+3V_3$.
-5. **Check:** coefficient of $V_1$ = (30/30)(20/20) = +1; $V_2$ = −20/10 = −2; $V_3$ = (30/10)(20/20) = +3.
-6. **Alternative:** invert $V_1$ and $V_3$ with unity-gain inverters (R = $R_f$ = 10 kΩ), then one inverting summer with $R_f$=30 kΩ and inputs $-V_1$ (30 kΩ), $V_2$ (15 kΩ), $-V_3$ (10 kΩ). This gives $-(-V_1+2V_2-3V_3)$ (3 op-amps).
-
-**Q9. Sketch the circuit of a summer using op-amp to get $V_o=3V_1-2V_2+4V_3$.**
-
-<img src="images/be/u4_q9_summer.png" alt="Two stage summer for Vo = 3V1 - 2V2 + 4V3" width="380">
-
-*Fig: Two stage summer for Vo = 3V1 - 2V2 + 4V3*
-
-1. **Plan:** positive terms ($3V_1$, $4V_3$) need two inversions; the negative term ($-2V_2$) needs one. So use **two cascaded inverting summers**.
-2. **Stage 1:** $V'=-(3V_1+4V_3)$. Choose $R_f=12$ kΩ, $V_1$ through **4 kΩ** (12/4 = 3), $V_3$ through 3 kΩ (12/3 = 4).
-3. **Stage 2:** $R_f=20$ kΩ; $V'$ through **20 kΩ** (gain 1), $V_2$ through 10 kΩ (gain 2).
-4. **Output:** $V_o=-(V'+2V_2)=3V_1+4V_3-2V_2$.
-5. **Check:** $V_1$: (12/4)(20/20) = +3; $V_2$: −20/10 = −2; $V_3$: (12/3)(20/20) = +4. 
-
-**Q10. With the help of neat circuit diagram, explain the application of op-amp as a differentiator. Derive the output voltage.**
-
-<img src="images/be/u4_q10_differentiator.png" alt="Differentiator - Circuit and Waveforms" width="380">
-
-*Fig: Differentiator - Circuit and Waveforms*
-
-1. **Differentiator:** the output is proportional to the **time derivative** of the input. It has a capacitor C from $V_{in}$ to (−) and a resistor R from output to (−); (+) is grounded.
-2. The inverting node is at 0 V (virtual ground), so the current through C equals the current through R: $I_1=I_f$, with $I_f=-\frac{V_{out}}{R}$.
-3. The charge on C is $Q=CV_{in}$, so $I_1=\frac{dQ}{dt}=C\frac{dV_{in}}{dt}$.
-4. Equate: $-\frac{V_{out}}{R}=C\frac{dV_{in}}{dt}$, so **$V_{out}=-RC\frac{dV_{in}}{dt}$**. The minus sign means 180° phase shift (input at the inverting terminal).
-5. **Waveforms:** a cosine input gives a sine output; a **square** input gives spikes.
-6. **Practical differentiator:** the gain rises with frequency, so it picks up high-frequency noise. A series R with C and a C across $R_f$ are added; works properly for $T\ge R_fC$.
-
-> $V_{out}=-RC\dfrac{dV_{in}}{dt}$
-
-**Q11. With the help of neat circuit diagram, explain the application of op-amp as an integrator. Derive the output voltage.**
-
-<img src="images/be/u4_q11_integrator.png" alt="Integrator - Circuit and Waveforms" width="380">
-
-*Fig: Integrator - Circuit and Waveforms*
-
-1. **Integrator:** the output is proportional to the **time integral** of the input. It has a resistor $R_1$ from $V_{in}$ to (−) and a capacitor C from output to (−); (+) is grounded.
-2. KCL at node $V_2$: $I_1=I_f$, i.e. $\frac{V_{in}-V_2}{R_1}=C\frac{d}{dt}(V_2-V_o)$.
-3. With $V_1=V_2=0$ (virtual ground): $\frac{V_{in}}{R_1}=-C\frac{dV_o}{dt}$.
-4. Integrate from 0 to t: **$V_o=-\frac{1}{R_1C}\int_0^tV_{in}\,dt+C$** (C = initial output voltage).
-5. The output is ∝ the **negative integral** of the input and inversely ∝ the **time constant RC**. A sine input gives a cosine output; a square input gives a triangular output.
-6. For accurate integration the input period must satisfy **$T\ge RC$**.
-
-> $V_o=-\dfrac{1}{RC}\displaystyle\int_0^tV_{in}\,dt$
-
-**Q12. Explain the working of precision rectifier with the help of neat sketch.**
-
-**Def:** a precision rectifier (**super diode**) is a rectifier using op-amp and diode which can rectify very small ac signals, even below the diode drop of 0.7 V.
-
-**Need:** a normal diode needs about 0.7 V to conduct, so signals in mV are not rectified. The op-amp compensates the diode drop, because the diode is inside the feedback loop.
-
-**1. Half wave precision rectifier:**
-
-<img src="images/be/u4_q12_precision_hw.png" alt="Half wave precision rectifier" width="380">
-
-*Fig: Half wave precision rectifier*
-
-1. **Positive half cycle:** op-amp output is positive, diode D is forward biased and the feedback path is closed. So the output follows the input exactly, $V_o=V_{in}$ (no 0.7 V loss).
-2. **Negative half cycle:** op-amp output is negative, D is reverse biased and the loop is open. So $V_o=0$.
-3. Only the positive halves appear at the output.
-
-**2. Full wave precision rectifier:** uses two op-amps and diodes.
-
-<img src="images/be/u4_q12_precision_fw.png" alt="Full wave precision rectifier" width="380">
-
-*Fig: Full wave precision rectifier*
-
-1. **Positive half cycle:** $D_2$ conducts and first op-amp gives $V'=-V_{in}$. Second op-amp gives $V_o=-(V_{in}+2V')=-(V_{in}-2V_{in})=+V_{in}$
-2. **Negative half cycle:** $D_1$ conducts and $V'=0$. So $V_o=-V_{in}$, which is positive.
-3. Both halves become positive.
-
-> $V_o=\lvert V_{in}\rvert$
-
-| | Half wave | Full wave |
-|---|---|---|
-| Output | Only one half | Both halves positive |
-| Efficiency | Low | High |
-| Circuit | Simple (1 op-amp) | Complex (2 op-amps) |
-| Output smoothness | Less | More |
-
-**Applications:** ac voltmeters, peak detectors, signal demodulation, audio processing, medical instruments (ECG).
-
-**Q13. Explain the operation of Schmitt trigger using op-amp with the help of neat sketch.**
-
-<img src="images/be/u4_q13_schmitt_trigger_circuit.png" alt="Schmitt Trigger (Inverting) - Circuit" width="380">
-
-*Fig: Schmitt Trigger (Inverting) - Circuit*
-
-<img src="images/be/u4_q13_hysteresis_curve.png" alt="Schmitt Trigger - Hysteresis (Transfer) Curve" width="380">
-
-*Fig: Schmitt Trigger - Hysteresis (Transfer) Curve*
-
-**Def:** Schmitt trigger is a **comparator with hysteresis**. It applies positive feedback to the non-inverting input and converts a noisy or slow input into a clean square wave.
-
-**Inverting Schmitt trigger:** $V_{in}$ is given to (−). $R_1$ is from (+) to ground and $R_2$ from output to (+).
-
-KCL at (+): $\dfrac{V}{R_1}+\dfrac{V-V_{out}}{R_2}=0$
-
-$V=\dfrac{R_1}{R_1+R_2}V_{out}$
-
-The output is either $+V_{sat}$ or $-V_{sat}$, so there are two threshold voltages:
-
-> $V_{UT}=\dfrac{R_1}{R_1+R_2}(+V_{sat})\qquad V_{LT}=\dfrac{R_1}{R_1+R_2}(-V_{sat})$
-
-> $V_H=V_{UT}-V_{LT}=\dfrac{2R_1V_{sat}}{R_1+R_2}$
-
-**Operation:**
-
-1. When $V_{in}>V_{UT}$ the output goes LOW ($-V_{sat}$).
-2. When $V_{LT}<V_{in}<V_{UT}$ the output remains in the previous state.
-3. When $V_{in}<V_{LT}$ the output goes HIGH ($+V_{sat}$).
-
-**Non-inverting Schmitt trigger:** input is given to (+) terminal. Action is opposite: output becomes HIGH when $V_{in}$ crosses $V_{UT}$ and LOW when it crosses $V_{LT}$.
-
-<img src="images/be/u4_schmitt_noninv.png" alt="Non-inverting Schmitt trigger" width="300">
-
-*Fig: Non-inverting Schmitt trigger*
-
-**Characteristics:** hysteresis, noise rejection, bistable operation (two stable states).
-
-| Comparator | Schmitt trigger |
-|---|---|
-| No feedback (open loop) | Positive feedback |
-| Upper and lower trigger levels are same | Two different trigger levels |
-| Output between $+V_{sat}$ and $-V_{sat}$ | Output between HIGH and LOW |
-| Hysteresis is zero | $V_H=V_{UT}-V_{LT}$, not zero |
-| Zero crossing, window detector | Converts noisy signal to square wave |
-
-**Advantages:** noise immunity, edge detection, thresholds set by resistor ratio, clean square output.
-
-**Disadvantages:** more components, slower response, thresholds drift with temperature, more power.
-
-**Applications:** wave shaping (sine to square), noise removal, switch debouncing, square wave generator (with RC), pulse shaping, level detector, zero crossing detector, analog to digital interface.
-
-**Q.** $R_1$ = 10 kΩ, $R_2$ = 90 kΩ, $V_{sat}$ = ±15 V. Find $V_{UT}$, $V_{LT}$ and $V_H$.
-
-**Sol:** $V_{UT}=\dfrac{10}{100}\times15=$ **+1.5 V**, $V_{LT}=$ **−1.5 V**
-
-$V_H=1.5-(-1.5)=$ **3 V**
-
-**Q14. List the applications of op-amp and explain any two applications. Derive the necessary equations.**
-
-1. **Applications:** **voltage follower, inverting amplifier, non-inverting amplifier, difference amplifier, log/antilog amplifier, current-to-voltage converter, precision rectifier, integrator, differentiator, active filter, comparator, Schmitt trigger, adder**.
-2. **Application 1 - Inverting summer:** inputs $V_a$, $V_b$, $V_c$ through $R_a$, $R_b$, $R_c$ to (−), with $R_f$ feedback.
-3. KCL at the virtual ground gives **$V_o=-\left(\frac{R_f}{R_a}V_a+\frac{R_f}{R_b}V_b+\frac{R_f}{R_c}V_c\right)$**; with all equal to R, $V_o=-(V_a+V_b+V_c)$ (summing, scaling or averaging amplifier).
-4. **Application 2 - Integrator:** R input, C feedback; $\frac{V_{in}}{R}=-C\frac{dV_o}{dt}$, so **$V_o=-\frac{1}{RC}\int V_{in}dt$** (square → triangle).
-5. Both derivations use the ideal op-amp: **virtual short** ($V_-=V_+$) and **zero input current**. 
-
-### Unit 5 - Data Acquisition Systems and Data Converters
-
-**Q1. Define transducer.**
-
-<img src="images/be/u5_q1_transducer_block.png" alt="Transducer - Block Diagram" width="380">
-
-*Fig: Transducer - Block Diagram*
-
-1. An **electrical transducer** is a device that converts a **physical quantity** (pressure, level, temperature, displacement, …) into a proportional electrical quantity (voltage or current).
-2. Its output is electrical and **equivalent to the measured quantity**.
-3. **Two main parts:** the **sensing element (sensor)**, which gives a measurable response to a physical change, and the transduction element, which converts the sensor output into electrical form.
-4. Sometimes one element does both, e.g. a **thermocouple** (heat at the junction of two dissimilar metals → voltage).
-5. A transducer is more than a sensor: it is a **sensor plus signal conditioning**, and its output is always meaningful.
-
-**Q2. Explain classification of transducers.**
-
-<img src="images/be/u5_q2_transducer_classification.png" alt="Classification of Transducers" width="380">
-
-*Fig: Classification of Transducers*
-
-1. **By principle of transduction:** **resistive, inductive, capacitive**, depending on whether the input is converted into a change of R, L or C.
-2. **Primary and secondary:** a **primary** transducer (mechanical device) changes the physical input into a mechanical signal; a secondary transducer converts that mechanical signal into an electrical signal.
-3. **Active and passive:** **passive** needs an external power supply (R, L, C transducers); active is self-generating (piezoelectric crystal, photovoltaic cell, tacho-generator, thermocouple).
-4. **Analog and digital:** **analog** gives a continuous output (strain gauge, LVDT, thermocouple, thermistor); digital gives a digital/pulse output.
-5. **Transducer and inverse transducer:** a transducer converts **non-electrical → electrical**; an inverse transducer converts electrical → physical quantity.
-
-**Q3. Define gauge factor.**
-
-1. The **gauge factor G** describes the **sensitivity** of a strain gauge.
-2. **Definition:** the **unit change in resistance per unit change in length**.
-3. **Formula:** $G=\frac{\Delta R/R}{\Delta l/l}=\frac{\Delta R/R}{S}$, where strain $S=\frac{\Delta l}{l}$.
-4. When a wire is stretched from l to l + Δl, its R rises from R to R + ΔR, because of the change in **length, area and resistivity** (**piezo-resistive effect**).
-5. G = 2 for metal wire gauges and 100 to 200 for semiconductor gauges. Higher G means more sensitive.
-
-> $G=\dfrac{\Delta R/R}{\Delta l/l}$
-
-Also $G=1+2\mu+\dfrac{\Delta\rho/\rho}{\Delta l/l}$, where µ = Poisson's ratio and ρ = resistivity (since $R=\rho l/A$).
-
-**Q.** A 120 Ω strain gauge with G = 2 has a strain of $1000\times10^{-6}$. Find ΔR.
-
-**Sol:** $\Delta R=G\times S\times R=2\times1000\times10^{-6}\times120$
-
-**∴ ΔR = 0.24 Ω**
-
-**Q4. What are the types of strain gauges?**
-
-1. **Wire strain gauges**, divided into **unbonded** and bonded.
-2. **Unbonded:** a resistance wire is **stretched between two frames** (insulated rigid pins). Force causes relative motion of the frames, strain and a change in R.
-3. **Bonded wire:** a grid of fine wire (~25 µm) is **cemented to a base** (thin paper or Bakelite) and bonded to the structure with adhesive.
-4. **Foil strain gauges:** a bonded type made of thin **metal foil** on a paper or plastic backing.
-5. **Semiconductor strain gauges** (use the **piezo-resistive** effect). Rosettes combine two or more gauge elements to measure strain in several directions.
-
-**Q5. What are the advantages of flash type ADC?**
-
-1. **Fastest type of ADC:** conversion happens **simultaneously** in a set of comparators, hence "flash". Typical conversion time is 100 ns or less.
-2. **Simple construction**, easy to design.
-3. Conversion is done in one step; no clock or counting sequence is needed.
-4. **Disadvantage:** not suitable for a large number of bits; it needs **$2^n-1$ comparators**.
-5. The comparator count **doubles for each added bit**, so it becomes bulky and expensive.
-
-**Q6. What is resolution and step size?**
-
-**Resolution:** the smallest increment of output that the converter can produce. It is given by the number of bits n.
-
-> $Resolution=\dfrac{V_{Ref}}{2^n-1}$
-
-**Step size:** the change in analog voltage for a change of 1 LSB, i.e. the gap between two adjacent output levels. (Many books write it as $\frac{V_{FS}}{2^n}$.)
-
-More bits give finer resolution. A 3-bit converter has 7 steps.
-
-**Q.** Find the resolution of (i) 4-bit DAC with $V_{Ref}$ = 15 V (ii) 8-bit DAC with $V_{Ref}$ = 10 V.
-
-**Sol:** (i) $\dfrac{15}{2^4-1}=\dfrac{15}{15}=$ **1 V**
-
-(ii) $\dfrac{10}{2^8-1}=\dfrac{10}{255}=$ **39.2 mV**
-
-**Q7. Explain construction and working of LVDT.**
-
-<img src="images/be/u5_q7_lvdt.png" alt="LVDT - Construction and Output vs Displacement" width="380">
-
-*Fig: LVDT - Construction and Output vs Displacement*
-
-1. **LVDT (Linear Variable Differential Transformer):** the most widely used **inductive transducer**; it converts linear motion into an electrical signal. The output is the difference of two secondary voltages.
-2. **Construction:** one **primary** and two secondary windings (equal turns, one on each side of the primary) on a hollow cylindrical former. A movable soft-iron core (high permeability) is attached to the object being measured. The secondaries are in series opposition. A stainless-steel housing gives shielding.
-3. **Principle (mutual inductance):** AC on the primary induces $e_1$ in $S_1$ and $e_2$ in $S_2$; the output is **$e_{out}=e_1-e_2$**.
-4. **Null position:** equal flux linkage, so $e_1=e_2$ and $e_{out}=0$. **Core moved up (towards $S_1$):** $e_1>e_2$, so $e_{out}$ is positive. Core moved down: $e_2>e_1$, so $e_{out}$ is negative.
-5. The output varies **linearly** with core displacement; the magnitude gives the **amount** of motion and the sign gives the direction.
-6. **Advantages:** high range (**1.25–250 mm**), no frictional loss, high sensitivity (~40 V/mm), low hysteresis, low power (~1 W). Disadvantages: sensitive to stray magnetic fields, affected by vibration and temperature.
-
-**Q8. Explain how thermocouple is used for temperature measurement.**
-
-<img src="images/be/u5_q8_thermocouple.png" alt="Thermocouple Circuit" width="380">
-
-*Fig: Thermocouple Circuit*
-
-1. **Thermocouple:** a junction of **two dissimilar metals (or semiconductors)** that produces a small voltage (mV range), about 50 µV/°C. It is an active transducer.
-2. **Circuit:** **two junctions**, each made by welding the two metals: a sensing (hot) junction and a reference (cold) junction kept at a fixed temperature, usually 0 °C.
-3. The **output voltage depends on the temperature of the sensing junction** relative to the reference. This is called **Seebeck effect**.
-4. The output is only about 50 µV/°C, so it is **amplified** for calibration and measurement. **Types:** iron-constantan (up to 760 °C), chromel-alumel (up to 1370 °C).
-5. **Advantages:** cheaper than other temperature sensors, **fast response**, wide range. Disadvantages: low accuracy, recalibration is difficult.
-
-**Q.** A thermocouple gives 50 µV/°C. Find the output at 100 °C with reference junction at 0 °C.
-
-**Sol:** $V=50\times10^{-6}\times100=$ **5 mV**
-
-**Q9. Explain the operation of R-2R ladder DAC.**
-
-<img src="images/be/u5_q9_r2r_ladder_dac.png" alt="3-bit R-2R Ladder DAC" width="380">
-
-*Fig: 3-bit R-2R Ladder DAC*
-
-1. **R-2R ladder DAC:** produces an analog output almost equal to the digital input, using an **R-2R ladder** in an inverting adder circuit.
-2. **3-bit input $b_2b_1b_0$** ($b_2$ = MSB, $b_0$ = LSB). Each switch connects to **ground** for bit 0 and to $-V_R$ for bit 1.
-3. By **Thevenin's theorem and superposition**, each bit contributes a binary-weighted voltage: $b_2$ → $V_R/2$, $b_1$ → $V_R/4$, $b_0$ → $V_R/8$.
-4. **Output:** **$V_0=V_R\left[\frac{b_2}{2^1}+\frac{b_1}{2^2}+\frac{b_0}{2^3}\right]$**; e.g. 101 → $V_R(1/2+1/8)=0.625V_R$. 
-5. **Advantages:** only **two resistor values (R and 2R)**, so accurate resistors are easy to choose; more bits just need more R-2R sections. (R is typically 2.5–10 kΩ.)
-
-> $V_0=V_R\left[\dfrac{b_2}{2}+\dfrac{b_1}{4}+\dfrac{b_0}{8}\right]$
-
-| $b_2$ | $b_1$ | $b_0$ | $V_0$ |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | $V_R/8$ |
-| 0 | 1 | 0 | $2V_R/8$ |
-| 0 | 1 | 1 | $3V_R/8$ |
-| 1 | 0 | 0 | $4V_R/8$ |
-| 1 | 0 | 1 | $5V_R/8$ |
-| 1 | 1 | 0 | $6V_R/8$ |
-| 1 | 1 | 1 | $7V_R/8$ |
-
-**Q.** Find the output of a 4-bit R-2R DAC for 1011 if $V_R$ = 10 V.
-
-**Sol:** $V_0=10\left[\dfrac12+0+\dfrac18+\dfrac1{16}\right]=10\times\dfrac{11}{16}$
-
-**∴ $V_0$ = 6.875 V**
-
-**Q10. Write about successive approximation method ADC.**
-
-<img src="images/be/u5_q10_sar_adc.png" alt="Successive Approximation ADC" width="380">
-
-*Fig: Successive Approximation ADC*
-
-1. **Principle:** the unknown analog input is approximated against an n-bit digital value **one bit at a time, starting with the MSB**, halving the range at each step. It is the most widely used ADC; conversion time is constant and ∝ number of bits.
-2. **Blocks:** **successive approximation register (SAR)**, n-bit DAC and comparator. The DAC output $V_D$ goes to the comparator's (+) input and the unknown $V_A$ to the other input; the comparator output drives the SAR logic.
-3. **Steps:** on start, the SAR sets **MSB = 1** and the others 0 (trial code 1000). If $V_A>V_D$ the bit is kept, otherwise it is reset to 0. The next bit is then set to 1 and compared.
-4. **Example (4-bit, $V_A$ = 11 V):** 1000 (8 V) keep → 1100 (12 V) reset → 1010 (10 V) keep → **1011 (11 V)** = $V_A$, so conversion stops.
-5. **Advantages:** small, **constant conversion time** independent of $V_A$; faster than counter type; good speed/power; compact and cheap compared with flash. Disadvantages: complex circuit; slower than flash. Use: data acquisition at > 10 kHz sampling.
-
-| Trial code | $V_D$ | Compare with 11 V | Bit |
-|---|---|---|---|
-| 1000 | 8 V | $V_A>V_D$ | keep 1 |
-| 1100 | 12 V | $V_A<V_D$ | reset to 0 |
-| 1010 | 10 V | $V_A>V_D$ | keep 1 |
-| 1011 | 11 V | $V_A=V_D$ | keep 1 |
-
-**∴ Digital output = 1011**
-
-**Q11. Explain flash type ADC.**
-
-<img src="images/be/u5_q11_flash_adc.png" alt="2-bit Flash ADC" width="380">
-
-*Fig: 2-bit Flash ADC*
-
-1. **Principle:** **compares the analog input with a set of reference voltages** at the same time. It is also called a parallel ADC. An n-bit output needs $2^n-1$ comparators.
-2. **2-bit circuit:** **3 op-amp comparators**. $V_A$ goes to all non-inverting inputs; the inverting inputs get V/4, 2V/4, 3V/4 from a resistive divider on +V.
-3. A comparator gives **logic 1** (positive saturation) when $V_A$ exceeds its reference, else 0. E.g. $V_A<V/4$ → $C_1C_2C_3=000$ → coding circuit/**encoder** → $B_1B_0=00$.
-4. **3-bit example (0–10 V):** 7 comparators; $V_A$ = 5 V gives comparator outputs 1111000, which the encoder turns into **100**.
-5. **Advantages:** **fastest** (≤ 100 ns), simple. Disadvantages: not suitable for many bits; comparators double per added bit.
-
-| Input $V_A$ | $C_1$ | $C_2$ | $C_3$ | $B_1$ | $B_0$ |
-|---|---|---|---|---|---|
-| 0 to V/4 | 0 | 0 | 0 | 0 | 0 |
-| V/4 to 2V/4 | 1 | 0 | 0 | 0 | 1 |
-| 2V/4 to 3V/4 | 1 | 1 | 0 | 1 | 0 |
-| 3V/4 to V | 1 | 1 | 1 | 1 | 1 |
-
-> $\text{No. of comparators}=2^n-1$
-
-**3-bit flash ADC (0 to 10 V):**
-
-| Input (V) | Comparators on | Output |
-|---|---|---|
-| 0 to 0.625 | 0 | 000 |
-| 0.625 to 1.875 | 1 | 001 |
-| 1.875 to 3.125 | 2 | 010 |
-| 3.125 to 4.375 | 3 | 011 |
-| 4.375 to 5.625 | 4 | 100 |
-| 5.625 to 6.875 | 5 | 101 |
-| 6.875 to 8.125 | 6 | 110 |
-| 8.125 to 10 | 7 | 111 |
-
-**Q12. Explain the construction and operation of strain gauge.**
-
-<img src="images/be/u5_q12_strain_gauge.png" alt="Strain Gauge - Unbonded and Bonded Types" width="380">
-
-*Fig: Strain Gauge - Unbonded and Bonded Types*
-
-1. **Principle:** when a metal conductor is **stretched or compressed**, its resistance changes because of changes in length, cross-section and resistivity (piezo-resistive effect). It is a passive transducer; sensitivity is given by the gauge factor $G=\frac{\Delta R/R}{\Delta l/l}$.
-2. **Unbonded gauge:** **four equal resistance wires** on a platform, moved by a force rod. Under force, elements A and D lengthen and B and C shorten.
-3. The four wires form a **Wheatstone bridge** (balanced when $R_AR_C=R_BR_D$). The force unbalances the bridge and gives an output voltage **∝ pressure/force**.
-4. **Bonded wire gauge:** a grid of fine wire (~25 µm) **cemented** to a thin paper or Bakelite base and covered for protection. The base is bonded to the structure with adhesive, which transfers the strain well to the wires.
-5. **Applications:** residual stress, vibration, torque, bending/deflection, compression/tension and strain measurement.
-
-**Q13. Write the block diagram of instrumentation system.**
-
-<img src="images/be/u5_q13_instrumentation_block.png" alt="Instrumentation System - Block Diagram" width="380">
-
-*Fig: Instrumentation System - Block Diagram*
-
-1. **Instrumentation system:** instruments used to **record, monitor, indicate and control** physical parameters (pressure, temperature, …).
-2. **Primary sensing element (sensor):** a transducer senses the physical quantity and converts it into an analog signal. **Variable conversion element:** converts it into a suitable form without changing the information (secondary transducer).
-3. **Variable manipulation element:** **changes the numerical value** (amplifies/attenuates) to bring the signal into a suitable range.
-4. **Data transmission element:** carries data to a distant place, e.g. a furnace, by **pneumatic pipe, electrical cable or radio link**. With a radio link the system is a telemetry system.
-5. **Data presentation / controlling element:** **indicating, recording or controlling**; the output may also go to a controller.
-
-**Q14. What are the types of analog to digital converters (ADC)?**
-
-1. **Flash (parallel) ADC:** $2^n-1$ comparators work simultaneously; the **fastest**.
-2. **Successive approximation ADC:** SAR + DAC + comparator, bit by bit from the MSB; **constant conversion time**; most widely used.
-3. **Counter type (digital ramp) ADC:** a counter drives a DAC until $V_D$ reaches $V_A$; conversion time depends on $V_A$; slower than SAR.
-4. **Continuous (tracking) type ADC:** an up/down counter follows the input continuously.
-5. **Dual-slope (integrating) ADC:** high accuracy and noise rejection, but slow (used in digital voltmeters).
-
-| | Flash | SAR | Counter type |
-|---|---|---|---|
-| Speed | Fastest | Medium | Slow |
-| Conversion time | 1 step | n clocks | up to $2^n$ clocks |
-| Comparators | $2^n-1$ | 1 | 1 |
-| Cost | High | Medium | Low |
-
-**Q15. Define (or differentiate) active and passive transducers with examples.**
-
-| Active transducer | Passive transducer |
-|---|---|
-| Does not need an external power source | Needs external power supply |
-| Self-generating: develops its own voltage/current | Also called externally powered |
-| Output comes directly from the physical input | Output is a change in R, L or C, read by an excitation circuit |
-| e.g. thermocouple, piezoelectric crystal, photovoltaic cell, tacho-generator | e.g. strain gauge (resistive), LVDT (inductive), capacitive transducers, thermistor |
-
----
-
-## Unit 3 - Remaining topics
-
-### Oscillator basics
-
-<img src="images/be/u3_oscillator_block.png" alt="Block diagram of a practical oscillator" width="380">
-
-*Fig: Block diagram of a practical oscillator*
-
-**Oscillator:** a circuit which generates ac output without any ac input. It converts dc into ac. It is an amplifier with positive feedback.
-
-**Classification:**
-
-1. **Sinusoidal (harmonic):** output is a sine wave, 20 Hz to 1 GHz.
-2. **Non-sinusoidal (relaxation):** square or saw-tooth output, 0 Hz to 20 MHz.
-
-**Types of sinusoidal oscillators:**
-
-1. Tuned circuit (LC): Hartley, Colpitts. Used at radio frequency.
-2. RC: phase shift, Wien bridge. Used at audio frequency.
-3. Crystal: highly stable, up to 10 MHz.
-4. Negative resistance: tunnel diode.
-
-**Damped oscillations:** amplitude decreases with time because the losses are not compensated.
-
-**Undamped oscillations:** amplitude remains constant with time.
-
-**Tank circuit:** L and C in parallel. Energy changes between the electric field of C and the magnetic field of L, so an oscillatory current flows. It decides the frequency.
-
-**Parts of a practical oscillator:** tank circuit + transistor amplifier + feedback circuit (positive).
-
-**Drawbacks of LC oscillators:** frequency instability, poor waveform, cannot be used for low frequency, inductors are bulky and costly. So RC oscillators are used.
-
-| RC oscillators | LC oscillators |
-|---|---|
-| Frequency depends on R and C | Frequency depends on L and C |
-| Low (audio) frequency | High (radio) frequency |
-| Phase shift, Wien bridge | Hartley, Colpitts, Clapp |
-
-| Hartley | Colpitts |
-|---|---|
-| Two inductors, one capacitor | Two capacitors, one inductor |
-| $L_T=L_1+L_2+2M$ | $C_T=\frac{C_1C_2}{C_1+C_2}$ |
-| $h_{fe}\ge L_1/L_2$ | $h_{fe}\ge C_2/C_1$ |
-| Less stable | More stable |
-
-Note: positive feedback = regenerative feedback. Negative feedback = degenerative feedback.
-
-### Four basic amplifiers
-
-| Amplifier | Output ∝ input | Ideal $R_i$ | Ideal $R_o$ | Feedback used |
-|---|---|---|---|---|
-| Voltage | $V_o\propto V_s$ | ∞ | 0 | Voltage series |
-| Current | $I_o\propto I_s$ | 0 | ∞ | Current shunt |
-| Transconductance | $I_o\propto V_s$ | ∞ | ∞ | Current series |
-| Transresistance | $V_o\propto I_s$ | 0 | 0 | Voltage shunt |
-
-### Effect of negative feedback on bandwidth and gain
-
-**Q. Prove that negative feedback increases the bandwidth.**
-
-<img src="images/be/u3_bandwidth.png" alt="Bandwidth with and without feedback" width="380">
-
-*Fig: Bandwidth with and without feedback*
-
-**Sol:** Gain at high frequency, $A=\dfrac{A_m}{1+jf/f_H}$
-
-With feedback, $A_f=\dfrac{A}{1+A\beta}$
-
-Substituting A, $A_f=\dfrac{A_m}{1+A_m\beta+jf/f_H}$
-
-Dividing by $(1+A_m\beta)$, $A_f=\dfrac{A_m/(1+A_m\beta)}{1+jf/[f_H(1+A_m\beta)]}$
-
-∴ the new upper cut-off frequency is $f_H(1+A_m\beta)$. Similarly the lower one is $\dfrac{f_L}{1+A_m\beta}$
-
-> $f_{Hf}=f_H(1+A\beta)\qquad f_{Lf}=\dfrac{f_L}{1+A\beta}$
-
-So bandwidth increases by $(1+A\beta)$ and gain decreases by $(1+A\beta)$. Hence gain × bandwidth = constant.
-
-**Q. Show that negative feedback improves the stability of gain.**
-
-**Sol:** $A_f=\dfrac{A}{1+A\beta}$
-
-Differentiating w.r.t. A, $\dfrac{dA_f}{dA}=\dfrac{1}{(1+A\beta)^2}$
-
-Dividing by $A_f$,
-
-> $\dfrac{dA_f}{A_f}=\dfrac{1}{1+A\beta}\cdot\dfrac{dA}{A}$
-
-So the change in gain is reduced by $(1+A\beta)$ times. $(1+A\beta)$ is called **desensitivity**.
-
-### Problems
-
-**Q.** A negative feedback amplifier has A = 100 and $A_f$ = 30. The upper cut-off frequency is 10 kHz. Find the bandwidth with feedback.
-
-**Sol:** $A_f=\dfrac{A}{1+A\beta}$
-
-$1+A\beta=\dfrac{100}{30}=3.33$
-
-$\beta=\dfrac{2.33}{100}=0.0233$
-
-$BW_f=f_H(1+A\beta)=10\times3.33$
-
-**∴ $BW_f$ = 33.3 kHz**
-
-**Q.** An amplifier with feedback has gain 100. If the gain without feedback changes by 20%, the gain with feedback should not change more than 2%. Find A and β.
-
-**Sol:** $1+A\beta=\dfrac{20}{2}=10$
-
-$A=A_f(1+A\beta)=100\times10=$ **1000**
-
-$\beta=\dfrac{10-1}{1000}=$ **0.009**
-
-### General equation of LC oscillator
-
-Let $Z_1,Z_2,Z_3$ be the reactances of the tank circuit. $A=-\dfrac{h_{fe}Z_L}{h_{ie}}$ and $A\beta=1$ gives
-
-> $h_{ie}(Z_1+Z_2+Z_3)+Z_1Z_2(1+h_{fe})+Z_1Z_3=0$
-
-Here the imaginary part gives $X_1+X_2+X_3=0$ (frequency).
-
-1. **Hartley:** $\omega L_1+\omega L_2-\dfrac{1}{\omega C}=0$, so $\omega^2=\dfrac{1}{(L_1+L_2)C}$ and $f=\dfrac{1}{2\pi\sqrt{(L_1+L_2)C}}$
-2. **Colpitts:** $-\dfrac{1}{\omega C_1}-\dfrac{1}{\omega C_2}+\omega L=0$, so $\omega^2=\dfrac1L\left(\dfrac1{C_1}+\dfrac1{C_2}\right)$ and $f=\dfrac{1}{2\pi\sqrt{LC_T}}$
-
-The real part gives the condition $h_{fe}=\dfrac{X_1}{X_2}$.
-
-### Formulas
-
-| | $R_{if}$ | $R_{of}$ |
-|---|---|---|
-| Voltage series | $R_i(1+\beta A_V)$ | $\frac{R_o}{1+\beta A_v}$ |
-| Voltage shunt | $\frac{R_i}{1+\beta R_M}$ | $\frac{R_o}{1+\beta R_m}$ |
-| Current series | $R_i(1+\beta G_M)$ | $R_o(1+\beta G_m)$ |
-| Current shunt | $\frac{R_i}{1+\beta A_I}$ | $R_o(1+\beta A_i)$ |
-
-1. Gain: $A_f=\frac{A}{1+A\beta}$ (negative), $A_f=\frac{A}{1-A\beta}$ (positive)
-2. Bandwidth: $f_{Hf}=f_H(1+A\beta)$, $f_{Lf}=\frac{f_L}{1+A\beta}$
-3. Hartley: $f=\frac{1}{2\pi\sqrt{(L_1+L_2+2M)C}}$
-4. Colpitts: $f=\frac{1}{2\pi\sqrt{LC_T}}$, $C_T=\frac{C_1C_2}{C_1+C_2}$
-5. RC phase shift: $f=\frac{1}{2\pi RC\sqrt6}$, gain ≥ 29
-6. Wien bridge: $f=\frac{1}{2\pi RC}$, gain ≥ 3
-7. Crystal: $f_s=\frac{1}{2\pi\sqrt{LC}}$, $f_p=\frac{1}{2\pi\sqrt{LC_T}}$
-
-### 2 mark questions
-
-1. **What is feedback? What is its purpose?** Injecting a fraction of output energy back to the input. Purpose: to reduce noise and make the amplifier stable.
-2. **Define open loop gain, closed loop gain and loop gain.** $A=V_o/V_i$ (without feedback), $A_f=V_o/V_s$ (with feedback), loop gain $=A\beta$.
-3. **What is feedback factor?** $\beta=V_f/V_o$
-4. **What is desensitivity?** The factor $(1+A\beta)$ by which the gain change is reduced.
-5. **State Barkhausen criterion.** $\lvert A\beta\rvert=1$ and total phase shift of the loop = 0° or 360°.
-6. **What is sampling and mixing?** Sampling is taking a part of the output (voltage or current). Mixing is combining it with the input (series or shunt).
-7. **Name the four feedback topologies.** Voltage series, voltage shunt, current series, current shunt.
-8. **Which feedback increases $R_i$ and decreases $R_o$?** Voltage series.
-9. **What is piezo-electric effect?** When mechanical stress is applied on one face of a crystal, a voltage develops across the opposite faces, and vice versa. Ex: quartz, Rochelle salt, tourmaline.
-10. **Advantages of crystal oscillator?** Excellent frequency stability, high Q, high frequency, automatic amplitude control.
-11. **Why LC oscillators are not used at low frequency?** The value of L needed becomes very large, so size and cost increase.
-12. **Condition for sustained oscillations in Hartley?** $h_{fe}\ge L_1/L_2$
-13. **What are damped and undamped oscillations?** Damped: amplitude decreases with time. Undamped: amplitude remains constant.
-14. **Why three RC sections in phase shift oscillator?** Each gives 60°, three give 180°, and the CE amplifier gives another 180°. Total 360°.
-15. **Use of RFC?** It passes dc and blocks high frequency ac from going to the supply.
-16. **Use of the tungsten lamp in Wien bridge?** To keep the output amplitude constant.
-17. **What factors change the frequency of an oscillator?** Supply variation, temperature, load variation.
-
----
-
-## Unit 4 - Remaining topics
-
-### Voltage follower and comparator
-
-<img src="images/be/u4_follower_comparator.png" alt="Voltage follower and comparator" width="380">
-
-*Fig: Voltage follower and comparator*
-
-1. **Voltage follower (unity gain buffer):** output is joined directly to (−), so $V_o=V_{in}$ and $A_v=1$. It has high $R_i$ and low $R_o$, used for impedance matching.
-2. **Comparator:** op-amp in open loop. If $V_{in}>V_{ref}$ the output is $+V_{sat}$, otherwise $-V_{sat}$.
-3. **Virtual short:** since $A_{OL}=\infty$, $V_+-V_-=V_o/A_{OL}=0$, so $V_-=V_+$. If (+) is grounded, (−) is also at 0 V, this is called **virtual ground**.
-4. **Why open loop op-amp is not used as amplifier:** the gain is very high, so even small noise drives the output to saturation.
-
-| | Ideal | IC 741 |
-|---|---|---|
-| Open loop gain | ∞ | $2\times10^5$ |
-| Input resistance | ∞ | 2 MΩ |
-| Output resistance | 0 | 75 Ω |
-| CMRR | ∞ | 90 dB |
-| Slew rate | ∞ | 0.5 V/µs |
-| Unity gain bandwidth | ∞ | 1 MHz |
-
-### Formulas
-
-1. Inverting: $A_v=-\frac{R_f}{R_i}$
-2. Non-inverting: $A_v=1+\frac{R_1}{R_2}$ ($R_1$ = feedback resistor)
-3. Difference amplifier: $v_0=\frac{R_2}{R_1}(v_2-v_1)$
-4. Adder: $V_0=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)$
-5. Integrator: $V_o=-\frac{1}{RC}\int V_{in}dt$
-6. Differentiator: $V_o=-RC\frac{dV_{in}}{dt}$
-7. Schmitt: $V_{UT},V_{LT}=\pm\frac{R_1}{R_1+R_2}V_{sat}$, $V_H=\frac{2R_1V_{sat}}{R_1+R_2}$
-8. $CMRR=\frac{A_d}{A_{cm}}$, $PSRR=\frac{\Delta V_{io}}{\Delta V}$, $SR=\frac{\Delta V_o}{\Delta t}$
-9. $I_B=\frac{I_{B1}+I_{B2}}{2}$, $I_{io}=\lvert I_{B1}-I_{B2}\rvert$
-
-### 2 mark questions
-
-1. **Define op-amp.** A direct coupled high gain amplifier with one or more differential amplifiers, followed by a level translator and output stage.
-2. **Why it is called operational amplifier?** It performs mathematical operations like addition, subtraction, integration, differentiation.
-3. **What is virtual short?** In an ideal op-amp $V_-=V_+$ and no current enters the inputs.
-4. **Define input offset voltage.** The small voltage applied between the inputs to make $V_o=0$.
-5. **Define output offset voltage.** The output voltage present when both inputs are equal ($V_1=V_2$).
-6. **Define input bias current.** Average of the two input currents, $I_B=\frac{I_{B1}+I_{B2}}{2}$
-7. **Define input offset current.** Difference of the two input currents, $I_{io}=\lvert I_{B1}-I_{B2}\rvert$
-8. **Define output voltage swing.** The range of output between $+V_{sat}$ and $-V_{sat}$.
-9. **Define PSRR.** Ratio of change in input offset voltage to change in supply voltage.
-10. **Define gain bandwidth product.** The bandwidth of op-amp when the gain is 1 (unity gain bandwidth).
-11. **Use of level shifter?** To bring the dc level to zero volts with respect to ground.
-12. **What is hysteresis?** $V_H=V_{UT}-V_{LT}$. It gives noise immunity.
-13. **What is a precision rectifier?** Op-amp + diode, it rectifies signals below 0.7 V.
-14. **What is an integrator output for a square wave?** Triangular wave. For a sine wave it is cosine.
-15. **What is a differentiator output for a square wave?** Spikes. For a cosine wave it is sine.
-16. **What is an averaging amplifier?** An adder with $R_f=R/n$.
-17. **Full forms:** CMRR - Common Mode Rejection Ratio, PSRR - Power Supply Rejection Ratio, SR - Slew Rate, UTP/LTP - Upper/Lower Threshold (Trip) Point.
-
----
-
-## Unit 5 - Remaining topics
-
-### Electronic instrumentation system
-
-1. **Input unit (transducer):** converts the measured quantity into an electrical signal.
-2. **Signal conditioning unit:** amplifies, filters and modifies the weak signal (amplifiers, filters, ADC).
-3. **Output unit:** indicates or stores the result (meter, CRO, chart recorder, computer).
-
-| Sensor | Transducer |
-|---|---|
-| Only senses the physical change | Senses and converts it into electrical form |
-| Output may not be directly useful | Output is always meaningful |
-| Part of a transducer | Sensor + signal conditioning |
-
-| Resistive | Inductive | Capacitive |
-|---|---|---|
-| Change in R | Change in L | Change in C |
-| Strain gauge, thermistor | LVDT | Capacitive pressure sensor |
-
-| ADC | DAC |
-|---|---|
-| Converts analog to digital | Converts digital to analog |
-| Flash, SAR, counter type | R-2R ladder, weighted resistor |
-| Uses comparators | Uses op-amp adder |
-
-**Limitations of LVDT:** large displacement is needed for high output, must be shielded from magnetic fields, affected by vibration and temperature.
-
-### Formulas
-
-1. Gauge factor: $G=\frac{\Delta R/R}{\Delta l/l}$, strain $S=\frac{\Delta l}{l}$
-2. LVDT: $e_{out}=e_1-e_2$
-3. Thermocouple: about 50 µV/°C
-4. R-2R DAC: $V_0=V_R\left[\frac{b_2}{2}+\frac{b_1}{4}+\frac{b_0}{8}\right]$
-5. Resolution $=\frac{V_{Ref}}{2^n-1}$
-6. Flash ADC: $2^n-1$ comparators. SAR ADC: n clock pulses.
-
-### 2 mark questions
-
-1. **Full form of LVDT?** Linear Variable Differential Transformer.
-2. **What is sensor? What is transduction element?** Sensor gives a measurable response to a physical change. Transduction element converts it into electrical form.
-3. **What is primary and secondary transducer?** Primary changes the physical quantity to a mechanical signal. Secondary changes the mechanical signal to electrical.
-4. **What is an inverse transducer?** It converts an electrical quantity into a physical quantity.
-5. **Applications of strain gauge?** Residual stress, vibration, torque, bending and deflection, compression and tension.
-6. **What is piezo-resistive effect?** Change in resistivity of a conductor when it is strained.
-7. **What is a rosette?** Combination of two or more strain gauges to measure strain in more than one direction.
-8. **Null position of LVDT?** Core at the centre, $e_1=e_2$, so $e_{out}=0$.
-9. **Why LVDT secondaries are in series opposition?** To get the difference output $e_1-e_2$, which gives both amount and direction of motion.
-10. **What is Seebeck effect?** When two dissimilar metals are joined and the junctions are at different temperatures, an emf is produced.
-11. **What is a telemetry system?** Instrumentation system which uses a radio link for data transmission.
-12. **Advantage of R-2R ladder DAC?** Only two resistor values R and 2R are needed.
-13. **How many comparators for 2-bit, 3-bit and 4-bit flash ADC?** 3, 7, 15 ($2^n-1$).
-14. **Full form of SAR, MSB, LSB, ADC, DAC?** Successive Approximation Register, Most Significant Bit, Least Significant Bit, Analog to Digital Converter, Digital to Analog Converter.
-15. **Why SAR ADC is popular?** Conversion time is constant and small, and it does not depend on the input.
-16. **What is a data acquisition system?** A system which collects physical data using transducers, conditions it and converts it into digital form for display or storage.
-
----
-
 ## Unit 1 - PN Diode, Rectifiers, Zener, CRO
 
 ### PN junction diode
@@ -1932,6 +723,8 @@ $I_B=1.05-1=$ **0.05 mA**
 
 ### Configurations (CB, CE, CC)
 
+**Definition:** A transistor has three terminals, so one terminal is made common to the input and output. Depending on the common terminal there are three configurations: common base (CB), common emitter (CE) and common collector (CC).
+
 **Q. Draw the CE configuration and explain its input and output characteristics.** (imp)
 
 <img src="images/be/u2_ce_configuration.png" alt="CE Configuration - Circuit and Characteristics" width="380">
@@ -2029,6 +822,8 @@ For CE: $V_b=h_{ie}I_b+h_{re}V_c$ and $I_c=h_{fe}I_b+h_{oe}V_c$
 Voltage divider bias is mostly used because its Q-point does not depend on β.
 
 ### CE amplifier
+
+**Definition:** A CE amplifier is a single stage BJT amplifier in which the emitter is common to the input and output. It gives high voltage and current gain with a 180° phase shift.
 
 **Q. How does a transistor act as an amplifier in CE configuration?** (imp)
 
@@ -2219,6 +1014,1184 @@ $g_m=\dfrac{-2}{-4}\sqrt{2.5\times10}=0.5\times5=$ **2.5 mS**
 18. **Define transconductance.** $g_m=\Delta I_D/\Delta V_{GS}$ at constant $V_{DS}$.
 19. **Applications of BJT?** Amplifier, switch, oscillator, buffer.
 20. **Applications of JFET?** Amplifier, switch, voltage controlled resistor.
+
+---
+
+## Unit 3 - Feedback Amplifiers and Oscillators
+
+### Q1. Explain negative feedback with block diagram and obtain expression for its closed-loop gain.
+<img src="images/be/u3_q1_negative_feedback_block.png" alt="Negative Feedback Amplifier - Block Diagram" width="380">
+
+*Fig: Negative Feedback Amplifier - Block Diagram*
+
+**Feedback:** the process of injecting a fraction of the output energy back to the input is called feedback.
+
+**Negative feedback:** if the feedback signal is **out of phase** with the input and opposes it, it is called negative feedback.
+
+**Blocks:**
+
+1. **Signal source:** voltage source $V_s$ with series $R_s$, or current source $I_s$ with parallel $R_s$.
+2. **Mixer (comparator):** mixes the source signal and feedback signal. It can be series or shunt.
+3. **Basic amplifier:** open loop gain $A=\dfrac{V_o}{V_i}$
+4. **Sampling network:** takes a part of the output (voltage sampling or current sampling).
+5. **Feedback network:** made of R, L, C. Feedback factor $\beta=\dfrac{V_f}{V_o}$
+
+**Closed loop gain:**
+
+Feedback voltage, $V_f=\beta V_o$
+
+For negative feedback, $V_i=V_s-V_f=V_s-\beta V_o$
+
+Output, $V_o=AV_i=A(V_s-\beta V_o)$
+
+$V_o+A\beta V_o=AV_s$
+
+$V_o(1+A\beta)=AV_s$
+
+> $A_f=\dfrac{V_o}{V_s}=\dfrac{A}{1+A\beta}$
+
+Here $A\beta$ = loop gain and $(1+A\beta)$ = desensitivity factor.
+
+Since $(1+A\beta)>1$, $A_f<A$. So the gain decreases but it becomes stable. If $A\beta\gg1$, $A_f\approx\dfrac1\beta$.
+
+### Q2. Explain positive feedback with block diagram and obtain expression for its closed-loop gain.
+<img src="images/be/u3_q2_positive_feedback_block.png" alt="Positive Feedback Amplifier - Block Diagram" width="380">
+
+*Fig: Positive Feedback Amplifier - Block Diagram*
+
+**Positive feedback:** if the feedback signal is **in phase** with the input and aids it, it is called positive feedback.
+
+**Blocks:**
+
+1. **Signal source:** gives the input signal $V_s$.
+2. **Mixer:** adds the feedback signal to the input, so $V_i=V_s+V_f$.
+3. **Basic amplifier:** open loop gain $A=\dfrac{V_o}{V_i}$.
+4. **Sampling network:** takes a part of the output.
+5. **Feedback network:** feedback factor $\beta=\dfrac{V_f}{V_o}$, same phase as input.
+
+**Closed loop gain:**
+
+$V_f=\beta V_o$
+
+For positive feedback, $V_i=V_s+V_f=V_s+\beta V_o$
+
+$V_o=A(V_s+\beta V_o)$
+
+$AV_s+A\beta V_o=V_o$
+
+$AV_s=V_o(1-A\beta)$
+
+> $A_f=\dfrac{V_o}{V_s}=\dfrac{A}{1-A\beta}$
+
+**Points:**
+
+1. $A\beta$ is the loop gain. Here $(1-A\beta)<1$, so $A_f>A$: the gain increases.
+2. If $A\beta=1$, then $A_f=\infty$. There is output without any input, so the amplifier works as an **oscillator** (Barkhausen criterion).
+3. Positive feedback is also called **regenerative** feedback.
+4. It reduces stability and bandwidth, and increases noise and distortion.
+5. So it is not used in amplifiers; it is used in **oscillators** and multivibrators.
+
+### Q3. Explain the term negative feedback. What are the advantages of negative feedback?
+1. **Negative feedback:** the feedback energy (voltage or current) is out of phase with the input and opposes it. $A_f=\dfrac{A}{1+A\beta}$
+2. **Need:** every high gain amplifier also amplifies noise (hum) caused by sudden temperature changes and stray electric and magnetic fields. Feeding back a part of the output in phase opposition reduces this noise.
+
+**Advantages:**
+
+1. Stability of gain is improved.
+2. Distortion is reduced.
+3. Noise is reduced.
+4. Bandwidth is increased.
+5. Input impedance increases and output impedance decreases (for voltage series).
+6. Range of uniform operation is increased.
+
+**Drawback:** gain is reduced by the factor $(1+A\beta)$.
+
+### Q4. Differentiate positive feedback and negative feedback.
+| Parameter | Positive feedback | Negative feedback |
+|---|---|---|
+| Feedback vs input signal | In phase | Out of phase |
+| Overall phase shift | 0° or 360° | 180° |
+| Gain | $A/(1-A\beta)$, increases | $A/(1+A\beta)$, decreases |
+| Output voltage, noise | Increase | Decrease |
+| Stability | Becomes poor | Becomes better |
+| Applications | Oscillators | Amplifiers |
+
+### Q5. Classify negative feedback amplifiers. Compare their performance in a tabular column.
+1. **Basic amplifiers (4 types):** **voltage amplifier** (ideal $R_i=\infty$, $R_o=0$); current amplifier ($R_i=0$, $R_o=\infty$); transconductance amplifier ($R_i=\infty$, $R_o=\infty$, output current ∝ input voltage); transresistance amplifier ($R_i=0$, $R_o=0$, output voltage ∝ input current).
+2. **Negative feedback topologies (4 types):** **voltage-series**, voltage-shunt, current-series, current-shunt.
+3. The first word is the **sampling** at the output: voltage = shunt connection; current = series connection.
+4. The second word is the **mixing** at the input: series or shunt.
+5. **Comparison:**
+
+| Characteristic | V-series | V-shunt | I-series | I-shunt |
+|---|---|---|---|---|
+| Voltage gain | Decreases | Decreases | Decreases | Decreases |
+| Bandwidth | Increases | Increases | Increases | Increases |
+| Input resistance | Increases | Decreases | Increases | Decreases |
+| Output resistance | Decreases | Decreases | Increases | Increases |
+| Harmonic distortion | Decreases | Decreases | Decreases | Decreases |
+| Noise | Decreases | Decreases | Decreases | Decreases |
+
+**Applications of negative feedback:** regulated power supply (RPS), and amplifiers where large bandwidth is needed.
+
+### Q6. Draw negative feedback topology block diagrams.
+<img src="images/be/u3_q6_voltage_series.png" alt="Voltage-Series Feedback" width="380">
+
+*Fig: Voltage-Series Feedback*
+
+<img src="images/be/u3_q6_voltage_shunt.png" alt="Voltage-Shunt Feedback" width="380">
+
+*Fig: Voltage-Shunt Feedback*
+
+<img src="images/be/u3_q6_current_series.png" alt="Current-Series Feedback" width="380">
+
+*Fig: Current-Series Feedback*
+
+<img src="images/be/u3_q6_current_shunt.png" alt="Current-Shunt Feedback" width="380">
+
+*Fig: Current-Shunt Feedback*
+
+1. **Voltage-series** (**shunt-driven series-fed**, parallel-series): the feedback network is in shunt with the output and in series with the input, so $R_o$↓ and $R_i$↑.
+2. **Voltage-shunt** (**shunt-driven shunt-fed**, parallel-parallel): shunt at the output and shunt at the input, so $R_o$↓ and $R_i$↓.
+3. **Current-series** (**series-driven series-fed**, series-series): series at the output and series at the input, so $R_o$↑ and $R_i$↑.
+4. **Current-shunt** (**series-driven shunt-fed**, series-parallel): series at the output and shunt at the input, so $R_o$↑ and $R_i$↓.
+5. Each block diagram shows: source → mixer (Σ) → amplifier A → output sampled by network β → fed back to the mixer.
+Note: in current series and current shunt, the output **current** is sampled (not voltage).
+
+### Q7. Differentiate amplifier and oscillator.
+| Amplifier | Oscillator |
+|---|---|
+| Increases the strength of the input signal | Generates a signal without any ac input |
+| Needs an external ac input | Needs only dc supply (converts dc → ac) |
+| Frequency, waveform and magnitude set by the input signal | Set by the circuit components themselves |
+| Uses negative feedback | Uses positive feedback |
+| Loop gain $\lvert A\beta\rvert<1$ | $\lvert A\beta\rvert=1$ (Barkhausen) |
+
+### Q8. State Barkhausen criterion for oscillation (conditions for oscillations).
+1. Positive feedback alone is **not sufficient** to give oscillations of constant amplitude; two conditions are needed.
+2. **Condition 1 (magnitude):** the loop gain must be **unity**, $\lvert A\beta\rvert=1$ (amplifier gain × feedback-network gain = 1).
+3. **Condition 2 (phase):** the **phase shift around the loop** must be 0° or 360° (an integral multiple of 2π).
+4. If $\lvert A\beta\rvert>1$ the oscillations grow; if $\lvert A\beta\rvert<1$ they are **damped** (die out).
+5. In practice $\lvert A\beta\rvert$ is kept slightly above 1; noise and switch-on transients start the oscillation.
+
+> $\lvert A\beta\rvert=1\qquad\angle A\beta=0^\circ\text{ or }360^\circ$
+
+### Q9. Draw the circuit of Colpitts oscillator and explain the working.
+<img src="images/be/u3_q9_colpitts_oscillator.png" alt="Colpitts Oscillator" width="380">
+
+*Fig: Colpitts Oscillator*
+
+1. **Construction:** $R_1$, $R_2$, $R_e$ give the **bias**; $C_e$ gives an ac ground and temperature stabilisation; $C_c$, $C_b$ block dc; the RFC passes dc and blocks RF.
+2. **Tank circuit:** two capacitors **$C_1$, $C_2$** in series with an inductor L across them; the $C_1$–$C_2$ junction is earthed. The voltage across $C_1$ gives the regenerative feedback.
+3. **Operation:** at switch-on a transient current starts **oscillations** in the tank; the ac voltage across $C_1$ is applied to the base–emitter and appears amplified at the collector, supplying the tank losses.
+4. Because the $C_1$–$C_2$ junction is grounded, the two ends of the tank are **180°** out of phase. The CE transistor adds **180°**, so the loop totals 360°. Oscillations are sustained when $\lvert\beta A\rvert\ge1$.
+5. **Frequency:** $f=\frac{1}{2\pi\sqrt{LC_T}}$, with $C_T=\frac{C_1C_2}{C_1+C_2}$.
+6. **Advantages:** very high frequencies, **high frequency stability**, few components. Applications: RF oscillator, local oscillator in radio receivers, mobile applications.
+
+> $f=\dfrac{1}{2\pi\sqrt{LC_T}},\quad C_T=\dfrac{C_1C_2}{C_1+C_2}$
+
+**Q.** Find the frequency of a Colpitts oscillator if $C_1$ = 30 pF, $C_2$ = 60 pF and L = 10 µH.
+
+**Sol:** $C_T=\dfrac{30\times60}{30+60}=20$ pF
+
+$f=\dfrac{1}{2\pi\sqrt{10\times10^{-6}\times20\times10^{-12}}}$
+
+**∴ f = 11.25 MHz**
+
+### Q10. Describe the construction of RC phase-shift oscillator and explain its working.
+<img src="images/be/u3_q10_rc_phase_shift.png" alt="RC Phase-Shift Oscillator" width="380">
+
+*Fig: RC Phase-Shift Oscillator*
+
+1. **Principle:** in one RC section, the output across R **leads** the input by an angle φ (90° if R → 0). In practice R is chosen to give 60° per section.
+2. **Construction:** a **single-transistor CE amplifier** plus an RC phase-shift network of three RC sections ($R_1=R_2=R_3=R$, $C_1=C_2=C_3=C$).
+3. **Operation:** at $f_o$ each section shifts by **60°**, so the network gives 180°. The CE amplifier gives another 180°, so the loop totals 360° (positive feedback).
+4. **Frequency:** $f_o=\frac{1}{2\pi RC\sqrt6}$.
+5. **Advantages:** no transformers or inductors, very low frequencies possible, good frequency stability. **Disadvantages:** hard to start (small feedback), small output.
+
+> $f_o=\dfrac{1}{2\pi RC\sqrt6}$
+
+Note: for the transistor circuit the exact frequency is $f=\frac{1}{2\pi RC\sqrt{6+4k}}$ with $k=R_C/R$, and $h_{fe}\ge44.5$ is needed. The minimum gain of the ideal (op-amp) circuit is 29.
+
+### Q11. Explain about crystal oscillator.
+<img src="images/be/u3_q11_crystal_oscillator.png" alt="Crystal Oscillator" width="380">
+
+*Fig: Crystal Oscillator*
+
+1. **Need:** in RC and LC oscillators, R, L and C change with temperature, supply and load, so the frequency drifts. **Piezo-electric crystals** give high frequency stability.
+2. **Piezo-electric effect:** mechanical stress across one pair of crystal faces produces a potential difference across the opposite faces, and vice versa. Shown by **quartz, Rochelle salt, tourmaline**; quartz is the most used (cheap, strong).
+3. **Circuit:** $R_1$, $R_2$, $R_E$ form the **voltage-divider bias**; the RFC keeps oscillations out of the supply; the crystal works with $C_1$, $C_2$.
+4. **Working:** at switch-on, noise increases $I_C$ and charges $C_1$, $C_2$; the discharge current makes the crystal **vibrate at its resonant frequency**. The crystal, $C_1$ and $C_2$ give 180° and the transistor 180°, so the loop totals 360°.
+5. **Frequency:** $f=\frac{1}{2\pi\sqrt{LC_T}}$, with $C_T=\frac{CC_m}{C+C_m}$.
+6. **Advantages:** very high **frequency stability**, very high Q, compact and low cost. Disadvantages: fragile, low power only, frequency cannot be changed much. Applications: clocks, microprocessors, communication, GPS, phones.
+
+> $f=\dfrac{1}{2\pi\sqrt{LC_T}},\quad C_T=\dfrac{C\,C_m}{C+C_m}$
+
+### Q12. Draw the circuit of Hartley oscillator and explain the working.
+<img src="images/be/u3_q12_hartley_oscillator.png" alt="Hartley Oscillator" width="380">
+
+*Fig: Hartley Oscillator*
+
+1. **Construction:** $R_1$, $R_2$, $R_e$ give the bias; $C_e$ gives ac ground; $C_c$, $C_b$ block dc; the **RFC** gives a dc load and keeps ac out of the supply. It is a popular local oscillator in radio receivers.
+2. **Tank circuit:** inductors **$L_1$, $L_2$** (inductively coupled, forming an auto-transformer) with a variable capacitor C; the $L_1$–$L_2$ junction is earthed.
+3. **Operation:** at switch-on a transient current starts oscillations in the tank; the ac voltage across the coil is fed back to the base.
+4. The **CE transistor gives 180°** and the **auto-transformer gives another 180°**, so the loop totals 360° (positive feedback). Oscillations are sustained when $\lvert\beta A\rvert\ge1$, condition $h_{fe}\ge L_1/L_2$.
+5. **Frequency:** $f=\frac{1}{2\pi\sqrt{L_TC}}$, with $L_T=L_1+L_2+2M$ (M = mutual inductance).
+6. **Advantages:** one coil serves as an auto-transformer; frequency is variable with C or L; few parts. **Disadvantages:** cannot be a low-frequency oscillator; has harmonic distortion.
+
+> $f=\dfrac{1}{2\pi\sqrt{L_TC}},\quad L_T=L_1+L_2+2M$
+
+**Q.** In a Hartley oscillator $L_2$ = 0.04 mH, C = 0.004 µF and f = 150 kHz. Find $L_1$ (neglect M).
+
+**Sol:** $L_T=\dfrac{1}{(2\pi f)^2C}=\dfrac{1}{(2\pi\times150\times10^3)^2\times0.004\times10^{-6}}=281.44$ µH
+
+$L_1=L_T-L_2=281.44-40$
+
+**∴ $L_1$ = 241.44 µH**
+
+Note: the question is printed with $L_2$ = 0.4 mH, but then $L_1$ becomes negative. Take 0.04 mH.
+
+**Q.** Find f of a Hartley oscillator with $L_1$ = 100 µH, $L_2$ = 1 mH, C = 20 pF.
+
+**Sol:** $L_T=0.1+1=1.1$ mH
+
+$f=\dfrac{1}{2\pi\sqrt{1.1\times10^{-3}\times20\times10^{-12}}}$
+
+**∴ f = 1.07 MHz**
+
+### Q13. Draw the circuit of Wien bridge oscillator and explain the working.
+<img src="images/be/u3_q13_wien_bridge.png" alt="Wien Bridge Oscillator (two-transistor)" width="380">
+
+*Fig: Wien Bridge Oscillator (two-transistor)*
+
+1. **Construction:** a **two-stage amplifier** with an RC bridge; the bridge arms are $R_1C_1$ (series), $R_3$, $R_2C_2$ (parallel) and a tungsten lamp $L_p$.
+2. **Transistor T1** works as the oscillator and amplifier; **T2** works as an inverter (180°). Together they give 360°.
+3. **Positive feedback** goes through $R_1C_1$ and $C_2R_2$ to T1; **negative feedback** goes through the voltage divider ($R_3$, $L_p$) to T2.
+4. **Amplitude stabilisation:** the lamp's resistance rises with current. If the output grows, negative feedback rises and pulls the output back.
+5. **Frequency:** $f=\frac{1}{2\pi\sqrt{R_1C_1R_2C_2}}$; with $R_1=R_2=R$ and $C_1=C_2=C$, $f=\frac{1}{2\pi RC}$.
+6. **Advantages:** good frequency stability, constant output, easy tuning, high gain. **Disadvantages:** no very high frequencies; needs two transistors and more parts.
+Note: in the op-amp circuit β = 1/3 at $f_0$, so the gain must be ≥ 3.
+
+> $f=\dfrac{1}{2\pi RC}\quad(R_1=R_2=R,\;C_1=C_2=C)$
+
+**Q.** R = 10 kΩ and C = 0.01 µF. Find the frequency of (i) Wien bridge (ii) RC phase shift oscillator.
+
+**Sol:** (i) $f=\dfrac{1}{2\pi\times10^4\times10^{-8}}=$ **1.59 kHz**
+
+(ii) $f=\dfrac{1.59}{\sqrt6}=$ **650 Hz**
+
+### Q14. Draw equivalent circuit diagram of crystal.
+<img src="images/be/u3_q14_crystal_symbol_equivalent.png" alt="Crystal - Symbol and Equivalent Circuit" width="380">
+
+*Fig: Crystal - Symbol and Equivalent Circuit*
+
+<img src="images/be/u3_q14_crystal_reactance_curve.png" alt="Crystal - Reactance vs Frequency Curve" width="380">
+
+*Fig: Crystal - Reactance vs Frequency Curve*
+
+1. **Equivalent circuit:** a **series R-L-C** branch in parallel with $C_m$ (mounting capacitance). When the crystal is not vibrating, it is just $C_m$.
+2. **Significance:** **R** = internal friction losses, L = inertia (mass), C = stiffness (elasticity).
+3. **Series resonance** ($X_L=X_C$, impedance = R): $f_s=\frac{1}{2\pi\sqrt{LC}}$.
+4. **Parallel resonance** (R-L-C branch reactance = reactance of $C_m$, very high impedance): $f_p=\frac{1}{2\pi\sqrt{LC_T}}$, with $C_T=\frac{CC_m}{C+C_m}$.
+5. $C_m\gg C$, so $C_T\approx C$ and $f_s\approx f_p$: two **closely spaced** resonant frequencies.
+
+> $f_s=\dfrac{1}{2\pi\sqrt{LC}}\qquad f_p=\dfrac{1}{2\pi\sqrt{LC_T}}$
+
+### Q15. How many types of feedback are there? In detail explain the types of negative feedback.
+1. **Two types of feedback:** **positive** (feedback in phase, aids the input, used in oscillators) and negative (out of phase, opposes the input, used in amplifiers).
+2. **Voltage-series:** a fraction of the **output voltage** is applied in series with the input (shunt-driven series-fed); $R_i$↑, $R_o$↓; a stable voltage amplifier.
+3. **Voltage-shunt:** a fraction of the **output voltage** is applied in parallel with the input (shunt-driven shunt-fed); $R_i$↓, $R_o$↓; a transresistance amplifier.
+4. **Current-series:** the **output current** is sampled (in series) and a voltage is fed in series with the input (series-driven series-fed); $R_i$↑, $R_o$↑; a transconductance amplifier.
+5. **Current-shunt:** the **output current** is sampled and fed in parallel with the input (series-driven shunt-fed); $R_i$↓, $R_o$↑; a current amplifier.
+6. **All four** reduce gain, distortion and noise, and increase bandwidth. **Applications:** regulated power supplies, wide-band amplifiers.
+
+### Q16. Derive an expression for the overall gain of a voltage-series feedback amplifier.
+<img src="images/be/u3_q16_voltage_series_model.png" alt="Voltage-Series Feedback Amplifier - Equivalent Circuit" width="380">
+
+*Fig: Voltage-Series Feedback Amplifier - Equivalent Circuit*
+
+1. **Circuit:** the amplifier is modelled as $R_i$ at the input and source $A_vV_i$ with $R_o$ at the output; the feedback network samples $V_o$ (shunt) and puts $V_f=\beta V_o$ **in series** with $V_s$.
+2. **Gain without feedback** (including the load): $V_o=\frac{A_vV_iR_L}{R_o+R_L}=A_VV_i$, so $A_V=\frac{A_vR_L}{R_o+R_L}$.
+3. **KVL at the input:** $V_s=V_i+V_f=V_i+\beta V_o$.
+4. Substitute $V_i=V_o/A_V$: $V_s=V_o\left(\frac{1}{A_V}+\beta\right)=V_o\frac{1+\beta A_V}{A_V}$.
+5. **Overall gain:** $A_{Vf}=\frac{V_o}{V_s}=\frac{A_V}{1+\beta A_V}$.
+6. If $\beta A_V\gg1$, $A_{Vf}\approx\frac{1}{\beta}$, independent of transistor parameters (**stable gain**).
+
+> $A_{Vf}=\dfrac{A_V}{1+\beta A_V}$
+
+### Q17. Derive the expression for $R_i$ and $R_o$ of voltage-series feedback amplifier.
+1. **$R_{if}$:** $R_{if}=V_s/I_i$. KVL at the input: $V_s=I_iR_i+V_f=I_iR_i+\beta V_o$.
+2. $V_o=A_VV_i=A_VI_iR_i$, so $V_s=I_iR_i+\beta A_VI_iR_i$ and **$R_{if}=R_i(1+\beta A_V)$** (increases).
+3. **$R_{of}$:** remove $R_L$ ($R_L=\infty$), set $V_s=0$, apply V at the output; then $I=\frac{V-A_vV_i}{R_o}$.
+4. With $V_s=0$, $V_i=-V_f=-\beta V$, so $I=\frac{V(1+\beta A_v)}{R_o}$ and **$R_{of}=\frac{V}{I}=\frac{R_o}{1+\beta A_v}$** (decreases).
+5. **Including $R_L$:** $R'_{of}=R_{of}\parallel R_L=\frac{R_oR_L}{R_o+R_L+\beta A_vR_L}$.
+6. Divide by $(R_o+R_L)$: **$R'_{of}=\frac{R'_o}{1+\beta A_V}$**, where $R'_o=\frac{R_oR_L}{R_o+R_L}$ and $A_V=\frac{A_vR_L}{R_o+R_L}$.
+
+> $R_{if}=R_i(1+\beta A_V)\qquad R_{of}=\dfrac{R_o}{1+\beta A_v}$
+
+**Q.** A voltage series feedback amplifier has A = 1000, β = 0.01, $R_i$ = 2 kΩ, $R_o$ = 50 Ω, BW = 20 kHz. Find the values with feedback.
+
+**Sol:** $1+A\beta=1+1000\times0.01=11$
+
+$A_f=\dfrac{1000}{11}=$ **90.9**
+
+$R_{if}=2\times11=$ **22 kΩ**
+
+$R_{of}=\dfrac{50}{11}=$ **4.55 Ω**
+
+$BW_f=20\times11=$ **220 kHz**
+
+### Q18. Derive the expression for $R_i$ and $R_o$ of voltage-shunt feedback amplifier.
+<img src="images/be/u3_q18_voltage_shunt_ri_ro.png" alt="Voltage-Shunt Feedback - Circuits for Ri and Ro" width="380">
+
+*Fig: Voltage-Shunt Feedback - Circuits for Ri and Ro*
+
+1. **Transresistance amplifier:** $V_o$ ∝ $I_s$; the input current is $I_i=I_s-I_f$. **$R_{if}=V_i/I_s$**.
+2. KCL at the input: $I_s=I_i+I_f=I_i+\beta V_o$; and $V_o=R_MI_i$, where $R_M$ is the transresistance with the load.
+3. So $I_s=I_i(1+\beta R_M)$ and **$R_{if}=\frac{V_i}{I_i(1+\beta R_M)}=\frac{R_i}{1+\beta R_M}$** (decreases).
+4. **$R_{of}$:** set $I_s=0$, remove $R_L$, apply V. KVL: $R_mI_i+IR_o-V=0$, so $I=\frac{V-R_mI_i}{R_o}$, with $I_i=-I_f=-\beta V$.
+5. $I=\frac{V(1+\beta R_m)}{R_o}$, so **$R_{of}=\frac{R_o}{1+\beta R_m}$** (decreases); $R_m$ = open-circuit transresistance.
+6. **With load:** $R'_{of}=R_{of}\parallel R_L=\frac{R'_o}{1+\beta R_M}$, with $R'_o=\frac{R_oR_L}{R_o+R_L}$ and $R_M=\frac{R_mR_L}{R_o+R_L}$.
+Note: $R_M=\frac{R_mR_L}{R_o+R_L}$ because $R_o$ and $R_L$ form a voltage divider.
+
+> $R_{if}=\dfrac{R_i}{1+\beta R_M}\qquad R_{of}=\dfrac{R_o}{1+\beta R_m}$
+
+### Q19. Derive the expression for $R_i$ and $R_o$ of current-series feedback amplifier.
+<img src="images/be/u3_q19_current_series_ri_ro.png" alt="Current-Series Feedback - Circuits for Ri and Ro" width="380">
+
+*Fig: Current-Series Feedback - Circuits for Ri and Ro*
+
+1. **Transconductance amplifier:** $I_o$ ∝ $V_s$; $V_f=\beta I_o$ is added in series at the input. **$R_{if}=V_s/I_i$**.
+2. KVL at the input: $V_s-I_iR_i-V_f=0$, so $V_s=I_iR_i+\beta I_o$. With $I_o=G_MV_i=G_MI_iR_i$, where $G_M=\frac{G_mR_o}{R_o+R_L}$.
+3. $V_s=I_iR_i(1+\beta G_M)$, so **$R_{if}=R_i(1+\beta G_M)$** (increases).
+4. **$R_{of}$:** set $V_s=0$, remove $R_L$, apply V. KCL: $I=\frac{V}{R_o}-G_mV_i$, with $V_i=-V_f=-\beta I_o=\beta I$ (since $I_o=-I$).
+5. $\frac{V}{R_o}=I(1+\beta G_m)$, so **$R_{of}=R_o(1+\beta G_m)$** (increases).
+6. **With load:** $R'_{of}=R_{of}\parallel R_L=\frac{R'_o(1+\beta G_m)}{1+\beta G_M}$, with $R'_o=\frac{R_oR_L}{R_o+R_L}$.
+
+> $R_{if}=R_i(1+\beta G_M)\qquad R_{of}=R_o(1+\beta G_m)$
+
+### Q20. Derive the expression for $R_i$ and $R_o$ of current-shunt feedback amplifier.
+<img src="images/be/u3_q20_current_shunt.png" alt="Current shunt feedback amplifier" width="380">
+
+*Fig: Current shunt feedback amplifier*
+
+1. **Current amplifier:** $I_o$ ∝ $I_s$; $I_f=\beta I_o$ is fed **in shunt** at the input, so $I_s=I_i+I_f$. $R_{if}=V_i/I_s$.
+2. With the load, $I_o=A_II_i$, where $A_I=\frac{A_iR_o}{R_o+R_L}$ ($A_i$ = short-circuit current gain).
+3. $I_s=I_i+\beta A_II_i=I_i(1+\beta A_I)$, so **$R_{if}=\frac{R_i}{1+\beta A_I}$** (decreases).
+4. **$R_{of}$:** set $I_s=0$, remove $R_L$, apply V. KCL: $I=\frac{V}{R_o}-A_iI_i$, with $I_i=-I_f=-\beta I_o=\beta I$.
+5. $\frac{V}{R_o}=I(1+\beta A_i)$, so **$R_{of}=R_o(1+\beta A_i)$** (increases).
+6. **With load:** $R'_{of}=R_{of}\parallel R_L=\frac{R'_o(1+\beta A_i)}{1+\beta A_I}$, with $R'_o=\frac{R_oR_L}{R_o+R_L}$.
+
+> $R_{if}=\dfrac{R_i}{1+\beta A_I}\qquad R_{of}=R_o(1+\beta A_i)$
+
+### Oscillator basics
+
+<img src="images/be/u3_oscillator_block.png" alt="Block diagram of a practical oscillator" width="380">
+
+*Fig: Block diagram of a practical oscillator*
+
+**Oscillator:** a circuit which generates ac output without any ac input. It converts dc into ac. It is an amplifier with positive feedback.
+
+**Classification:**
+
+1. **Sinusoidal (harmonic):** output is a sine wave, 20 Hz to 1 GHz.
+2. **Non-sinusoidal (relaxation):** square or saw-tooth output, 0 Hz to 20 MHz.
+
+**Types of sinusoidal oscillators:**
+
+1. Tuned circuit (LC): Hartley, Colpitts. Used at radio frequency.
+2. RC: phase shift, Wien bridge. Used at audio frequency.
+3. Crystal: highly stable, up to 10 MHz.
+4. Negative resistance: tunnel diode.
+
+**Damped oscillations:** amplitude decreases with time because the losses are not compensated.
+
+**Undamped oscillations:** amplitude remains constant with time.
+
+**Tank circuit:** L and C in parallel. Energy changes between the electric field of C and the magnetic field of L, so an oscillatory current flows. It decides the frequency.
+
+**Parts of a practical oscillator:** tank circuit + transistor amplifier + feedback circuit (positive).
+
+**Drawbacks of LC oscillators:** frequency instability, poor waveform, cannot be used for low frequency, inductors are bulky and costly. So RC oscillators are used.
+
+| RC oscillators | LC oscillators |
+|---|---|
+| Frequency depends on R and C | Frequency depends on L and C |
+| Low (audio) frequency | High (radio) frequency |
+| Phase shift, Wien bridge | Hartley, Colpitts, Clapp |
+
+| Hartley | Colpitts |
+|---|---|
+| Two inductors, one capacitor | Two capacitors, one inductor |
+| $L_T=L_1+L_2+2M$ | $C_T=\frac{C_1C_2}{C_1+C_2}$ |
+| $h_{fe}\ge L_1/L_2$ | $h_{fe}\ge C_2/C_1$ |
+| Less stable | More stable |
+
+Note: positive feedback = regenerative feedback. Negative feedback = degenerative feedback.
+
+### Four basic amplifiers
+
+**Definition:** Depending on whether the input and output are voltage or current, amplifiers are of four types: voltage, current, transconductance and transresistance amplifiers.
+
+| Amplifier | Output ∝ input | Ideal $R_i$ | Ideal $R_o$ | Feedback used |
+|---|---|---|---|---|
+| Voltage | $V_o\propto V_s$ | ∞ | 0 | Voltage series |
+| Current | $I_o\propto I_s$ | 0 | ∞ | Current shunt |
+| Transconductance | $I_o\propto V_s$ | ∞ | ∞ | Current series |
+| Transresistance | $V_o\propto I_s$ | 0 | 0 | Voltage shunt |
+
+### Effect of negative feedback on bandwidth and gain
+
+**Definition:** Negative feedback reduces the gain by the factor $(1+A\beta)$ but increases the bandwidth by the same factor, so the gain-bandwidth product stays constant.
+
+**Q. Prove that negative feedback increases the bandwidth.**
+
+<img src="images/be/u3_bandwidth.png" alt="Bandwidth with and without feedback" width="380">
+
+*Fig: Bandwidth with and without feedback*
+
+**Sol:** Gain at high frequency, $A=\dfrac{A_m}{1+jf/f_H}$
+
+With feedback, $A_f=\dfrac{A}{1+A\beta}$
+
+Substituting A, $A_f=\dfrac{A_m}{1+A_m\beta+jf/f_H}$
+
+Dividing by $(1+A_m\beta)$, $A_f=\dfrac{A_m/(1+A_m\beta)}{1+jf/[f_H(1+A_m\beta)]}$
+
+∴ the new upper cut-off frequency is $f_H(1+A_m\beta)$. Similarly the lower one is $\dfrac{f_L}{1+A_m\beta}$
+
+> $f_{Hf}=f_H(1+A\beta)\qquad f_{Lf}=\dfrac{f_L}{1+A\beta}$
+
+So bandwidth increases by $(1+A\beta)$ and gain decreases by $(1+A\beta)$. Hence gain × bandwidth = constant.
+
+**Q. Show that negative feedback improves the stability of gain.**
+
+**Sol:** $A_f=\dfrac{A}{1+A\beta}$
+
+Differentiating w.r.t. A, $\dfrac{dA_f}{dA}=\dfrac{1}{(1+A\beta)^2}$
+
+Dividing by $A_f$,
+
+> $\dfrac{dA_f}{A_f}=\dfrac{1}{1+A\beta}\cdot\dfrac{dA}{A}$
+
+So the change in gain is reduced by $(1+A\beta)$ times. $(1+A\beta)$ is called **desensitivity**.
+
+### Problems
+
+**Q.** A negative feedback amplifier has A = 100 and $A_f$ = 30. The upper cut-off frequency is 10 kHz. Find the bandwidth with feedback.
+
+**Sol:** $A_f=\dfrac{A}{1+A\beta}$
+
+$1+A\beta=\dfrac{100}{30}=3.33$
+
+$\beta=\dfrac{2.33}{100}=0.0233$
+
+$BW_f=f_H(1+A\beta)=10\times3.33$
+
+**∴ $BW_f$ = 33.3 kHz**
+
+**Q.** An amplifier with feedback has gain 100. If the gain without feedback changes by 20%, the gain with feedback should not change more than 2%. Find A and β.
+
+**Sol:** $1+A\beta=\dfrac{20}{2}=10$
+
+$A=A_f(1+A\beta)=100\times10=$ **1000**
+
+$\beta=\dfrac{10-1}{1000}=$ **0.009**
+
+### General equation of LC oscillator
+
+**Definition:** An LC oscillator uses a tank circuit of inductors and capacitors ($Z_1, Z_2, Z_3$) as the feedback network to produce sine waves of high frequency (RF range).
+
+**Points:**
+
+1. $Z_1$ and $Z_2$ are of the same type and $Z_3$ is of the opposite type.
+2. $Z_1, Z_2$ = L and $Z_3$ = C gives the **Hartley** oscillator.
+3. $Z_1, Z_2$ = C and $Z_3$ = L gives the **Colpitts** oscillator.
+4. The transistor amplifier gives 180° and the tank circuit gives another 180°, so total 360°.
+5. Gain $A=-\dfrac{h_{fe}Z_L}{h_{ie}}$; putting $A\beta=1$ gives the general equation:
+
+> $h_{ie}(Z_1+Z_2+Z_3)+Z_1Z_2(1+h_{fe})+Z_1Z_3=0$
+
+Here the imaginary part gives $X_1+X_2+X_3=0$ (frequency).
+
+1. **Hartley:** $\omega L_1+\omega L_2-\dfrac{1}{\omega C}=0$, so $\omega^2=\dfrac{1}{(L_1+L_2)C}$ and $f=\dfrac{1}{2\pi\sqrt{(L_1+L_2)C}}$
+2. **Colpitts:** $-\dfrac{1}{\omega C_1}-\dfrac{1}{\omega C_2}+\omega L=0$, so $\omega^2=\dfrac1L\left(\dfrac1{C_1}+\dfrac1{C_2}\right)$ and $f=\dfrac{1}{2\pi\sqrt{LC_T}}$
+
+The real part gives the condition $h_{fe}=\dfrac{X_1}{X_2}$.
+
+### Formulas
+
+| | $R_{if}$ | $R_{of}$ |
+|---|---|---|
+| Voltage series | $R_i(1+\beta A_V)$ | $\frac{R_o}{1+\beta A_v}$ |
+| Voltage shunt | $\frac{R_i}{1+\beta R_M}$ | $\frac{R_o}{1+\beta R_m}$ |
+| Current series | $R_i(1+\beta G_M)$ | $R_o(1+\beta G_m)$ |
+| Current shunt | $\frac{R_i}{1+\beta A_I}$ | $R_o(1+\beta A_i)$ |
+
+1. Gain: $A_f=\frac{A}{1+A\beta}$ (negative), $A_f=\frac{A}{1-A\beta}$ (positive)
+2. Bandwidth: $f_{Hf}=f_H(1+A\beta)$, $f_{Lf}=\frac{f_L}{1+A\beta}$
+3. Hartley: $f=\frac{1}{2\pi\sqrt{(L_1+L_2+2M)C}}$
+4. Colpitts: $f=\frac{1}{2\pi\sqrt{LC_T}}$, $C_T=\frac{C_1C_2}{C_1+C_2}$
+5. RC phase shift: $f=\frac{1}{2\pi RC\sqrt6}$, gain ≥ 29
+6. Wien bridge: $f=\frac{1}{2\pi RC}$, gain ≥ 3
+7. Crystal: $f_s=\frac{1}{2\pi\sqrt{LC}}$, $f_p=\frac{1}{2\pi\sqrt{LC_T}}$
+
+### 2 mark questions
+
+1. **What is feedback? What is its purpose?** Injecting a fraction of output energy back to the input. Purpose: to reduce noise and make the amplifier stable.
+2. **Define open loop gain, closed loop gain and loop gain.** $A=V_o/V_i$ (without feedback), $A_f=V_o/V_s$ (with feedback), loop gain $=A\beta$.
+3. **What is feedback factor?** $\beta=V_f/V_o$
+4. **What is desensitivity?** The factor $(1+A\beta)$ by which the gain change is reduced.
+5. **State Barkhausen criterion.** $\lvert A\beta\rvert=1$ and total phase shift of the loop = 0° or 360°.
+6. **What is sampling and mixing?** Sampling is taking a part of the output (voltage or current). Mixing is combining it with the input (series or shunt).
+7. **Name the four feedback topologies.** Voltage series, voltage shunt, current series, current shunt.
+8. **Which feedback increases $R_i$ and decreases $R_o$?** Voltage series.
+9. **What is piezo-electric effect?** When mechanical stress is applied on one face of a crystal, a voltage develops across the opposite faces, and vice versa. Ex: quartz, Rochelle salt, tourmaline.
+10. **Advantages of crystal oscillator?** Excellent frequency stability, high Q, high frequency, automatic amplitude control.
+11. **Why LC oscillators are not used at low frequency?** The value of L needed becomes very large, so size and cost increase.
+12. **Condition for sustained oscillations in Hartley?** $h_{fe}\ge L_1/L_2$
+13. **What are damped and undamped oscillations?** Damped: amplitude decreases with time. Undamped: amplitude remains constant.
+14. **Why three RC sections in phase shift oscillator?** Each gives 60°, three give 180°, and the CE amplifier gives another 180°. Total 360°.
+15. **Use of RFC?** It passes dc and blocks high frequency ac from going to the supply.
+16. **Use of the tungsten lamp in Wien bridge?** To keep the output amplitude constant.
+17. **What factors change the frequency of an oscillator?** Supply variation, temperature, load variation.
+
+---
+
+## Unit 4 - Operational Amplifier
+
+### Q1. Define op-amp and draw its circuit diagram.
+<img src="images/be/u4_q1_opamp_symbol.png" alt="Op-Amp Symbol" width="380">
+
+*Fig: Op-Amp Symbol*
+
+<img src="images/be/u4_q1_ic741_pin_diagram.png" alt="IC 741 Pin Diagram" width="380">
+
+*Fig: IC 741 Pin Diagram*
+
+1. **Op-amp:** a **direct-coupled, high-gain amplifier** made of one or more differential amplifiers, followed by a level translator and an output stage.
+2. It was designed to perform **mathematical operations**: addition, subtraction, multiplication, integration, differentiation.
+3. An op-amp is basically a **differential amplifier**: it amplifies the voltage difference between its two inputs, **inverting (−)** and non-inverting (+). It has a differential input, single-ended output.
+4. **Symbol:** a triangle with − and + inputs, one output, and supplies $+V_{CC}$, $-V_{EE}$. Open-loop $V_o=A_{OL}(V_+-V_-)$.
+5. **IC 741 pins:** 2 inverting input, 3 non-inverting input, 6 output, 7 $+V_{CC}$, 4 $-V_{EE}$, 1 and 5 offset null, 8 NC.
+
+### Q2. Draw the block diagram of operational amplifier and explain each block.
+<img src="images/be/u4_q2_opamp_block_diagram.png" alt="Op-Amp Block Diagram" width="380">
+
+*Fig: Op-Amp Block Diagram*
+
+1. **Input stage:** a **dual-input, balanced-output differential amplifier** (inverting and non-inverting inputs). It provides most of the voltage gain and decides the input resistance $R_i$.
+2. **Intermediate stage:** another differential amplifier, driven by the input stage: **dual-input, unbalanced-output**.
+3. **Level-shifting stage:** because of **direct coupling**, the signal has a non-zero dc level; this stage brings the dc level back to zero volts with respect to ground.
+4. **Output stage:** a **complementary output stage**. It increases the voltage swing, raises the current-supplying capability, and keeps the output resistance low.
+5. **Signal flow:** input stage → intermediate stage → level shifter → output stage.
+
+### Q3. List the ideal characteristics of an op-amp.
+1. **Infinite input resistance**, $R_i=\infty$.
+2. **Zero output resistance**, $R_o=0$.
+3. **Infinite voltage gain** ($A_V=\infty$) and **infinite bandwidth** ($BW=\infty$).
+4. **Infinite CMRR** and **infinite slew rate**.
+5. **Zero offset:** $V_o=0$ when $V_1=V_2$.
+6. Characteristics **do not drift with temperature**.
+
+### Q4. Explain/define AC and DC characteristics of op-amp.
+**DC characteristics:**
+
+1. **Input offset voltage ($V_{io}$):** the small voltage applied between the two input terminals of op-amp to make the output zero ($V_o=0$). It is 2 mV or less, ideal value 0. Cause: slight mismatch of $V_{BE}$ in the input stage. It drifts by 5 to 50 µV/°C.
+2. **Output offset voltage:** if $V_1=V_2$ then ideally $V_o=0$. Practically $V_o\ne0$. This voltage, caused by the mismatching of the two input terminals, is called output offset voltage.
+3. **Input offset current ($I_{io}$):** the difference between the two bias currents. It is about 10 times smaller than $I_B$.
+
+> $I_{io}=\lvert I_{B1}-I_{B2}\rvert$
+
+4. **Input bias current ($I_B$):** the average of the currents flowing through the inverting and non-inverting terminals.
+
+> $I_B=\dfrac{I_{B1}+I_{B2}}{2}$
+
+5. **Output voltage swing ($V_{omax}$):** the parameter which represents the positive and negative saturation voltages ($+V_{sat}$ to $-V_{sat}$).
+
+**AC characteristics:**
+
+1. **CMRR (Common Mode Rejection Ratio):** ratio of differential gain to common mode gain.
+
+> $CMRR=\dfrac{A_d}{A_{cm}}$
+
+2. **PSRR (Power Supply Rejection Ratio):** ratio of change in input offset voltage to the change in power supply.
+
+> $PSRR=\dfrac{\Delta V_{io}}{\Delta V}$
+
+3. **Slew rate (SR):** maximum rate of change of output voltage per unit time. Unit: V/µs.
+
+> $SR=\dfrac{dV_o}{dt}\Big\vert_{max}$
+
+4. **Gain bandwidth product:** the bandwidth of op-amp when the gain is 1. It is also called unity gain bandwidth.
+
+**Other parameters:**
+
+1. **Differential input impedance:** resistance between the inverting and non-inverting inputs. **Common mode input impedance:** resistance between each input and ground.
+2. **Output impedance:** resistance seen from the output terminal.
+3. **Common mode input voltage range:** range of voltage which, applied to both inputs, gives no clipping. It is ±10 V for ±15 V supply.
+4. **Open loop voltage gain ($A_{OL}$):** gain without any external components. It is up to 2,00,000.
+
+### Q5. Define CMRR, slew rate.
+**CMRR:** the ratio of differential voltage gain to the common mode voltage gain. It is the ability of op-amp to reject common mode signals (noise, 50 Hz ripple).
+
+> $CMRR=\dfrac{A_d}{A_{cm}}\qquad CMRR(dB)=20\log_{10}\dfrac{A_d}{A_{cm}}$
+
+Here $A_d=\dfrac{V_o}{V_d}$ and $A_{cm}=\dfrac{V_{ocm}}{V_{cm}}$. Ideal CMRR = ∞, i.e. output is zero for equal inputs.
+
+**Q.** Open loop gain is 100,000 and common mode gain is 0.25. Find CMRR in dB.
+
+**Sol:** $CMRR=\dfrac{100000}{0.25}=400000$
+
+$20\log_{10}(400000)=$ **112 dB**
+
+**Slew rate:** the maximum rate of change of output voltage in response to a step input. Unit: V/µs. It is measured with a unity gain non-inverting connection.
+
+> $SR=\dfrac{\Delta V_{out}}{\Delta t}\qquad \Delta V_{out}=+V_{max}-(-V_{max})$
+
+**Q.** Output goes from −9 V to +9 V in 1 µs. Find the slew rate.
+
+**Sol:** $SR=\dfrac{9-(-9)}{1}=$ **18 V/µs**
+
+**Q.** Output goes from −8 V to +7 V in 0.75 µs.
+
+**Sol:** $SR=\dfrac{7-(-8)}{0.75}=\dfrac{15}{0.75}=$ **20 V/µs**
+
+Highest frequency without distortion: $f_{max}=\dfrac{SR}{2\pi V_m}$. For IC 741, SR = 0.5 V/µs.
+
+### Q6. Draw the inverting, non-inverting and differential amplifier circuits of op-amp in closed-loop configuration. Obtain the closed-loop gain.
+<img src="images/be/u4_q6_inverting_amplifier.png" alt="Inverting Amplifier" width="380">
+
+*Fig: Inverting Amplifier*
+
+<img src="images/be/u4_q6_non_inverting_amplifier.png" alt="Non-Inverting Amplifier" width="380">
+
+*Fig: Non-Inverting Amplifier*
+
+<img src="images/be/u4_q6_q7_differential_subtractor.png" alt="Differential Amplifier / Subtractor" width="380">
+
+*Fig: Differential Amplifier / Subtractor*
+
+1. **Inverting:** $V_i$ enters (−) through $R_i$, $R_f$ is from output to (−), and (+) is grounded. By the **virtual short**, $V_-=V_+=0$. KCL: $\frac{0-V_i}{R_i}+\frac{0-V_o}{R_f}=0$, so $A_v=-\frac{R_f}{R_i}$ (output 180° out of phase).
+2. **Non-inverting:** $V_i$ goes to (+); $R_1$ is from output to (−) and $R_2$ from (−) to ground. By the virtual short, $V_-=V_i$.
+3. KCL at (−): $\frac{V_i-V_o}{R_1}+\frac{V_i-0}{R_2}=0$, so **$A_v=1+\frac{R_1}{R_2}$** (in phase).
+4. **Differential (subtractor):** $v_1$ goes through $R_1$ to (−) with $R_2$ feedback; $v_2$ goes through $R_3$ to (+) with $R_4$ to ground. KCL at node 1: $v_0=\left(1+\frac{R_2}{R_1}\right)v-\frac{R_2}{R_1}v_1$.
+5. At node 2: $v'=v_2\frac{R_4}{R_3+R_4}$; with $v=v'$: $v_0=\left(1+\frac{R_2}{R_1}\right)\frac{R_4}{R_3+R_4}v_2-\frac{R_2}{R_1}v_1$.
+6. **Common-mode rejection** needs $R_1=R_3$ and $R_2=R_4$, giving **$v_0=\frac{R_2}{R_1}(v_2-v_1)$**.
+7. With **all resistors equal**, $v_0=v_2-v_1$.
+
+> Inverting: $A_v=-\dfrac{R_f}{R_i}$ $\quad$ Non-inverting: $A_v=1+\dfrac{R_1}{R_2}$
+
+**Q.** $R_i$ = 1 kΩ, $R_f$ = 10 kΩ, $V_i$ = 0.5 V. Find $V_o$ for both amplifiers.
+
+**Sol:** Inverting: $V_o=-\dfrac{10}{1}\times0.5=$ **−5 V**
+
+Non-inverting: $V_o=\left(1+\dfrac{10}{1}\right)\times0.5=$ **5.5 V**
+
+### Q7. Explain with a neat circuit diagram the application of op-amp as adder and subtractor, and obtain the expression.
+<img src="images/be/u4_q7_adder.png" alt="Adder (Inverting Summing Amplifier)" width="380">
+
+*Fig: Adder (Inverting Summing Amplifier)*
+
+<img src="images/be/u4_q6_q7_differential_subtractor.png" alt="Differential Amplifier / Subtractor" width="380">
+
+*Fig: Differential Amplifier / Subtractor*
+
+1. **Adder (summing amplifier):** $V_1$, $V_2$ enter (−) through $R_1$, $R_2$; $R_f$ is the feedback; (+) is grounded. By the virtual short, $V_-=0$.
+2. KCL at (−): $\frac{0-V_1}{R_1}+\frac{0-V_2}{R_2}+\frac{0-V_0}{R_f}=0$, so **$V_0=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)$**.
+3. With $R_f=R_1=R_2=R$: **$V_0=-(V_1+V_2)$**. The minus sign means a **180°** phase difference (inverting summer). With $R_f=R/n$ for n inputs it is an averager.
+4. **Non-inverting summer:** inputs go to (+) through equal R; the output = average of inputs × $(1+R_f/R_1)$. If $(1+R_f/R_1)=3$ for 3 inputs, $V_o=V_a+V_b+V_c$.
+5. **Subtractor:** see Q6 steps 4–7: $v_0=\frac{R_2}{R_1}(v_2-v_1)$ for $R_1=R_3$, $R_2=R_4$; all equal gives $v_0=v_2-v_1$.
+
+> Adder: $V_0=-(V_1+V_2)$ $\quad$ Subtractor: $V_0=V_2-V_1$
+
+### Q8. Sketch the circuit of a summer using op-amp to get $V_o=-(-V_1+2V_2-3V_3)$.
+<img src="images/be/u4_q8_summer.png" alt="Two stage summer for Vo = V1 - 2V2 + 3V3" width="380">
+
+*Fig: Two stage summer for Vo = V1 - 2V2 + 3V3*
+
+1. **Required:** $V_o=-(-V_1+2V_2-3V_3)=V_1-2V_2+3V_3$. A single inverting summer gives only negative coefficients, so **two op-amps** are used.
+2. **Stage 1 (inverting summer):** $V'=-(V_1+3V_3)$. Choose $R_f=30$ kΩ, $V_1$ through **30 kΩ** (gain 1), $V_3$ through 10 kΩ (gain 3).
+3. **Stage 2 (inverting summer):** $R_f=20$ kΩ; $V'$ through **20 kΩ** (gain 1), $V_2$ through 10 kΩ (gain 2).
+4. **Output:** $V_o=-(V'+2V_2)=-(-V_1-3V_3+2V_2)=V_1-2V_2+3V_3$.
+5. **Check:** coefficient of $V_1$ = (30/30)(20/20) = +1; $V_2$ = −20/10 = −2; $V_3$ = (30/10)(20/20) = +3.
+6. **Alternative:** invert $V_1$ and $V_3$ with unity-gain inverters (R = $R_f$ = 10 kΩ), then one inverting summer with $R_f$=30 kΩ and inputs $-V_1$ (30 kΩ), $V_2$ (15 kΩ), $-V_3$ (10 kΩ). This gives $-(-V_1+2V_2-3V_3)$ (3 op-amps).
+
+### Q9. Sketch the circuit of a summer using op-amp to get $V_o=3V_1-2V_2+4V_3$.
+<img src="images/be/u4_q9_summer.png" alt="Two stage summer for Vo = 3V1 - 2V2 + 4V3" width="380">
+
+*Fig: Two stage summer for Vo = 3V1 - 2V2 + 4V3*
+
+1. **Plan:** positive terms ($3V_1$, $4V_3$) need two inversions; the negative term ($-2V_2$) needs one. So use **two cascaded inverting summers**.
+2. **Stage 1:** $V'=-(3V_1+4V_3)$. Choose $R_f=12$ kΩ, $V_1$ through **4 kΩ** (12/4 = 3), $V_3$ through 3 kΩ (12/3 = 4).
+3. **Stage 2:** $R_f=20$ kΩ; $V'$ through **20 kΩ** (gain 1), $V_2$ through 10 kΩ (gain 2).
+4. **Output:** $V_o=-(V'+2V_2)=3V_1+4V_3-2V_2$.
+5. **Check:** $V_1$: (12/4)(20/20) = +3; $V_2$: −20/10 = −2; $V_3$: (12/3)(20/20) = +4. 
+
+### Q10. With the help of neat circuit diagram, explain the application of op-amp as a differentiator. Derive the output voltage.
+<img src="images/be/u4_q10_differentiator.png" alt="Differentiator - Circuit and Waveforms" width="380">
+
+*Fig: Differentiator - Circuit and Waveforms*
+
+1. **Differentiator:** the output is proportional to the **time derivative** of the input. It has a capacitor C from $V_{in}$ to (−) and a resistor R from output to (−); (+) is grounded.
+2. The inverting node is at 0 V (virtual ground), so the current through C equals the current through R: $I_1=I_f$, with $I_f=-\frac{V_{out}}{R}$.
+3. The charge on C is $Q=CV_{in}$, so $I_1=\frac{dQ}{dt}=C\frac{dV_{in}}{dt}$.
+4. Equate: $-\frac{V_{out}}{R}=C\frac{dV_{in}}{dt}$, so **$V_{out}=-RC\frac{dV_{in}}{dt}$**. The minus sign means 180° phase shift (input at the inverting terminal).
+5. **Waveforms:** a cosine input gives a sine output; a **square** input gives spikes.
+6. **Practical differentiator:** the gain rises with frequency, so it picks up high-frequency noise. A series R with C and a C across $R_f$ are added; works properly for $T\ge R_fC$.
+
+> $V_{out}=-RC\dfrac{dV_{in}}{dt}$
+
+### Q11. With the help of neat circuit diagram, explain the application of op-amp as an integrator. Derive the output voltage.
+<img src="images/be/u4_q11_integrator.png" alt="Integrator - Circuit and Waveforms" width="380">
+
+*Fig: Integrator - Circuit and Waveforms*
+
+1. **Integrator:** the output is proportional to the **time integral** of the input. It has a resistor $R_1$ from $V_{in}$ to (−) and a capacitor C from output to (−); (+) is grounded.
+2. KCL at node $V_2$: $I_1=I_f$, i.e. $\frac{V_{in}-V_2}{R_1}=C\frac{d}{dt}(V_2-V_o)$.
+3. With $V_1=V_2=0$ (virtual ground): $\frac{V_{in}}{R_1}=-C\frac{dV_o}{dt}$.
+4. Integrate from 0 to t: **$V_o=-\frac{1}{R_1C}\int_0^tV_{in}\,dt+C$** (C = initial output voltage).
+5. The output is ∝ the **negative integral** of the input and inversely ∝ the **time constant RC**. A sine input gives a cosine output; a square input gives a triangular output.
+6. For accurate integration the input period must satisfy **$T\ge RC$**.
+
+> $V_o=-\dfrac{1}{RC}\displaystyle\int_0^tV_{in}\,dt$
+
+### Q12. Explain the working of precision rectifier with the help of neat sketch.
+**Def:** a precision rectifier (**super diode**) is a rectifier using op-amp and diode which can rectify very small ac signals, even below the diode drop of 0.7 V.
+
+**Need:** a normal diode needs about 0.7 V to conduct, so signals in mV are not rectified. The op-amp compensates the diode drop, because the diode is inside the feedback loop.
+
+**1. Half wave precision rectifier:**
+
+<img src="images/be/u4_q12_precision_hw.png" alt="Half wave precision rectifier" width="380">
+
+*Fig: Half wave precision rectifier*
+
+1. **Positive half cycle:** op-amp output is positive, diode D is forward biased and the feedback path is closed. So the output follows the input exactly, $V_o=V_{in}$ (no 0.7 V loss).
+2. **Negative half cycle:** op-amp output is negative, D is reverse biased and the loop is open. So $V_o=0$.
+3. Only the positive halves appear at the output.
+
+**2. Full wave precision rectifier:** uses two op-amps and diodes.
+
+<img src="images/be/u4_q12_precision_fw.png" alt="Full wave precision rectifier" width="380">
+
+*Fig: Full wave precision rectifier*
+
+1. **Positive half cycle:** $D_2$ conducts and first op-amp gives $V'=-V_{in}$. Second op-amp gives $V_o=-(V_{in}+2V')=-(V_{in}-2V_{in})=+V_{in}$
+2. **Negative half cycle:** $D_1$ conducts and $V'=0$. So $V_o=-V_{in}$, which is positive.
+3. Both halves become positive.
+
+> $V_o=\lvert V_{in}\rvert$
+
+| | Half wave | Full wave |
+|---|---|---|
+| Output | Only one half | Both halves positive |
+| Efficiency | Low | High |
+| Circuit | Simple (1 op-amp) | Complex (2 op-amps) |
+| Output smoothness | Less | More |
+
+**Applications:** ac voltmeters, peak detectors, signal demodulation, audio processing, medical instruments (ECG).
+
+### Q13. Explain the operation of Schmitt trigger using op-amp with the help of neat sketch.
+<img src="images/be/u4_q13_schmitt_trigger_circuit.png" alt="Schmitt Trigger (Inverting) - Circuit" width="380">
+
+*Fig: Schmitt Trigger (Inverting) - Circuit*
+
+<img src="images/be/u4_q13_hysteresis_curve.png" alt="Schmitt Trigger - Hysteresis (Transfer) Curve" width="380">
+
+*Fig: Schmitt Trigger - Hysteresis (Transfer) Curve*
+
+**Def:** Schmitt trigger is a **comparator with hysteresis**. It applies positive feedback to the non-inverting input and converts a noisy or slow input into a clean square wave.
+
+**Inverting Schmitt trigger:** $V_{in}$ is given to (−). $R_1$ is from (+) to ground and $R_2$ from output to (+).
+
+KCL at (+): $\dfrac{V}{R_1}+\dfrac{V-V_{out}}{R_2}=0$
+
+$V=\dfrac{R_1}{R_1+R_2}V_{out}$
+
+The output is either $+V_{sat}$ or $-V_{sat}$, so there are two threshold voltages:
+
+> $V_{UT}=\dfrac{R_1}{R_1+R_2}(+V_{sat})\qquad V_{LT}=\dfrac{R_1}{R_1+R_2}(-V_{sat})$
+
+> $V_H=V_{UT}-V_{LT}=\dfrac{2R_1V_{sat}}{R_1+R_2}$
+
+**Operation:**
+
+1. When $V_{in}>V_{UT}$ the output goes LOW ($-V_{sat}$).
+2. When $V_{LT}<V_{in}<V_{UT}$ the output remains in the previous state.
+3. When $V_{in}<V_{LT}$ the output goes HIGH ($+V_{sat}$).
+
+**Non-inverting Schmitt trigger:** input is given to (+) terminal. Action is opposite: output becomes HIGH when $V_{in}$ crosses $V_{UT}$ and LOW when it crosses $V_{LT}$.
+
+<img src="images/be/u4_schmitt_noninv.png" alt="Non-inverting Schmitt trigger" width="300">
+
+*Fig: Non-inverting Schmitt trigger*
+
+**Characteristics:** hysteresis, noise rejection, bistable operation (two stable states).
+
+| Comparator | Schmitt trigger |
+|---|---|
+| No feedback (open loop) | Positive feedback |
+| Upper and lower trigger levels are same | Two different trigger levels |
+| Output between $+V_{sat}$ and $-V_{sat}$ | Output between HIGH and LOW |
+| Hysteresis is zero | $V_H=V_{UT}-V_{LT}$, not zero |
+| Zero crossing, window detector | Converts noisy signal to square wave |
+
+**Advantages:** noise immunity, edge detection, thresholds set by resistor ratio, clean square output.
+
+**Disadvantages:** more components, slower response, thresholds drift with temperature, more power.
+
+**Applications:** wave shaping (sine to square), noise removal, switch debouncing, square wave generator (with RC), pulse shaping, level detector, zero crossing detector, analog to digital interface.
+
+**Q.** $R_1$ = 10 kΩ, $R_2$ = 90 kΩ, $V_{sat}$ = ±15 V. Find $V_{UT}$, $V_{LT}$ and $V_H$.
+
+**Sol:** $V_{UT}=\dfrac{10}{100}\times15=$ **+1.5 V**, $V_{LT}=$ **−1.5 V**
+
+$V_H=1.5-(-1.5)=$ **3 V**
+
+### Q14. List the applications of op-amp and explain any two applications. Derive the necessary equations.
+1. **Applications:** **voltage follower, inverting amplifier, non-inverting amplifier, difference amplifier, log/antilog amplifier, current-to-voltage converter, precision rectifier, integrator, differentiator, active filter, comparator, Schmitt trigger, adder**.
+2. **Application 1 - Inverting summer:** inputs $V_a$, $V_b$, $V_c$ through $R_a$, $R_b$, $R_c$ to (−), with $R_f$ feedback.
+3. KCL at the virtual ground gives **$V_o=-\left(\frac{R_f}{R_a}V_a+\frac{R_f}{R_b}V_b+\frac{R_f}{R_c}V_c\right)$**; with all equal to R, $V_o=-(V_a+V_b+V_c)$ (summing, scaling or averaging amplifier).
+4. **Application 2 - Integrator:** R input, C feedback; $\frac{V_{in}}{R}=-C\frac{dV_o}{dt}$, so **$V_o=-\frac{1}{RC}\int V_{in}dt$** (square → triangle).
+5. Both derivations use the ideal op-amp: **virtual short** ($V_-=V_+$) and **zero input current**.
+
+### Voltage follower and comparator
+
+<img src="images/be/u4_follower_comparator.png" alt="Voltage follower and comparator" width="380">
+
+*Fig: Voltage follower and comparator*
+
+**Definition:** A voltage follower is an op-amp circuit whose output follows the input with unity gain; a comparator is an op-amp circuit that compares an input voltage with a reference voltage and gives a saturated high or low output.
+
+1. **Voltage follower (unity gain buffer):** output is joined directly to (−), so $V_o=V_{in}$ and $A_v=1$. It has high $R_i$ and low $R_o$, used for impedance matching.
+2. **Comparator:** op-amp in open loop. If $V_{in}>V_{ref}$ the output is $+V_{sat}$, otherwise $-V_{sat}$.
+3. **Virtual short:** since $A_{OL}=\infty$, $V_+-V_-=V_o/A_{OL}=0$, so $V_-=V_+$. If (+) is grounded, (−) is also at 0 V, this is called **virtual ground**.
+4. **Why open loop op-amp is not used as amplifier:** the gain is very high, so even small noise drives the output to saturation.
+
+| | Ideal | IC 741 |
+|---|---|---|
+| Open loop gain | ∞ | $2\times10^5$ |
+| Input resistance | ∞ | 2 MΩ |
+| Output resistance | 0 | 75 Ω |
+| CMRR | ∞ | 90 dB |
+| Slew rate | ∞ | 0.5 V/µs |
+| Unity gain bandwidth | ∞ | 1 MHz |
+
+### Formulas
+
+1. Inverting: $A_v=-\frac{R_f}{R_i}$
+2. Non-inverting: $A_v=1+\frac{R_1}{R_2}$ ($R_1$ = feedback resistor)
+3. Difference amplifier: $v_0=\frac{R_2}{R_1}(v_2-v_1)$
+4. Adder: $V_0=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)$
+5. Integrator: $V_o=-\frac{1}{RC}\int V_{in}dt$
+6. Differentiator: $V_o=-RC\frac{dV_{in}}{dt}$
+7. Schmitt: $V_{UT},V_{LT}=\pm\frac{R_1}{R_1+R_2}V_{sat}$, $V_H=\frac{2R_1V_{sat}}{R_1+R_2}$
+8. $CMRR=\frac{A_d}{A_{cm}}$, $PSRR=\frac{\Delta V_{io}}{\Delta V}$, $SR=\frac{\Delta V_o}{\Delta t}$
+9. $I_B=\frac{I_{B1}+I_{B2}}{2}$, $I_{io}=\lvert I_{B1}-I_{B2}\rvert$
+
+### 2 mark questions
+
+1. **Define op-amp.** A direct coupled high gain amplifier with one or more differential amplifiers, followed by a level translator and output stage.
+2. **Why it is called operational amplifier?** It performs mathematical operations like addition, subtraction, integration, differentiation.
+3. **What is virtual short?** In an ideal op-amp $V_-=V_+$ and no current enters the inputs.
+4. **Define input offset voltage.** The small voltage applied between the inputs to make $V_o=0$.
+5. **Define output offset voltage.** The output voltage present when both inputs are equal ($V_1=V_2$).
+6. **Define input bias current.** Average of the two input currents, $I_B=\frac{I_{B1}+I_{B2}}{2}$
+7. **Define input offset current.** Difference of the two input currents, $I_{io}=\lvert I_{B1}-I_{B2}\rvert$
+8. **Define output voltage swing.** The range of output between $+V_{sat}$ and $-V_{sat}$.
+9. **Define PSRR.** Ratio of change in input offset voltage to change in supply voltage.
+10. **Define gain bandwidth product.** The bandwidth of op-amp when the gain is 1 (unity gain bandwidth).
+11. **Use of level shifter?** To bring the dc level to zero volts with respect to ground.
+12. **What is hysteresis?** $V_H=V_{UT}-V_{LT}$. It gives noise immunity.
+13. **What is a precision rectifier?** Op-amp + diode, it rectifies signals below 0.7 V.
+14. **What is an integrator output for a square wave?** Triangular wave. For a sine wave it is cosine.
+15. **What is a differentiator output for a square wave?** Spikes. For a cosine wave it is sine.
+16. **What is an averaging amplifier?** An adder with $R_f=R/n$.
+17. **Full forms:** CMRR - Common Mode Rejection Ratio, PSRR - Power Supply Rejection Ratio, SR - Slew Rate, UTP/LTP - Upper/Lower Threshold (Trip) Point.
+
+---
+
+## Unit 5 - Data Acquisition Systems and Data Converters
+
+### Q1. Define transducer.
+<img src="images/be/u5_q1_transducer_block.png" alt="Transducer - Block Diagram" width="380">
+
+*Fig: Transducer - Block Diagram*
+
+1. An **electrical transducer** is a device that converts a **physical quantity** (pressure, level, temperature, displacement, …) into a proportional electrical quantity (voltage or current).
+2. Its output is electrical and **equivalent to the measured quantity**.
+3. **Two main parts:** the **sensing element (sensor)**, which gives a measurable response to a physical change, and the transduction element, which converts the sensor output into electrical form.
+4. Sometimes one element does both, e.g. a **thermocouple** (heat at the junction of two dissimilar metals → voltage).
+5. A transducer is more than a sensor: it is a **sensor plus signal conditioning**, and its output is always meaningful.
+
+### Q2. Explain classification of transducers.
+<img src="images/be/u5_q2_transducer_classification.png" alt="Classification of Transducers" width="380">
+
+*Fig: Classification of Transducers*
+
+1. **By principle of transduction:** **resistive, inductive, capacitive**, depending on whether the input is converted into a change of R, L or C.
+2. **Primary and secondary:** a **primary** transducer (mechanical device) changes the physical input into a mechanical signal; a secondary transducer converts that mechanical signal into an electrical signal.
+3. **Active and passive:** **passive** needs an external power supply (R, L, C transducers); active is self-generating (piezoelectric crystal, photovoltaic cell, tacho-generator, thermocouple).
+4. **Analog and digital:** **analog** gives a continuous output (strain gauge, LVDT, thermocouple, thermistor); digital gives a digital/pulse output.
+5. **Transducer and inverse transducer:** a transducer converts **non-electrical → electrical**; an inverse transducer converts electrical → physical quantity.
+
+### Q3. Define gauge factor.
+1. The **gauge factor G** describes the **sensitivity** of a strain gauge.
+2. **Definition:** the **unit change in resistance per unit change in length**.
+3. **Formula:** $G=\frac{\Delta R/R}{\Delta l/l}=\frac{\Delta R/R}{S}$, where strain $S=\frac{\Delta l}{l}$.
+4. When a wire is stretched from l to l + Δl, its R rises from R to R + ΔR, because of the change in **length, area and resistivity** (**piezo-resistive effect**).
+5. G = 2 for metal wire gauges and 100 to 200 for semiconductor gauges. Higher G means more sensitive.
+
+> $G=\dfrac{\Delta R/R}{\Delta l/l}$
+
+Also $G=1+2\mu+\dfrac{\Delta\rho/\rho}{\Delta l/l}$, where µ = Poisson's ratio and ρ = resistivity (since $R=\rho l/A$).
+
+**Q.** A 120 Ω strain gauge with G = 2 has a strain of $1000\times10^{-6}$. Find ΔR.
+
+**Sol:** $\Delta R=G\times S\times R=2\times1000\times10^{-6}\times120$
+
+**∴ ΔR = 0.24 Ω**
+
+### Q4. What are the types of strain gauges?
+1. **Wire strain gauges**, divided into **unbonded** and bonded.
+2. **Unbonded:** a resistance wire is **stretched between two frames** (insulated rigid pins). Force causes relative motion of the frames, strain and a change in R.
+3. **Bonded wire:** a grid of fine wire (~25 µm) is **cemented to a base** (thin paper or Bakelite) and bonded to the structure with adhesive.
+4. **Foil strain gauges:** a bonded type made of thin **metal foil** on a paper or plastic backing.
+5. **Semiconductor strain gauges** (use the **piezo-resistive** effect). Rosettes combine two or more gauge elements to measure strain in several directions.
+
+### Q5. What are the advantages of flash type ADC?
+1. **Fastest type of ADC:** conversion happens **simultaneously** in a set of comparators, hence "flash". Typical conversion time is 100 ns or less.
+2. **Simple construction**, easy to design.
+3. Conversion is done in one step; no clock or counting sequence is needed.
+4. **Disadvantage:** not suitable for a large number of bits; it needs **$2^n-1$ comparators**.
+5. The comparator count **doubles for each added bit**, so it becomes bulky and expensive.
+
+### Q6. What is resolution and step size?
+**Resolution:** the smallest increment of output that the converter can produce. It is given by the number of bits n.
+
+> $Resolution=\dfrac{V_{Ref}}{2^n-1}$
+
+**Step size:** the change in analog voltage for a change of 1 LSB, i.e. the gap between two adjacent output levels. (Many books write it as $\frac{V_{FS}}{2^n}$.)
+
+More bits give finer resolution. A 3-bit converter has 7 steps.
+
+**Q.** Find the resolution of (i) 4-bit DAC with $V_{Ref}$ = 15 V (ii) 8-bit DAC with $V_{Ref}$ = 10 V.
+
+**Sol:** (i) $\dfrac{15}{2^4-1}=\dfrac{15}{15}=$ **1 V**
+
+(ii) $\dfrac{10}{2^8-1}=\dfrac{10}{255}=$ **39.2 mV**
+
+### Q7. Explain construction and working of LVDT.
+<img src="images/be/u5_q7_lvdt.png" alt="LVDT - Construction and Output vs Displacement" width="380">
+
+*Fig: LVDT - Construction and Output vs Displacement*
+
+1. **LVDT (Linear Variable Differential Transformer):** the most widely used **inductive transducer**; it converts linear motion into an electrical signal. The output is the difference of two secondary voltages.
+2. **Construction:** one **primary** and two secondary windings (equal turns, one on each side of the primary) on a hollow cylindrical former. A movable soft-iron core (high permeability) is attached to the object being measured. The secondaries are in series opposition. A stainless-steel housing gives shielding.
+3. **Principle (mutual inductance):** AC on the primary induces $e_1$ in $S_1$ and $e_2$ in $S_2$; the output is **$e_{out}=e_1-e_2$**.
+4. **Null position:** equal flux linkage, so $e_1=e_2$ and $e_{out}=0$. **Core moved up (towards $S_1$):** $e_1>e_2$, so $e_{out}$ is positive. Core moved down: $e_2>e_1$, so $e_{out}$ is negative.
+5. The output varies **linearly** with core displacement; the magnitude gives the **amount** of motion and the sign gives the direction.
+6. **Advantages:** high range (**1.25–250 mm**), no frictional loss, high sensitivity (~40 V/mm), low hysteresis, low power (~1 W). Disadvantages: sensitive to stray magnetic fields, affected by vibration and temperature.
+
+### Q8. Explain how thermocouple is used for temperature measurement.
+<img src="images/be/u5_q8_thermocouple.png" alt="Thermocouple Circuit" width="380">
+
+*Fig: Thermocouple Circuit*
+
+1. **Thermocouple:** a junction of **two dissimilar metals (or semiconductors)** that produces a small voltage (mV range), about 50 µV/°C. It is an active transducer.
+2. **Circuit:** **two junctions**, each made by welding the two metals: a sensing (hot) junction and a reference (cold) junction kept at a fixed temperature, usually 0 °C.
+3. The **output voltage depends on the temperature of the sensing junction** relative to the reference. This is called **Seebeck effect**.
+4. The output is only about 50 µV/°C, so it is **amplified** for calibration and measurement. **Types:** iron-constantan (up to 760 °C), chromel-alumel (up to 1370 °C).
+5. **Advantages:** cheaper than other temperature sensors, **fast response**, wide range. Disadvantages: low accuracy, recalibration is difficult.
+
+**Q.** A thermocouple gives 50 µV/°C. Find the output at 100 °C with reference junction at 0 °C.
+
+**Sol:** $V=50\times10^{-6}\times100=$ **5 mV**
+
+### Q9. Explain the operation of R-2R ladder DAC.
+<img src="images/be/u5_q9_r2r_ladder_dac.png" alt="3-bit R-2R Ladder DAC" width="380">
+
+*Fig: 3-bit R-2R Ladder DAC*
+
+1. **R-2R ladder DAC:** produces an analog output almost equal to the digital input, using an **R-2R ladder** in an inverting adder circuit.
+2. **3-bit input $b_2b_1b_0$** ($b_2$ = MSB, $b_0$ = LSB). Each switch connects to **ground** for bit 0 and to $-V_R$ for bit 1.
+3. By **Thevenin's theorem and superposition**, each bit contributes a binary-weighted voltage: $b_2$ → $V_R/2$, $b_1$ → $V_R/4$, $b_0$ → $V_R/8$.
+4. **Output:** **$V_0=V_R\left[\frac{b_2}{2^1}+\frac{b_1}{2^2}+\frac{b_0}{2^3}\right]$**; e.g. 101 → $V_R(1/2+1/8)=0.625V_R$. 
+5. **Advantages:** only **two resistor values (R and 2R)**, so accurate resistors are easy to choose; more bits just need more R-2R sections. (R is typically 2.5–10 kΩ.)
+
+> $V_0=V_R\left[\dfrac{b_2}{2}+\dfrac{b_1}{4}+\dfrac{b_0}{8}\right]$
+
+| $b_2$ | $b_1$ | $b_0$ | $V_0$ |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | $V_R/8$ |
+| 0 | 1 | 0 | $2V_R/8$ |
+| 0 | 1 | 1 | $3V_R/8$ |
+| 1 | 0 | 0 | $4V_R/8$ |
+| 1 | 0 | 1 | $5V_R/8$ |
+| 1 | 1 | 0 | $6V_R/8$ |
+| 1 | 1 | 1 | $7V_R/8$ |
+
+**Q.** Find the output of a 4-bit R-2R DAC for 1011 if $V_R$ = 10 V.
+
+**Sol:** $V_0=10\left[\dfrac12+0+\dfrac18+\dfrac1{16}\right]=10\times\dfrac{11}{16}$
+
+**∴ $V_0$ = 6.875 V**
+
+### Q10. Write about successive approximation method ADC.
+<img src="images/be/u5_q10_sar_adc.png" alt="Successive Approximation ADC" width="380">
+
+*Fig: Successive Approximation ADC*
+
+1. **Principle:** the unknown analog input is approximated against an n-bit digital value **one bit at a time, starting with the MSB**, halving the range at each step. It is the most widely used ADC; conversion time is constant and ∝ number of bits.
+2. **Blocks:** **successive approximation register (SAR)**, n-bit DAC and comparator. The DAC output $V_D$ goes to the comparator's (+) input and the unknown $V_A$ to the other input; the comparator output drives the SAR logic.
+3. **Steps:** on start, the SAR sets **MSB = 1** and the others 0 (trial code 1000). If $V_A>V_D$ the bit is kept, otherwise it is reset to 0. The next bit is then set to 1 and compared.
+4. **Example (4-bit, $V_A$ = 11 V):** 1000 (8 V) keep → 1100 (12 V) reset → 1010 (10 V) keep → **1011 (11 V)** = $V_A$, so conversion stops.
+5. **Advantages:** small, **constant conversion time** independent of $V_A$; faster than counter type; good speed/power; compact and cheap compared with flash. Disadvantages: complex circuit; slower than flash. Use: data acquisition at > 10 kHz sampling.
+
+| Trial code | $V_D$ | Compare with 11 V | Bit |
+|---|---|---|---|
+| 1000 | 8 V | $V_A>V_D$ | keep 1 |
+| 1100 | 12 V | $V_A<V_D$ | reset to 0 |
+| 1010 | 10 V | $V_A>V_D$ | keep 1 |
+| 1011 | 11 V | $V_A=V_D$ | keep 1 |
+
+**∴ Digital output = 1011**
+
+### Q11. Explain flash type ADC.
+<img src="images/be/u5_q11_flash_adc.png" alt="2-bit Flash ADC" width="380">
+
+*Fig: 2-bit Flash ADC*
+
+1. **Principle:** **compares the analog input with a set of reference voltages** at the same time. It is also called a parallel ADC. An n-bit output needs $2^n-1$ comparators.
+2. **2-bit circuit:** **3 op-amp comparators**. $V_A$ goes to all non-inverting inputs; the inverting inputs get V/4, 2V/4, 3V/4 from a resistive divider on +V.
+3. A comparator gives **logic 1** (positive saturation) when $V_A$ exceeds its reference, else 0. E.g. $V_A<V/4$ → $C_1C_2C_3=000$ → coding circuit/**encoder** → $B_1B_0=00$.
+4. **3-bit example (0–10 V):** 7 comparators; $V_A$ = 5 V gives comparator outputs 1111000, which the encoder turns into **100**.
+5. **Advantages:** **fastest** (≤ 100 ns), simple. Disadvantages: not suitable for many bits; comparators double per added bit.
+
+| Input $V_A$ | $C_1$ | $C_2$ | $C_3$ | $B_1$ | $B_0$ |
+|---|---|---|---|---|---|
+| 0 to V/4 | 0 | 0 | 0 | 0 | 0 |
+| V/4 to 2V/4 | 1 | 0 | 0 | 0 | 1 |
+| 2V/4 to 3V/4 | 1 | 1 | 0 | 1 | 0 |
+| 3V/4 to V | 1 | 1 | 1 | 1 | 1 |
+
+> $\text{No. of comparators}=2^n-1$
+
+**3-bit flash ADC (0 to 10 V):**
+
+| Input (V) | Comparators on | Output |
+|---|---|---|
+| 0 to 0.625 | 0 | 000 |
+| 0.625 to 1.875 | 1 | 001 |
+| 1.875 to 3.125 | 2 | 010 |
+| 3.125 to 4.375 | 3 | 011 |
+| 4.375 to 5.625 | 4 | 100 |
+| 5.625 to 6.875 | 5 | 101 |
+| 6.875 to 8.125 | 6 | 110 |
+| 8.125 to 10 | 7 | 111 |
+
+### Q12. Explain the construction and operation of strain gauge.
+<img src="images/be/u5_q12_strain_gauge.png" alt="Strain Gauge - Unbonded and Bonded Types" width="380">
+
+*Fig: Strain Gauge - Unbonded and Bonded Types*
+
+1. **Principle:** when a metal conductor is **stretched or compressed**, its resistance changes because of changes in length, cross-section and resistivity (piezo-resistive effect). It is a passive transducer; sensitivity is given by the gauge factor $G=\frac{\Delta R/R}{\Delta l/l}$.
+2. **Unbonded gauge:** **four equal resistance wires** on a platform, moved by a force rod. Under force, elements A and D lengthen and B and C shorten.
+3. The four wires form a **Wheatstone bridge** (balanced when $R_AR_C=R_BR_D$). The force unbalances the bridge and gives an output voltage **∝ pressure/force**.
+4. **Bonded wire gauge:** a grid of fine wire (~25 µm) **cemented** to a thin paper or Bakelite base and covered for protection. The base is bonded to the structure with adhesive, which transfers the strain well to the wires.
+5. **Applications:** residual stress, vibration, torque, bending/deflection, compression/tension and strain measurement.
+
+### Q13. Write the block diagram of instrumentation system.
+<img src="images/be/u5_q13_instrumentation_block.png" alt="Instrumentation System - Block Diagram" width="380">
+
+*Fig: Instrumentation System - Block Diagram*
+
+1. **Instrumentation system:** instruments used to **record, monitor, indicate and control** physical parameters (pressure, temperature, …).
+2. **Primary sensing element (sensor):** a transducer senses the physical quantity and converts it into an analog signal. **Variable conversion element:** converts it into a suitable form without changing the information (secondary transducer).
+3. **Variable manipulation element:** **changes the numerical value** (amplifies/attenuates) to bring the signal into a suitable range.
+4. **Data transmission element:** carries data to a distant place, e.g. a furnace, by **pneumatic pipe, electrical cable or radio link**. With a radio link the system is a telemetry system.
+5. **Data presentation / controlling element:** **indicating, recording or controlling**; the output may also go to a controller.
+
+### Q14. What are the types of analog to digital converters (ADC)?
+1. **Flash (parallel) ADC:** $2^n-1$ comparators work simultaneously; the **fastest**.
+2. **Successive approximation ADC:** SAR + DAC + comparator, bit by bit from the MSB; **constant conversion time**; most widely used.
+3. **Counter type (digital ramp) ADC:** a counter drives a DAC until $V_D$ reaches $V_A$; conversion time depends on $V_A$; slower than SAR.
+4. **Continuous (tracking) type ADC:** an up/down counter follows the input continuously.
+5. **Dual-slope (integrating) ADC:** high accuracy and noise rejection, but slow (used in digital voltmeters).
+
+| | Flash | SAR | Counter type |
+|---|---|---|---|
+| Speed | Fastest | Medium | Slow |
+| Conversion time | 1 step | n clocks | up to $2^n$ clocks |
+| Comparators | $2^n-1$ | 1 | 1 |
+| Cost | High | Medium | Low |
+
+### Q15. Define (or differentiate) active and passive transducers with examples.
+| Active transducer | Passive transducer |
+|---|---|
+| Does not need an external power source | Needs external power supply |
+| Self-generating: develops its own voltage/current | Also called externally powered |
+| Output comes directly from the physical input | Output is a change in R, L or C, read by an excitation circuit |
+| e.g. thermocouple, piezoelectric crystal, photovoltaic cell, tacho-generator | e.g. strain gauge (resistive), LVDT (inductive), capacitive transducers, thermistor |
+
+---
+
+### Electronic instrumentation system
+
+**Definition:** An electronic instrumentation system measures a physical quantity (temperature, pressure, displacement) by converting it into an electrical signal, processing it and displaying or recording it.
+
+1. **Input unit (transducer):** converts the measured quantity into an electrical signal.
+2. **Signal conditioning unit:** amplifies, filters and modifies the weak signal (amplifiers, filters, ADC).
+3. **Output unit:** indicates or stores the result (meter, CRO, chart recorder, computer).
+
+| Sensor | Transducer |
+|---|---|
+| Only senses the physical change | Senses and converts it into electrical form |
+| Output may not be directly useful | Output is always meaningful |
+| Part of a transducer | Sensor + signal conditioning |
+
+| Resistive | Inductive | Capacitive |
+|---|---|---|
+| Change in R | Change in L | Change in C |
+| Strain gauge, thermistor | LVDT | Capacitive pressure sensor |
+
+| ADC | DAC |
+|---|---|
+| Converts analog to digital | Converts digital to analog |
+| Flash, SAR, counter type | R-2R ladder, weighted resistor |
+| Uses comparators | Uses op-amp adder |
+
+**Limitations of LVDT:** large displacement is needed for high output, must be shielded from magnetic fields, affected by vibration and temperature.
+
+### Formulas
+
+1. Gauge factor: $G=\frac{\Delta R/R}{\Delta l/l}$, strain $S=\frac{\Delta l}{l}$
+2. LVDT: $e_{out}=e_1-e_2$
+3. Thermocouple: about 50 µV/°C
+4. R-2R DAC: $V_0=V_R\left[\frac{b_2}{2}+\frac{b_1}{4}+\frac{b_0}{8}\right]$
+5. Resolution $=\frac{V_{Ref}}{2^n-1}$
+6. Flash ADC: $2^n-1$ comparators. SAR ADC: n clock pulses.
+
+### 2 mark questions
+
+1. **Full form of LVDT?** Linear Variable Differential Transformer.
+2. **What is sensor? What is transduction element?** Sensor gives a measurable response to a physical change. Transduction element converts it into electrical form.
+3. **What is primary and secondary transducer?** Primary changes the physical quantity to a mechanical signal. Secondary changes the mechanical signal to electrical.
+4. **What is an inverse transducer?** It converts an electrical quantity into a physical quantity.
+5. **Applications of strain gauge?** Residual stress, vibration, torque, bending and deflection, compression and tension.
+6. **What is piezo-resistive effect?** Change in resistivity of a conductor when it is strained.
+7. **What is a rosette?** Combination of two or more strain gauges to measure strain in more than one direction.
+8. **Null position of LVDT?** Core at the centre, $e_1=e_2$, so $e_{out}=0$.
+9. **Why LVDT secondaries are in series opposition?** To get the difference output $e_1-e_2$, which gives both amount and direction of motion.
+10. **What is Seebeck effect?** When two dissimilar metals are joined and the junctions are at different temperatures, an emf is produced.
+11. **What is a telemetry system?** Instrumentation system which uses a radio link for data transmission.
+12. **Advantage of R-2R ladder DAC?** Only two resistor values R and 2R are needed.
+13. **How many comparators for 2-bit, 3-bit and 4-bit flash ADC?** 3, 7, 15 ($2^n-1$).
+14. **Full form of SAR, MSB, LSB, ADC, DAC?** Successive Approximation Register, Most Significant Bit, Least Significant Bit, Analog to Digital Converter, Digital to Analog Converter.
+15. **Why SAR ADC is popular?** Conversion time is constant and small, and it does not depend on the input.
+16. **What is a data acquisition system?** A system which collects physical data using transducers, conditions it and converts it into digital form for display or storage.
 
 ---
 

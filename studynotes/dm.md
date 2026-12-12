@@ -45,6 +45,8 @@ Combined truth table (imp):
 
 *Fig: Converse, inverse and contrapositive of P → Q*
 
+**Definition:** For a conditional statement $P\to Q$, three related statements are formed by interchanging and/or negating P and Q: the converse, the inverse and the contrapositive.
+
 For $P\to Q$:
 
 - Converse: $Q\to P$
@@ -77,6 +79,8 @@ Rules:
 Ex: $\lnot(P\land Q)$, $[(P\to Q)\lor R]$, $(P\to Q)\land(\lnot P\lor Q)$ are WFFs. $P\lor\land Q$ is not a WFF.
 
 ### Tautology, contradiction, contingency (imp)
+
+**Definition:** A compound statement is classified by its truth table: always true (tautology), always false (contradiction) or sometimes true and sometimes false (contingency).
 
 - **Tautology:** compound statement which is **true** for all possible truth values. Ex: $P\lor\lnot P$
 - **Contradiction:** compound statement which is **false** for all possible truth values. Ex: $P\land\lnot P$
@@ -241,6 +245,8 @@ Last two columns are same. ∴ they are logically equivalent.
 <img src="images/dm/u1_normal_forms.png" alt="Truth table method for PDNF and PCNF" width="380">
 
 *Fig: Truth table method for PDNF and PCNF*
+
+**Definition:** A normal form is a standard way of writing a formula using only $\land$, $\lor$ and $\lnot$, as a sum of products (DNF) or a product of sums (CNF).
 
 Normal forms are used to simplify formulas and to check logical equivalence.
 
@@ -514,6 +520,8 @@ Premises: $P\to Q,\ Q\to R,\ S\to\lnot R,\ P\land S$.
 
 ### Indirect method (proof by contradiction)
 
+**Definition:** In the indirect method we assume the conclusion is false, add its negation to the premises, and show that this leads to a contradiction; so the conclusion must be true.
+
 Steps:
 1. Take the **negation of the conclusion** $\lnot C$ as a new premise.
 2. Derive with the other premises till a **contradiction** comes.
@@ -598,6 +606,8 @@ Ex: in $x+y\le5$, x and y are free. In $\forall x\,(x+y>2)$, x is bound and y is
 **Sol:** (i) $\exists x\in\mathbb Z,\ D(x)$ where $D(x)$: x is divisible by 5. (ii) $\forall x\in G,\ I(x)$ where $I(x)$: x has inverse.
 
 ### Rules of inference with quantifiers
+
+**Definition:** These rules allow us to remove quantifiers (specification) and to put them back (generalization) while proving results in predicate logic.
 
 | Rule | Form |
 |---|---|
@@ -707,6 +717,8 @@ Ex: $A=\{1,2,3\}$. $3\in A$ means 3 belongs to A. $5\notin A$ means 5 does not b
 
 *Fig: Venn diagrams of set operations*
 
+**Definition:** Set operations combine two or more sets to form a new set: union, intersection, difference, symmetric difference and complement.
+
 1. **Union:** $A\cup B=\{x\mid x\in A\text{ or }x\in B\}$
 2. **Intersection:** $A\cap B=\{x\mid x\in A\text{ and }x\in B\}$
 3. **Difference:** $A-B=\{x\mid x\in A\text{ and }x\notin B\}$
@@ -762,6 +774,8 @@ Ex: $A=\{1,2,3\}$, $B=\{a,b,c\}$: $A\times B$ has 9 pairs $(1,a),(1,b),(1,c),(2,
 - Matrix of $R^c$: change 0 to 1 and 1 to 0.
 
 ### Properties of relations (imp)
+
+**Definition:** A relation R on a set A is a subset of $A\times A$. Its properties (reflexive, symmetric, antisymmetric, transitive) decide whether it is an equivalence relation or a partial order.
 
 | Property | Condition |
 |---|---|
@@ -965,6 +979,8 @@ Note: take positive integers only. On $\mathbb Z$, 2 divides −2 and −2 divid
 
 ### Elements of a POSET
 
+**Definition:** A POSET $(A,\le)$ is a set with a partial order (reflexive, antisymmetric, transitive). Its special elements are found from the Hasse diagram.
+
 - **Maximal element:** no element above it. **Minimal element:** no element below it.
 - **Greatest element:** above all the elements. **Least element:** below all the elements.
 - **Upper bound** of B: element above all the elements of B. **Supremum (lub):** least upper bound.
@@ -1067,6 +1083,8 @@ Ex: $f:\{1,2,3,4,5\}\to\{w,x,y,z\}$ can be onto, but not one-one (5 elements, on
 
 *Fig: Composition g∘f of the finite functions*
 
+**Definition:** The inverse of $f:A\to B$ is $f^{-1}:B\to A$ with $f^{-1}(y)=x$ when $f(x)=y$. The composition of f and g is the function obtained by applying f first and then g.
+
 - **Inverse:** $f^{-1}$ exists only if f is **bijective**. Put $y=f(x)$ and find x.
 - **Composition:** $(g\circ f)(x)=g(f(x))$. It is associative but not commutative.
 
@@ -1119,6 +1137,8 @@ Ex: addition: $add(x,0)=x$, $add(x,y+1)=S(add(x,y))$.
 <img src="images/dm/u2_group_ladder.png" alt="From algebraic system to abelian group" width="380">
 
 *Fig: From algebraic system to abelian group*
+
+**Definition:** An algebraic system is a non-empty set with one or more binary operations. A semigroup is an algebraic system with closure and associativity; a monoid is a semigroup with an identity element.
 
 **Binary operation:** a function $*:S\times S\to S$. **Algebraic system (structure):** a set with one or more binary operations, $(S,*)$.
 
@@ -1219,6 +1239,8 @@ Note: it is not a group on Z, as 1 has no inverse and $\frac{a}{a-1}$ is not alw
 
 ### Subgroup, homomorphism, isomorphism
 
+**Definition:** A subgroup is a subset of a group that is a group under the same operation. A homomorphism is a function between groups that preserves the operation; a bijective homomorphism is an isomorphism.
+
 - **Subgroup:** a non-empty subset H of G which is itself a group under the same operation.
 - **Test:** H is a subgroup iff $a,b\in H\Rightarrow ab^{-1}\in H$.
 - **Lagrange's theorem:** order of subgroup H divides order of the finite group G.
@@ -1256,6 +1278,8 @@ Hence $H_1\cap H_2$ is a subgroup of G.
 
 ### Sum rule and product rule
 
+**Definition:** The sum and product rules are the two basic counting principles: "or" means add the ways, "and" means multiply the ways.
+
 **Sum rule:** If a task $T_1$ can be done in $n_1$ ways and $T_2$ in $n_2$ ways, and both cannot be done together, then $T_1$ **or** $T_2$ can be done in $n_1+n_2$ ways.
 
 **Product rule:** If $T_1$ can be done in $n_1$ ways and after it $T_2$ in $n_2$ ways, then $T_1$ **and** $T_2$ can be done in $n_1\times n_2$ ways.
@@ -1282,6 +1306,8 @@ Ex (product rule):
 
 *Fig: Choosing 2 letters from KMITA*
 
+**Definition:** A permutation is an arrangement of objects where order matters; a combination is a selection of objects where order does not matter.
+
 **Permutation:** arrangement of objects, **order is important**.
 
 > ${}^nP_r=\frac{n!}{(n-r)!}$
@@ -1304,6 +1330,8 @@ Ex: 2 letters from KMITA: ${}^5P_2=20$, ${}^5C_2=10$. 4 letters from FLOWER: ${}
 $2\times6!\times6!=2\times720\times720$ **= 1036800**
 
 ### Permutations with repetition (words)
+
+**Definition:** When objects may be repeated or some objects are alike, the number of arrangements is found by the formulas below.
 
 If any object can be repeated: $n^r$ ways.
 
@@ -1331,6 +1359,8 @@ If there are $n_1$ objects of one kind, $n_2$ of second kind and so on (constrai
 <img src="images/dm/u3_stars_bars.png" alt="Stars and bars method" width="380">
 
 *Fig: Stars and bars method*
+
+**Definition:** Selecting r objects from n kinds where any kind can be chosen any number of times is called combination with repetition. It is also the number of ways to distribute r identical objects into n distinct boxes.
 
 Number of ways to select r objects from n kinds with repetition:
 
@@ -1370,6 +1400,8 @@ If **each must get at least one**, give one to each first and distribute the rem
 
 *Fig: Pascal's triangle*
 
+**Definition:** The binomial theorem gives the expansion of $(x+y)^n$ for a positive integer n in terms of binomial coefficients ${}^nC_r$.
+
 > $(x+y)^n=\sum_{r=0}^{n}{}^nC_r\,x^r\,y^{n-r}$
 
 - ${}^nC_r$ is called the **binomial coefficient**.
@@ -1403,6 +1435,8 @@ If **each must get at least one**, give one to each first and distribute the rem
 > $(1-x)^{-n}=\sum_{r=0}^{\infty}{}^{n+r-1}C_r\,x^r$
 
 ### Multinomial theorem (imp)
+
+**Definition:** The multinomial theorem gives the expansion of $(x_1+x_2+\dots+x_k)^n$; the coefficient of each term is a multinomial coefficient.
 
 Coefficient of $x_1^{n_1}x_2^{n_2}\cdots x_k^{n_k}$ in $(x_1+x_2+\dots+x_k)^n$ is
 
@@ -1442,6 +1476,8 @@ where $n_1+n_2+\dots+n_k=n$.
 <img src="images/dm/u3_venn.png" alt="Numbers 1 to 100 divisible by 2, 3 or 5" width="380">
 
 *Fig: Numbers 1 to 100 divisible by 2, 3 or 5*
+
+**Definition:** The inclusion-exclusion principle counts the number of elements in the union of overlapping sets.
 
 It is used to count the union of overlapping sets: add singles, subtract pairs, add triples.
 
@@ -1494,6 +1530,8 @@ Ex: $D_4=24\left(1-1+\frac12-\frac16+\frac1{24}\right)=12-4+1=9$.
 
 *Fig: Pigeonhole principle*
 
+**Definition:** The pigeonhole principle says that if more objects are placed in fewer boxes, some box must contain more than one object.
+
 **Statement:** If $n+1$ or more pigeons are put in n holes, then **at least one hole** has **two or more** pigeons.
 
 **Generalised:** If n pigeons are put in m holes, then at least one hole has at least this many pigeons:
@@ -1545,6 +1583,8 @@ Ex:
 
 ### Linear recurrence relation with constant coefficients
 
+**Definition:** A recurrence relation is an equation that gives $a_n$ in terms of earlier terms $a_{n-1}, a_{n-2},\ldots$. It is linear with constant coefficients if each $a$ term has power 1 and the coefficients are constants.
+
 > $c_0a_n+c_1a_{n-1}+c_2a_{n-2}+\dots+c_ka_{n-k}=f(n)$
 
 where $c_0,c_1,\dots,c_k$ are constants.
@@ -1553,6 +1593,8 @@ where $c_0,c_1,\dots,c_k$ are constants.
 - If $f(n)\ne0$ it is **non-homogeneous**. Ex: $a_n-5a_{n-1}+6a_{n-2}=4^n$
 
 ### Order and degree (imp)
+
+**Definition:** Order and degree describe a recurrence relation: order tells how many previous terms are involved, degree tells the highest power of the terms.
 
 **Order:** difference between the **highest and lowest subscripts** of a.
 
@@ -1580,6 +1622,8 @@ First one is non-homogeneous ($f(n)=2^n$). Others are homogeneous.
 
 ### Substitution method
 
+**Definition:** In the substitution (iteration) method the recurrence relation is substituted in itself again and again till a pattern is seen, and then the initial condition is used.
+
 Substitute the relation in itself again and again, find the pattern, then use the initial condition.
 
 **Q. Solve $H_n=2H_{n-1}+1$, $H_1=1$ (Tower of Hanoi).**
@@ -1602,6 +1646,8 @@ Substitute the relation in itself again and again, find the pattern, then use th
 <img src="images/dm/u4_char_roots_r.png" alt="Solving by characteristic roots" width="380">
 
 *Fig: Solving by characteristic roots*
+
+**Definition:** A homogeneous linear recurrence relation with constant coefficients is solved by putting $a_n=r^n$; the roots of the resulting characteristic equation give the general solution.
 
 **Working rule:**
 
@@ -1821,6 +1867,8 @@ Coefficient of $x^3=3+\frac86=\frac{13}3$. **∴ 1, 2, 2, $\frac{13}3$, $\frac23
 
 ### Solving recurrence relation by generating function (imp)
 
+**Definition:** In this method the recurrence relation is changed into an equation in the generating function $f(x)=\sum a_nx^n$; $f(x)$ is found and the coefficient of $x^n$ gives $a_n$.
+
 #### First order
 
 Let the recurrence relation be
@@ -1943,6 +1991,8 @@ Here we use:
 
 *Fig: Homogeneous + particular solution*
 
+**Definition:** A linear recurrence relation with $f(n)\ne0$ on the right side is non-homogeneous. Its solution is the sum of the homogeneous solution and a particular solution.
+
 > $a_n=a_n^{(h)}+a_n^{(p)}$
 
 $a_n^{(h)}$ is the **homogeneous solution** (by characteristic roots, taking f(n) = 0). $a_n^{(p)}$ is the **particular solution** (depends on f(n)).
@@ -2012,6 +2062,8 @@ Each edge is counted at its two ends. ∴ the number of odd degree vertices is a
 
 *Fig: Types of graphs*
 
+**Definition:** A graph $G=(V,E)$ is a set of vertices V and a set of edges E joining pairs of vertices. Graphs are classified by the type of edges and how vertices are joined.
+
 | Type | Meaning |
 |---|---|
 | Directed graph | all edges have direction |
@@ -2036,6 +2088,8 @@ Each edge is counted at its two ends. ∴ the number of odd degree vertices is a
 <img src="images/dm/u5_representation.png" alt="Representations of a graph" width="380">
 
 *Fig: Representations of a graph*
+
+**Definition:** A graph can be stored as a matrix so that it can be processed by a computer: the adjacency matrix (vertex to vertex) and the incidence matrix (vertex to edge).
 
 A graph is represented by **adjacency matrix**, **incidence matrix** or **adjacency list**.
 
@@ -2232,6 +2286,8 @@ Note: if $e\le3v-6$ is true we cannot say that the graph is planar. It is only a
 <img src="images/dm/u5_konigsberg.png" alt="Königsberg bridge graph" width="380">
 
 *Fig: Königsberg bridge graph*
+
+**Definition:** A multigraph has more than one edge between the same pair of vertices. An Euler graph has a closed walk using every edge exactly once; a Hamiltonian graph has a cycle visiting every vertex exactly once.
 
 | Euler | Hamiltonian |
 |---|---|

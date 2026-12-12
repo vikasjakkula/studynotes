@@ -21,6 +21,10 @@ header{position:sticky;top:0;z-index:5;background:#1b55b5;color:#fff}.bar{displa
 .pan{display:none;max-height:72vh;overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);max-width:800px;margin:auto}.pan.on{display:block}.pan a{display:block;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:.95rem}.pan .l2{font-weight:700;background:var(--h2)}.pan .l3{padding-left:26px}
 @media print{header,.copy{display:none}body{font-size:11pt}pre{white-space:pre-wrap;break-inside:avoid}img{max-width:320px;break-inside:avoid}}
 .hint{display:block;color:var(--mut);font-size:.82rem;font-weight:400}
+
+.letter{white-space:pre-wrap;overflow-wrap:normal;overflow-x:auto;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:.8rem 0;font-size:.95rem;line-height:1.6}.letter.mono{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;white-space:pre}
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere}pre.out{white-space:pre-wrap}
 </style></head><body><header><div class="bar"><button id="bt">Topics</button><button id="bp">Programs</button></div><nav class="pan" id="toc"><a class="l2" href="#s1">Unit 1 - Algorithms and Arrays</a><a class="l3" href="#s2">1.1 Algorithm: definition, properties, design steps</a><a class="l3" href="#s3">1.2 Performance analysis: time and space complexity</a><a class="l3" href="#s4">1.3 Asymptotic notations</a><a class="l3" href="#s5">1.4 Finding the time complexity: solved exercises</a><a class="l3" href="#s6">1.5 Recursion</a><a class="l3" href="#s7">1.6 Factorial</a><a class="l3" href="#s10">1.7 GCD of two numbers</a><a class="l3" href="#s13">1.8 Fibonacci sequence</a><a class="l3" href="#s15">1.9 Towers of Hanoi</a><a class="l3" href="#s17">1.10 Arrays and Array ADT</a><a class="l3" href="#s20">1.11 Two-dimensional (2D) array</a><a class="l3" href="#s22">1.12 Polynomials</a><a class="l3" href="#s23">1.13 Addition of two polynomials</a><a class="l3" href="#s26">1.14 Sparse matrix</a><a class="l3" href="#s28">1.15 Strings and String ADT</a><a class="l3" href="#s30">1.16 Pattern matching (Brute force algorithm)</a><a class="l3" href="#s32">Unit 1 - 2-mark questions</a><a class="l3" href="#s33">Unit 1 - Important questions</a><a class="l3" href="#s34">Unit 1 - Last-minute revision</a><a class="l2" href="#s35">Unit 2 - Stacks and Queues</a><a class="l3" href="#s36">2.1 Stack and stack ADT</a><a class="l3" href="#s37">2.2 Stacks using arrays</a><a class="l3" href="#s40">2.3 Stacks using dynamic arrays</a><a class="l3" href="#s42">2.4 Applications of stacks</a><a class="l3" href="#s45">2.5 Infix to postfix conversion</a><a class="l3" href="#s48">2.6 Evaluation of a postfix expression</a><a class="l3" href="#s50">2.7 Queue and queue ADT</a><a class="l3" href="#s51">2.8 Queue using arrays</a><a class="l3" href="#s53">2.9 Circular queue</a><a class="l3" href="#s55">2.10 Applications of queues</a><a class="l3" href="#s56">Unit 2 - 2-mark questions</a><a class="l3" href="#s57">Unit 2 - Important questions</a><a class="l3" href="#s58">Unit 2 - Last-minute revision</a><a class="l2" href="#s59">Unit 3 - Linked Lists and Hashing</a><a class="l3" href="#s60">3.1 Linked List – Introduction</a><a class="l3" href="#s61">3.2 Singly Linked Lists and Chains</a><a class="l3" href="#s66">3.3 Linked Stack</a><a class="l3" href="#s68">3.4 Linked Queue</a><a class="l3" href="#s70">3.5 Polynomials</a><a class="l3" href="#s72">3.6 Circular Linked List</a><a class="l3" href="#s74">3.7 Equivalence Classes</a><a class="l3" href="#s76">3.8 Sparse Matrices</a><a class="l3" href="#s78">3.9 Doubly Linked List</a><a class="l3" href="#s80">3.10 Hashing, Hash Table and Static Hashing</a><a class="l3" href="#s81">3.11 Hash Functions</a><a class="l3" href="#s86">3.12 Overflow Handling (Collision Resolution)</a><a class="l3" href="#s93">3.13 Theoretical Evaluation of Overflow Techniques</a><a class="l3" href="#s94">Unit 3 - 2-mark questions</a><a class="l3" href="#s95">Unit 3 - Important questions</a><a class="l3" href="#s96">Unit 3 - Last-minute revision</a><a class="l2" href="#s97">Unit 4 - Trees</a><a class="l3" href="#s98">4.1 Introduction to Trees</a><a class="l3" href="#s99">4.2 Binary Trees</a><a class="l3" href="#s101">4.3 Binary Tree Traversals</a><a class="l3" href="#s103">4.4 Heaps</a><a class="l3" href="#s108">4.5 Heap Sort</a><a class="l3" href="#s109">4.6 Binary Search Tree (BST)</a><a class="l3" href="#s115">4.7 AVL Trees (Efficient Binary Search Trees)</a><a class="l3" href="#s122">Unit 4 - 2-mark questions</a><a class="l3" href="#s123">Unit 4 - Important questions</a><a class="l3" href="#s124">Unit 4 - Last-minute revision</a><a class="l2" href="#s125">Unit 5 - Graphs, Sorting and Searching</a><a class="l3" href="#s126">5.1 Graph – definition and types</a><a class="l3" href="#s128">5.2 Graph ADT and representation</a><a class="l3" href="#s129">5.3 Depth First Search (DFS)</a><a class="l3" href="#s130">5.4 Breadth First Search (BFS)</a><a class="l3" href="#s132">5.5 Minimum Cost Spanning Tree – Kruskal's algorithm</a><a class="l3" href="#s134">5.6 Minimum Cost Spanning Tree – Prim's algorithm</a><a class="l3" href="#s136">5.7 Sorting – basic terms</a><a class="l3" href="#s137">5.8 Insertion sort</a><a class="l3" href="#s139">5.9 Selection sort</a><a class="l3" href="#s141">5.10 Quick sort</a><a class="l3" href="#s143">5.11 Best computing time for sorting</a><a class="l3" href="#s144">5.12 Merge sort</a><a class="l3" href="#s146">5.13 Heap sort</a><a class="l3" href="#s148">5.14 Shell sort</a><a class="l3" href="#s150">5.15 Sorting on several keys (radix sort)</a><a class="l3" href="#s152">5.16 List sort and table sort</a><a class="l3" href="#s153">5.17 Summary of internal sorting</a><a class="l3" href="#s154">5.18 Linear search</a><a class="l3" href="#s156">5.19 Binary search</a><a class="l3" href="#s158">Unit 5 - 2-mark questions</a><a class="l3" href="#s159">Unit 5 - Important questions</a><a class="l3" href="#s160">Unit 5 - Last-minute revision</a><a class="l2" href="#s161">Final revision</a><a class="l3" href="#s162">Time and space complexity</a><a class="l3" href="#s163">Order for the day before the exam</a></nav><nav class="pan" id="pl"><a class="l2" href="#s1">Unit 1 - Algorithms and Arrays</a><a class="l3" href="#s8">Program 1.1: Factorial using non-recursion</a><a class="l3" href="#s9">Program 1.2: Factorial using recursion</a><a class="l3" href="#s11">Program 1.3: GCD using non-recursion</a><a class="l3" href="#s12">Program 1.4: GCD using recursion</a><a class="l3" href="#s14">Program 1.5: Fibonacci sequence using recursion</a><a class="l3" href="#s16">Program 1.6: Towers of Hanoi using recursion</a><a class="l3" href="#s18">Program 1.7: Array initialization, reading and printing elements</a><a class="l3" href="#s19">Program 1.8: Array operations: insertion, deletion, search</a><a class="l3" href="#s21">Program 1.9: Addition of two 2D arrays</a><a class="l3" href="#s24">Program 1.10: Addition of two polynomials using array of structures (Lab 2)</a><a class="l3" href="#s25">Program 1.11: Addition of two polynomials of different degrees using array of coefficients</a><a class="l3" href="#s27">Program 1.12: Check whether a matrix is sparse and display its triplet form (Lab 1)</a><a class="l3" href="#s29">Program 1.13: String operations</a><a class="l3" href="#s31">Program 1.14: Pattern matching using brute force</a><a class="l2" href="#s35">Unit 2 - Stacks and Queues</a><a class="l3" href="#s38">Program 2.1: Read elements into a stack – push, pop, display</a><a class="l3" href="#s39">Program 2.2: Menu-driven stack using array (push, pop, peek, length, display)</a><a class="l3" href="#s41">Program 2.3: Stack using dynamic array (resizable stack)</a><a class="l3" href="#s43">Program 2.4: Reverse a string using stack</a><a class="l3" href="#s44">Program 2.5: Check balanced parentheses using stack</a><a class="l3" href="#s46">Program 2.6: Convert infix expression to postfix</a><a class="l3" href="#s49">Program 2.7: Evaluate a postfix expression</a><a class="l3" href="#s52">Program 2.8: Queue using array (enqueue, dequeue, display)</a><a class="l3" href="#s54">Program 2.9: Circular queue using array</a><a class="l2" href="#s59">Unit 3 - Linked Lists and Hashing</a><a class="l3" href="#s65">Program 3.1: Operations on a singly linked list</a><a class="l3" href="#s67">Program 3.2: Stack using linked list</a><a class="l3" href="#s69">Program 3.3: Queue using linked list</a><a class="l3" href="#s71">Program 3.4: Addition of two polynomials using linked lists</a><a class="l3" href="#s73">Program 3.5: Operations on a circular linked list</a><a class="l3" href="#s75">Program 3.6: Equivalence classes using linked lists</a><a class="l3" href="#s77">Program 3.7: Sparse matrix using linked list</a><a class="l3" href="#s79">Program 3.8: Operations on a doubly linked list</a><a class="l3" href="#s90">Program 3.9: Hash table using linear probing with search</a><a class="l2" href="#s97">Unit 4 - Trees</a><a class="l3" href="#s100">Program 4.1: Binary tree operations: create, level order, search, copy, mirror image, delete</a><a class="l3" href="#s102">Program 4.2: Inorder, preorder and postorder traversals of a binary tree</a><a class="l3" href="#s107">Program 4.3: Max heap insertion and deletion</a><a class="l3" href="#s114">Program 4.4: BST insertion, deletion and search</a><a class="l3" href="#s121">Program 4.5: AVL tree insertion, deletion and search</a><a class="l2" href="#s125">Unit 5 - Graphs, Sorting and Searching</a><a class="l3" href="#s131">Program 5.1: BFS and DFS traversal of a graph</a><a class="l3" href="#s133">Program 5.2: Kruskal's algorithm</a><a class="l3" href="#s135">Program 5.3: Prim's algorithm</a><a class="l3" href="#s138">Program 5.4: Insertion sort</a><a class="l3" href="#s140">Program 5.5: Selection sort</a><a class="l3" href="#s142">Program 5.6: Quick sort</a><a class="l3" href="#s145">Program 5.7: Merge sort</a><a class="l3" href="#s147">Program 5.8: Heap sort</a><a class="l3" href="#s149">Program 5.9: Shell sort</a><a class="l3" href="#s151">Program 5.10: Radix sort</a><a class="l3" href="#s155">Program 5.11: Linear search</a><a class="l3" href="#s157">Program 5.12: Binary search</a><a class="l2" href="#s161">Final revision</a></nav></header><main><h1 id="data-structures">Data Structures</h1>
 <h2 id="s1">Unit 1 - Algorithms and Arrays</h2>
 <p><strong>Syllabus:</strong> Algorithms: Introduction, Algorithm Specifications, Recursive Algorithms, Performance Analysis (Time and Space Complexity), Asymptotic Notations. Arrays: Arrays ADT, Polynomials, Sparse Matrices, Strings ADT, Pattern Matching.</p>
@@ -295,18 +299,18 @@ header{position:sticky;top:0;z-index:5;background:#1b55b5;color:#fff}.bar{displa
 <li>Adding a constant to i each time: <strong>O(n)</strong>. Multiplying or dividing i by a constant: <strong>O(log n)</strong>. Raising i to a power: O(log log n).</li>
 </ol>
 <p><strong>1. Single statement</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
 </div></code></pre></div>
 <p>Runs once. <strong>T.C = O(1)</strong>, also Ω(1) and Θ(1).</p>
 <p><strong>2. Four statements</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
 a = b + c;
 p = q + r;
 r = s + t;
 </div></code></pre></div>
 <p>Count = 4. Ignore the constant. <strong>T.C = O(1)</strong>.</p>
 <p><strong>3. One loop</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
 for (i = 0; i &lt; n; i++)
     p = q + r;
 r = s + t;
@@ -314,7 +318,7 @@ r = s + t;
 <p>1 + (n + 1) loop tests + n + 1 = 2n + 3. <strong>T.C = O(n)</strong>.</p>
 <p>Note: 2n + 1 is also written for this. Both give O(n), because constants are dropped.</p>
 <p><strong>4. Two loops, one after another</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
 for (i = 0; i &lt; n; i++)
     p = q + r;
 for (i = 0; i &lt; n; i++)
@@ -322,7 +326,7 @@ for (i = 0; i &lt; n; i++)
 </div></code></pre></div>
 <p>1 + (2n + 1) + (2n + 1) = 4n + 3. <strong>T.C = O(n)</strong>.</p>
 <p><strong>5. One loop, then a nested loop</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">x = y + z;
 for (i = 0; i &lt; n; i++)
     p = q + r;
 for (i = 0; i &lt; n; i++)
@@ -331,20 +335,20 @@ for (i = 0; i &lt; n; i++)
 </div></code></pre></div>
 <p>1 + n + n². The highest term is n². <strong>T.C = O(n²)</strong>.</p>
 <p><strong>6. Nested loop up to n/2</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">for (i = 0; i &lt; n/2; i++)
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">for (i = 0; i &lt; n/2; i++)
     for (j = 0; j &lt; n/2; j++)
         r = s + t;
 </div></code></pre></div>
 <p>(n/2) × (n/2) = n²/4. <strong>T.C = O(n²)</strong>.</p>
 <p><strong>7. Nested loop up to n²</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">for (i = 0; i &lt; n*n; i++)
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">for (i = 0; i &lt; n*n; i++)
     for (j = 0; j &lt; n*n; j++)
         r = s + t;
 </div></code></pre></div>
 <p>n² × n² = n⁴. <strong>T.C = O(n⁴)</strong>.</p>
 <p>Note: it is O(n⁴), not O(n²).</p>
 <p><strong>8. While loop, +1</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 1;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 1;
 while (i &lt; n)
 {
     i = i + 1;
@@ -352,7 +356,7 @@ while (i &lt; n)
 </div></code></pre></div>
 <p>1 + n tests + (n − 1) = 2n. <strong>T.C = O(n)</strong>.</p>
 <p><strong>9. While loop with +2, +18, −5</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 1;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 1;
 while (i &lt; n)
 {
     i = i + 2;
@@ -362,7 +366,7 @@ while (i &lt; n)
 </div></code></pre></div>
 <p>In each turn i increases by 2 + 18 − 5 = <strong>15</strong>. The loop runs n/15 times. <strong>T.C = O(n)</strong>.</p>
 <p><strong>10. Loop that never ends</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = n;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = n;
 while (i &gt; 1)
 {
     i = i + 2;
@@ -371,7 +375,7 @@ while (i &gt; 1)
 <p>i starts at n and keeps increasing, so <code>i &gt; 1</code> is always true (for n &gt; 1). It <strong>never terminates</strong>. It violates <strong>finiteness</strong>, so it is not an algorithm. No time complexity.</p>
 <p>Note: in 11, 13, 14 and 15 the condition must be <code>i &lt; n</code>. With <code>i &gt; 1</code> and i = 1 the loop does not run at all.</p>
 <p><strong>11 and 13. Multiply by 2</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 1;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 1;
 while (i &lt; n)
 {
     i = i * 2;
@@ -379,7 +383,7 @@ while (i &lt; n)
 </div></code></pre></div>
 <p>i = 1, 2, 4, 8, …, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow></semantics></math>. The loop stops when <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>=</mo><mi>n</mi></mrow></semantics></math>, so <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow></semantics></math>. <strong>T.C = O(log₂ n)</strong>.</p>
 <p><strong>12. Multiply by 20, divide by 20, divide by 5</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = n;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = n;
 while (i &gt; 1)
 {
     i = i * 20;
@@ -389,7 +393,7 @@ while (i &gt; 1)
 </div></code></pre></div>
 <p>×20 and ÷20 cancel, so in each turn i is <strong>divided by 5</strong>. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi mathvariant="normal">/</mi><msup><mn>5</mn><mi>k</mi></msup><mo>=</mo><mn>1</mn></mrow></semantics></math>, so <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>5</mn></msub><mi>n</mi></mrow></semantics></math>. <strong>T.C = O(log₅ n) = O(log n)</strong>.</p>
 <p><strong>14. Square each time</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 2;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 2;
 while (i &lt; n)
 {
     i = i * i;
@@ -398,7 +402,7 @@ while (i &lt; n)
 <p>i = 2, 2², 2⁴, 2⁸, …, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><msup><mn>2</mn><mi>k</mi></msup></msup></mrow></semantics></math>. It stops when <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>n</mi></mrow></semantics></math>. So <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow></semantics></math>. <strong>T.C = O(log₂ log₂ n)</strong>.</p>
 <p>Note: i must start at 2. If i = 1, then 1 × 1 = 1 and the loop never ends.</p>
 <p><strong>15. Power 7 each time</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 5;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">i = 5;
 while (i &lt; n)
 {
     i = i*i*i*i*i*i*i;
@@ -462,7 +466,7 @@ while (i &lt; n)
 <li>Print f.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int fact(int n)
 {
@@ -496,7 +500,7 @@ Factorial of 5 is 120
 <li>Otherwise return n × fact(n − 1).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int fact(int n)
 {
@@ -558,7 +562,7 @@ Factorial of 6 is 720
 <li>When a = b, print a as the GCD.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int gcd(int a, int b)
 {
@@ -595,7 +599,7 @@ GCD of 24 and 18 is 6
 <li>Otherwise return gcd(b, a % b).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int gcd(int a, int b)
 {
@@ -638,7 +642,7 @@ GCD of 50 and 24 is 2
 <li>In main, print fib(0), fib(1), … up to the required number of terms.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int fib(int n)
 {
@@ -698,7 +702,7 @@ Fibonacci sequence: 0 1 1 2 3 5 8 13
 <li>Call hanoi(n − 1, aux, source, dest).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int count = 0;
 
@@ -854,7 +858,7 @@ Total moves = 7
 <li>Print all elements of each array with the index.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int main()
 {
@@ -911,7 +915,7 @@ Double[2]: 3.40
 <li><strong>Search x:</strong> compare x with every element. If equal, return the index; otherwise return −1.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int a[50], n;
 
@@ -1019,7 +1023,7 @@ Element found at index 3
 <li>Print the sum array row by row.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int main()
 {
@@ -1110,7 +1114,7 @@ The sum of the two arrays is:
 <li><strong>Array of coefficients:</strong> the index is the exponent. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>7</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn></mrow></semantics></math> is stored as a[0] = 6, a[1] = 0, a[2] = 7, a[3] = 6. Size = degree + 1. It wastes space when many coefficients are 0.</li>
 <li><strong>Array of structures:</strong> only non-zero terms are stored, with coefficient and exponent.</li>
 </ol>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct poly
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct poly
 {
     int coeff;
     int exp;
@@ -1190,7 +1194,7 @@ The sum of the two arrays is:
 <li>Print r.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 struct poly
 {
@@ -1296,7 +1300,7 @@ Sum  = 10x^5 + 4x^4 + 3x^3 + 9x^2 + 13x^1 + 2x^0
 <li>Print sum from the highest degree to 0.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int main()
 {
@@ -1385,7 +1389,7 @@ Sum = 2x^3 + 1x^2 + 8x^1 + 11x^0
 <li>Print the triplet.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int main()
 {
@@ -1565,7 +1569,7 @@ Row   Col   Value
 <li>Reverse: swap the first and last characters, then move inwards up to the middle.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
 
 int main()
@@ -1694,7 +1698,7 @@ Reversed string: mammahKdabaredyH
 <li>Return −1 (pattern not found).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
 
 int match(char t[], char p[])
@@ -2095,7 +2099,7 @@ Checking whether a pattern of length m is present in a text of length n. Brute f
 <li>Display the stack again.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define MAX 100
 
 int stack[MAX];
@@ -2176,7 +2180,7 @@ Stack after popping:
 <li>Repeat from step 2 until the choice is 6 (exit).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define SIZE 3
 
 int stack[SIZE];
@@ -2363,7 +2367,7 @@ Enter choice: 6
 <li>On exit, release memory using <code>free()</code>.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 int *stack;
@@ -2479,7 +2483,7 @@ Enter choice: 4
 <li>Due to LIFO, the string comes out reversed.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define MAX 100
 
 char stack[MAX];
@@ -2533,7 +2537,7 @@ Reversed string: KCATS
 <li>At the end, if the stack is <strong>empty</strong> → <strong>Balanced</strong>, else Not Balanced.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define MAX 100
 
 char stack[MAX];
@@ -2835,7 +2839,7 @@ Balanced
 <h4 id="s46" class="prog">Program 2.6: Convert infix expression to postfix</h4>
 <p><strong>Algorithm:</strong> write the 4 steps above.</p>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
 #define MAX 50
 
@@ -2997,7 +3001,7 @@ Postfix expression: agdk^*m/+p-
 <h4 id="s49" class="prog">Program 2.7: Evaluate a postfix expression</h4>
 <p><strong>Algorithm:</strong> write the 3 steps above.</p>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
 #include &lt;math.h&gt;
 #define MAX 50
@@ -3208,7 +3212,7 @@ Result = 12
 <li>Repeat until the choice is 4.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define MAX 5
 
 int queue[MAX];
@@ -3413,7 +3417,7 @@ Enter choice: 4
 <li>Repeat until the choice is 4.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define MAX 5
 
 int queue[MAX];
@@ -3762,7 +3766,7 @@ CPU scheduling, print spooling, network buffers, customer service, BFS.</p>
 <li><strong>Link (next) field</strong> – stores the <strong>address of the next node</strong>.</li>
 </ol>
 <p>The pointer <strong>head</strong> stores the address of the first node. The last node's link is <strong>NULL</strong>.</p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct Node {
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct Node {
     int data;
     struct Node *next;
 };
@@ -3925,7 +3929,7 @@ CPU scheduling, print spooling, network buffers, customer service, BFS.</p>
 </tbody>
 </table></div>
 <h4 id="s64">Traversal, search, update and length</h4>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">for (t = head; t != NULL; t = t-&gt;next) {
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">for (t = head; t != NULL; t = t-&gt;next) {
     count++;
     printf(&quot;%d &quot;, t-&gt;data);
     if (t-&gt;data == key) found = 1;
@@ -3945,7 +3949,7 @@ CPU scheduling, print spooling, network buffers, customer service, BFS.</p>
 <li><strong>Traverse:</strong> start at head, print data, go to next until NULL. <strong>Length:</strong> count the nodes the same way.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -4132,7 +4136,7 @@ Choice: 7
 <li><strong>Display:</strong> from top, print each node until NULL.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -4271,7 +4275,7 @@ Choice: 6
 <li><strong>Display:</strong> from front, print each node until NULL.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -4457,7 +4461,7 @@ Choice: 4
 <li>Display Sum.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -4615,7 +4619,7 @@ Sum = 7x^3 + 2x^2 + 5x^1 + 3x^0
 <li><strong>Display:</strong> print from head with do-while until we reach head again.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -4822,7 +4826,7 @@ Choice: 7
 <li><strong>printClass(i):</strong> mark i as printed, print it; for each node in the list of i that is not printed, call printClass on it.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -4963,7 +4967,7 @@ New class: 6 8 9 10
 <li>Traverse the list and print row, col, value of every node.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -5032,7 +5036,7 @@ Non-zero elements = 6
 <p class="fig">Fig: Doubly linked list</p>
 <p><strong>Definition:</strong> A <strong>doubly linked list</strong> is a linked list in which each node has pointers to both its previous and its next node. So we can traverse forward and backward.</p>
 <p>Each node has: (1) <strong>prev</strong> pointer, (2) <strong>data</strong>, (3) next pointer. <code>prev</code> of the first node and <code>next</code> of the last node are NULL.</p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct Node {
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct Node {
     struct Node *prev;
     int data;
     struct Node *next;
@@ -5102,7 +5106,7 @@ Non-zero elements = 6
 <li><strong>Display:</strong> print forward from head using next; print backward from the last node using prev.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct Node {
@@ -5583,7 +5587,7 @@ Choice: 8
 <li>Display the table.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define SIZE 7
 
 int table[SIZE];
@@ -6301,7 +6305,7 @@ Chaining: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>
 <li><strong>Array:</strong> root at index 0. For a node at index <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow></semantics></math>: left child = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow></semantics></math>, right child = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>2</mn></mrow></semantics></math>, parent = <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mo stretchy="false">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌋</mo></mrow></semantics></math>. Best for complete trees (heaps); wastes space for skewed trees.</li>
 <li><strong>Linked list:</strong> each node has three fields: <strong>left pointer, data, right pointer</strong>. No space is wasted.</li>
 </ol>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct node {
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">struct node {
     int data;
     struct node *left, *right;
 };
@@ -6318,7 +6322,7 @@ Chaining: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>
 <li><strong>Delete:</strong> delete the left subtree, delete the right subtree, then free the node (postorder).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct node {
@@ -6618,7 +6622,7 @@ Tree deleted
 <li><strong>postorder(p):</strong> if p is NULL return; <code>postorder(p-&gt;left)</code>; <code>postorder(p-&gt;right)</code>; print data.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct node {
@@ -6851,7 +6855,7 @@ Postorder : 20 40 30 60 80 70 50
 <li><strong>heapifyDown(i):</strong> find the largest among node i, left child <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow></semantics></math> and right child <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>2</mn></mrow></semantics></math>. If the largest is not i, swap and heapify the largest position.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int a[100], n = 0;
 
@@ -7195,7 +7199,7 @@ MAX_HEAPIFY(arr, i, n):
 <li><strong>inorder(p):</strong> left, print, right.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct node {
@@ -7562,7 +7566,7 @@ Enter choice: 5
 <li>Search as in a BST.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 struct node {
@@ -8197,7 +8201,7 @@ A BST may become skewed and take O(n). An AVL tree is always balanced, so search
 <li><strong>DFS:</strong> print v, mark it visited, and call DFS for each unvisited neighbour.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int adj[20][20], visited[20], queue[20];
 int n;
@@ -8355,7 +8359,7 @@ DFS Traversal: 1 2 5 6 4 3
 <li>Stop when V − 1 edges are taken. Print the total cost.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 struct Edge
 {
@@ -8533,7 +8537,7 @@ Minimum cost = 19
 <li>Repeat steps 3 and 4 until n − 1 edges are added. Print the total cost.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 #define INF 9999
 
 int cost[20][20], visited[20];
@@ -8662,7 +8666,7 @@ Minimum cost = 16
 <li><code>a[j+1] = key</code>.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 void insertionSort(int a[], int n)
 {
@@ -8746,7 +8750,7 @@ Sorted elements: 11 22 33 44 55 88 99
 <li>Swap <code>a[i]</code> and <code>a[min]</code>.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 void selectionSort(int a[], int n)
 {
@@ -8858,7 +8862,7 @@ Sorted elements: 2 3 4 7 10
 <li>Swap <code>a[i+1]</code> with <code>a[high]</code>; return <code>i + 1</code>.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int partition(int a[], int low, int high)
 {
@@ -8971,7 +8975,7 @@ Sorted elements: 11 22 44 55 66 88
 <li>Copy <code>temp</code> back into <code>a</code>.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 void merge(int a[], int low, int mid, int high)
 {
@@ -9089,7 +9093,7 @@ Sorted elements: 11 22 44 55 66 88
 <li><strong>Heapify(i):</strong> find the largest among node i, its left child and right child. If it is not i, swap and heapify that child.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 void heapify(int a[], int n, int i)
 {
@@ -9205,7 +9209,7 @@ Sorted elements: 11 22 33 44 55 66 77 99
 <li><code>a[j] = temp</code>.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 void shellSort(int a[], int n)
 {
@@ -9317,7 +9321,7 @@ Sorted elements: 2 3 12 34 54
 <li><code>place = place * 10</code>; repeat until all digits are over.</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 void radixSort(int a[], int n)
 {
@@ -9603,7 +9607,7 @@ Sorted elements: 2 24 45 66 75 90 170 802
 <li>If the loop ends, return −1 (not found).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int linearSearch(int a[], int n, int x)
 {
@@ -9736,7 +9740,7 @@ Element found at index 3
 <li>If the loop ends, return −1 (not found).</li>
 </ol>
 <p><strong>Program</strong></p>
-<div class="cw"><button class="copy">Copy</button><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
+<div class="cw"><pre><code class="language-c"><div class="vscode-code-block" data-vscode-code-block-lang="c">#include &lt;stdio.h&gt;
 
 int binarySearch(int a[], int n, int x)
 {

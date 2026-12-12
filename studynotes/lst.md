@@ -1,5 +1,697 @@
 # Logic and Switching Theory
 
+## Unit 1 - Number Systems and Boolean Algebra
+
+### Information representation
+**Def:** A **digital system** represents information with discrete values, 0 and 1 (bits).
+
+- **Analog** = continuous values; **digital** = discrete values (HIGH = 1, LOW = 0).
+- **Bit** = one binary digit, **nibble** = 4 bits, **byte** = 8 bits, **word** = group of bytes handled together.
+- Why binary: devices with two states are simple and noise does not disturb easily.
+- Digital systems process **numbers, letters and symbols** by coding them into groups of bits (binary codes like BCD, ASCII).
+- **Advantages of digital:** more accurate, easy to store, less affected by noise, easy to design with ICs.
+
+### Computer structure
+
+<img src="images/lst/u1_digital_computer.png" alt="Block diagram of digital computer" width="380">
+
+*Fig: Block diagram of digital computer*
+
+**Def:** A **digital computer** is a programmable digital system that processes binary information.
+
+- **CPU** = datapath + control unit.
+- **Datapath:** does the operations (ALU and registers).
+- **Control unit:** tells the datapath what to do, step by step.
+- **Memory:** stores programs, input, output and intermediate data.
+- **I/O devices:** keyboard, monitor etc. All are joined by a bus. Other blocks: FPU, MMU, cache.
+
+### Number systems
+**Def:** A number system with **base (radix) r** uses r symbols 0 to r − 1. It is positional (weighted): each digit has a weight which is a power of r.
+
+> $N=\sum a_i\,r^i$
+
+| System | Base | Symbols | Ex |
+|---|---|---|---|
+| Binary | 2 | 0, 1 | $(1011)_2$ |
+| Octal | 8 | 0 to 7 | $(27)_8$ |
+| Decimal | 10 | 0 to 9 | $(25)_{10}$ |
+| Hexadecimal | 16 | 0 to 9, A to F | $(1F)_{16}$ |
+
+**Signed numbers and ranges:** (imp)
+
+| Representation | n-bit range | 4-bit range | Zeros |
+|---|---|---|---|
+| Unsigned | 0 to $2^n-1$ | 0 to 15 | one |
+| Sign-magnitude | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | −7 to +7 | two (+0, −0) |
+| 1's complement | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | −7 to +7 | two |
+| 2's complement | $-2^{n-1}$ to $+(2^{n-1}-1)$ | −8 to +7 | one |
+
+- MSB = 0 positive, MSB = 1 negative.
+- **1's complement:** change every 1 to 0 and 0 to 1.
+- **2's complement:** 1's complement + 1. Shortcut: from LSB keep all bits up to the first 1, complement the rest. Ex: 01100100 → 10011100.
+- 2's complement has only one zero, so it is unambiguous.
+- **Overflow:** result goes outside the range. Happens when two numbers of same sign give a result of opposite sign.
+
+**Ex: $-17$ in 6 bits:** $+17=010001$. Sign-magnitude 110001, 1's complement 101110, 2's complement 101111.
+
+**Rule for carry:** 1's complement: add the **end-around carry** back. 2's complement: **discard** the end carry.
+
+**Q. Find $(-69)+(+28)$ using 1's and 2's complement.** (imp)
+
+**Sol:** 8 bits: $+69=01000101$, $+28=00011100$.
+
+1. 2's complement: $-69=10111010+1=10111011$.
+2. $10111011+00011100=11010111$. No carry and MSB = 1, so the answer is negative.
+3. 2's complement of 11010111 = 00101001 = 41.
+4. 1's complement: $-69=10111010$; $10111010+00011100=11010110$. No carry, so negative.
+5. 1's complement of 11010110 = 00101001 = 41.
+
+**∴ answer = −41 in both methods.**
+
+If the answer is positive: $69-28=01000101+11100100=1\,00101001$, discard the carry, +41.
+
+**Binary rules:** 0+0 = 0, 0+1 = 1, 1+1 = 0 carry 1; 0−0 = 0, 1−0 = 1, 1−1 = 0, 0−1 = 1 borrow 1.
+
+**Q. Add $(59F)_{16}$ and $(E46)_{16}$.** (imp)
+
+**Sol:**
+
+1. F + 6 = 21 = 16 + 5, write 5 carry 1.
+2. 9 + 4 + 1 = 14 = E.
+3. 5 + E = 19 = 16 + 3, write 3 carry 1.
+
+**∴ $(13E5)_{16}$.**
+
+### Conversion between bases (imp)
+
+**Definition:** A number system with base (radix) r uses r digits 0 to r − 1, and each position has a weight that is a power of r. Conversion is changing a number from one base to another without changing its value.
+
+| From → to | Method |
+|---|---|
+| Any → decimal | Multiply each digit by its weight and add |
+| Decimal → any | Integer: divide by r, read remainders bottom to top. Fraction: multiply by r, read top to bottom |
+| Binary ↔ octal | Group 3 bits from the point |
+| Binary ↔ hex | Group 4 bits from the point |
+| Octal ↔ hex | Go through binary |
+
+**Q. Convert $(37.125)_{10}$ to binary, octal and hexadecimal.** (imp)
+
+**Sol:**
+
+1. 37 ÷ 2: 18 r 1, 9 r 0, 4 r 1, 2 r 0, 1 r 0, 0 r 1. Read upward: 100101.
+2. 0.125 × 2 = 0.25 (0), 0.25 × 2 = 0.5 (0), 0.5 × 2 = 1.0 (1). So .001.
+3. Binary = $(100101.001)_2$.
+4. Octal: 100 101 . 001 = $(45.1)_8$.
+5. Hex: 0010 0101 . 0010 = $(25.2)_{16}$.
+
+**More answers:**
+
+| Number | Answer |
+|---|---|
+| $(47.625)_{10}$ | $(101111.101)_2=(57.5)_8=(2F.A)_{16}$ |
+| $(369.3125)_{10}$ | $(101110001.0101)_2=(561.24)_8=(171.5)_{16}$ |
+| $(59)_{10}$ | $(111011)_2=(73)_8=(3B)_{16}$ |
+| $(16.5)_{10}$ | $(10000.1)_2=(20.4)_8=(10.8)_{16}$ |
+| $(873.75)_{10}$ | $(1101101001.11)_2=(369.C)_{16}$ |
+| $(974.35)_{10}$ | $(1716.2631)_8$ |
+| $(53.1575)_{10}$ | $(110101.001010)_2=(65.1205)_8$ |
+| $(52.4)_8$ | $(101010.1)_2=(42.5)_{10}$ |
+| $(25.4)_8$ | $(10101.1)_2=(21.5)_{10}$ |
+| $(326.5)_8$ | $(214.625)_{10}=(11010110.101)_2=(D6.A)_{16}$ |
+| $(615)_8$ | $(110001101)_2=(18D)_{16}$ |
+| $(AB6.13)_{16}$ | $(5266.046)_8$ |
+| $(1101011)_2$ | $(6B)_{16}$ |
+| $(10010.1011)_2$ | $(22.54)_8$ |
+
+**Q. Find r if $(365)_r=(194)_{10}$.** (imp)
+
+**Sol:**
+
+1. $3r^2+6r+5=194$
+2. $3r^2+6r-189=0$, so $r^2+2r-63=0$
+3. $(r+9)(r-7)=0$, r must be positive.
+
+**∴ r = 7.** Check: 3(49) + 6(7) + 5 = 194.
+
+### Binary codes
+**Definition:** A binary code is a group of n bits used to represent up to $2^n$ distinct elements (decimal digits, letters, symbols).
+
+**Weighted code:** each position has a fixed weight. Ex: 8421 (BCD), 2421, 5421, 5211.
+
+**Unweighted code:** positions have no weight. Ex: Excess-3, Gray code.
+
+| Decimal | 8421 | 2421 | Excess-3 | Gray |
+|---|---|---|---|---|
+| 0 | 0000 | 0000 | 0011 | 0000 |
+| 1 | 0001 | 0001 | 0100 | 0001 |
+| 2 | 0010 | 0010 | 0101 | 0011 |
+| 3 | 0011 | 0011 | 0110 | 0010 |
+| 4 | 0100 | 0100 | 0111 | 0110 |
+| 5 | 0101 | 1011 | 1000 | 0111 |
+| 6 | 0110 | 1100 | 1001 | 0101 |
+| 7 | 0111 | 1101 | 1010 | 0100 |
+| 8 | 1000 | 1110 | 1011 | 1100 |
+| 9 | 1001 | 1111 | 1100 | 1101 |
+
+- **Excess-3:** add 3 to each decimal digit, then write in BCD. It is self-complementing. Ex: 82 → 1011 0101.
+- **Gray code:** only **one bit changes** between two consecutive numbers (unit distance code). Used in K-map.
+- **Binary to Gray:** keep MSB; next Gray bit = XOR of two neighbouring binary bits. Ex: 1001101 → 1101011.
+- **Gray to binary:** keep MSB; next binary bit = previous binary bit XOR next Gray bit. Ex: 1101 → 1001; 1101011 → 1001101.
+- **Alphanumeric codes:** for letters, digits and symbols. Ex: ASCII (7-bit), EBCDIC (8-bit, IBM).
+
+### BCD addition and subtraction (imp)
+**Def:** **BCD (8421 code)** writes each decimal digit in **4 bits** (0000 to 1001). 1010 to 1111 are invalid. BCD is not same as binary: 12 is 1100 in binary but 0001 0010 in BCD.
+
+Other: **BCO** = binary coded octal (3 bits), **BCH** = binary coded hexadecimal (4 bits).
+
+**Rules of BCD addition:**
+
+1. Add the digits in binary.
+2. If the sum is ≤ 9 and no carry, it is correct.
+3. If the sum is **> 9 or there is a carry, add 6 (0110)**.
+4. Pass the carry to the next digit.
+
+**Q. Add 694 and 835 in BCD.** (imp)
+
+**Sol:**
+
+| Digit | Binary sum | > 9? | Corrected | Digit, carry |
+|---|---|---|---|---|
+| Units | 0100 + 0101 = 1001 | No | 1001 | 9, 0 |
+| Tens | 1001 + 0011 = 1100 | Yes | 1100 + 0110 = 1 0010 | 2, 1 |
+| Hundreds | 0110 + 1000 + 1 = 1111 | Yes | 1111 + 0110 = 1 0101 | 5, 1 |
+| Thousands | carry 1 | – | 0001 | 1 |
+
+**∴ 0001 0101 0010 1001 = 1529.**
+
+**BCD subtraction:** add the 9's complement (then add end carry back) or 10's complement (then discard carry) of the number to be subtracted. No carry means the answer is negative.
+
+**Q. Find 85 − 37 in BCD using 10's complement.**
+
+**Sol:** 10's complement of 37 = 99 − 37 + 1 = 63.
+
+1. 85 + 63 = 1000 0101 + 0110 0011.
+2. Units: 0101 + 0011 = 1000, valid.
+3. Tens: 1000 + 0110 = 1110 > 9, add 0110 = 1 0100.
+4. Result 1 0100 1000. Discard the carry.
+
+**∴ 0100 1000 = 48.**
+
+### ASCII and parity bit
+**ASCII:** American Standard Code for Information Interchange. It is a **7-bit code** for 128 characters (94 printable + 34 control). 'A' = $41_{16}$, 'a' = $61_{16}$, '0' = $30_{16}$.
+
+**Parity bit:** (imp) an extra bit added to the data to **detect errors** in transmission.
+
+- **Even parity:** total number of 1s (with parity bit) is even. **Odd parity:** total is odd.
+- It detects single-bit errors but cannot correct them.
+- Ex: data 1011001 has four 1s: even parity bit = 0, odd parity bit = 1.
+- The receiver counts the 1s again; if the parity is wrong, an error has occurred.
+- A **parity generator** makes the bit (XOR of data bits); a **parity checker** tests it.
+
+### Binary logic and logic gates (imp)
+**Binary logic:** logic with variables having two values 0 and 1 and the operations AND (·), OR (+), NOT (').
+
+- **AND:** output is 1 only if **all** inputs are 1.
+- **OR:** output is 1 if **any one** input is 1.
+- **NOT:** complements the input.
+
+**Logic gate:** a logic circuit with one or more inputs but **only one output**.
+
+**Truth table:** a table of outputs for all possible input combinations ($2^n$ rows for n inputs).
+
+**Boolean function:** expression made of binary variables, constants 0 and 1 and the logic operations. Ex: $Y=AB+C'$.
+
+<img src="images/lst/u1_logic_gates.png" alt="Logic gates" width="380">
+
+*Fig: Symbols of logic gates*
+
+| A | B | AND | OR | NAND | NOR | EX-OR | EX-NOR |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+- **Basic gates:** AND, OR, NOT. **Universal gates:** NAND, NOR. **Special gates:** EX-OR, EX-NOR.
+- EX-OR output is 1 for odd number of 1s; EX-NOR output is 1 for even number of 1s.
+- **Propagation delay:** time from the input change to the output change.
+
+**Universal gates:** NAND and NOR are called universal because **any function can be made with only NAND or only NOR**.
+
+<img src="images/lst/u1_universal_gates_nand.png" alt="Basic gates using NAND only" width="380">
+
+*Fig: Basic gates using NAND only*
+
+<img src="images/lst/u1_universal_gates_nor.png" alt="Basic gates using NOR only" width="380">
+
+*Fig: Basic gates using NOR only*
+
+- NAND only: NOT = inputs tied together, AND = NAND + NOT, OR = NAND with inverted inputs.
+- XOR = 4 NAND, **XNOR = 5 NAND** (XOR + 1 inverter).
+
+### Boolean algebra (imp)
+**Definition:** Boolean algebra is an algebra of binary variables (0 and 1) with the operations AND, OR and NOT, used to describe and simplify logic circuits.
+
+Introduced by **George Boole (1854)**.
+
+**Postulate:** a statement which is not proved but **assumed to be true**. Theorems are derived from postulates.
+
+**Huntington postulates:**
+
+1. **Closure:** a + b and a · b also belong to the set B.
+2. **Identity:** $a+0=a$, $a\cdot1=a$.
+3. **Commutative:** $a+b=b+a$, $ab=ba$.
+4. **Distributive:** $a(b+c)=ab+ac$, $a+bc=(a+b)(a+c)$.
+5. **Complement:** $a+a'=1$, $a\cdot a'=0$.
+6. There are at least **two different elements** in B ($0\ne1$).
+
+**Laws:**
+
+| Law | OR form | AND form |
+|---|---|---|
+| Identity | $X+0=X$ | $X\cdot1=X$ |
+| Null | $X+1=1$ | $X\cdot0=0$ |
+| Idempotent | $X+X=X$ | $X\cdot X=X$ |
+| Complement | $X+X'=1$ | $X\cdot X'=0$ |
+| Involution | $(X')'=X$ | |
+| Commutative | $X+Y=Y+X$ | $XY=YX$ |
+| Associative | $X+(Y+Z)=(X+Y)+Z$ | $X(YZ)=(XY)Z$ |
+| Distributive | $X+YZ=(X+Y)(X+Z)$ | $X(Y+Z)=XY+XZ$ |
+| Absorption | $X+XY=X$ | $X(X+Y)=X$ |
+| Simplification | $X+X'Y=X+Y$ | $X(X'+Y)=XY$ |
+| DeMorgan | $(X+Y)'=X'Y'$ | $(XY)'=X'+Y'$ |
+| Consensus | $XY+X'Z+YZ=XY+X'Z$ | $(X+Y)(X'+Z)(Y+Z)=(X+Y)(X'+Z)$ |
+
+**Duality principle:** change + to · and 0 to 1 (and reverse). The dual of a true identity is also true.
+
+**Q. State and prove DeMorgan's theorems.** (imp)
+
+**Sol:** 1) Complement of a sum = product of complements. 2) Complement of a product = sum of complements.
+
+> $(X+Y)'=X'Y',\qquad (XY)'=X'+Y'$
+
+| X | Y | $(X+Y)'$ | $X'Y'$ | $(XY)'$ | $X'+Y'$ |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 0 |
+
+Columns 3, 4 are same and columns 5, 6 are same. Hence proved.
+
+**Q. Prove idempotent law $X+X=X$.**
+
+**Sol:** $X+X=(X+X)\cdot1=(X+X)(X+X')=X+XX'=X+0=X$. Hence proved. By duality $X\cdot X=X$.
+
+**Q. Prove that dual of EX-OR is its complement.** (imp)
+
+**Sol:**
+
+1. $X\oplus Y=XY'+X'Y$
+2. Dual: $(X+Y')(X'+Y)=XX'+XY+X'Y'+YY'=XY+X'Y'$
+3. This is EX-NOR, which is the complement of EX-OR. Hence proved.
+
+### Algebraic manipulation
+**Def:** Using the laws to reduce the number of terms and literals, so that the circuit becomes cheaper.
+
+**Q. Prove $Y+X'Z+XY'=X+Y+Z$.** (imp)
+
+**Sol:**
+
+1. LHS $=(Y+XY')+X'Z$
+2. $=(Y+X)(Y+Y')+X'Z$ (distributive)
+3. $=X+Y+X'Z$
+4. $=X+Z+Y$, since $X+X'Z=X+Z$. Hence proved.
+
+**Others:**
+
+- $ABC+A'B+ABC'=AB(C+C')+A'B=AB+A'B=B$
+- $X'Y'Z+YZ+XZ=Z(X'Y'+X+Y)=Z((X+Y)'+(X+Y))=Z$
+- $XY'Z+X'Y'Z+XYZ=Y'Z+XYZ=Z(Y'+X)=XZ+Y'Z$
+
+### Complement of a function
+**Definition:** The complement F' of a Boolean function F is the function whose value is 1 wherever F is 0 and 0 wherever F is 1.
+
+$F'$ is 1 wherever F is 0. Use **DeMorgan**, or take the dual and complement each literal. From minterms: $F=\Sigma(0,3,6,7)$ gives $F'=\Sigma(1,2,4,5)$.
+
+**Q. $F=x'y+xyz'$. Find $F'$ and show $F\cdot F'=0$ and $F+F'=1$.** (imp)
+
+**Sol:**
+
+1. $F=y(x'+xz')=y(x'+z')$
+2. $F'=y'+(x'+z')'=y'+xz$
+3. $F\cdot F'=y(x'+z')(y'+xz)=y(x'xz+xz'z)=0$
+4. $F+F'=y(xz)'+y'+xz=(y+y')\,((xz)'+y')+xz=(xz)'+y'+xz=1+y'=1$
+
+### Minterms, maxterms, SOP and POS (imp)
+**Definition:** Minterms and maxterms are the standard product and sum terms containing all the variables; any Boolean function can be written as a sum of minterms (SOP) or a product of maxterms (POS).
+
+- **Minterm $m_i$:** AND term having **all variables**; it is 1 for one row only.
+- **Maxterm $M_i$:** OR term having all variables; it is 0 for one row only. $M_i=m_i'$.
+- **Literal:** a variable or its complement.
+
+| xyz | Minterm | Maxterm |
+|---|---|---|
+| 000 | $m_0=x'y'z'$ | $M_0=x+y+z$ |
+| 001 | $m_1=x'y'z$ | $M_1=x+y+z'$ |
+| 010 | $m_2=x'yz'$ | $M_2=x+y'+z$ |
+| 011 | $m_3=x'yz$ | $M_3=x+y'+z'$ |
+| 100 | $m_4=xy'z'$ | $M_4=x'+y+z$ |
+| 101 | $m_5=xy'z$ | $M_5=x'+y+z'$ |
+| 110 | $m_6=xyz'$ | $M_6=x'+y'+z$ |
+| 111 | $m_7=xyz$ | $M_7=x'+y'+z'$ |
+
+| Canonical form | Standard form |
+|---|---|
+| Every term has all variables | Terms need not have all variables |
+| Σm (SOP) or ΠM (POS) | Reduced SOP or POS |
+| Ex: $xyz+xyz'$ | Ex: $xy$ |
+
+- SOP → ΠM: write the missing numbers. Ex: Σ(0,3,4,6) = Π(1,2,5,7).
+- Missing variable in SOP: multiply by $(x+x')$. In POS: add $xx'$.
+
+**Q. Write $F=xy+x'z$ in canonical SOP and POS.** (imp)
+
+**Sol:**
+
+1. SOP: $xy(z+z')+x'z(y+y')=xyz+xyz'+x'yz+x'y'z$
+2. $=m_7+m_6+m_3+m_1=\Sigma(1,3,6,7)$
+3. POS: $xy+x'z=(x+z)(x'+y)$
+4. $=(x+z+yy')(x'+y+zz')=(x+y+z)(x+y'+z)(x'+y+z)(x'+y+z')$
+5. $=M_0M_2M_4M_5$
+
+**∴ $F=\Sigma(1,3,6,7)=\Pi(0,2,4,5)$.**
+
+**Other answers:**
+
+- $XY+XZ+X'YZ=\Sigma(3,5,6,7)$
+- $xy'+yz'=\Sigma(2,4,5,6)$
+- $a'b+b'c+ac=\Sigma(1,2,3,5,7)$
+- $xyz+xy'z'=\Sigma(4,7)=\Pi(0,1,2,3,5,6)$
+- $A+AB+ABC=A=\Sigma(4,5,6,7)$
+- $(A+B)(B+C)(C+A)=\Pi(0,1,2,4)$
+
+### Unit 1 - 2 marks
+- **Radix?** Base of a number system = number of different symbols used.
+- **Logic gate?** Logic circuit with one or more inputs but only one output.
+- **Postulate?** Statement assumed to be true without proof.
+- **Range of 8-bit 2's complement?** −128 to +127.
+- **BCD addition rule?** If the sum is > 9 or has a carry, add 0110.
+- **Significance of parity bit?** Detects single-bit errors in transmission.
+- **Universal gates?** NAND and NOR, because any function can be made with one of them alone.
+- **Duality principle?** Interchange + and ·, 0 and 1; the identity remains true.
+- **Why is Gray code called unit distance code?** Consecutive numbers differ in one bit only.
+- **Canonical form?** Form in which every term has all the variables.
+
+## Unit 2 - Minimization, NAND, NOR and XOR
+
+### Why we minimize
+**Def:** Minimization is reducing a Boolean function to the form with the fewest literals and terms.
+
+1. The simplified expression needs **fewer gates** and fewer inputs.
+2. So the **size and cost** of the circuit decrease.
+3. **Complexity** decreases and the circuit is easy to build and test.
+4. **Redundancy** (repeated terms) is removed.
+5. Less gates means less propagation delay, so **speed increases**, and power is saved.
+
+**Methods:** 1. Boolean laws, 2. Karnaugh map (K-map), 3. Tabulation (Quine-McCluskey) method.
+
+### K-map method (imp)
+**Def:** A **Karnaugh map** is made of boxes called **cells**. An n-variable map has $2^n$ cells. **Gray code** is used for numbering, so adjacent cells differ in only one variable.
+
+- Make groups of 1, 2, 4, 8, 16 adjacent cells (square or rectangle), as **big** as possible. Groups may overlap and wrap around the edges.
+- A group of $2^k$ cells removes k variables.
+- **Groups of 1s give SOP, groups of 0s give POS.**
+- **Don't care (X):** input combination that never occurs. Take it as 1 only if it makes a bigger group.
+- **5-variable map:** two 4-variable maps (v = 0 and v = 1); same cell of both maps is adjacent.
+
+**Steps:**
+
+1. Draw the map, mark the 1s and Xs.
+2. Circle the 1s which can join only one group (essential prime implicants).
+3. Make the largest groups.
+4. Cover all 1s with the least number of groups.
+5. Write one term for each group and add them.
+
+**Q. Simplify $F(w,x,y,z)=\Sigma(0,1,2,3,7,8,10)+d(5,6,11,15)$ in SOP and POS.** (imp)
+
+<img src="images/lst/u2_kmap_example.png" alt="K-map example" width="380">
+
+*Fig: K-map for SOP*
+
+**Sol:**
+
+1. Top row (0,1,2,3) → $w'x'$
+2. Four corners (0,2,8,10) → $x'z'$
+3. Column (3,7,11,15), taking X at 11 and 15 → $yz$
+
+**∴ SOP: $F=w'x'+x'z'+yz$.**
+
+4. For POS group the 0s (4, 9, 12, 13, 14): (4,12,14 with X6) → $xz'$ and (9,13 with X11, X15) → $wz$.
+5. $F'=xz'+wz$
+
+**∴ POS: $F=(x'+z)(w'+z')$.**
+
+**Answers of other K-map questions:**
+
+| F | Minimal SOP |
+|---|---|
+| Σ(0,1,2,4,5,6,8,9,12,13,14) | $y'+w'z'+xz'$ |
+| Σ(0,1,2,4,5,8,10,11,14) | $w'y'+x'z'+wyz'+wx'y$ |
+| Σ(2,3,5,7,8,10,12,13) | $w'x'y+w'xz+wx'z'+wxy'$ |
+| Σ(0,1,2,4,6,10,13,14) | $w'z'+yz'+w'x'y'+wxy'z$ |
+| Σ(0,6,8,13,14) + d(2,4,10) | $x'z'+yz'+wxy'z$ |
+| Σ(0,1,3,5,7) + d(4,8,10) | $w'y'+w'z$ |
+| Σ(0,1,2,4,5) + d(3,6,7), 3 variable | 1 |
+| Σ(0,2,5,9,15) + d(6,7,8,10,12,13) | $x'z'+xz+wy'$ |
+| Σ(1,4,6,7,8,9,10,11,15) | $wx'+w'xz'+xyz+x'y'z$ |
+| 5 variable Σ(0,2,3,4,5,6,7,11,15,16,18,19,23,27,31) | $yz+w'x'z'+v'w'x$ |
+
+(variables are w, x, y, z with w = MSB; v is the MSB for 5 variables)
+
+POS of two of them:
+
+- Σ(2,3,5,7,8,10,12,13): $F=(w+x+y)(w+x'+z)(w'+x+z')(w'+x'+y')$
+- Σ(0,1,2,4,6,10,13,14): $F=(y'+z')(w+x'+z')(w'+x+y)(w'+y+z)$
+
+**Q. Simplify $F(A,B,C,D)=\Pi M(4,5,6,14,15)$.**
+
+**Sol:** Group the 0s: (4,5), (6,14), (14,15).
+
+**∴ $F=(A+B'+C)(B'+C'+D)(A'+B'+C')$.**
+
+### Prime implicants and minimal function (imp)
+**Definition:** A minimal function is the simplest SOP (or POS) form of a function; it is formed from prime implicants, taking all essential prime implicants first.
+
+- **Implicant:** any product term (group of 1s) of the function.
+- **Prime implicant (PI):** the largest possible group; it cannot be made bigger.
+- **Essential prime implicant (EPI):** a PI which covers at least one 1 that **no other PI covers**. It must be in the answer.
+- **Minimal function:** least number of terms, then least number of literals. Minimal SOP = all EPIs + fewest other PIs. It need not be unique.
+
+| PI | EPI |
+|---|---|
+| Largest group of 1s | PI covering a 1 not covered by others |
+| May or may not be in the answer | Always in the answer |
+| All PIs are not EPIs | All EPIs are PIs |
+
+Ex: Σ(0,1,2,3,4,8,9,11) + d(10,13): PIs are $x'$, $w'y'z'$, $wy'z$. EPIs are $x'$ and $w'y'z'$.
+
+### Tabulation (Quine-McCluskey) method (imp)
+**Def:** Tabular method of minimization which combines minterms differing in **one bit**. It is used for **any number of variables** and can be done on a computer.
+
+**Steps:**
+
+1. Group the minterms according to the **number of 1s**.
+2. Combine pairs from neighbouring groups that differ in one bit, put –, and tick them.
+3. Combine again into groups of four. Unticked terms = **prime implicants**.
+4. Draw the **prime implicant table**. A column with only one mark gives an **EPI**.
+5. Cover the remaining minterms with the fewest PIs.
+
+(Don't cares are used in steps 1 to 3 but not written in the PI table.)
+
+**Q. Simplify $F(w,x,y,z)=\Sigma(2,3,7,9,11,13)+d(1,10,15)$ by tabulation.** (imp)
+
+**Sol:** Step 1:
+
+| Group | Minterms (wxyz) |
+|---|---|
+| One 1 | 1 (0001), 2 (0010) |
+| Two 1s | 3 (0011), 9 (1001), 10 (1010) |
+| Three 1s | 7 (0111), 11 (1011), 13 (1101) |
+| Four 1s | 15 (1111) |
+
+Step 2, pairs: (1,3) (1,9) (2,3) (2,10) (3,7) (3,11) (9,11) (9,13) (10,11) (7,15) (11,15) (13,15). All get ticked in step 3.
+
+Step 3, quads:
+
+1. (1,3,9,11) = –0–1 = $x'z$
+2. (2,3,10,11) = –01– = $x'y$
+3. (3,7,11,15) = – –11 = $yz$
+4. (9,11,13,15) = 1– –1 = $wz$
+
+Step 4, PI table:
+
+| PI | 2 | 3 | 7 | 9 | 11 | 13 |
+|---|---|---|---|---|---|---|
+| $x'z$ | | x | | x | x | |
+| $x'y$ | x | x | | | x | |
+| $yz$ | | x | x | | x | |
+| $wz$ | | | | x | x | x |
+
+EPIs: $x'y$ (only one for 2), $yz$ (only one for 7), $wz$ (only one for 13). They cover all.
+
+**∴ $F=x'y+yz+wz$.**
+
+**Other tabulation answers:**
+
+| F | Minimal SOP |
+|---|---|
+| Σ(0,1,2,8,10,11,14,15) | $x'z'+wy+w'x'y'$ |
+| Σ(0,2,8,9,10,11,14,15) | $x'z'+wx'+wy$ |
+| Σ(0,3,5,7,8,11,15) | $yz+x'y'z'+w'xz$ |
+| Σ(1,2,3,5,7,9,10,11,13,15) | $z+x'y$ |
+| Σ(1,3,7,11,15) + d(0,2,5), ABCD | $CD+A'D$ (or $CD+A'B'$) |
+| 5 variable Σ(2,3,7,9,11,18,23,31) | $v'w'yz+v'wx'z+vxyz+w'x'yz'$ |
+
+**POS by tabulation:** do the same with the maxterms. Ex: ΠM(1,3,5,7,13,15): $F'=a'd+bd$, so $F=(a+d')(b'+d')$.
+
+### NAND circuits, two-level (imp)
+**Definition:** A two-level NAND circuit implements a Boolean function in SOP form using only NAND gates (NAND is a universal gate).
+
+Any **SOP (AND-OR)** becomes **NAND-NAND**.
+
+> $F=AB+CD=((AB)'(CD)')'$
+
+NAND = AND-invert = invert-OR. A single literal going to the second level must be complemented.
+
+**Q. Implement $F=xy+x'y'$ using NAND gates only.** (imp)
+
+**Sol:**
+
+1. $x'$ and $y'$: two NANDs with inputs tied.
+2. NAND-1 gives $(xy)'$, NAND-2 gives $(x'y')'$.
+3. NAND-3: $((xy)'(x'y')')'=xy+x'y'$.
+
+**∴ 5 NAND gates.**
+
+### Alternate gate symbols
+
+<img src="images/lst/u2_alternate_gate_symbols.png" alt="Alternate gate symbols" width="380">
+
+*Fig: Alternate (bubbled) gate symbols*
+
+**Def:** Every gate can be drawn in two equivalent forms; the second form uses the opposite gate with bubbles (inversions) on inputs and output.
+
+1. NAND = OR with bubbled inputs (invert-OR), since $(AB)'=A'+B'$.
+2. NOR = AND with bubbled inputs (invert-AND), since $(A+B)'=A'B'$.
+3. AND = NOR with inverted inputs.
+4. OR = NAND with inverted inputs.
+5. NOT = NAND or NOR with inputs tied together.
+6. All these come from **DeMorgan's theorem**; they help in drawing NAND-only and NOR-only circuits.
+
+### Multilevel NAND circuits
+
+<img src="images/lst/u2_nand_multilevel_steps.png" alt="AND-OR to NAND conversion" width="380">
+
+*Fig: AND-OR to NAND conversion*
+
+**Definition:** A multilevel NAND circuit implements a function that has more than two levels of gates using only NAND gates, by the bubble method.
+
+1. Draw the AND-OR circuit.
+2. Change AND to NAND, and OR to invert-OR.
+3. Two bubbles on a line cancel. If a single bubble remains, put an inverter or complement the literal.
+4. Replace all symbols by NAND; inverter = NAND with inputs tied.
+
+Ex: $F=A(CD+B)+BC'$, $F=xy'+x'y+z$, $F=(AB'+A'B)\,E\,(C+D')$.
+
+### NOR circuits
+**Definition:** A NOR circuit implements a Boolean function in POS form using only NOR gates (NOR is also a universal gate).
+
+Any **POS (OR-AND)** becomes **NOR-NOR**. NOR is the dual of NAND. If SOP is given, first get POS from the 0s.
+
+> $F=(A+B)(C+D)=((A+B)'+(C+D)')'$
+
+Ex: $F=(A+B)(C+D)E$ uses the same bubble method with NOR symbols (E is complemented before the last NOR).
+
+**Q. Implement $F=x'y+xy'+z$ using NOR gates only.** (imp)
+
+**Sol:**
+
+1. F = 0 only when z = 0 and x = y (rows 000, 110), so $F'=x'y'z'+xyz'$.
+2. POS: $F=(x+y+z)(x'+y'+z)$.
+3. NOR-1 gives $(x+y+z)'$, NOR-2 gives $(x'+y'+z)'$.
+4. Output NOR of these two gives F.
+
+**∴ 5 NOR gates (2 for x' and y').**
+
+### Exclusive-OR and odd function
+
+**Definition:** Exclusive-OR (XOR) is a logic operation whose output is 1 when the two inputs are different; XNOR (equivalence) is its complement.
+
+> $X\oplus Y=XY'+X'Y,\qquad X\odot Y=XY+X'Y'$
+
+- XOR is 1 when the inputs are **different**; XNOR is 1 when they are same (equivalence).
+- $X\oplus0=X$, $X\oplus1=X'$, $X\oplus X=0$, $X\oplus X'=1$. XOR is commutative and associative.
+- **Odd function:** multi-input XOR is 1 for an **odd number of 1s**. 3 variables: Σ(1,2,4,7). Its complement is the **even function**.
+- **Uses:** parity generator and checker, comparator, adder (sum bit), controlled inverter.
+- XOR is not a universal gate; it needs 4 NAND gates to build.
+
+### Parity generator and checker (imp)
+**Definition:** A parity generator produces the parity bit to be sent with the data; a parity checker tests the received data with the parity bit to detect an error.
+
+- **Parity bit generator:** circuit that produces the parity bit at the sender.
+- **Parity checker:** circuit that checks the parity at the receiver. C = 1 means error, C = 0 means no error.
+
+Word 10001: even parity → **0**10001, odd parity → **1**10001.
+
+**Even parity generator:** P = 1 if the word has an odd number of 1s.
+
+<img src="images/lst/u2_even_parity_generator.png" alt="Even parity generator" width="380">
+
+*Fig: Even parity generator (4-bit)*
+
+> $P_{even}=A\oplus B\oplus C\oplus D$
+
+**Odd parity generator:** P = 1 if the word has an even number of 1s.
+
+<img src="images/lst/u2_odd_parity_generator.png" alt="Odd parity generator" width="380">
+
+*Fig: Odd parity generator (4-bit)*
+
+> $P_{odd}=(A\oplus B\oplus C\oplus D)'$
+
+**Q. Design a 3-bit even parity generator.** (imp)
+
+**Sol:**
+
+| x y z | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|---|---|---|---|---|---|---|---|---|
+| P (even) | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
+| P (odd) | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+
+1. $P=\Sigma(1,2,4,7)$, checkerboard, no groups.
+2. $P=x'(y'z+yz')+x(y'z'+yz)=x'(y\oplus z)+x(y\oplus z)'$
+
+**∴ $P=x\oplus y\oplus z$, two XOR gates.** For odd parity $P=(x\oplus y\oplus z)'$.
+
+**Parity checker:** receives x, y, z and P.
+
+<img src="images/lst/u2_even_parity_checker.png" alt="Even parity checker" width="380">
+
+*Fig: Even parity checker*
+
+> Even: $C=x\oplus y\oplus z\oplus P$, Odd: $C=(x\oplus y\oplus z\oplus P)'$
+
+### Unit 2 - 2 marks
+- **Why Gray code in K-map?** Adjacent cells differ by one bit, so one variable can be removed.
+- **Essential PI?** PI which covers a minterm that no other PI covers.
+- **Don't care?** Input combination that never occurs; taken as 0 or 1.
+- **Why QM and not K-map?** K-map is difficult above 5 variables; QM works for any number and on computer.
+- **NAND-NAND / NOR-NOR gives?** SOP / POS.
+- **Cells in a 5-variable K-map?** 32.
+- **What does a quad remove?** 2 variables (pair 1, octet 3).
+- **Odd function?** Function which is 1 when an odd number of inputs are 1 (XOR).
+
 ## Unit 3 - Combinational Logic Design
 
 ### Combinational circuits
@@ -19,6 +711,8 @@
 - Ex: 4-bit adder → 4 full adders → each FA has 2 half adders + OR → each HA has XOR + AND gates.
 
 ### CAD, HDL, simulation and synthesis
+**Definition:** Computer aided design uses software tools to describe, test and build digital circuits: an HDL describes the circuit, simulation checks its working and synthesis converts it into gates.
+
 - **CAD** (Computer Aided Design) tools automate the design: schematic capture, HDL, simulation, synthesis.
 - **HDL** (Hardware Description Language): a language that describes the hardware of a digital system in **textual form**. It looks like a programming language but its statements work in parallel.
 - Two IEEE standard HDLs: **VHDL** (VHSIC HDL) and **Verilog HDL**.
@@ -27,6 +721,8 @@
 - **Logic synthesis:** conversion of the HDL description into an optimized **gate-level netlist** (list of gates and their connections). Steps: translation → optimization → technology mapping.
 
 ### Verilog basics
+**Definition:** Verilog is an IEEE standard hardware description language used to describe a digital circuit in text form for simulation and synthesis.
+
 - **module** is the building block: starts with `module`, ends with `endmodule` (no semicolon after it).
 - Ports: `input`, `output`. Internal connection: `wire`. `reg` holds its value and is used inside `always`.
 - `//` is a comment. Names are case-sensitive. Vector: `input [3:0] A` means A3 A2 A1 A0.
@@ -88,9 +784,13 @@ Inputs of the test bench are `reg`, outputs are `wire`.
 1. Label all gate outputs.
 2. Write the function of each gate, level by level.
 3. Substitute till the outputs are in terms of the inputs only.
-4. Make the truth table, or verify by logic simulation.
+4. Make the truth table: list all $2^n$ input combinations.
+5. Find each gate output for every combination, then the final output.
+6. Verify by logic simulation and state what the circuit does (adder, comparator etc.).
 
 ### Design procedure
+**Definition:** Design of a combinational circuit is the process of starting from the problem statement and arriving at the logic diagram.
+
 1. Find the number of inputs and outputs and name them.
 2. Make the **truth table**.
 3. Simplify each output by **K-map**.
@@ -307,6 +1007,8 @@ end dataflow;
 <img src="images/lst/u3_bcd_7segment_block.png" alt="BCD to 7 segment decoder block diagram" width="380">
 
 *Fig: BCD to 7 segment decoder, block diagram*
+
+**Definition:** A BCD to 7-segment decoder is a combinational circuit that accepts a BCD digit (0 to 9) and gives seven outputs a to g that light the segments of a display to show that digit.
 
 - A 7-segment display has seven LED segments a to g and shows 0 to 9. Used in calculators and watches.
 - Inputs: BCD digit ABCD. Outputs: a, b, c, d, e, f, g (1 = glow). 1010 to 1111 are don't cares.
@@ -721,8 +1423,14 @@ end dataflow;
 
 *Fig: 4-bit parallel (ripple carry) adder*
 
-- Two 4-bit adders cascaded give an 8-bit adder.
-- **Drawback:** slow, because each stage waits for the carry of the previous stage.
+1. Inputs: $A_3A_2A_1A_0$, $B_3B_2B_1B_0$ and input carry $C_0$.
+2. FA0 adds $A_0, B_0, C_0$ and gives $S_0$ and carry $C_1$.
+3. $C_1$ goes to FA1, which gives $S_1$ and $C_2$, and so on.
+4. The last full adder gives $S_3$ and the output carry $C_4$.
+5. Two 4-bit adders cascaded give an 8-bit adder (IC 7483 is a 4-bit adder).
+6. **Drawback:** slow, because each stage waits for the carry of the previous stage (carry propagation delay). The look-ahead carry adder removes this delay.
+
+**Verilog code** (first module uses data flow, second uses four full adders):
 
 ```verilog
 module adder4(input [3:0] A, B, input Cin, output [3:0] SUM, output Cout);
@@ -814,12 +1522,15 @@ NAND form: $b=(B\cdot(AB)')$, so half subtractor also needs 5 NAND gates.
 
 *Fig: 4-bit 2's complement adder / subtractor*
 
+**Definition:** A 4-bit adder-subtractor is a combinational circuit that adds or subtracts two 4-bit numbers using the same four full adders, controlled by a mode signal.
+
 Subtraction is done by addition: A − B = A + (2's complement of B) = A + (1's complement of B) + 1.
 
-- One EX-OR gate with each full adder, controlled by signal $\overline{A}/S$.
+- Four full adders and four EX-OR gates are used; one EX-OR gate with each full adder, controlled by signal $\overline{A}/S$.
 - **$\overline{A}/S=0$:** XOR gives B, carry-in = 0, so output = A + B (adder).
 - **$\overline{A}/S=1$:** XOR gives B', carry-in = 1, so output = A + B' + 1 = A − B (subtractor).
 - Final carry $C_3$ is neglected. Overflow $V=C_3\oplus C_2$.
+- **Advantage:** one circuit does both addition and subtraction, so hardware is saved (used in the ALU).
 
 ### Binary multiplier
 
@@ -1211,6 +1922,18 @@ Advantages of latch: simple, fast, low power, low cost. Disadvantages: no clock,
 
 ### Verilog and VHDL for flip-flops (imp)
 
+**Definition:** Flip-flops are described in HDL using behavioral code that changes the output only at a clock edge.
+
+**Points:**
+
+1. A flip-flop is written in **behavioral** style using an `always` block.
+2. `posedge clk` makes it edge triggered; a latch uses a level (`if (E)`).
+3. `output reg Q` is used because Q is assigned inside `always`.
+4. Non-blocking assignment `<=` is used for sequential circuits.
+5. JK: J K = 00 no change, 01 reset, 10 set, 11 toggle (written with `case`).
+6. T: if T = 1 then Q toggles, else no change. `rst` gives asynchronous reset.
+7. In VHDL, `rising_edge(clk)` inside a `process` gives the positive edge.
+
 ```verilog
 // D latch
 module dlatch(input D, E, output reg Q);
@@ -1292,6 +2015,8 @@ end behav;
 On X = 1 it goes 00 → 01 → 11 → 10 → 10. On X = 0 every state goes back to 00 with Y = 1 (Y = 0 from 00).
 
 ### Design of sequential circuits (SR, D, T, JK)
+**Definition:** Design of a sequential circuit means finding the flip-flop input equations and the output equations from a state diagram or state table, and drawing the circuit.
+
 1. Draw the **state diagram** and **state table**.
 2. Choose the number of FFs ($2^n\ge$ number of states) and assign binary codes.
 3. Write the **excitation table** for the chosen FF.
@@ -1303,7 +2028,11 @@ A full example with all four flip-flops is in Unit 5.
 ### Registers
 **Def:** A **register** is a group of flip-flops with a **common clock**, used to store binary data. One FF stores 1 bit, so an **n-bit register has n FFs** (mostly D FFs). A common clear makes all bits 0.
 
-**Buffer register:** simplest register, only stores data. At the clock edge $Q_4Q_3Q_2Q_1=X_4X_3X_2X_1$.
+1. **Buffer register:** simplest register, only stores data. At the clock edge $Q_4Q_3Q_2Q_1=X_4X_3X_2X_1$.
+2. **Shift register:** data moves one position left or right at every clock pulse.
+3. Types of shift registers: SISO, SIPO, PISO, PIPO and bidirectional (universal).
+4. **Load:** putting data into the register; **clear:** making all bits 0.
+5. **Uses:** temporary storage, data transfer, serial to parallel conversion, counters (ring, Johnson).
 
 ### Shift registers (imp)
 **Def:** A **shift register** is a register which can shift its data one position left or right at each clock pulse.
@@ -1418,6 +2147,8 @@ Ex: mod-5 needs 3 FFs, mod-10 needs 4, mod-12 needs 4.
 | Ex: ring, Johnson counter | Ex: ripple up, ripple down counter |
 
 ### Synchronous counters
+**Definition:** A synchronous counter is a counter in which all the flip-flops are driven by the same clock, so all of them change state together.
+
 **Design steps:** number of FFs → state diagram → excitation table → K-maps → circuit.
 
 **3-bit (mod-8) up counter with JK:** (imp)
@@ -1541,6 +2272,8 @@ K-maps:
 - Odd counter 1, 3, 5, ... 15 (D): $D_A=A\oplus BC$, $D_B=B\oplus C$, $D_C=C'$, $D_D=1$.
 
 ### Ring and Johnson counters
+**Def:** Ring and Johnson counters are **shift register counters**: the output of the last flip-flop is fed back to the input of the first.
+
 **Ring counter:** shift register in which the **last output Q is fed back** to the first input. Only one 1 moves round: 1000 → 0100 → 0010 → 0001 → 1000. n FFs give **n states**.
 
 <img src="images/lst/u4_ring_counter.png" alt="4-bit ring counter" width="380">
@@ -1560,6 +2293,13 @@ K-maps:
 <img src="images/lst/u4_johnson_counter_timing.png" alt="Johnson counter timing diagram" width="380">
 
 *Fig: Johnson counter timing diagram*
+
+| Ring counter | Johnson counter |
+|---|---|
+| Q of last FF fed back | Q' of last FF fed back |
+| n FFs give n states | n FFs give 2n states |
+| Must be preset to 1000 | Starts from 0000 (clear) |
+| Decoding needs no gates | Needs 2-input AND gates |
 
 ### Ripple (asynchronous) counter (imp)
 **Def:** Clock is given only to the **first FF (LSB)**. The output of each FF is the clock of the next FF. All FFs are in **toggle mode** (J = K = 1 or T = 1).
@@ -1744,6 +2484,8 @@ With these codes $D_A=A'C$, $D_B=A'B'X+A'BX'$, $D_C=A'$, $Z=ABX'+AB'X$.
 *Fig: Moore circuit, state diagram*
 
 ### Design example with D, T, RS and JK flip-flops (imp)
+**Definition:** The same state table can be built with any type of flip-flop; only the excitation table used to find the flip-flop inputs changes.
+
 **Q. Design the circuit for this state table** (input X, output Y, FFs A and B).
 
 | AB | NS X=0 | NS X=1 | Y X=0 | Y X=1 |
@@ -2063,7 +2805,13 @@ Another: 10110 with mod-5 counter gives $f=Q_2+Q_3'Q_1'$ ($Q_3$ = MSB, $Q_1$ = L
 
 *Fig: State diagram of 3-bit binary counter*
 
-8 states, 3 FFs. State changes at every clock pulse: 000 → 001 → ... → 111 → 000.
+**Def:** A state diagram shows the states of a sequential circuit as circles and the transitions as arrows.
+
+1. A 3-bit counter needs **3 flip-flops** and has $2^3=$ **8 states** (000 to 111).
+2. Each circle is one state ($Q_2Q_1Q_0$).
+3. The state changes at every clock pulse: 000 → 001 → 010 → ... → 111.
+4. After 111 it goes back to 000, so it is a **mod-8** counter.
+5. There is no input, so arrows have no labels (or only the clock).
 
 ### ASM charts (imp)
 **Def:** An **Algorithmic State Machine (ASM) chart** is a flowchart of a digital hardware algorithm. It shows the **sequence of events** and the **timing** between the states.
@@ -2194,660 +2942,6 @@ Note: sum is $S_3(1,3)$, not $S_3(1,2)$.
 - **FFs for sequence 1101011?** 5 ≤ $2^{n-1}$, so n = 4.
 - **States for 4-bit sequence detector?** Mealy 4, Moore 5.
 - **Symmetric function?** Function that does not change when its variables are interchanged.
-
-## Unit 1 - Number Systems and Boolean Algebra
-
-### Information representation
-**Def:** A **digital system** represents information with discrete values, 0 and 1 (bits).
-
-- **Analog** = continuous values; **digital** = discrete values (HIGH = 1, LOW = 0).
-- **Bit** = one binary digit, **nibble** = 4 bits, **byte** = 8 bits, **word** = group of bytes handled together.
-- Why binary: devices with two states are simple and noise does not disturb easily.
-
-### Computer structure
-
-<img src="images/lst/u1_digital_computer.png" alt="Block diagram of digital computer" width="380">
-
-*Fig: Block diagram of digital computer*
-
-**Def:** A **digital computer** is a programmable digital system that processes binary information.
-
-- **CPU** = datapath + control unit.
-- **Datapath:** does the operations (ALU and registers).
-- **Control unit:** tells the datapath what to do, step by step.
-- **Memory:** stores programs, input, output and intermediate data.
-- **I/O devices:** keyboard, monitor etc. All are joined by a bus. Other blocks: FPU, MMU, cache.
-
-### Number systems
-**Def:** A number system with **base (radix) r** uses r symbols 0 to r − 1. It is positional (weighted): each digit has a weight which is a power of r.
-
-> $N=\sum a_i\,r^i$
-
-| System | Base | Symbols | Ex |
-|---|---|---|---|
-| Binary | 2 | 0, 1 | $(1011)_2$ |
-| Octal | 8 | 0 to 7 | $(27)_8$ |
-| Decimal | 10 | 0 to 9 | $(25)_{10}$ |
-| Hexadecimal | 16 | 0 to 9, A to F | $(1F)_{16}$ |
-
-**Signed numbers and ranges:** (imp)
-
-| Representation | n-bit range | 4-bit range | Zeros |
-|---|---|---|---|
-| Unsigned | 0 to $2^n-1$ | 0 to 15 | one |
-| Sign-magnitude | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | −7 to +7 | two (+0, −0) |
-| 1's complement | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | −7 to +7 | two |
-| 2's complement | $-2^{n-1}$ to $+(2^{n-1}-1)$ | −8 to +7 | one |
-
-- MSB = 0 positive, MSB = 1 negative.
-- **1's complement:** change every 1 to 0 and 0 to 1.
-- **2's complement:** 1's complement + 1. Shortcut: from LSB keep all bits up to the first 1, complement the rest. Ex: 01100100 → 10011100.
-- 2's complement has only one zero, so it is unambiguous.
-- **Overflow:** result goes outside the range. Happens when two numbers of same sign give a result of opposite sign.
-
-**Ex: $-17$ in 6 bits:** $+17=010001$. Sign-magnitude 110001, 1's complement 101110, 2's complement 101111.
-
-**Rule for carry:** 1's complement: add the **end-around carry** back. 2's complement: **discard** the end carry.
-
-**Q. Find $(-69)+(+28)$ using 1's and 2's complement.** (imp)
-
-**Sol:** 8 bits: $+69=01000101$, $+28=00011100$.
-
-1. 2's complement: $-69=10111010+1=10111011$.
-2. $10111011+00011100=11010111$. No carry and MSB = 1, so the answer is negative.
-3. 2's complement of 11010111 = 00101001 = 41.
-4. 1's complement: $-69=10111010$; $10111010+00011100=11010110$. No carry, so negative.
-5. 1's complement of 11010110 = 00101001 = 41.
-
-**∴ answer = −41 in both methods.**
-
-If the answer is positive: $69-28=01000101+11100100=1\,00101001$, discard the carry, +41.
-
-**Binary rules:** 0+0 = 0, 0+1 = 1, 1+1 = 0 carry 1; 0−0 = 0, 1−0 = 1, 1−1 = 0, 0−1 = 1 borrow 1.
-
-**Q. Add $(59F)_{16}$ and $(E46)_{16}$.** (imp)
-
-**Sol:**
-
-1. F + 6 = 21 = 16 + 5, write 5 carry 1.
-2. 9 + 4 + 1 = 14 = E.
-3. 5 + E = 19 = 16 + 3, write 3 carry 1.
-
-**∴ $(13E5)_{16}$.**
-
-### Conversion between bases (imp)
-
-| From → to | Method |
-|---|---|
-| Any → decimal | Multiply each digit by its weight and add |
-| Decimal → any | Integer: divide by r, read remainders bottom to top. Fraction: multiply by r, read top to bottom |
-| Binary ↔ octal | Group 3 bits from the point |
-| Binary ↔ hex | Group 4 bits from the point |
-| Octal ↔ hex | Go through binary |
-
-**Q. Convert $(37.125)_{10}$ to binary, octal and hexadecimal.** (imp)
-
-**Sol:**
-
-1. 37 ÷ 2: 18 r 1, 9 r 0, 4 r 1, 2 r 0, 1 r 0, 0 r 1. Read upward: 100101.
-2. 0.125 × 2 = 0.25 (0), 0.25 × 2 = 0.5 (0), 0.5 × 2 = 1.0 (1). So .001.
-3. Binary = $(100101.001)_2$.
-4. Octal: 100 101 . 001 = $(45.1)_8$.
-5. Hex: 0010 0101 . 0010 = $(25.2)_{16}$.
-
-**More answers:**
-
-| Number | Answer |
-|---|---|
-| $(47.625)_{10}$ | $(101111.101)_2=(57.5)_8=(2F.A)_{16}$ |
-| $(369.3125)_{10}$ | $(101110001.0101)_2=(561.24)_8=(171.5)_{16}$ |
-| $(59)_{10}$ | $(111011)_2=(73)_8=(3B)_{16}$ |
-| $(16.5)_{10}$ | $(10000.1)_2=(20.4)_8=(10.8)_{16}$ |
-| $(873.75)_{10}$ | $(1101101001.11)_2=(369.C)_{16}$ |
-| $(974.35)_{10}$ | $(1716.2631)_8$ |
-| $(53.1575)_{10}$ | $(110101.001010)_2=(65.1205)_8$ |
-| $(52.4)_8$ | $(101010.1)_2=(42.5)_{10}$ |
-| $(25.4)_8$ | $(10101.1)_2=(21.5)_{10}$ |
-| $(326.5)_8$ | $(214.625)_{10}=(11010110.101)_2=(D6.A)_{16}$ |
-| $(615)_8$ | $(110001101)_2=(18D)_{16}$ |
-| $(AB6.13)_{16}$ | $(5266.046)_8$ |
-| $(1101011)_2$ | $(6B)_{16}$ |
-| $(10010.1011)_2$ | $(22.54)_8$ |
-
-**Q. Find r if $(365)_r=(194)_{10}$.** (imp)
-
-**Sol:**
-
-1. $3r^2+6r+5=194$
-2. $3r^2+6r-189=0$, so $r^2+2r-63=0$
-3. $(r+9)(r-7)=0$, r must be positive.
-
-**∴ r = 7.** Check: 3(49) + 6(7) + 5 = 194.
-
-### Binary codes
-**Weighted code:** each position has a fixed weight. Ex: 8421 (BCD), 2421, 5421, 5211.
-
-**Unweighted code:** positions have no weight. Ex: Excess-3, Gray code.
-
-| Decimal | 8421 | 2421 | Excess-3 | Gray |
-|---|---|---|---|---|
-| 0 | 0000 | 0000 | 0011 | 0000 |
-| 1 | 0001 | 0001 | 0100 | 0001 |
-| 2 | 0010 | 0010 | 0101 | 0011 |
-| 3 | 0011 | 0011 | 0110 | 0010 |
-| 4 | 0100 | 0100 | 0111 | 0110 |
-| 5 | 0101 | 1011 | 1000 | 0111 |
-| 6 | 0110 | 1100 | 1001 | 0101 |
-| 7 | 0111 | 1101 | 1010 | 0100 |
-| 8 | 1000 | 1110 | 1011 | 1100 |
-| 9 | 1001 | 1111 | 1100 | 1101 |
-
-- **Excess-3:** add 3 to each decimal digit, then write in BCD. It is self-complementing. Ex: 82 → 1011 0101.
-- **Gray code:** only **one bit changes** between two consecutive numbers (unit distance code). Used in K-map.
-- **Binary to Gray:** keep MSB; next Gray bit = XOR of two neighbouring binary bits. Ex: 1001101 → 1101011.
-- **Gray to binary:** keep MSB; next binary bit = previous binary bit XOR next Gray bit. Ex: 1101 → 1001; 1101011 → 1001101.
-- **Alphanumeric codes:** for letters, digits and symbols. Ex: ASCII (7-bit), EBCDIC (8-bit, IBM).
-
-### BCD addition and subtraction (imp)
-**Def:** **BCD (8421 code)** writes each decimal digit in **4 bits** (0000 to 1001). 1010 to 1111 are invalid. BCD is not same as binary: 12 is 1100 in binary but 0001 0010 in BCD.
-
-Other: **BCO** = binary coded octal (3 bits), **BCH** = binary coded hexadecimal (4 bits).
-
-**Rules of BCD addition:**
-
-1. Add the digits in binary.
-2. If the sum is ≤ 9 and no carry, it is correct.
-3. If the sum is **> 9 or there is a carry, add 6 (0110)**.
-4. Pass the carry to the next digit.
-
-**Q. Add 694 and 835 in BCD.** (imp)
-
-**Sol:**
-
-| Digit | Binary sum | > 9? | Corrected | Digit, carry |
-|---|---|---|---|---|
-| Units | 0100 + 0101 = 1001 | No | 1001 | 9, 0 |
-| Tens | 1001 + 0011 = 1100 | Yes | 1100 + 0110 = 1 0010 | 2, 1 |
-| Hundreds | 0110 + 1000 + 1 = 1111 | Yes | 1111 + 0110 = 1 0101 | 5, 1 |
-| Thousands | carry 1 | – | 0001 | 1 |
-
-**∴ 0001 0101 0010 1001 = 1529.**
-
-**BCD subtraction:** add the 9's complement (then add end carry back) or 10's complement (then discard carry) of the number to be subtracted. No carry means the answer is negative.
-
-**Q. Find 85 − 37 in BCD using 10's complement.**
-
-**Sol:** 10's complement of 37 = 99 − 37 + 1 = 63.
-
-1. 85 + 63 = 1000 0101 + 0110 0011.
-2. Units: 0101 + 0011 = 1000, valid.
-3. Tens: 1000 + 0110 = 1110 > 9, add 0110 = 1 0100.
-4. Result 1 0100 1000. Discard the carry.
-
-**∴ 0100 1000 = 48.**
-
-### ASCII and parity bit
-**ASCII:** American Standard Code for Information Interchange. It is a **7-bit code** for 128 characters (94 printable + 34 control). 'A' = $41_{16}$, 'a' = $61_{16}$, '0' = $30_{16}$.
-
-**Parity bit:** (imp) an extra bit added to the data to **detect errors** in transmission.
-
-- **Even parity:** total number of 1s (with parity bit) is even. **Odd parity:** total is odd.
-- It detects single-bit errors but cannot correct them.
-
-### Binary logic and logic gates (imp)
-**Binary logic:** logic with variables having two values 0 and 1 and the operations AND (·), OR (+), NOT (').
-
-- **AND:** output is 1 only if **all** inputs are 1.
-- **OR:** output is 1 if **any one** input is 1.
-- **NOT:** complements the input.
-
-**Logic gate:** a logic circuit with one or more inputs but **only one output**.
-
-**Truth table:** a table of outputs for all possible input combinations ($2^n$ rows for n inputs).
-
-**Boolean function:** expression made of binary variables, constants 0 and 1 and the logic operations. Ex: $Y=AB+C'$.
-
-<img src="images/lst/u1_logic_gates.png" alt="Logic gates" width="380">
-
-*Fig: Symbols of logic gates*
-
-| A | B | AND | OR | NAND | NOR | EX-OR | EX-NOR |
-|---|---|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
-
-- **Basic gates:** AND, OR, NOT. **Universal gates:** NAND, NOR. **Special gates:** EX-OR, EX-NOR.
-- EX-OR output is 1 for odd number of 1s; EX-NOR output is 1 for even number of 1s.
-- **Propagation delay:** time from the input change to the output change.
-
-**Universal gates:** NAND and NOR are called universal because **any function can be made with only NAND or only NOR**.
-
-<img src="images/lst/u1_universal_gates_nand.png" alt="Basic gates using NAND only" width="380">
-
-*Fig: Basic gates using NAND only*
-
-<img src="images/lst/u1_universal_gates_nor.png" alt="Basic gates using NOR only" width="380">
-
-*Fig: Basic gates using NOR only*
-
-- NAND only: NOT = inputs tied together, AND = NAND + NOT, OR = NAND with inverted inputs.
-- XOR = 4 NAND, **XNOR = 5 NAND** (XOR + 1 inverter).
-
-### Boolean algebra (imp)
-Introduced by **George Boole (1854)**.
-
-**Postulate:** a statement which is not proved but **assumed to be true**. Theorems are derived from postulates.
-
-**Huntington postulates:**
-
-1. **Closure:** a + b and a · b also belong to the set B.
-2. **Identity:** $a+0=a$, $a\cdot1=a$.
-3. **Commutative:** $a+b=b+a$, $ab=ba$.
-4. **Distributive:** $a(b+c)=ab+ac$, $a+bc=(a+b)(a+c)$.
-5. **Complement:** $a+a'=1$, $a\cdot a'=0$.
-6. There are at least **two different elements** in B ($0\ne1$).
-
-**Laws:**
-
-| Law | OR form | AND form |
-|---|---|---|
-| Identity | $X+0=X$ | $X\cdot1=X$ |
-| Null | $X+1=1$ | $X\cdot0=0$ |
-| Idempotent | $X+X=X$ | $X\cdot X=X$ |
-| Complement | $X+X'=1$ | $X\cdot X'=0$ |
-| Involution | $(X')'=X$ | |
-| Commutative | $X+Y=Y+X$ | $XY=YX$ |
-| Associative | $X+(Y+Z)=(X+Y)+Z$ | $X(YZ)=(XY)Z$ |
-| Distributive | $X+YZ=(X+Y)(X+Z)$ | $X(Y+Z)=XY+XZ$ |
-| Absorption | $X+XY=X$ | $X(X+Y)=X$ |
-| Simplification | $X+X'Y=X+Y$ | $X(X'+Y)=XY$ |
-| DeMorgan | $(X+Y)'=X'Y'$ | $(XY)'=X'+Y'$ |
-| Consensus | $XY+X'Z+YZ=XY+X'Z$ | $(X+Y)(X'+Z)(Y+Z)=(X+Y)(X'+Z)$ |
-
-**Duality principle:** change + to · and 0 to 1 (and reverse). The dual of a true identity is also true.
-
-**Q. State and prove DeMorgan's theorems.** (imp)
-
-**Sol:** 1) Complement of a sum = product of complements. 2) Complement of a product = sum of complements.
-
-> $(X+Y)'=X'Y',\qquad (XY)'=X'+Y'$
-
-| X | Y | $(X+Y)'$ | $X'Y'$ | $(XY)'$ | $X'+Y'$ |
-|---|---|---|---|---|---|
-| 0 | 0 | 1 | 1 | 1 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 1 |
-| 1 | 0 | 0 | 0 | 1 | 1 |
-| 1 | 1 | 0 | 0 | 0 | 0 |
-
-Columns 3, 4 are same and columns 5, 6 are same. Hence proved.
-
-**Q. Prove idempotent law $X+X=X$.**
-
-**Sol:** $X+X=(X+X)\cdot1=(X+X)(X+X')=X+XX'=X+0=X$. Hence proved. By duality $X\cdot X=X$.
-
-**Q. Prove that dual of EX-OR is its complement.** (imp)
-
-**Sol:**
-
-1. $X\oplus Y=XY'+X'Y$
-2. Dual: $(X+Y')(X'+Y)=XX'+XY+X'Y'+YY'=XY+X'Y'$
-3. This is EX-NOR, which is the complement of EX-OR. Hence proved.
-
-### Algebraic manipulation
-**Def:** Using the laws to reduce the number of terms and literals, so that the circuit becomes cheaper.
-
-**Q. Prove $Y+X'Z+XY'=X+Y+Z$.** (imp)
-
-**Sol:**
-
-1. LHS $=(Y+XY')+X'Z$
-2. $=(Y+X)(Y+Y')+X'Z$ (distributive)
-3. $=X+Y+X'Z$
-4. $=X+Z+Y$, since $X+X'Z=X+Z$. Hence proved.
-
-**Others:**
-
-- $ABC+A'B+ABC'=AB(C+C')+A'B=AB+A'B=B$
-- $X'Y'Z+YZ+XZ=Z(X'Y'+X+Y)=Z((X+Y)'+(X+Y))=Z$
-- $XY'Z+X'Y'Z+XYZ=Y'Z+XYZ=Z(Y'+X)=XZ+Y'Z$
-
-### Complement of a function
-$F'$ is 1 wherever F is 0. Use **DeMorgan**, or take the dual and complement each literal. From minterms: $F=\Sigma(0,3,6,7)$ gives $F'=\Sigma(1,2,4,5)$.
-
-**Q. $F=x'y+xyz'$. Find $F'$ and show $F\cdot F'=0$ and $F+F'=1$.** (imp)
-
-**Sol:**
-
-1. $F=y(x'+xz')=y(x'+z')$
-2. $F'=y'+(x'+z')'=y'+xz$
-3. $F\cdot F'=y(x'+z')(y'+xz)=y(x'xz+xz'z)=0$
-4. $F+F'=y(xz)'+y'+xz=(y+y')\,((xz)'+y')+xz=(xz)'+y'+xz=1+y'=1$
-
-### Minterms, maxterms, SOP and POS (imp)
-- **Minterm $m_i$:** AND term having **all variables**; it is 1 for one row only.
-- **Maxterm $M_i$:** OR term having all variables; it is 0 for one row only. $M_i=m_i'$.
-- **Literal:** a variable or its complement.
-
-| xyz | Minterm | Maxterm |
-|---|---|---|
-| 000 | $m_0=x'y'z'$ | $M_0=x+y+z$ |
-| 001 | $m_1=x'y'z$ | $M_1=x+y+z'$ |
-| 010 | $m_2=x'yz'$ | $M_2=x+y'+z$ |
-| 011 | $m_3=x'yz$ | $M_3=x+y'+z'$ |
-| 100 | $m_4=xy'z'$ | $M_4=x'+y+z$ |
-| 101 | $m_5=xy'z$ | $M_5=x'+y+z'$ |
-| 110 | $m_6=xyz'$ | $M_6=x'+y'+z$ |
-| 111 | $m_7=xyz$ | $M_7=x'+y'+z'$ |
-
-| Canonical form | Standard form |
-|---|---|
-| Every term has all variables | Terms need not have all variables |
-| Σm (SOP) or ΠM (POS) | Reduced SOP or POS |
-| Ex: $xyz+xyz'$ | Ex: $xy$ |
-
-- SOP → ΠM: write the missing numbers. Ex: Σ(0,3,4,6) = Π(1,2,5,7).
-- Missing variable in SOP: multiply by $(x+x')$. In POS: add $xx'$.
-
-**Q. Write $F=xy+x'z$ in canonical SOP and POS.** (imp)
-
-**Sol:**
-
-1. SOP: $xy(z+z')+x'z(y+y')=xyz+xyz'+x'yz+x'y'z$
-2. $=m_7+m_6+m_3+m_1=\Sigma(1,3,6,7)$
-3. POS: $xy+x'z=(x+z)(x'+y)$
-4. $=(x+z+yy')(x'+y+zz')=(x+y+z)(x+y'+z)(x'+y+z)(x'+y+z')$
-5. $=M_0M_2M_4M_5$
-
-**∴ $F=\Sigma(1,3,6,7)=\Pi(0,2,4,5)$.**
-
-**Other answers:**
-
-- $XY+XZ+X'YZ=\Sigma(3,5,6,7)$
-- $xy'+yz'=\Sigma(2,4,5,6)$
-- $a'b+b'c+ac=\Sigma(1,2,3,5,7)$
-- $xyz+xy'z'=\Sigma(4,7)=\Pi(0,1,2,3,5,6)$
-- $A+AB+ABC=A=\Sigma(4,5,6,7)$
-- $(A+B)(B+C)(C+A)=\Pi(0,1,2,4)$
-
-### Unit 1 - 2 marks
-- **Radix?** Base of a number system = number of different symbols used.
-- **Logic gate?** Logic circuit with one or more inputs but only one output.
-- **Postulate?** Statement assumed to be true without proof.
-- **Range of 8-bit 2's complement?** −128 to +127.
-- **BCD addition rule?** If the sum is > 9 or has a carry, add 0110.
-- **Significance of parity bit?** Detects single-bit errors in transmission.
-- **Universal gates?** NAND and NOR, because any function can be made with one of them alone.
-- **Duality principle?** Interchange + and ·, 0 and 1; the identity remains true.
-- **Why is Gray code called unit distance code?** Consecutive numbers differ in one bit only.
-- **Canonical form?** Form in which every term has all the variables.
-
-## Unit 2 - Minimization, NAND, NOR and XOR
-
-### Why we minimize
-The simplified expression needs **fewer gates**. So size, cost and complexity decrease, redundancy is removed and speed increases.
-
-**Methods:** 1. Boolean laws, 2. Karnaugh map (K-map), 3. Tabulation (Quine-McCluskey) method.
-
-### K-map method (imp)
-**Def:** A **Karnaugh map** is made of boxes called **cells**. An n-variable map has $2^n$ cells. **Gray code** is used for numbering, so adjacent cells differ in only one variable.
-
-- Make groups of 1, 2, 4, 8, 16 adjacent cells (square or rectangle), as **big** as possible. Groups may overlap and wrap around the edges.
-- A group of $2^k$ cells removes k variables.
-- **Groups of 1s give SOP, groups of 0s give POS.**
-- **Don't care (X):** input combination that never occurs. Take it as 1 only if it makes a bigger group.
-- **5-variable map:** two 4-variable maps (v = 0 and v = 1); same cell of both maps is adjacent.
-
-**Steps:**
-
-1. Draw the map, mark the 1s and Xs.
-2. Circle the 1s which can join only one group (essential prime implicants).
-3. Make the largest groups.
-4. Cover all 1s with the least number of groups.
-5. Write one term for each group and add them.
-
-**Q. Simplify $F(w,x,y,z)=\Sigma(0,1,2,3,7,8,10)+d(5,6,11,15)$ in SOP and POS.** (imp)
-
-<img src="images/lst/u2_kmap_example.png" alt="K-map example" width="380">
-
-*Fig: K-map for SOP*
-
-**Sol:**
-
-1. Top row (0,1,2,3) → $w'x'$
-2. Four corners (0,2,8,10) → $x'z'$
-3. Column (3,7,11,15), taking X at 11 and 15 → $yz$
-
-**∴ SOP: $F=w'x'+x'z'+yz$.**
-
-4. For POS group the 0s (4, 9, 12, 13, 14): (4,12,14 with X6) → $xz'$ and (9,13 with X11, X15) → $wz$.
-5. $F'=xz'+wz$
-
-**∴ POS: $F=(x'+z)(w'+z')$.**
-
-**Answers of other K-map questions:**
-
-| F | Minimal SOP |
-|---|---|
-| Σ(0,1,2,4,5,6,8,9,12,13,14) | $y'+w'z'+xz'$ |
-| Σ(0,1,2,4,5,8,10,11,14) | $w'y'+x'z'+wyz'+wx'y$ |
-| Σ(2,3,5,7,8,10,12,13) | $w'x'y+w'xz+wx'z'+wxy'$ |
-| Σ(0,1,2,4,6,10,13,14) | $w'z'+yz'+w'x'y'+wxy'z$ |
-| Σ(0,6,8,13,14) + d(2,4,10) | $x'z'+yz'+wxy'z$ |
-| Σ(0,1,3,5,7) + d(4,8,10) | $w'y'+w'z$ |
-| Σ(0,1,2,4,5) + d(3,6,7), 3 variable | 1 |
-| Σ(0,2,5,9,15) + d(6,7,8,10,12,13) | $x'z'+xz+wy'$ |
-| Σ(1,4,6,7,8,9,10,11,15) | $wx'+w'xz'+xyz+x'y'z$ |
-| 5 variable Σ(0,2,3,4,5,6,7,11,15,16,18,19,23,27,31) | $yz+w'x'z'+v'w'x$ |
-
-(variables are w, x, y, z with w = MSB; v is the MSB for 5 variables)
-
-POS of two of them:
-
-- Σ(2,3,5,7,8,10,12,13): $F=(w+x+y)(w+x'+z)(w'+x+z')(w'+x'+y')$
-- Σ(0,1,2,4,6,10,13,14): $F=(y'+z')(w+x'+z')(w'+x+y)(w'+y+z)$
-
-**Q. Simplify $F(A,B,C,D)=\Pi M(4,5,6,14,15)$.**
-
-**Sol:** Group the 0s: (4,5), (6,14), (14,15).
-
-**∴ $F=(A+B'+C)(B'+C'+D)(A'+B'+C')$.**
-
-### Prime implicants and minimal function (imp)
-- **Implicant:** any product term (group of 1s) of the function.
-- **Prime implicant (PI):** the largest possible group; it cannot be made bigger.
-- **Essential prime implicant (EPI):** a PI which covers at least one 1 that **no other PI covers**. It must be in the answer.
-- **Minimal function:** least number of terms, then least number of literals. Minimal SOP = all EPIs + fewest other PIs. It need not be unique.
-
-| PI | EPI |
-|---|---|
-| Largest group of 1s | PI covering a 1 not covered by others |
-| May or may not be in the answer | Always in the answer |
-| All PIs are not EPIs | All EPIs are PIs |
-
-Ex: Σ(0,1,2,3,4,8,9,11) + d(10,13): PIs are $x'$, $w'y'z'$, $wy'z$. EPIs are $x'$ and $w'y'z'$.
-
-### Tabulation (Quine-McCluskey) method (imp)
-**Def:** Tabular method of minimization which combines minterms differing in **one bit**. It is used for **any number of variables** and can be done on a computer.
-
-**Steps:**
-
-1. Group the minterms according to the **number of 1s**.
-2. Combine pairs from neighbouring groups that differ in one bit, put –, and tick them.
-3. Combine again into groups of four. Unticked terms = **prime implicants**.
-4. Draw the **prime implicant table**. A column with only one mark gives an **EPI**.
-5. Cover the remaining minterms with the fewest PIs.
-
-(Don't cares are used in steps 1 to 3 but not written in the PI table.)
-
-**Q. Simplify $F(w,x,y,z)=\Sigma(2,3,7,9,11,13)+d(1,10,15)$ by tabulation.** (imp)
-
-**Sol:** Step 1:
-
-| Group | Minterms (wxyz) |
-|---|---|
-| One 1 | 1 (0001), 2 (0010) |
-| Two 1s | 3 (0011), 9 (1001), 10 (1010) |
-| Three 1s | 7 (0111), 11 (1011), 13 (1101) |
-| Four 1s | 15 (1111) |
-
-Step 2, pairs: (1,3) (1,9) (2,3) (2,10) (3,7) (3,11) (9,11) (9,13) (10,11) (7,15) (11,15) (13,15). All get ticked in step 3.
-
-Step 3, quads:
-
-1. (1,3,9,11) = –0–1 = $x'z$
-2. (2,3,10,11) = –01– = $x'y$
-3. (3,7,11,15) = – –11 = $yz$
-4. (9,11,13,15) = 1– –1 = $wz$
-
-Step 4, PI table:
-
-| PI | 2 | 3 | 7 | 9 | 11 | 13 |
-|---|---|---|---|---|---|---|
-| $x'z$ | | x | | x | x | |
-| $x'y$ | x | x | | | x | |
-| $yz$ | | x | x | | x | |
-| $wz$ | | | | x | x | x |
-
-EPIs: $x'y$ (only one for 2), $yz$ (only one for 7), $wz$ (only one for 13). They cover all.
-
-**∴ $F=x'y+yz+wz$.**
-
-**Other tabulation answers:**
-
-| F | Minimal SOP |
-|---|---|
-| Σ(0,1,2,8,10,11,14,15) | $x'z'+wy+w'x'y'$ |
-| Σ(0,2,8,9,10,11,14,15) | $x'z'+wx'+wy$ |
-| Σ(0,3,5,7,8,11,15) | $yz+x'y'z'+w'xz$ |
-| Σ(1,2,3,5,7,9,10,11,13,15) | $z+x'y$ |
-| Σ(1,3,7,11,15) + d(0,2,5), ABCD | $CD+A'D$ (or $CD+A'B'$) |
-| 5 variable Σ(2,3,7,9,11,18,23,31) | $v'w'yz+v'wx'z+vxyz+w'x'yz'$ |
-
-**POS by tabulation:** do the same with the maxterms. Ex: ΠM(1,3,5,7,13,15): $F'=a'd+bd$, so $F=(a+d')(b'+d')$.
-
-### NAND circuits, two-level (imp)
-Any **SOP (AND-OR)** becomes **NAND-NAND**.
-
-> $F=AB+CD=((AB)'(CD)')'$
-
-NAND = AND-invert = invert-OR. A single literal going to the second level must be complemented.
-
-**Q. Implement $F=xy+x'y'$ using NAND gates only.** (imp)
-
-**Sol:**
-
-1. $x'$ and $y'$: two NANDs with inputs tied.
-2. NAND-1 gives $(xy)'$, NAND-2 gives $(x'y')'$.
-3. NAND-3: $((xy)'(x'y')')'=xy+x'y'$.
-
-**∴ 5 NAND gates.**
-
-### Alternate gate symbols
-
-<img src="images/lst/u2_alternate_gate_symbols.png" alt="Alternate gate symbols" width="380">
-
-*Fig: Alternate (bubbled) gate symbols*
-
-- NAND = OR with bubbled inputs (invert-OR).
-- NOR = AND with bubbled inputs (invert-AND).
-- AND = NOR with inverted inputs. OR = NAND with inverted inputs.
-
-All these come from DeMorgan's theorem.
-
-### Multilevel NAND circuits
-
-<img src="images/lst/u2_nand_multilevel_steps.png" alt="AND-OR to NAND conversion" width="380">
-
-*Fig: AND-OR to NAND conversion*
-
-1. Draw the AND-OR circuit.
-2. Change AND to NAND, and OR to invert-OR.
-3. Two bubbles on a line cancel. If a single bubble remains, put an inverter or complement the literal.
-4. Replace all symbols by NAND; inverter = NAND with inputs tied.
-
-Ex: $F=A(CD+B)+BC'$, $F=xy'+x'y+z$, $F=(AB'+A'B)\,E\,(C+D')$.
-
-### NOR circuits
-Any **POS (OR-AND)** becomes **NOR-NOR**. NOR is the dual of NAND. If SOP is given, first get POS from the 0s.
-
-> $F=(A+B)(C+D)=((A+B)'+(C+D)')'$
-
-Ex: $F=(A+B)(C+D)E$ uses the same bubble method with NOR symbols (E is complemented before the last NOR).
-
-**Q. Implement $F=x'y+xy'+z$ using NOR gates only.** (imp)
-
-**Sol:**
-
-1. F = 0 only when z = 0 and x = y (rows 000, 110), so $F'=x'y'z'+xyz'$.
-2. POS: $F=(x+y+z)(x'+y'+z)$.
-3. NOR-1 gives $(x+y+z)'$, NOR-2 gives $(x'+y'+z)'$.
-4. Output NOR of these two gives F.
-
-**∴ 5 NOR gates (2 for x' and y').**
-
-### Exclusive-OR and odd function
-
-> $X\oplus Y=XY'+X'Y,\qquad X\odot Y=XY+X'Y'$
-
-- XOR is 1 when the inputs are **different**; XNOR is 1 when they are same (equivalence).
-- $X\oplus0=X$, $X\oplus1=X'$, $X\oplus X=0$, $X\oplus X'=1$. XOR is commutative and associative.
-- **Odd function:** multi-input XOR is 1 for an **odd number of 1s**. 3 variables: Σ(1,2,4,7). Its complement is the **even function**.
-
-### Parity generator and checker (imp)
-- **Parity bit generator:** circuit that produces the parity bit at the sender.
-- **Parity checker:** circuit that checks the parity at the receiver. C = 1 means error, C = 0 means no error.
-
-Word 10001: even parity → **0**10001, odd parity → **1**10001.
-
-**Even parity generator:** P = 1 if the word has an odd number of 1s.
-
-<img src="images/lst/u2_even_parity_generator.png" alt="Even parity generator" width="380">
-
-*Fig: Even parity generator (4-bit)*
-
-> $P_{even}=A\oplus B\oplus C\oplus D$
-
-**Odd parity generator:** P = 1 if the word has an even number of 1s.
-
-<img src="images/lst/u2_odd_parity_generator.png" alt="Odd parity generator" width="380">
-
-*Fig: Odd parity generator (4-bit)*
-
-> $P_{odd}=(A\oplus B\oplus C\oplus D)'$
-
-**Q. Design a 3-bit even parity generator.** (imp)
-
-**Sol:**
-
-| x y z | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
-|---|---|---|---|---|---|---|---|---|
-| P (even) | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
-| P (odd) | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
-
-1. $P=\Sigma(1,2,4,7)$, checkerboard, no groups.
-2. $P=x'(y'z+yz')+x(y'z'+yz)=x'(y\oplus z)+x(y\oplus z)'$
-
-**∴ $P=x\oplus y\oplus z$, two XOR gates.** For odd parity $P=(x\oplus y\oplus z)'$.
-
-**Parity checker:** receives x, y, z and P.
-
-<img src="images/lst/u2_even_parity_checker.png" alt="Even parity checker" width="380">
-
-*Fig: Even parity checker*
-
-> Even: $C=x\oplus y\oplus z\oplus P$, Odd: $C=(x\oplus y\oplus z\oplus P)'$
-
-### Unit 2 - 2 marks
-- **Why Gray code in K-map?** Adjacent cells differ by one bit, so one variable can be removed.
-- **Essential PI?** PI which covers a minterm that no other PI covers.
-- **Don't care?** Input combination that never occurs; taken as 0 or 1.
-- **Why QM and not K-map?** K-map is difficult above 5 variables; QM works for any number and on computer.
-- **NAND-NAND / NOR-NOR gives?** SOP / POS.
-- **Cells in a 5-variable K-map?** 32.
-- **What does a quad remove?** 2 variables (pair 1, octet 3).
-- **Odd function?** Function which is 1 when an odd number of inputs are 1 (XOR).
 
 ## Important questions
 
