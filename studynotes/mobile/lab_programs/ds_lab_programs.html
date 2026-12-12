@@ -76,24 +76,49 @@ h2{font-size:1.32rem;line-height:1.35;margin:2.2rem 0 .7rem;padding:0 0 4px;colo
 b,strong{color:inherit}summary{line-height:1.45;padding:13px 14px}li{margin:.35rem 0}
 @media(max-width:560px){.tools{flex-wrap:wrap}.tools input{flex:1 0 100%}.tools button{flex:1 0 auto}nav{max-height:none}html{scroll-padding-top:160px}}
 pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overflow-wrap:normal}
+.tools{justify-content:flex-start}.tools button{flex:0 0 auto}@media(max-width:560px){.tools button{flex:0 0 auto}html{scroll-padding-top:110px}}
 </style>
 
 </head>
 <body>
 
 <header>
-  <h1>DS Lab External — 24 C Programs + Viva</h1>
-  <p class="sub">The 24 programs given for the DS lab external exam (CSE C and E), in the same order as the list. Each program has its logic, short and simple C code, a sample run and 3 viva questions.</p>
+  <h1>DS Lab External Programs</h1>
 </header>
 
 <nav>
   <div class="chips">
     <a href="#terms">Terms</a>
-    <a href="#g1">1–6</a>
-    <a href="#g2">7–12</a>
-    <a href="#g3">13–18</a>
-    <a href="#g4">19–24</a>
+    <a href="#p1">1. Sparse matrix</a>
+    <a href="#p2">2. Quick sort</a>
+    <a href="#p3">3. Circular LL</a>
+    <a href="#p4">4. Parentheses</a>
+    <a href="#p5">5. Singly LL</a>
+    <a href="#p6">6. Merge sort</a>
+    <a href="#p7">7. Polynomial add</a>
+    <a href="#p8">8. Stack (LL)</a>
+    <a href="#p9">9. Insertion sort</a>
+    <a href="#p10">10. Queue (array)</a>
+    <a href="#p11">11. Doubly LL</a>
+    <a href="#p12">12. Selection sort</a>
+    <a href="#p13">13. Circular queue</a>
+    <a href="#p14">14. Queue (LL)</a>
+    <a href="#p15">15. Binary search</a>
+    <a href="#p16">16. Infix to postfix</a>
+    <a href="#p17">17. Linear search</a>
+    <a href="#p18">18. String reverse</a>
+    <a href="#p19">19. Stack (array)</a>
+    <a href="#p20">20. Postfix eval</a>
+    <a href="#p21">21. BST</a>
+    <a href="#p22">22. AVL tree</a>
+    <a href="#p23">23. Heap sort</a>
+    <a href="#p24">24. Binary tree</a>
     <a href="#cmp">Compare</a>
+  </div>
+  <div class="tools">
+    <button id="expand">Open all</button>
+    <button id="smaller" aria-label="Smaller text">A−</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
   </div>
 </nav>
 
@@ -2422,7 +2447,7 @@ Postorder : 4 5 2 3 1</div>
 
 </main>
 
-<footer>Tap a chip to jump. All the best for the DS lab external.</footer>
+<footer>All the best</footer>
 
 <script>
   document.querySelectorAll('script[type="text/x-c"]').forEach(function (s) {
@@ -2453,6 +2478,20 @@ Postorder : 4 5 2 3 1</div>
     s.parentNode.replaceChild(wrap, s);
   });
 
+
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  var ex = document.getElementById('expand');
+  ex.addEventListener('click', function () {
+    var open = ex.textContent === 'Open all';
+    all.forEach(function (d) { d.open = open; });
+    ex.textContent = open ? 'Close all' : 'Open all';
+  });
+  function openHash() { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.tagName === 'DETAILS') t.open = true; }
+  window.addEventListener('hashchange', openHash); openHash();
+  var size = 16;
+  function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
+  document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setSize(size + 1); });
 </script>
 <script id="tpljs">(function(){document.querySelectorAll('main table').forEach(function(t){if(t.closest('.tw'))return;var w=document.createElement('div');w.className='tw';w.style.overflowX='auto';t.parentNode.insertBefore(w,t);w.appendChild(t)})})();</script>
 </body>

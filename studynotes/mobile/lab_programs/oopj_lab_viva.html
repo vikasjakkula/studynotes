@@ -72,14 +72,14 @@ h2{font-size:1.32rem;line-height:1.35;margin:2.2rem 0 .7rem;padding:0 0 4px;colo
 b,strong{color:inherit}summary{line-height:1.45;padding:13px 14px}li{margin:.35rem 0}
 @media(max-width:560px){.tools{flex-wrap:wrap}.tools input{flex:1 0 100%}.tools button{flex:1 0 auto}nav{max-height:none}html{scroll-padding-top:160px}}
 pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overflow-wrap:normal}
+.tools{justify-content:flex-start}.tools button{flex:0 0 auto}@media(max-width:560px){.tools button{flex:0 0 auto}html{scroll-padding-top:110px}}
 </style>
 
 </head>
 <body>
 
 <header>
-  <h1>OOPJ Lab Exam — Programs + Viva</h1>
-  <p class="sub">Exceptions · Multithreading · Collections · I/O Streams · AWT &amp; Swing · JDBC. Short programs (from the NGIT lab record), each with its output, 5-point viva answers, and full forms. Works offline.</p>
+  <h1>OOPJ Lab Viva</h1>
 </header>
 
 <nav>
@@ -94,7 +94,6 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
     <a href="#ff">Full forms</a>
   </div>
   <div class="tools">
-    <input id="q" type="search" placeholder="Search: e.g. wait, serialization, ResultSet">
     <button id="expand">Open all</button>
     <button id="smaller" aria-label="Smaller text">A−</button>
     <button id="bigger" aria-label="Bigger text">A+</button>
@@ -1565,7 +1564,7 @@ public class PreparedDemo {
 
 </main>
 
-<footer>All the best for the lab exam — tap a topic chip to jump, or search for a keyword.</footer>
+<footer>All the best</footer>
 
 <script>
   // Turn each raw Java block into a <pre> with a Copy button (no HTML escaping needed in the source).
@@ -1598,27 +1597,16 @@ public class PreparedDemo {
   });
 
   // Search: show only matching collapsible blocks (and open them).
-  var q = document.getElementById('q');
-  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
-  q.addEventListener('input', function () {
-    var t = q.value.trim().toLowerCase();
-    all.forEach(function (d) {
-      if (!t) { d.classList.remove('hide'); d.open = false; return; }
-      var hit = d.textContent.toLowerCase().indexOf(t) !== -1;
-      d.classList.toggle('hide', !hit);
-      d.open = hit;
-    });
-  });
 
-  // Open / close all.
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
   var ex = document.getElementById('expand');
   ex.addEventListener('click', function () {
     var open = ex.textContent === 'Open all';
     all.forEach(function (d) { d.open = open; });
     ex.textContent = open ? 'Close all' : 'Open all';
   });
-
-  // Text size.
+  function openHash() { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.tagName === 'DETAILS') t.open = true; }
+  window.addEventListener('hashchange', openHash); openHash();
   var size = 16;
   function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
   document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });

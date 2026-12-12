@@ -74,14 +74,14 @@ h2{font-size:1.32rem;line-height:1.35;margin:2.2rem 0 .7rem;padding:0 0 4px;colo
 b,strong{color:inherit}summary{line-height:1.45;padding:13px 14px}li{margin:.35rem 0}
 @media(max-width:560px){.tools{flex-wrap:wrap}.tools input{flex:1 0 100%}.tools button{flex:1 0 auto}nav{max-height:none}html{scroll-padding-top:160px}}
 pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overflow-wrap:normal}
+.tools{justify-content:flex-start}.tools button{flex:0 0 auto}@media(max-width:560px){.tools button{flex:0 0 auto}html{scroll-padding-top:110px}}
 </style>
 
 </head>
 <body>
 
 <header>
-  <h1>DSA in Java — Notes + Programs</h1>
-  <p class="sub">11 topics, each with key points, the idea behind every problem, short Java code with an example output, and time/space complexity. Works offline.</p>
+  <h1>DSA in Java</h1>
 </header>
 
 <nav>
@@ -101,7 +101,6 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
     <a href="#cheat">Cheat sheet</a>
   </div>
   <div class="tools">
-    <input id="q" type="search" placeholder="Search: e.g. reverse, island, coin">
     <button id="expand">Open all</button>
     <button id="smaller" aria-label="Smaller text">A−</button>
     <button id="bigger" aria-label="Bigger text">A+</button>
@@ -1852,7 +1851,7 @@ public int orangesRotting(int[][] grid) {
 
 </main>
 
-<footer>Tap a topic chip to jump, or search for a keyword. All the best</footer>
+<footer>All the best</footer>
 
 <script>
   document.querySelectorAll('script[type="text/x-java"]').forEach(function (s) {
@@ -1883,25 +1882,16 @@ public int orangesRotting(int[][] grid) {
     s.parentNode.replaceChild(wrap, s);
   });
 
-  var q = document.getElementById('q');
-  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
-  q.addEventListener('input', function () {
-    var t = q.value.trim().toLowerCase();
-    all.forEach(function (d) {
-      if (!t) { d.classList.remove('hide'); d.open = false; return; }
-      var hit = d.textContent.toLowerCase().indexOf(t) !== -1;
-      d.classList.toggle('hide', !hit);
-      d.open = hit;
-    });
-  });
 
+  var all = Array.prototype.slice.call(document.querySelectorAll('main details'));
   var ex = document.getElementById('expand');
   ex.addEventListener('click', function () {
     var open = ex.textContent === 'Open all';
     all.forEach(function (d) { d.open = open; });
     ex.textContent = open ? 'Close all' : 'Open all';
   });
-
+  function openHash() { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.tagName === 'DETAILS') t.open = true; }
+  window.addEventListener('hashchange', openHash); openHash();
   var size = 16;
   function setSize(n) { size = Math.max(13, Math.min(22, n)); document.documentElement.style.fontSize = size + 'px'; }
   document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
