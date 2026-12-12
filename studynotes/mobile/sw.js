@@ -3,7 +3,7 @@ const ALL = ["/aor.html", "/be.html", "/dm.html", "/ds.html", "/ds_final_notes.h
 const CORE = ['/', '/index.html', '/lab_programs/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => { ALL.forEach(u => c.add(u).catch(() => {})); })).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => { return Promise.allSettled(ALL.map(u => c.add(u))); })).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
