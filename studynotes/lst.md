@@ -182,7 +182,13 @@ Check: $(59F)_{16}=1439$, $(E46)_{16}=3654$, 1439 + 3654 = 5093 = $(13E5)_{16}$.
 
 ### Q11. Realize X-NOR gate using only NAND gates
 
-**XNOR:** $Y=(A\oplus B)'=AB+A'B'$.
+<img src="images/lst/u1_xnor_nand.png" alt="XNOR using 5 NAND gates" width="380">
+
+*Fig: XNOR using 5 NAND gates*
+
+**XNOR gate:** output is 1 when both inputs are equal: $Y=(A\oplus B)'=AB+A'B'$.
+
+NAND is a **universal gate**, so XNOR can be built from NAND alone: make XOR with 4 NAND gates, then invert it with a fifth.
 
 1. Gate 1: $P=(AB)'$.
 2. Gate 2: $Q=(A\cdot P)'=(A(AB)')'$.
@@ -198,6 +204,8 @@ Check: $(59F)_{16}=1439$, $(E46)_{16}=3654$, 1439 + 3654 = 5093 = $(13E5)_{16}$.
 | 1 | 1 | 0 | 1 | 1 | 0 | 1 |
 
 **∴ XNOR needs 5 NAND gates (XOR needs 4).**
+
+**Conclusion:** the last column equals $AB+A'B'$, so the circuit works as XNOR (an equality detector).
 
 ### Q12. Realize basic gates using only NOR gates
 
@@ -327,6 +335,10 @@ Ex: 8 + 7 = 1000 + 0111 = 1111 (> 9), + 0110 = 1 0101 = 15.
 
 ### Q21. Express the complement of $F(x,y,z)=\Sigma(0,3,6,7)$ and draw the logic diagram
 
+<img src="images/lst/u2_fbar_0367.png" alt="F' = xy' + y'z + x'yz'" width="380">
+
+*Fig: F' = xy' + y'z + x'yz'*
+
 1. $F'$ has the minterms **not in F**: $F'=\Sigma m(1,2,4,5)$.
 2. $F'=x'y'z+x'yz'+xy'z'+xy'z$
 3. Simplify: $xy'z'+xy'z=xy'$, and $x'y'z+xy'z=y'z$.
@@ -335,11 +347,25 @@ Ex: 8 + 7 = 1000 + 0111 = 1111 (> 9), + 0110 = 1 0101 = 15.
 
 **∴ $F'$ $=\Sigma m(1,2,4,5)$ $=xy'+y'z+x'yz'$.**
 
-**Logic diagram:**
+**Truth table:**
+
+| x | y | z | F | F' |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 |
+
+**Logic diagram (shown above):**
 
 1. Three NOT gates give $x'$, $y'$, $z'$.
 2. AND-1 inputs x, y' → $xy'$. AND-2 inputs y', z → $y'z$. AND-3 inputs x', y, z' → $x'yz'$.
 3. One 3-input OR gate adds the three AND outputs to give $F'$.
+4. Gate count: 3 NOT + 3 AND + 1 OR = 7 gates.
 
 ### Q22. Given $F(x,y,z)=x'y+xyz'$: truth table, $F'$, show $F\cdot F'=0$ and $F+F'=1$
 
@@ -378,6 +404,10 @@ Also from the table, F and F' are never 1 together and one of them is always 1. 
 
 ### Q23. Write the Boolean expression for the given truth table and draw the logic diagram
 
+<img src="images/lst/u1_q23_circuit.png" alt="x = b' and y = a + b" width="380">
+
+*Fig: x = b' and y = a + b*
+
 | a | b | x | y |
 |---|---|---|---|
 | 0 | 0 | 1 | 0 |
@@ -397,7 +427,13 @@ Also from the table, F and F' are never 1 together and one of them is always 1. 
 
 **∴ $x=b'$ and $y=a+b$.**
 
-**Logic diagram:** b goes to a NOT gate to give x; a and b go to a 2-input OR gate to give y. Only 2 gates are needed.
+**Logic diagram (shown above):**
+
+1. b goes to a NOT gate, giving $x=b'$.
+2. a and b go to a 2-input OR gate, giving $y=a+b$.
+3. Only 2 gates are needed after simplification.
+
+**Check:** row 01 gives x = 0, y = 1; row 10 gives x = 1, y = 1. Both match the table.
 
 ### Q24. Explain the significance of parity bit
 
@@ -660,6 +696,10 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 ### Q6. Implement $F=\overline{x}y+x\overline{y}+z$ using NOR gates
 
+<img src="images/lst/u2_q6_nor.png" alt="F using 5 NOR gates" width="380">
+
+*Fig: F using 5 NOR gates*
+
 1. NOR-NOR gives **POS**, so first find the POS of F.
 2. F = 0 only when z = 0 and $x\oplus y=0$, i.e. rows 000 and 110.
 3. $F'=x'y'z'+xyz'$, so $F=(x+y+z)(x'+y'+z)$.
@@ -673,9 +713,26 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 2. NOR-1 (x, y, z) and NOR-2 ($x'$, $y'$, z).
 3. NOR-3 (outputs of NOR-1, NOR-2) gives F.
 
-**∴ $F=(x+y+z)(x'+y'+z)$ needs 5 NOR gates.**
+**Truth table:**
+
+| x | y | z | F |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 1 |
+
+**∴ $F=(x+y+z)(x'+y'+z)$ needs 5 NOR gates** (2 inverters + 2 first-level + 1 output).
 
 ### Q7. Realize $F(x,y)=xy+x'y'$ using NAND gates
+
+<img src="images/lst/u2_q7_nand.png" alt="F = xy + x'y' using 5 NAND gates" width="380">
+
+*Fig: F = xy + x'y' using 5 NAND gates*
 
 1. F is in SOP form, so use **NAND-NAND**.
 2. By double complement and DeMorgan: $F$ $=((xy+x'y')')'$ $=((xy)'\cdot(x'y')')'$.
@@ -690,7 +747,7 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-**∴ F = XNOR, made with 5 NAND gates.**
+**∴ F = XNOR, made with 5 NAND gates** (2 inverters + 2 first-level + 1 output). F is 1 when x = y, so it is an equality comparator.
 
 ### Q8. Prove that $AB\overline{C}+\overline{A}B\overline{C}+A\overline{B}\overline{C}+\overline{A}\overline{B}\overline{C}$ $=\overline{C}$
 
@@ -785,6 +842,10 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 ### Q15. Express the complement of $F(x,y,z)=\Sigma m(0,3,6,7)$ and draw the logic diagram
 
+<img src="images/lst/u2_fbar_0367.png" alt="F' = xy' + y'z + x'yz'" width="380">
+
+*Fig: F' = xy' + y'z + x'yz'*
+
 1. $F'$ = minterms not present: $F'=\Sigma m(1,2,4,5)$.
 2. $F'=x'y'z+x'yz'+xy'z'+xy'z$
 
@@ -799,9 +860,20 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 **∴ $F'=xy'+y'z+x'yz'$.** (Also $F'=\Pi M(0,3,6,7)$.)
 
-**Logic diagram:** NOT gates give $x'$, $y'$, $z'$. AND gates give $xy'$, $y'z$, $x'yz'$. A 3-input OR gives $F'$.
+**Logic diagram (shown above):**
+
+1. NOT gates give $x'$, $y'$, $z'$.
+2. AND-1 (x, y') gives $xy'$; AND-2 (y', z) gives $y'z$; AND-3 (x', y, z') gives $x'yz'$.
+3. A 3-input OR adds them to give $F'$.
+4. Gate count: 3 NOT + 3 AND + 1 OR = 7 gates.
+
+**Check:** 010 gives $x'yz'=1$, so $F'=1$; 011 makes all three terms 0, so $F'=0$. Correct.
 
 ### Q16. Complement of $F(X,Y,Z)=\Pi M(0,2,4)$ and logic diagram using only NAND gates
+
+<img src="images/lst/u2_q16_nand.png" alt="F' = X'Z' + Y'Z' using 6 NAND gates" width="380">
+
+*Fig: F' = X'Z' + Y'Z' using 6 NAND gates*
 
 1. $F=\Pi M(0,2,4)$, so $F=\Sigma m(1,3,5,6,7)$.
 2. $F'$ has the remaining minterms: $F'$ $=\Sigma m(0,2,4)$ $=\Pi M(1,3,5,6,7)$.
@@ -824,9 +896,15 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 3. NAND-1 ($X'$, $Z'$) gives $(X'Z')'$; NAND-2 ($Y'$, $Z'$) gives $(Y'Z')'$.
 4. NAND-3 of these two gives $F'$.
 
-**∴ $F'=X'Z'+Y'Z'$, using 6 NAND gates.** (Also $F=Z+XY$.)
+**Check:** X = 1, Y = 1, Z = 0 (minterm 6, which is in F): $X'Z'=0$, $Y'Z'=0$, so $F'=0$. Correct.
+
+**∴ $F'=X'Z'+Y'Z'$, using 6 NAND gates** (3 inverters + 2 first-level + 1 output). (Also $F=Z+XY$.)
 
 ### Q17. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,2,4,5,6,8,9,12,13,14)$ by K-map and draw the circuit
+
+<img src="images/lst/u2_q17_circuit.png" alt="F = y' + w'z' + xz'" width="380">
+
+*Fig: F = y' + w'z' + xz'*
 
 | wx \ yz | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
@@ -842,7 +920,12 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 **∴ $F=y'+w'z'+xz'$.**
 
-**Circuit:** NOT gates for $y'$, $w'$, $z'$; AND($w'$, $z'$); AND(x, $z'$); 3-input OR of $y'$ and the two AND outputs.
+**Circuit (shown above):**
+
+1. NOT gates give $w'$, $y'$, $z'$.
+2. AND-1 ($w'$, $z'$) gives $w'z'$; AND-2 (x, $z'$) gives $xz'$.
+3. $y'$ goes straight to the OR gate (an octet is a single literal).
+4. A 3-input OR gives F. Total: 3 NOT + 2 AND + 1 OR = 6 gates.
 
 ### Q18. Simplify $F(A,B,C,D)$ $=\Sigma m(2,3,5,7,8,10,12,13)$ into SOP and POS
 
@@ -872,6 +955,10 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 ### Q19. Simplify $F(A,B,C,D)$ $=\Sigma m(0,1,2,4,5,8,10,11,14)$ and realize using basic gates
 
+<img src="images/lst/u2_q19_circuit.png" alt="F = A'C' + B'D' + ACD' + AB'C" width="380">
+
+*Fig: F = A'C' + B'D' + ACD' + AB'C*
+
 | AB \ CD | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
 | 00 | 1 | 1 | 0 | 1 |
@@ -887,7 +974,14 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 **∴ $F=A'C'+B'D'+ACD'+AB'C$.**
 
-**Circuit:** 4 NOT gates; 2-input AND for $A'C'$ and $B'D'$; 3-input AND for $ACD'$ and $AB'C$; one 4-input OR.
+**Circuit (shown above):**
+
+1. 4 NOT gates give $A'$, $B'$, $C'$, $D'$.
+2. 2-input AND gates make $A'C'$ and $B'D'$.
+3. 3-input AND gates make $ACD'$ and $AB'C$.
+4. One 4-input OR gives F. Total: 4 NOT + 4 AND + 1 OR = 9 gates.
+
+**Check:** 1011 (minterm 11): $AB'C=1$, so F = 1. Correct.
 
 ### Q20. Simplify $F(x,y,z)$ $=\Sigma m(0,1,2,4,5)+\Sigma d(3,6,7)$
 
@@ -919,6 +1013,10 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 ### Q22. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,3,5,7)+\Sigma d(4,8,10)$ with minimum gates
 
+<img src="images/lst/u2_q22_circuit.png" alt="F = w'(y' + z)" width="380">
+
+*Fig: F = w'(y' + z)*
+
 | wx \ yz | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
 | 00 | 1 | 1 | 1 | 0 |
@@ -931,7 +1029,9 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 3. X at 8 and 10 are not needed (taken as 0).
 4. $F=w'z+w'y'=w'(y'+z)$.
 
-**∴ $F=w'(y'+z)$: one OR gate, one AND gate and NOT gates for w and y.**
+5. Factoring saves a gate: $w'z+w'y'$ needs 2 AND + 1 OR, but $w'(y'+z)$ needs 1 OR + 1 AND.
+
+**∴ $F=w'(y'+z)$: one OR gate, one AND gate and NOT gates for w and y** (4 gates in all).
 
 ### Q23. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,2,3,7,8,10)+\Sigma d(5,6,11,15)$ in SOP and POS
 
@@ -1039,6 +1139,10 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 ### Q27. Simplify $F(A,B,C,D)$ $=\Sigma m(0,1,2,8,10,11,14,15)$ by tabulation and draw the logic diagram
 
+<img src="images/lst/u2_q27_circuit.png" alt="F = A'B'C' + B'D' + AC" width="380">
+
+*Fig: F = A'B'C' + B'D' + AC*
+
 **Step 1, group by number of 1s:**
 
 | 1s | Minterms |
@@ -1068,9 +1172,19 @@ Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Mi
 
 **∴ $F=A'B'C'+B'D'+AC$.**
 
-**Logic diagram:** NOT gates for A', B', C', D'; 3-input AND ($A'B'C'$), 2-input AND ($B'D'$), 2-input AND ($AC$); one 3-input OR.
+**Logic diagram (shown above):**
+
+1. NOT gates give $A'$, $B'$, $C'$, $D'$.
+2. 3-input AND gives $A'B'C'$; 2-input ANDs give $B'D'$ and $AC$.
+3. One 3-input OR gives F. Total: 4 NOT + 3 AND + 1 OR = 8 gates.
+
+**Check:** 1010 (minterm 10): $B'D'=1$, so F = 1. Correct.
 
 ### Q28. Simplify $F(v,w,x,y,z)$ $=\Sigma m(2,3,7,9,11,18,23,31)$ by tabulation and realize using NAND gates
+
+<img src="images/lst/u2_q28_nand.png" alt="NAND-NAND realization of F" width="380">
+
+*Fig: NAND-NAND realization of F*
 
 **Step 1:**
 
@@ -1114,7 +1228,14 @@ No two pairs differ in one bit with the same dash position, so no quads. **All 7
 
 **∴ $F=w'x'yz'+v'wx'z+vxyz+v'w'yz$.**
 
-**NAND realization (NAND-NAND):** $F$ $=((w'x'yz')'\,(v'wx'z)'\,(vxyz)'\,(v'w'yz)')'$. Four 4-input NAND gates at level 1, one 4-input NAND at level 2, and NAND inverters for the complemented inputs.
+**NAND realization (NAND-NAND, shown above):**
+
+1. Double complement and DeMorgan: $F$ $=((w'x'yz')'\,(v'wx'z)'\,(vxyz)'\,(v'w'yz)')'$.
+2. NAND gates with tied inputs give $v'$, $w'$, $x'$, $z'$.
+3. Level 1: four 4-input NAND gates, one per product term.
+4. Level 2: one 4-input NAND gives F. Total: 4 + 4 + 1 = 9 NAND gates.
+
+**Check:** 11111 (minterm 31): $vxyz=1$, its NAND is 0, so the output NAND gives F = 1.
 
 ### Q29. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,2,4,5,6,8,9,12,13,14)$ by tabulation
 
@@ -1173,6 +1294,10 @@ No two pairs differ in one bit with the same dash position, so no quads. **All 7
 
 ### Q31. Simplify $F(A,B,C,D)$ $=\Sigma m(0,3,5,7,8,11,15)$ by tabulation and realize it
 
+<img src="images/lst/u2_q31_circuit.png" alt="F = CD + B'C'D' + A'BD" width="380">
+
+*Fig: F = CD + B'C'D' + A'BD*
+
 **Step 1:**
 
 | 1s | Minterms |
@@ -1197,7 +1322,15 @@ No two pairs differ in one bit with the same dash position, so no quads. **All 7
 
 All three are EPIs.
 
-**∴ $F=CD+B'C'D'+A'BD$.** Circuit: NOT gates, three AND gates (2, 3, 3 inputs), one 3-input OR.
+**∴ $F=CD+B'C'D'+A'BD$.**
+
+**Circuit (shown above):**
+
+1. NOT gates give $A'$, $B'$, $C'$, $D'$.
+2. AND gates make $CD$, $B'C'D'$ and $A'BD$.
+3. A 3-input OR gives F. Total: 4 NOT + 3 AND + 1 OR = 8 gates.
+
+**Check:** 0101 (minterm 5): $A'BD=1$, so F = 1. Correct.
 
 ### Q32. Simplify $F(A,B,C,D)$ $=\Sigma m(1,2,3,5,7,9,10,11,13,15)$ by tabulation
 
@@ -1550,6 +1683,10 @@ All three are EPIs.
 
 ### Q12. Design a circuit whose input is a 4-bit number and output is its 2's complement
 
+<img src="images/lst/u3_twos_complement.png" alt="4-bit 2's complement circuit" width="380">
+
+*Fig: 4-bit 2's complement circuit*
+
 **2's complement** = 1's complement + 1. Let input = ABCD (A = MSB), output = wxyz.
 
 | ABCD | wxyz | ABCD | wxyz |
@@ -1573,7 +1710,8 @@ From the four K-maps:
 > $z$ $=D,$ $y$ $=C\oplus D,$ $x$ $=B\oplus(C+D),$ $w$ $=A\oplus(B+C+D)$
 
 5. Rule behind it: keep bits up to and including the first 1 from the right; complement every bit after it.
-6. Circuit: 3 XOR gates and 2 OR gates ($C+D$ and $B+C+D$).
+6. Circuit (shown above): OR-1 makes $C+D$; OR-2 makes $B+C+D$.
+7. XOR gates give $y=C\oplus D$, $x=B\oplus(C+D)$, $w=A\oplus(B+C+D)$; z is D directly. Total: 3 XOR + 2 OR.
 
 Check: input 0110 (6): z = 0, y = 1⊕0 = 1, x = 1⊕1 = 0, w = 0⊕1 = 1 → 1010 (−6).
 
@@ -2653,6 +2791,10 @@ endmodule
 
 ### Q15. Design mod-8 synchronous up counter using D flip-flops
 
+<img src="images/lst/u4_q15_mod8_d.png" alt="Mod-8 counter with D flip-flops" width="380">
+
+*Fig: Mod-8 counter with D flip-flops*
+
 1. 8 states, so 3 D flip-flops A (MSB), B, C.
 2. For a D flip-flop, **D = next state**.
 
@@ -2682,9 +2824,19 @@ endmodule
 
 > $D_C$ $=C',$ $D_B$ $=B\oplus C,$ $D_A$ $=A\oplus BC$
 
-**Circuit:** three D FFs with common clock; NOT gate (or Q') for $D_C$; XOR for $D_B$; AND + XOR for $D_A$.
+**Circuit (shown above):**
+
+1. Three D flip-flops share one clock (synchronous).
+2. $D_C=C'$ is taken from $Q'$ of FF C.
+3. $D_B=B\oplus C$: one XOR gate.
+4. $D_A=A\oplus BC$: AND(B, C) feeding an XOR with A.
+5. Count 000 → 001 → … → 111 → 000, so the clock is divided by 8.
 
 ### Q16. Design a synchronous mod-5 counter using D flip-flops
+
+<img src="images/lst/u4_q16_mod5_d.png" alt="Mod-5 counter with D flip-flops" width="380">
+
+*Fig: Mod-5 counter with D flip-flops*
 
 1. 5 states (0 to 4), $2^3\ge5$, so **3 D flip-flops** A (MSB), B, C.
 2. Sequence: 000 → 001 → 010 → 011 → 100 → 000. States 5, 6, 7 are unused (X).
@@ -2713,6 +2865,8 @@ endmodule
 > $D_A$ $=BC,$ $D_B$ $=B\oplus C,$ $D_C$ $=A'C'$
 
 **Self-starting check:** 101 → 010, 110 → 010, 111 → 100. All unused states enter the main count, so it is **self-starting**.
+
+**Circuit (shown above):** three D flip-flops with a common clock; AND(B, C) for $D_A$; XOR(B, C) for $D_B$; AND($A'$, $C'$) for $D_C$.
 
 ### Q17. Design a synchronous mod-10 counter with JK flip-flops
 
@@ -2768,6 +2922,10 @@ endmodule
 
 ### Q19. Design a synchronous mod-10 counter using D flip-flops
 
+<img src="images/lst/u4_q19_mod10_d.png" alt="Mod-10 counter with D flip-flops" width="380">
+
+*Fig: Mod-10 counter with D flip-flops*
+
 1. 4 D flip-flops A (MSB), B, C, D. D input = next state. States 10 to 15 are X.
 
 | ABCD | Next | $D_A$ | $D_B$ | $D_C$ | $D_D$ |
@@ -2794,7 +2952,13 @@ endmodule
 
 **Self-starting:** 1010 → 1011 → 0100, 1100 → 1101 → 0100, 1110 → 1111 → 1000. Yes, self-starting.
 
+**Circuit (shown above):** four D flip-flops with a common clock; each D input is driven by the AND-OR gates of its equation, and $D_D$ comes from $Q_D'$.
+
 ### Q20. Design a mod-12 synchronous counter using JK flip-flops
+
+<img src="images/lst/u4_q20_mod12_jk.png" alt="Mod-12 counter with JK flip-flops" width="380">
+
+*Fig: Mod-12 counter with JK flip-flops*
 
 1. 12 states (0 to 11), $2^4\ge12$, so 4 JK flip-flops A (MSB), B, C, D. States 12 to 15 are X.
 
@@ -2824,7 +2988,13 @@ endmodule
 
 **Check 11 → 0:** at 1011, $J_A$=0, $K_A$=1 → A = 0; $J_B$ = 0 → B stays 0; C, D toggle → 0000.
 
+**Circuit (shown above):** four JK flip-flops with a common clock. FF D has J = K = 1; FF C has J = K = D; FF B and FF A use AND gates for their J and K.
+
 ### Q21. Use JK flip-flops to design a counter with the repeated sequence 0, 1, 2, 3, 4, 5
+
+<img src="images/lst/u4_q21_mod6_jk.png" alt="Counter 0 to 5 with JK flip-flops" width="380">
+
+*Fig: Counter 0 to 5 with JK flip-flops*
 
 1. 6 states, so 3 JK flip-flops A (MSB), B, C. States 110 and 111 are X.
 
@@ -2853,6 +3023,8 @@ endmodule
 > $J_C$ $=K_C$ $=1,$ $J_B$ $=A'C,$ $K_B$ $=C,$ $J_A$ $=BC,$ $K_A$ $=C$
 
 **Self-starting:** 110 → 111 → 000. (mod-6 counter)
+
+**Circuit (shown above):** three JK flip-flops with a common clock. FF C has J = K = 1; FF B has $J=A'C$, K = C; FF A has J = BC, K = C.
 
 ### Q22. Write a Verilog code for JK flip-flop
 
@@ -3332,6 +3504,10 @@ Replace D, G by A and F by B:
 | NS | 001 | 010 | 011 | 100 | 101 | 110 | 111 | 000 |
 
 ### Q7. Two D flip-flops, input X, output Y: $D_A=AX+BX$, $D_B=A'X$, $Y=(A+B)X'$. Draw logic diagram, state table and state diagram
+
+<img src="images/lst/u5_q7_logic.png" alt="Logic diagram with two D flip-flops" width="380">
+
+*Fig: Logic diagram with two D flip-flops*
 
 **(a) Logic diagram:**
 
