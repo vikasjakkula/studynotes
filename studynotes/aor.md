@@ -878,6 +878,18 @@ Step 3: **add slack variables:** $-x_1-x_2+s_1=-1$; $-2x_1-3x_2+s_2=-2$.
 
 All $\Delta_j\ge0$ (optimal) but $X_B<0$ (infeasible). Most negative $X_B=-2$ → **$s_2$ leaves**; min ratio 1/3 → $x_2$ enters; key element −3.
 
+**How Table I is found ($C_B$ = 0, 0):**
+
+1. $Z_j=0$ for every column, so $\Delta_j=0-C_j$: $x_1$: 0 − (−3) = 3; $x_2$: 0 − (−1) = 1; $s_1$, $s_2$: 0.
+2. Key row = $R_2$ ($X_B=-2$ is most negative). Negative elements in $R_2$: −2 ($x_1$), −3 ($x_2$).
+3. Ratios: $x_1$: |3 ÷ (−2)| = 3/2; $x_2$: |1 ÷ (−3)| = 1/3. Minimum 1/3, so $x_2$ enters.
+
+**Row operations (Table I → Table II):**
+
+1. **New key row** $R_2$ ($x_2$) $=R_2\div(-3)$: $X_B$ −2/−3 = 2/3; $x_1$ −2/−3 = 2/3; $x_2$ 1; $s_1$ 0; $s_2$ 1/−3 = −1/3.
+2. **New $R_1$ = $R_1-(-1)\times$ New $R_2$** $=R_1+$ New $R_2$: $X_B$ −1 + 2/3 = −1/3; $x_1$ −1 + 2/3 = −1/3; $x_2$ −1 + 1 = 0; $s_1$ 1 + 0 = 1; $s_2$ 0 + (−1/3) = −1/3.
+3. **$Z_j-C_j$** with $C_B$ = (0, −1): $x_1$: 0(−1/3) − 1(2/3) − (−3) = 7/3; $s_2$: 0(−1/3) − 1(−1/3) − 0 = 1/3; Z′ = 0(−1/3) − 1(2/3) = −2/3.
+
 **Table II**
 
 | $C_B$ | BV | $X_B$ | $x_1$ | $x_2$ | $s_1$ | $s_2$ |
@@ -888,6 +900,17 @@ All $\Delta_j\ge0$ (optimal) but $X_B<0$ (infeasible). Most negative $X_B=-2$ �
 | | Ratio | | 7 | – | – | **1** ↑ |
 
 **$s_1$ leaves**; ratios 7 and 1 → $s_2$ enters; key element −1/3.
+
+**Ratios in Table II (key row $R_1$, $X_B=-1/3$):**
+
+1. Negative elements in $R_1$: −1/3 ($x_1$), −1/3 ($s_2$).
+2. $x_1$: |(7/3) ÷ (−1/3)| = 7; $s_2$: |(1/3) ÷ (−1/3)| = 1. Minimum 1, so $s_2$ enters.
+
+**Row operations (Table II → Table III):**
+
+1. **New key row** $R_1$ ($s_2$) $=R_1\div(-\tfrac13)=-3R_1$: $X_B$ −3(−1/3) = 1; $x_1$ −3(−1/3) = 1; $x_2$ 0; $s_1$ −3(1) = −3; $s_2$ 1.
+2. **New $R_2$ = $R_2-(-\tfrac13)\times$ New $R_1$** $=R_2+\tfrac13$ New $R_1$: $X_B$ 2/3 + 1/3 = 1; $x_1$ 2/3 + 1/3 = 1; $x_2$ 1 + 0 = 1; $s_1$ 0 + (−1) = −1; $s_2$ −1/3 + 1/3 = 0.
+3. **$Z_j-C_j$** with $C_B$ = (0, −1): $x_1$: 0(1) − 1(1) − (−3) = 2; $s_1$: 0(−3) − 1(−1) − 0 = 1; Z′ = 0(1) − 1(1) = −1.
 
 **Table III**
 
