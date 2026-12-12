@@ -2,46 +2,7 @@
 
 ## Unit 1 - PN Diode, Rectifiers, Zener, CRO
 
-### PN junction diode
-
-**Diode:** a two terminal device which conducts current in only one direction. It has low resistance in forward bias and high resistance in reverse bias.
-
-| P-type | N-type |
-|---|---|
-| Trivalent impurity added | Pentavalent impurity added |
-| B, Ga, In, Al | P, As, Sb |
-| Acceptor impurity | Donor impurity |
-| Majority: holes | Majority: electrons |
-| Minority: electrons | Minority: holes |
-
-**Doping:** adding impurity to a pure (intrinsic) semiconductor to increase its conductivity. Impure semiconductor is called extrinsic.
-
-**Formation of PN junction:**
-
-1. When P-type is joined with N-type, holes from P side and electrons from N side move towards the junction and recombine.
-2. This leaves negative ions on P side and positive ions on N side. This region has no free charge carriers, so it is called **depletion region**.
-3. The voltage across it is called **potential barrier**. It stops further movement of holes and electrons.
-
-**Diode current equation:**
-
-> $I=I_0\left(e^{V/\eta V_T}-1\right)$
-
-$I_0$ = reverse saturation current, V = voltage across diode, η = 1 for Ge and 2 for Si
-
-$V_T=\dfrac{kT}{q}=\dfrac{T}{11600}$ = 26 mV at 300 K, where $k=1.38\times10^{-23}$ J/K and $q=1.6\times10^{-19}$ C
-
-**Q. What is an ideal diode? Show it as a switch.**
-
-<img src="images/be/u1_ideal_diode.png" alt="Ideal diode as a switch" width="380">
-
-*Fig: Ideal diode as a switch*
-
-A diode which acts as a perfect conductor in forward bias and a perfect insulator in reverse bias is called an ideal diode.
-
-1. **Forward bias:** R = 0, acts as a **closed switch**.
-2. **Reverse bias:** R = ∞, acts as an **open switch**.
-
-**Q. Explain the V-I characteristics of p-n junction diode.** (imp)
+### Q1. Explain the V-I characteristics of p-n junction diode.
 
 <img src="images/be/u1_pn_diode_vi.png" alt="PN Junction Diode - V-I Characteristics" width="380">
 
@@ -53,7 +14,7 @@ A diode which acts as a perfect conductor in forward bias and a perfect insulato
 4. At the **breakdown voltage** the reverse current rises suddenly (**Zener/avalanche breakdown**) and can damage a normal diode.
 5. Graph: forward curve in the 1st quadrant, reverse curve in the 3rd; $I=I_0(e^{V/\eta V_T}-1)$.
 
-**Q. Define forward static and dynamic resistances of diode.** (imp)
+### Q2. Define forward static and dynamic resistances of diode.
 
 1. **Static (DC) resistance:** ratio of the DC voltage across the diode to the DC current, $R_F=\frac{V_F}{I_F}$.
 2. It is measured at a single **operating point (Q-point)** on the characteristic.
@@ -69,7 +30,7 @@ A diode which acts as a perfect conductor in forward bias and a perfect insulato
 
 $r_f=\dfrac{2\times26}{10}=$ **5.2 Ω**
 
-**Q. $I_0=10\ \mu A$ (Si). Find the diode current at $V_F=0.6$ V, room temperature.** (imp)
+### Q3. The reverse saturation current of a silicon diode is 10 µA. Calculate the diode current for the forward bias voltage of 0.6 V at room temperature.
 
 **Sol:** Given $I_0=10$ µA, V = 0.6 V. For silicon η = 2, $V_T$ = 26 mV at room temperature.
 
@@ -83,49 +44,7 @@ $I=10\times10^{-6}(1.025\times10^5-1)$
 
 **∴ I = 1.03 A**
 
-**More problems on diode current** ($V_T$ = 26 mV at 300 K)
-
-**Q1.** $I_S=10^{-12}$ A, V = 0.65 V, η = 2. Find I.
-
-**Sol:** $\dfrac{0.65}{0.052}=12.5$, so $I=10^{-12}\times e^{12.5}=$ **0.268 µA**
-
-**Q2.** $I_S=5\times10^{-14}$ A, η = 1. Find V for I = 2 mA.
-
-**Sol:** $V=\eta V_T\ln\dfrac{I}{I_S}=0.026\ln(4\times10^{10})=0.026\times24.41=$ **0.635 V**
-
-**Q3.** A diode conducts 1 mA at 0.6 V, η = 2. Find $I_S$.
-
-**Sol:** $I_S=I\,e^{-V/\eta V_T}=10^{-3}e^{-11.54}=$ **9.7 nA**
-
-**Q4.** $I_S=10^{-15}$ A, η = 1. Find I at 0.2 V, 0.4 V, 0.6 V.
-
-**Sol:** 0.2 V: $10^{-15}e^{7.69}=$ **2.2 pA**; 0.4 V: $10^{-15}e^{15.38}=$ **4.8 nA**; 0.6 V: $10^{-15}e^{23.08}=$ **10.5 µA**. Current increases exponentially.
-
-**Q5.** $I_S=2\times10^{-13}$ A, reverse bias of −0.1 V.
-
-**Sol:** In reverse bias $I\approx-I_S=$ **−0.2 pA**
-
-**Q6.** A diode carries 5 mA at 0.7 V. Find I at 0.72 V (η = 2).
-
-**Sol:** $\dfrac{I_2}{I_1}=e^{\Delta V/\eta V_T}=e^{0.02/0.052}$, so $I_2=5\times1.469=$ **7.35 mA**
-
-**Q7.** Two diodes have the same $I_S$, $\eta_1=1$ and $\eta_2=2$. Compare the currents at 0.6 V.
-
-**Sol:** η = 1 gives $e^{23.08}$ and η = 2 gives $e^{11.54}$. **∴ lower η gives much higher current.**
-
-**Q8.** $I_S=10^{-12}$ A. Find V for 10 mA.
-
-**Sol:** η = 1: $0.026\ln(10^{10})=$ **0.60 V**; η = 2: **1.20 V**
-
-**Q9.** Find the % error if the −1 term is neglected at 0.6 V (η = 2).
-
-**Sol:** % error $=\dfrac{1}{e^x-1}\times100$ with x = 11.54. **∴ error = 0.001%**, so it can be neglected.
-
-**Q10.** $I_S=10^{-15}$ A, V = 0.65 V, η = 2. Compare I when $V_T$ changes from 26 mV to 30 mV.
-
-**Sol:** 26 mV: $10^{-15}e^{12.5}=$ **2.68×10⁻¹⁰ A**; 30 mV: $10^{-15}e^{10.83}=$ **5.05×10⁻¹¹ A**. I decreases if $I_S$ is constant. (Really $I_S$ rises with temperature, so I increases.)
-
-**Q. Write the applications of diode.** (imp)
+### Q4. Write the applications of diode.
 
 1. **Rectifiers:** convert AC to DC in power supplies.
 2. **Clippers and clampers:** wave shaping.
@@ -133,25 +52,7 @@ $I=10\times10^{-6}(1.025\times10^5-1)$
 4. **Voltage multipliers**, **detectors** (radio demodulation) and reverse-polarity protection.
 5. **Special diodes:** **Zener** (voltage regulator), LED (display), photodiode (light sensor).
 
-### Rectifiers
-
-**Rectifier:** a circuit which converts ac into pulsating dc using one or more diodes. Types: half wave, full wave (centre tapped), bridge.
-
-**Important terms:**
-
-1. **Ripple factor (γ):** ratio of rms value of ac component to the dc component in the output.
-
-> $\gamma=\dfrac{V_{r,rms}}{V_{dc}}=\sqrt{\left(\dfrac{V_{rms}}{V_{dc}}\right)^2-1}$
-
-2. **Efficiency (η):** ratio of dc output power to ac input power, $\eta=\dfrac{P_{dc}}{P_{ac}}\times100$
-3. **TUF (Transformer Utilization Factor):** ratio of dc power delivered to load to the ac rating of the transformer, $TUF=\dfrac{P_{dc}}{P_{ac(rated)}}$
-4. **PIV (Peak Inverse Voltage):** maximum reverse voltage a diode can withstand without destroying the junction.
-5. **Form factor:** $\dfrac{V_{rms}}{V_{dc}}$. It is 1.57 for HWR and 1.11 for FWR.
-6. **Regulation:** variation of dc output voltage with dc load current. Ideal value is 0%.
-
-> $\%Regulation=\dfrac{V_{NL}-V_{FL}}{V_{FL}}\times100$
-
-**Q. Draw and explain the half wave rectifier. Find ripple factor and efficiency.** (imp)
+### Q5. Draw and explain the circuit diagram of half wave rectifier. Find ripple factor and efficiency.
 
 <img src="images/be/u1_half_wave_rectifier.png" alt="Half Wave Rectifier - Circuit and Waveforms" width="380">
 
@@ -212,7 +113,7 @@ $P_{ac}=I_{rms}^2(r_f+R_L)=24.03$ W
 
 $\eta=\dfrac{4.87}{24.03}\times100=$ **20.3%**
 
-**Q. Describe the working of full wave rectifier and derive γ, η, TUF, % regulation, PIV.** (imp)
+### Q6. Describe the working of full wave rectifier and derive (a) ripple factor (b) efficiency (c) TUF (d) % regulation (e) PIV.
 
 <img src="images/be/u1_full_wave_waveforms.png" alt="Full Wave Rectifier - Waveforms" width="380">
 
@@ -270,7 +171,7 @@ $\eta=\dfrac{0.812}{1+20/1000}=$ **79.5%**
 
 $\%R=\dfrac{20}{1000}\times100=$ **2%**, PIV = $2V_m$ = **200 V**
 
-**Q. Draw the centre-tapped full wave rectifier and explain its working.** (imp)
+### Q7. Draw the circuit diagram of a centre tapped full wave rectifier and explain its working.
 
 <img src="images/be/u1_centre_tap_fwr.png" alt="Centre-Tapped Full Wave Rectifier" width="380">
 
@@ -282,7 +183,7 @@ $\%R=\dfrac{20}{1000}\times100=$ **2%**, PIV = $2V_m$ = **200 V**
 4. **Output:** full-wave pulsating DC, $V_{dc}=\frac{2V_m}{\pi}$, ripple frequency $2f$.
 5. **Each diode's PIV is $2V_m$**. Drawback: needs a centre-tapped transformer.
 
-**Q. Explain the operation of bridge full wave rectifier with waveforms.** (imp)
+### Q8. With neat circuit diagram explain the operation of bridge full wave rectifier and sketch the waveforms.
 
 <img src="images/be/u1_bridge_rectifier.png" alt="Bridge Rectifier" width="380">
 
@@ -294,7 +195,7 @@ $\%R=\dfrac{20}{1000}\times100=$ **2%**, PIV = $2V_m$ = **200 V**
 4. **Output:** $V_{dc}=0.637V_m$, ripple frequency $2f$ (100 Hz for 50 Hz); output peak is 1.4 V lower (2 diode drops).
 5. **PIV $=V_m$**, **TUF 0.812**; a smaller, cheaper transformer.
 
-**Q. Compare half wave rectifier with full wave rectifier.** (imp)
+### Q9. Compare half wave rectifier with full wave rectifier.
 
 | Parameter | HWR | FWR-CT | Bridge |
 |---|---|---|---|
@@ -306,15 +207,13 @@ $\%R=\dfrac{20}{1000}\times100=$ **2%**, PIV = $2V_m$ = **200 V**
 | PIV | $V_m$ | $2V_m$ | $V_m$ |
 | Ripple freq | $f$ | $2f$ | $2f$ |
 
-**Q. Advantages and disadvantages of all three rectifiers.** (imp)
+### Q10. Advantages and disadvantages of all three rectifiers.
 
 | Rectifier | Advantages | Disadvantages |
 |---|---|---|
 | HWR | Simple, cheap, 1 diode | γ high, η low, TUF low, core saturation |
 | CT-FWR | γ 0.482, η 81.2%, no core saturation | Needs a centre tap, PIV $2V_m$ |
 | Bridge | No centre tap, PIV $V_m$, best TUF | 4 diodes, 2 diode drops |
-
-**Q. Difference between full wave (centre tap) and bridge rectifier.**
 
 | Centre tapped FWR | Bridge rectifier |
 |---|---|
@@ -324,27 +223,7 @@ $\%R=\dfrac{20}{1000}\times100=$ **2%**, PIV = $2V_m$ = **200 V**
 | PIV = $2V_m$ | PIV = $V_m$ |
 | TUF 0.693 | TUF 0.812 |
 
-### Filters
-
-**Filter:** a circuit which removes the ac component (ripple) from the rectifier output and gives only dc to the load.
-
-<img src="images/be/u1_filters.png" alt="Inductor, LC and pi filters" width="380">
-
-*Fig: Inductor, LC and π filters*
-
-1. **Inductor filter:** L in series with load. It opposes any change in current. High impedance to ac, zero resistance to dc. $\gamma=\dfrac{R_L}{3\sqrt2\,\omega L}$. Used for high load current.
-2. **Capacitor filter:** C across load. Low impedance to ac, blocks dc. $\gamma=\dfrac{1}{4\sqrt3fCR_L}$. Used for low load current.
-3. **LC (L-section, choke input) filter:** L in series, C across load. Ripple factor does not depend on load, $\gamma=\dfrac{1}{6\sqrt2\,\omega^2LC}$. Regulation is improved by a bleeder resistance.
-4. **CLC (π-section, capacitor input) filter:** $C_1$, then L, then $C_2$. Gives high output voltage and very low ripple, but regulation is poor. It can be used with half wave rectifier also.
-
-| Filter | Ripple | Used for |
-|---|---|---|
-| Capacitor | Decreases with $R_L$ | Low load current |
-| Inductor | Increases with $R_L$ | High load current |
-| LC | Independent of load | Varying load |
-| π | Least | High voltage, low current |
-
-**Q. Explain the operation of a capacitor filter with full wave rectifier.** (imp)
+### Q11. Explain the operation of a capacitor filter with full wave rectifier.
 
 <img src="images/be/u1_capacitor_filter_fwr.png" alt="Capacitor Filter with Full Wave Rectifier" width="380">
 
@@ -378,26 +257,7 @@ For half wave rectifier, $\gamma=\dfrac{1}{2\sqrt3fCR_L}$.
 
 **Sol:** $\gamma=\dfrac{1}{4\sqrt3\times50\times100\times10^{-6}\times1000}=$ **0.0289 (2.89%)**
 
-### Zener diode
-
-**Zener diode:** a heavily doped PN diode with a thin depletion region, designed to work in the **reverse breakdown** region at a constant voltage $V_Z$.
-
-**V-I characteristics of Zener diode:**
-
-<img src="images/be/u1_zener_vi.png" alt="V-I characteristics of Zener diode" width="380">
-
-*Fig: V-I characteristics of Zener diode*
-
-1. **Forward bias:** same as a normal diode.
-2. **Reverse bias, below $V_Z$:** only a small leakage current flows.
-3. **At $V_Z$:** reverse current increases rapidly but the voltage across it remains constant. This is Zener breakdown.
-4. Heavily doped diode breaks down at low voltage, lightly doped at high voltage. $V_Z$ range is 1.8 V to 400 V.
-
-**Advantages:** high accuracy, small size, low cost, high power dissipation.
-
-**Applications:** voltage reference, voltage regulator (shunt), clipping and clamping circuits, switching, protection circuits.
-
-**Q. Distinguish between Zener breakdown and avalanche breakdown.** (imp)
+### Q12. Distinguish between Zener breakdown and avalanche breakdown mechanism in reverse biased PN junctions.
 
 | Zener breakdown | Avalanche breakdown |
 |---|---|
@@ -407,15 +267,7 @@ For half wave rectifier, $\gamma=\dfrac{1}{2\sqrt3fCR_L}$.
 | −ve temperature coefficient | +ve temperature coefficient |
 | Sharp knee | Gradual |
 
-**Q. Write short notes on breakdown mechanisms.** (imp)
-
-1. **Breakdown:** when reverse voltage is raised a lot, a **sudden rise in reverse current** occurs at the breakdown (Zener) voltage.
-2. **Avalanche breakdown:** minority carriers gain high energy, **collide with atoms** and knock out more electrons; this chain reaction multiplies carriers.
-3. Avalanche occurs at **high reverse voltage** in lightly doped junctions.
-4. **Zener breakdown:** in **heavily doped** junctions the thin depletion region gives a strong electric field that breaks covalent bonds directly.
-5. Zener occurs at **low voltage (< 6 V)**. Normal diodes are damaged by breakdown; Zener diodes are designed to work in it.
-
-**Q. Zener diode as voltage regulator (short notes / how it acts).** (imp)
+### Q13. Write short notes on Zener diode as voltage regulator. (Also: explain how a Zener diode acts as voltage regulator.)
 
 <img src="images/be/u1_zener_regulator.png" alt="Zener Diode Voltage Regulator" width="380">
 
@@ -439,7 +291,15 @@ $I_Z=I_S-I_L=30-10=$ **20 mA**
 
 $P_Z=V_ZI_Z=12\times20=$ **240 mW**
 
-**Q. Differences between rectifier and regulator.** (imp)
+### Q14. Write short notes on breakdown mechanisms.
+
+1. **Breakdown:** when reverse voltage is raised a lot, a **sudden rise in reverse current** occurs at the breakdown (Zener) voltage.
+2. **Avalanche breakdown:** minority carriers gain high energy, **collide with atoms** and knock out more electrons; this chain reaction multiplies carriers.
+3. Avalanche occurs at **high reverse voltage** in lightly doped junctions.
+4. **Zener breakdown:** in **heavily doped** junctions the thin depletion region gives a strong electric field that breaks covalent bonds directly.
+5. Zener occurs at **low voltage (< 6 V)**. Normal diodes are damaged by breakdown; Zener diodes are designed to work in it.
+
+### Q15. What are the differences between rectifier and regulator?
 
 | Rectifier | Regulator |
 |---|---|
@@ -449,11 +309,7 @@ $P_Z=V_ZI_Z=12\times20=$ **240 mW**
 | Placed first in a power supply | Placed after the filter |
 | Rated by γ, η, TUF | Rated by line/load regulation |
 
-### CRT and CRO
-
-**CRO (Cathode Ray Oscilloscope):** an instrument which displays waveforms, i.e. voltage against time. **CRT (Cathode Ray Tube)** is the heart of CRO, it produces the electron beam and the spot on the screen.
-
-**Q. Explain the construction of CRT.** (imp)
+### Q16. Explain the construction of CRT.
 
 <img src="images/be/u1_crt_construction.png" alt="CRT Construction" width="380">
 
@@ -465,7 +321,7 @@ $P_Z=V_ZI_Z=12\times20=$ **240 mW**
 4. **Vertical and horizontal deflection plates** move the beam up/down and left/right with their electric fields.
 5. **Fluorescent screen** coated with **phosphor** (zinc silicate) glows where the beam strikes (fluorescence); everything is inside an evacuated glass tube.
 
-**Q. Draw the block diagram of CRO and explain.** (imp)
+### Q17. Draw the block diagram of CRO and explain.
 
 <img src="images/be/u1_cro_block_diagram.png" alt="CRO Block Diagram" width="380">
 
@@ -477,7 +333,7 @@ $P_Z=V_ZI_Z=12\times20=$ **240 mW**
 4. **Time-base (sweep) generator:** makes the **sawtooth** voltage; the horizontal amplifier amplifies it for the horizontal plates.
 5. **Power supply:** **negative high voltage** (−1000 to −1500 V) for the CRT and positive low voltage (300–400 V) for the amplifiers.
 
-**Q. Explain the applications of CRO.** (imp)
+### Q18. Explain the applications of CRO.
 
 1. **Voltage measurement:** $V_{p-p}=$ (vertical p-p divisions) × (volts/div).
 2. **Period & frequency:** $T=$ (horizontal divisions per cycle) × (time/div), $f=1/T$.
@@ -515,6 +371,148 @@ When signals are applied to both horizontal and vertical plates (time base disco
 
 > $\dfrac{f_y}{f_x}=\dfrac{\text{no. of horizontal tangencies}}{\text{no. of vertical tangencies}}\qquad\phi=\sin^{-1}\left(\dfrac{Y_1}{Y_2}\right)$
 
+### PN junction diode
+
+**Diode:** a two terminal device which conducts current in only one direction. It has low resistance in forward bias and high resistance in reverse bias.
+
+| P-type | N-type |
+|---|---|
+| Trivalent impurity added | Pentavalent impurity added |
+| B, Ga, In, Al | P, As, Sb |
+| Acceptor impurity | Donor impurity |
+| Majority: holes | Majority: electrons |
+| Minority: electrons | Minority: holes |
+
+**Doping:** adding impurity to a pure (intrinsic) semiconductor to increase its conductivity. Impure semiconductor is called extrinsic.
+
+**Formation of PN junction:**
+
+1. When P-type is joined with N-type, holes from P side and electrons from N side move towards the junction and recombine.
+2. This leaves negative ions on P side and positive ions on N side. This region has no free charge carriers, so it is called **depletion region**.
+3. The voltage across it is called **potential barrier**. It stops further movement of holes and electrons.
+
+**Diode current equation:**
+
+> $I=I_0\left(e^{V/\eta V_T}-1\right)$
+
+$I_0$ = reverse saturation current, V = voltage across diode, η = 1 for Ge and 2 for Si
+
+$V_T=\dfrac{kT}{q}=\dfrac{T}{11600}$ = 26 mV at 300 K, where $k=1.38\times10^{-23}$ J/K and $q=1.6\times10^{-19}$ C
+
+**Q. What is an ideal diode? Show it as a switch.**
+
+<img src="images/be/u1_ideal_diode.png" alt="Ideal diode as a switch" width="380">
+
+*Fig: Ideal diode as a switch*
+
+A diode which acts as a perfect conductor in forward bias and a perfect insulator in reverse bias is called an ideal diode.
+
+1. **Forward bias:** R = 0, acts as a **closed switch**.
+2. **Reverse bias:** R = ∞, acts as an **open switch**.
+
+**More problems on diode current** ($V_T$ = 26 mV at 300 K)
+
+**Q1.** $I_S=10^{-12}$ A, V = 0.65 V, η = 2. Find I.
+
+**Sol:** $\dfrac{0.65}{0.052}=12.5$, so $I=10^{-12}\times e^{12.5}=$ **0.268 µA**
+
+**Q2.** $I_S=5\times10^{-14}$ A, η = 1. Find V for I = 2 mA.
+
+**Sol:** $V=\eta V_T\ln\dfrac{I}{I_S}=0.026\ln(4\times10^{10})=0.026\times24.41=$ **0.635 V**
+
+**Q3.** A diode conducts 1 mA at 0.6 V, η = 2. Find $I_S$.
+
+**Sol:** $I_S=I\,e^{-V/\eta V_T}=10^{-3}e^{-11.54}=$ **9.7 nA**
+
+**Q4.** $I_S=10^{-15}$ A, η = 1. Find I at 0.2 V, 0.4 V, 0.6 V.
+
+**Sol:** 0.2 V: $10^{-15}e^{7.69}=$ **2.2 pA**; 0.4 V: $10^{-15}e^{15.38}=$ **4.8 nA**; 0.6 V: $10^{-15}e^{23.08}=$ **10.5 µA**. Current increases exponentially.
+
+**Q5.** $I_S=2\times10^{-13}$ A, reverse bias of −0.1 V.
+
+**Sol:** In reverse bias $I\approx-I_S=$ **−0.2 pA**
+
+**Q6.** A diode carries 5 mA at 0.7 V. Find I at 0.72 V (η = 2).
+
+**Sol:** $\dfrac{I_2}{I_1}=e^{\Delta V/\eta V_T}=e^{0.02/0.052}$, so $I_2=5\times1.469=$ **7.35 mA**
+
+**Q7.** Two diodes have the same $I_S$, $\eta_1=1$ and $\eta_2=2$. Compare the currents at 0.6 V.
+
+**Sol:** η = 1 gives $e^{23.08}$ and η = 2 gives $e^{11.54}$. **∴ lower η gives much higher current.**
+
+**Q8.** $I_S=10^{-12}$ A. Find V for 10 mA.
+
+**Sol:** η = 1: $0.026\ln(10^{10})=$ **0.60 V**; η = 2: **1.20 V**
+
+**Q9.** Find the % error if the −1 term is neglected at 0.6 V (η = 2).
+
+**Sol:** % error $=\dfrac{1}{e^x-1}\times100$ with x = 11.54. **∴ error = 0.001%**, so it can be neglected.
+
+**Q10.** $I_S=10^{-15}$ A, V = 0.65 V, η = 2. Compare I when $V_T$ changes from 26 mV to 30 mV.
+
+**Sol:** 26 mV: $10^{-15}e^{12.5}=$ **2.68×10⁻¹⁰ A**; 30 mV: $10^{-15}e^{10.83}=$ **5.05×10⁻¹¹ A**. I decreases if $I_S$ is constant. (Really $I_S$ rises with temperature, so I increases.)
+
+### Rectifiers
+
+**Rectifier:** a circuit which converts ac into pulsating dc using one or more diodes. Types: half wave, full wave (centre tapped), bridge.
+
+**Important terms:**
+
+1. **Ripple factor (γ):** ratio of rms value of ac component to the dc component in the output.
+
+> $\gamma=\dfrac{V_{r,rms}}{V_{dc}}=\sqrt{\left(\dfrac{V_{rms}}{V_{dc}}\right)^2-1}$
+
+2. **Efficiency (η):** ratio of dc output power to ac input power, $\eta=\dfrac{P_{dc}}{P_{ac}}\times100$
+3. **TUF (Transformer Utilization Factor):** ratio of dc power delivered to load to the ac rating of the transformer, $TUF=\dfrac{P_{dc}}{P_{ac(rated)}}$
+4. **PIV (Peak Inverse Voltage):** maximum reverse voltage a diode can withstand without destroying the junction.
+5. **Form factor:** $\dfrac{V_{rms}}{V_{dc}}$. It is 1.57 for HWR and 1.11 for FWR.
+6. **Regulation:** variation of dc output voltage with dc load current. Ideal value is 0%.
+
+> $\%Regulation=\dfrac{V_{NL}-V_{FL}}{V_{FL}}\times100$
+
+### Filters
+
+**Filter:** a circuit which removes the ac component (ripple) from the rectifier output and gives only dc to the load.
+
+<img src="images/be/u1_filters.png" alt="Inductor, LC and pi filters" width="380">
+
+*Fig: Inductor, LC and π filters*
+
+1. **Inductor filter:** L in series with load. It opposes any change in current. High impedance to ac, zero resistance to dc. $\gamma=\dfrac{R_L}{3\sqrt2\,\omega L}$. Used for high load current.
+2. **Capacitor filter:** C across load. Low impedance to ac, blocks dc. $\gamma=\dfrac{1}{4\sqrt3fCR_L}$. Used for low load current.
+3. **LC (L-section, choke input) filter:** L in series, C across load. Ripple factor does not depend on load, $\gamma=\dfrac{1}{6\sqrt2\,\omega^2LC}$. Regulation is improved by a bleeder resistance.
+4. **CLC (π-section, capacitor input) filter:** $C_1$, then L, then $C_2$. Gives high output voltage and very low ripple, but regulation is poor. It can be used with half wave rectifier also.
+
+| Filter | Ripple | Used for |
+|---|---|---|
+| Capacitor | Decreases with $R_L$ | Low load current |
+| Inductor | Increases with $R_L$ | High load current |
+| LC | Independent of load | Varying load |
+| π | Least | High voltage, low current |
+
+### Zener diode
+
+**Zener diode:** a heavily doped PN diode with a thin depletion region, designed to work in the **reverse breakdown** region at a constant voltage $V_Z$.
+
+**V-I characteristics of Zener diode:**
+
+<img src="images/be/u1_zener_vi.png" alt="V-I characteristics of Zener diode" width="380">
+
+*Fig: V-I characteristics of Zener diode*
+
+1. **Forward bias:** same as a normal diode.
+2. **Reverse bias, below $V_Z$:** only a small leakage current flows.
+3. **At $V_Z$:** reverse current increases rapidly but the voltage across it remains constant. This is Zener breakdown.
+4. Heavily doped diode breaks down at low voltage, lightly doped at high voltage. $V_Z$ range is 1.8 V to 400 V.
+
+**Advantages:** high accuracy, small size, low cost, high power dissipation.
+
+**Applications:** voltage reference, voltage regulator (shunt), clipping and clamping circuits, switching, protection circuits.
+
+### CRT and CRO
+
+**CRO (Cathode Ray Oscilloscope):** an instrument which displays waveforms, i.e. voltage against time. **CRT (Cathode Ray Tube)** is the heart of CRO, it produces the electron beam and the spot on the screen.
+
 ### 2 mark questions
 
 1. **What is doping?** Adding impurity to a pure semiconductor to increase conductivity.
@@ -539,7 +537,157 @@ When signals are applied to both horizontal and vertical plates (time base disco
 
 ---
 
+
 ## Unit 2 - BJT and JFET
+
+### Q1. Justify the name transistor for BJT.
+
+<img src="images/be/u2_bjt_jfet_symbols.png" alt="BJT and JFET Symbols" width="380">
+
+*Fig: BJT and JFET Symbols*
+
+1. **Transistor = "transfer" + "resistor"**.
+2. The input (E-B junction) is **forward biased**, so the input resistance is **low**.
+3. The output (C-B junction) is **reverse biased**, so the output resistance is **high**.
+4. The signal current is **transferred** from the low-resistance input circuit to the high-resistance output circuit ($I_C\approx I_E$).
+5. Because $V=IR$ and R is larger at the output, the signal is **amplified**. Hence "transfer of resistance" gives the name transistor.
+
+### Q2. The current gain of a transistor in CE mode is 49. Calculate its common base current gain. Also find the base current when emitter current is 3 mA.
+
+**Sol:** Given β = 49, $I_E$ = 3 mA
+
+$\alpha=\dfrac{\beta}{1+\beta}=\dfrac{49}{50}=$ **0.98**
+
+$I_B=\dfrac{I_E}{1+\beta}=\dfrac{3}{50}=0.06$ mA
+
+**∴ $I_B$ = 60 µA** ($I_C=3-0.06=2.94$ mA)
+
+### Q3. A transistor has α = 0.98. If the emitter current is 1 mA, determine base current and β.
+
+**Sol:** Given α = 0.98, $I_E$ = 1 mA
+
+$I_C=\alpha I_E=0.98\times1=0.98$ mA
+
+$I_B=I_E-I_C=1-0.98=0.02$ mA $=$ **20 µA**
+
+$\beta=\dfrac{\alpha}{1-\alpha}=\dfrac{0.98}{0.02}=$ **49**
+
+### Q4. Draw the circuit of CE transistor configuration. Explain its input and output characteristics.
+
+<img src="images/be/u2_ce_configuration.png" alt="CE Configuration - Circuit and Characteristics" width="380">
+
+*Fig: CE Configuration - Circuit and Characteristics*
+
+1. **Circuit:** the emitter is common; input between **B–E** ($V_{BB}$), output between C–E ($V_{CC}$), with meters for $I_B$, $V_{BE}$, $I_C$, $V_{CE}$.
+2. **Input characteristics:** $I_B$ vs $V_{BE}$ at constant $V_{CE}$. They look like a forward-biased diode (cut-in 0.7 V).
+3. As $V_{CE}$ rises the input curve **shifts right** (**Early effect**: base width shrinks).
+4. **Output characteristics:** $I_C$ vs $V_{CE}$ at constant $I_B$, with **active** (flat, $I_C=\beta I_B$), saturation ($V_{CE}$ < 0.2 V) and cut-off ($I_B=0$) regions.
+5. **Emitter hybrid parameters** (from the slopes): $h_{ie}=\frac{\Delta V_{BE}}{\Delta I_B}$ (500–2000 Ω), $h_{re}=\frac{\Delta V_{BE}}{\Delta V_{CE}}$ ($10^{-5}$–$10^{-4}$), $h_{fe}=\frac{\Delta I_C}{\Delta I_B}$ (20–200), $h_{oe}=\frac{\Delta I_C}{\Delta V_{CE}}$. DC gain is $\beta=I_C/I_B$.
+
+### Q5. How does a transistor act as an amplifier in common emitter configuration?
+
+<img src="images/be/u2_ce_amplifier.png" alt="Single-Stage CE Amplifier" width="380">
+
+*Fig: Single-Stage CE Amplifier*
+
+1. **Circuit elements:** $R_1$, $R_2$, $R_E$ provide **biasing & stabilisation** (Q-point in the active region); $C_{in}$ couples only the AC input; $C_E$ is the emitter bypass (low-reactance AC path); the output coupling C passes only AC.
+2. A small AC input changes $V_{BE}$, which changes $I_B$.
+3. $I_C=\beta I_B$, so $I_C$ changes **β times** more.
+4. $V_{CE}=V_{CC}-I_CR_C$ swings widely, giving a **large output voltage**.
+5. The output is **180° out of phase**, with $A_V\approx-\frac{h_{fe}R_L}{h_{ie}}$. **Frequency response:** gain is flat at mid frequencies and falls at the low and high ends; $f_L$ and $f_H$ are where gain $=A_M/\sqrt2$, and BW $=f_H-f_L$.
+
+<img src="images/be/u2_freq_response.png" alt="Frequency response of CE amplifier" width="380">
+
+*Fig: Frequency response of CE amplifier*
+
+### Q6. Compare CE, CB, CC configurations.
+
+| Property | CB | CE | CC |
+|---|---|---|---|
+| Common terminal | Base | Emitter | Collector |
+| $R_i$ | Low (~50 Ω) | Medium (~1 kΩ) | High (~500 kΩ) |
+| $R_o$ | High | Medium | Low |
+| $A_I$ | α < 1 | β (high) | 1+β (high) |
+| $A_V$ | High | High | ≈ 1 |
+| Phase shift | 0° | 180° | 0° |
+| Use | HF amplifier | Amplifier | Buffer |
+
+### Q7. Draw the circuit of CB transistor configuration. Explain its input and output characteristics.
+
+<img src="images/be/u2_cb_configuration.png" alt="CB Configuration - Circuit and Characteristics" width="380">
+
+*Fig: CB Configuration - Circuit and Characteristics*
+
+1. **Circuit:** the base is common; input between **E–B** ($V_{EE}$), output between C–B ($V_{CC}$).
+2. **Input characteristics:** $I_E$ vs $V_{EB}$ at constant $V_{CB}$ (first $V_{CB}=0$, then higher values). The E-B junction is FB, so it acts as a **diode** and $I_E$ rises rapidly.
+3. **Output characteristics:** $I_C$ vs $V_{CB}$ at constant $I_E$. $I_C$ is **independent of $V_{CB}$**, so the curves are parallel to the $V_{CB}$ axis ($I_C\approx\alpha I_E$).
+4. **Regions:** **active** (C-B reverse), saturation (C-B forward, $I_C$ falls to 0), cut-off ($I_E=0$, only $I_{CBO}$). Base-width change with $V_{CB}$ is the Early effect.
+5. DC gain is $\alpha=I_C/I_E$ (<1). **Base hybrid parameters** come from the slopes: $h_{ib}$ (20–50 Ω), $h_{fb}$ (0.9–1.0), $h_{rb}$ ($10^{-5}$–$10^{-4}$), $h_{ob}$.
+
+### Q8. Draw the circuit of CC transistor configuration. Explain its input and output characteristics.
+
+<img src="images/be/u2_cc_configuration.png" alt="CC Configuration - Circuit and Characteristics" width="380">
+
+*Fig: CC Configuration - Circuit and Characteristics*
+
+1. **Circuit:** the collector is common; input between **B–C**, output between E–C (load in the emitter), also called an emitter follower.
+2. **Input characteristics:** $I_B$ vs $V_{BC}$ at constant $V_{CE}$ (repeated for higher $V_{CE}$).
+3. **Output characteristics:** $I_E$ vs $V_{EC}$ at constant $I_B$. $I_E$ is nearly independent of the output voltage, so the curves are **parallel to the $V_{EC}$ axis** (similar to CE). $h_{ic},h_{fc},h_{rc},h_{oc}$ come from the slopes.
+4. **DC gain:** $\gamma=\frac{I_E}{I_B}=1+\beta$ (high); voltage gain ≈ 1.
+5. **High $R_i$, low $R_o$** → used as a **buffer** for impedance matching.
+
+### Q9. Why is BJT a current controlled device?
+
+1. The **output current $I_C$** is controlled by the **input base current $I_B$**: $I_C=\beta I_B$.
+2. The input junction is **forward biased** (low input resistance), so the input draws an **appreciable current**.
+3. A small $\Delta I_B$ causes a large $\Delta I_C$ (current gain β).
+4. Without base current ($I_B=0$) the transistor is in **cut-off** ($I_C\approx0$).
+5. FET, by contrast, is **voltage-controlled**: $V_{GS}$ controls $I_D$ with almost no gate current.
+
+### Q10. What are the modes of transistor?
+
+| Mode | E-B junction | C-B junction | Use |
+|---|---|---|---|
+| Active | Forward | Reverse | Amplifier |
+| Saturation | Forward | Forward | Closed switch, $I_C=I_E$ (max) |
+| Cut-off | Reverse | Reverse | Open switch, $I_C=I_E=I_B=0$ |
+| Inverse active | Reverse | Forward | Not used |
+
+### Q11. What are the biasing conditions for transistor in active region?
+
+1. **Emitter-base junction: forward biased** ($V_{BE}\approx0.7$ V for Si).
+2. **Collector-base junction: reverse biased** (NPN: collector more +ve than base).
+3. The emitter **injects** majority carriers into the thin base.
+4. Few carriers recombine in the base ($I_B$ small); most are **swept into the collector** by the reverse-bias field.
+5. So $I_C=\beta I_B$ (≈ $\alpha I_E$), and the transistor works as a **linear amplifier**.
+
+### Q12. Relation between α, β, γ.
+
+**Def:** the ratio of change in output current to change in input current is called current amplification factor.
+
+$\alpha=\dfrac{\Delta I_C}{\Delta I_E}$ (CB), $\beta=\dfrac{\Delta I_C}{\Delta I_B}$ (CE), $\gamma=\dfrac{\Delta I_E}{\Delta I_B}$ (CC)
+
+**Relation between α and β:**
+
+We know that $I_E=I_B+I_C$, so $\Delta I_B=\Delta I_E-\Delta I_C$
+
+$\beta=\dfrac{\Delta I_C}{\Delta I_E-\Delta I_C}$
+
+Dividing by $\Delta I_E$,
+
+> $\beta=\dfrac{\alpha}{1-\alpha}\qquad\alpha=\dfrac{\beta}{1+\beta}$
+
+**Relation between γ and α:**
+
+$\gamma=\dfrac{\Delta I_E}{\Delta I_E-\Delta I_C}$
+
+Dividing by $\Delta I_E$, $\gamma=\dfrac{1}{1-\alpha}$
+
+And $1+\beta=1+\dfrac{\alpha}{1-\alpha}=\dfrac{1}{1-\alpha}=\gamma$
+
+> $\gamma=\dfrac{1}{1-\alpha}=1+\beta$
+
+Typical values: α = 0.95 to 0.99, β = 20 to 500.
 
 ### BJT basics
 
@@ -575,66 +723,6 @@ $I_C=\dfrac{\alpha}{1-\alpha}I_B+\dfrac{1}{1-\alpha}I_{CBO}$
 > $I_C=\beta I_B+(1+\beta)I_{CBO}=\beta I_B+I_{CEO}$
 
 Here $I_{CEO}=(1+\beta)I_{CBO}$ is the leakage current in CE with base open.
-
-**Q. Justify the name transistor for BJT.** (imp)
-
-<img src="images/be/u2_bjt_jfet_symbols.png" alt="BJT and JFET Symbols" width="380">
-
-*Fig: BJT and JFET Symbols*
-
-1. **Transistor = "transfer" + "resistor"**.
-2. The input (E-B junction) is **forward biased**, so the input resistance is **low**.
-3. The output (C-B junction) is **reverse biased**, so the output resistance is **high**.
-4. The signal current is **transferred** from the low-resistance input circuit to the high-resistance output circuit ($I_C\approx I_E$).
-5. Because $V=IR$ and R is larger at the output, the signal is **amplified**. Hence "transfer of resistance" gives the name transistor.
-
-**Q. Relation between α, β, γ.** (imp)
-
-**Def:** the ratio of change in output current to change in input current is called current amplification factor.
-
-$\alpha=\dfrac{\Delta I_C}{\Delta I_E}$ (CB), $\beta=\dfrac{\Delta I_C}{\Delta I_B}$ (CE), $\gamma=\dfrac{\Delta I_E}{\Delta I_B}$ (CC)
-
-**Relation between α and β:**
-
-We know that $I_E=I_B+I_C$, so $\Delta I_B=\Delta I_E-\Delta I_C$
-
-$\beta=\dfrac{\Delta I_C}{\Delta I_E-\Delta I_C}$
-
-Dividing by $\Delta I_E$,
-
-> $\beta=\dfrac{\alpha}{1-\alpha}\qquad\alpha=\dfrac{\beta}{1+\beta}$
-
-**Relation between γ and α:**
-
-$\gamma=\dfrac{\Delta I_E}{\Delta I_E-\Delta I_C}$
-
-Dividing by $\Delta I_E$, $\gamma=\dfrac{1}{1-\alpha}$
-
-And $1+\beta=1+\dfrac{\alpha}{1-\alpha}=\dfrac{1}{1-\alpha}=\gamma$
-
-> $\gamma=\dfrac{1}{1-\alpha}=1+\beta$
-
-Typical values: α = 0.95 to 0.99, β = 20 to 500.
-
-**Q. CE current gain β = 49. Find the CB gain α and $I_B$ when $I_E$ = 3 mA.** (imp)
-
-**Sol:** Given β = 49, $I_E$ = 3 mA
-
-$\alpha=\dfrac{\beta}{1+\beta}=\dfrac{49}{50}=$ **0.98**
-
-$I_B=\dfrac{I_E}{1+\beta}=\dfrac{3}{50}=0.06$ mA
-
-**∴ $I_B$ = 60 µA** ($I_C=3-0.06=2.94$ mA)
-
-**Q. α = 0.98 and $I_E$ = 1 mA. Determine $I_B$ and β.** (imp)
-
-**Sol:** Given α = 0.98, $I_E$ = 1 mA
-
-$I_C=\alpha I_E=0.98\times1=0.98$ mA
-
-$I_B=I_E-I_C=1-0.98=0.02$ mA $=$ **20 µA**
-
-$\beta=\dfrac{\alpha}{1-\alpha}=\dfrac{0.98}{0.02}=$ **49**
 
 **More problems on BJT:**
 
@@ -680,31 +768,6 @@ $I_B=1.05-1=$ **0.05 mA**
 
 **Sol:** $\alpha=\dfrac{51}{52}=$ **0.981**, $\gamma=1+51=$ **52**
 
-**Q. What are the modes of transistor? (with biasing)** (imp)
-
-| Mode | E-B junction | C-B junction | Use |
-|---|---|---|---|
-| Active | Forward | Reverse | Amplifier |
-| Saturation | Forward | Forward | Closed switch, $I_C=I_E$ (max) |
-| Cut-off | Reverse | Reverse | Open switch, $I_C=I_E=I_B=0$ |
-| Inverse active | Reverse | Forward | Not used |
-
-**Q. What are the biasing conditions for transistor in active region?** (imp)
-
-1. **Emitter-base junction: forward biased** ($V_{BE}\approx0.7$ V for Si).
-2. **Collector-base junction: reverse biased** (NPN: collector more +ve than base).
-3. The emitter **injects** majority carriers into the thin base.
-4. Few carriers recombine in the base ($I_B$ small); most are **swept into the collector** by the reverse-bias field.
-5. So $I_C=\beta I_B$ (≈ $\alpha I_E$), and the transistor works as a **linear amplifier**.
-
-**Q. Why is BJT a current-controlled device?** (imp)
-
-1. The **output current $I_C$** is controlled by the **input base current $I_B$**: $I_C=\beta I_B$.
-2. The input junction is **forward biased** (low input resistance), so the input draws an **appreciable current**.
-3. A small $\Delta I_B$ causes a large $\Delta I_C$ (current gain β).
-4. Without base current ($I_B=0$) the transistor is in **cut-off** ($I_C\approx0$).
-5. FET, by contrast, is **voltage-controlled**: $V_{GS}$ controls $I_D$ with almost no gate current.
-
 **Q. Construction of PNP transistor with biasing; mention configurations.**
 
 <img src="images/be/u2_pnp_construction_biasing.png" alt="PNP Transistor - Construction and Biasing" width="380">
@@ -724,54 +787,6 @@ $I_B=1.05-1=$ **0.05 mA**
 ### Configurations (CB, CE, CC)
 
 **Definition:** A transistor has three terminals, so one terminal is made common to the input and output. Depending on the common terminal there are three configurations: common base (CB), common emitter (CE) and common collector (CC).
-
-**Q. Draw the CE configuration and explain its input and output characteristics.** (imp)
-
-<img src="images/be/u2_ce_configuration.png" alt="CE Configuration - Circuit and Characteristics" width="380">
-
-*Fig: CE Configuration - Circuit and Characteristics*
-
-1. **Circuit:** the emitter is common; input between **B–E** ($V_{BB}$), output between C–E ($V_{CC}$), with meters for $I_B$, $V_{BE}$, $I_C$, $V_{CE}$.
-2. **Input characteristics:** $I_B$ vs $V_{BE}$ at constant $V_{CE}$. They look like a forward-biased diode (cut-in 0.7 V).
-3. As $V_{CE}$ rises the input curve **shifts right** (**Early effect**: base width shrinks).
-4. **Output characteristics:** $I_C$ vs $V_{CE}$ at constant $I_B$, with **active** (flat, $I_C=\beta I_B$), saturation ($V_{CE}$ < 0.2 V) and cut-off ($I_B=0$) regions.
-5. **Emitter hybrid parameters** (from the slopes): $h_{ie}=\frac{\Delta V_{BE}}{\Delta I_B}$ (500–2000 Ω), $h_{re}=\frac{\Delta V_{BE}}{\Delta V_{CE}}$ ($10^{-5}$–$10^{-4}$), $h_{fe}=\frac{\Delta I_C}{\Delta I_B}$ (20–200), $h_{oe}=\frac{\Delta I_C}{\Delta V_{CE}}$. DC gain is $\beta=I_C/I_B$.
-
-**Q. Draw the CB configuration and explain its input and output characteristics.** (imp)
-
-<img src="images/be/u2_cb_configuration.png" alt="CB Configuration - Circuit and Characteristics" width="380">
-
-*Fig: CB Configuration - Circuit and Characteristics*
-
-1. **Circuit:** the base is common; input between **E–B** ($V_{EE}$), output between C–B ($V_{CC}$).
-2. **Input characteristics:** $I_E$ vs $V_{EB}$ at constant $V_{CB}$ (first $V_{CB}=0$, then higher values). The E-B junction is FB, so it acts as a **diode** and $I_E$ rises rapidly.
-3. **Output characteristics:** $I_C$ vs $V_{CB}$ at constant $I_E$. $I_C$ is **independent of $V_{CB}$**, so the curves are parallel to the $V_{CB}$ axis ($I_C\approx\alpha I_E$).
-4. **Regions:** **active** (C-B reverse), saturation (C-B forward, $I_C$ falls to 0), cut-off ($I_E=0$, only $I_{CBO}$). Base-width change with $V_{CB}$ is the Early effect.
-5. DC gain is $\alpha=I_C/I_E$ (<1). **Base hybrid parameters** come from the slopes: $h_{ib}$ (20–50 Ω), $h_{fb}$ (0.9–1.0), $h_{rb}$ ($10^{-5}$–$10^{-4}$), $h_{ob}$.
-
-**Q. Draw the CC configuration and explain its input and output characteristics.** (imp)
-
-<img src="images/be/u2_cc_configuration.png" alt="CC Configuration - Circuit and Characteristics" width="380">
-
-*Fig: CC Configuration - Circuit and Characteristics*
-
-1. **Circuit:** the collector is common; input between **B–C**, output between E–C (load in the emitter), also called an emitter follower.
-2. **Input characteristics:** $I_B$ vs $V_{BC}$ at constant $V_{CE}$ (repeated for higher $V_{CE}$).
-3. **Output characteristics:** $I_E$ vs $V_{EC}$ at constant $I_B$. $I_E$ is nearly independent of the output voltage, so the curves are **parallel to the $V_{EC}$ axis** (similar to CE). $h_{ic},h_{fc},h_{rc},h_{oc}$ come from the slopes.
-4. **DC gain:** $\gamma=\frac{I_E}{I_B}=1+\beta$ (high); voltage gain ≈ 1.
-5. **High $R_i$, low $R_o$** → used as a **buffer** for impedance matching.
-
-**Q. Compare CE, CB, CC configurations.** (imp)
-
-| Property | CB | CE | CC |
-|---|---|---|---|
-| Common terminal | Base | Emitter | Collector |
-| $R_i$ | Low (~50 Ω) | Medium (~1 kΩ) | High (~500 kΩ) |
-| $R_o$ | High | Medium | Low |
-| $A_I$ | α < 1 | β (high) | 1+β (high) |
-| $A_V$ | High | High | ≈ 1 |
-| Phase shift | 0° | 180° | 0° |
-| Use | HF amplifier | Amplifier | Buffer |
 
 ### h-parameter model
 
@@ -824,22 +839,6 @@ Voltage divider bias is mostly used because its Q-point does not depend on β.
 ### CE amplifier
 
 **Definition:** A CE amplifier is a single stage BJT amplifier in which the emitter is common to the input and output. It gives high voltage and current gain with a 180° phase shift.
-
-**Q. How does a transistor act as an amplifier in CE configuration?** (imp)
-
-<img src="images/be/u2_ce_amplifier.png" alt="Single-Stage CE Amplifier" width="380">
-
-*Fig: Single-Stage CE Amplifier*
-
-1. **Circuit elements:** $R_1$, $R_2$, $R_E$ provide **biasing & stabilisation** (Q-point in the active region); $C_{in}$ couples only the AC input; $C_E$ is the emitter bypass (low-reactance AC path); the output coupling C passes only AC.
-2. A small AC input changes $V_{BE}$, which changes $I_B$.
-3. $I_C=\beta I_B$, so $I_C$ changes **β times** more.
-4. $V_{CE}=V_{CC}-I_CR_C$ swings widely, giving a **large output voltage**.
-5. The output is **180° out of phase**, with $A_V\approx-\frac{h_{fe}R_L}{h_{ie}}$. **Frequency response:** gain is flat at mid frequencies and falls at the low and high ends; $f_L$ and $f_H$ are where gain $=A_M/\sqrt2$, and BW $=f_H-f_L$.
-
-<img src="images/be/u2_freq_response.png" alt="Frequency response of CE amplifier" width="380">
-
-*Fig: Frequency response of CE amplifier*
 
 **Q. CE amplifier - derive $A_I$, $R_i$, $A_V$, $R_o$ using hybrid model.**
 
@@ -1016,6 +1015,7 @@ $g_m=\dfrac{-2}{-4}\sqrt{2.5\times10}=0.5\times5=$ **2.5 mS**
 20. **Applications of JFET?** Amplifier, switch, voltage controlled resistor.
 
 ---
+
 
 ## Unit 3 - Feedback Amplifiers and Oscillators
 
