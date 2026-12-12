@@ -1,10 +1,8 @@
-# OOP using JAVA — Unit-wise Question Bank with Answers
+# OOP using Java - Question Bank
 
-> All 200 questions from *OOP Using Java unit wise questions.docx*. Short answers: 3–4 points. Long answers: 12–14 points with diagram and program.
+## Unit 1 - Object-Oriented Programming and Java Fundamentals
 
-## Unit 1 — Object-Oriented Programming and Java Fundamentals
-
-### Unit 1 — Short Answers
+### Unit 1 - Short Answers
 
 **S1. Define Object-Oriented Programming. Explain any two advantages of OOP.**
 
@@ -134,7 +132,7 @@ class Box {
 1. **Garbage collection** is the process of automatically reclaiming the heap memory of unreferenced (unused) objects.
 2. **Management:** it is done by the **Garbage Collector**, a daemon thread of the JVM, so the programmer need not free memory.
 3. **Eligibility:** an object becomes garbage when its reference is made `null`, reassigned to another object, or it is an anonymous object.
-4. **Request:** `System.gc()` only requests collection; `finalize()` may be called before an object is destroyed (⚠ deprecated since Java 9).
+4. **Request:** `System.gc()` only requests collection; `finalize()` may be called before an object is destroyed (Note: deprecated since Java 9).
 
 **S15. Differentiate between static and instance variables.**
 
@@ -182,7 +180,7 @@ class Box {
 3. **Abstract class:** declared with `abstract`; it cannot be instantiated and acts as a common parent whose reference can point to any child object.
 4. **Abstract method:** has no body, so every concrete child class is forced to override it, which gives run-time polymorphism.
 
-### Unit 1 — Long Answers
+### Unit 1 - Long Answers
 
 **L1. Explain the principles of Object-Oriented Programming in detail. Discuss encapsulation, inheritance, polymorphism and abstraction with suitable Java examples.**
 
@@ -244,7 +242,7 @@ Square area = 16
 2. **Simple:** Java syntax is based on C and C++. Complicated features such as pointers, operator overloading and structures are removed.
 3. **Platform independence:** The compiler converts source code into bytecode, which runs on any system having a JVM. This is "Write Once, Run Anywhere".
 4. **Portability:** Sizes of data types are the same on all machines (`int` is always 4 bytes). So the same program gives the same result on any computer.
-5. **Object orientation:** Every Java program is written inside classes and supports all four OOP principles. ⚠ It is not 100% pure OOP because primitive types are not objects.
+5. **Object orientation:** Every Java program is written inside classes and supports all four OOP principles. Note: It is not 100% pure OOP because primitive types are not objects.
 6. **Security:** Java has no pointers, so memory cannot be accessed directly. The bytecode verifier checks the code before execution.
 7. **Robustness:** Java is strong because of strict type checking, exception handling and garbage collection. So programs do not crash easily.
 8. **Multithreading:** A program can do many tasks at the same time using threads. Example: a media player plays audio and video together.
@@ -312,7 +310,7 @@ Hello Java
 8. **Displaying output:** An application prints using `System.out.println()`. An applet draws using `g.drawString()` in the `paint(Graphics g)` method.
 9. **Execution of applet:** Compile the file, write the `<applet>` tag in a comment or HTML file, and run it with `appletviewer`.
 10. **Advantages:** An applet gives quick response as it works at the client side and is secure. An application has full access to files and network.
-11. **Limitation:** An applet needs a Java plug-in and has security restrictions. ⚠ Applets are deprecated since Java 9 and modern browsers do not support them.
+11. **Limitation:** An applet needs a Java plug-in and has security restrictions. Note: Applets are deprecated since Java 9 and modern browsers do not support them.
 12. **Conclusion:** Applications are used for general standalone software, while applets were used for dynamic content in web pages.
 
 | Basis | Applet | Application |
@@ -1070,7 +1068,7 @@ Anonymous: Hello
 
 1. **Definition:** A string is a sequence of characters enclosed in double quotes. In Java a string is an object of the built-in class **String** in the `java.lang` package.
 2. **Features:** String is a `final` class. It implements the Serializable, Comparable and CharSequence interfaces.
-3. **Immutable:** Once created, a String object cannot be changed. ⚠ Any modification creates a **new** String object.
+3. **Immutable:** Once created, a String object cannot be changed. Note: Any modification creates a **new** String object.
 4. **Creating by literal:** `String s1 = "Java";` The object is stored in the **string constant pool**. Same literals share one object.
 5. **Creating by new:** `String s2 = new String("Java");` A new object is always created in the heap.
 6. **length() and charAt():** `length()` returns the number of characters. `charAt(i)` returns the character at index i, and the index starts from 0.
@@ -1421,9 +1419,9 @@ Rectangle area = 50
 Square area = 16
 ```
 
-## Unit 2 — Interfaces, Packages, Exception Handling and Multithreading
+## Unit 2 - Interfaces, Packages, Exception Handling and Multithreading
 
-### Unit 2 — Short Answers
+### Unit 2 - Short Answers
 
 **S1. What is an interface in Java? How is it different from a class?**
 
@@ -1600,7 +1598,7 @@ catch (ArithmeticException e) {
 3. **Deadlock** is a situation where two or more threads are blocked forever, each waiting for a lock held by the other.
 4. **Example:** T1 holds lock A and wants B, while T2 holds lock B and wants A.
 
-### Unit 2 — Long Answers
+### Unit 2 - Long Answers
 
 **L1. Explain interfaces in Java. Discuss interface declaration, implementation and the advantages of interfaces with suitable programs.**
 
@@ -1621,7 +1619,7 @@ catch (ArithmeticException e) {
 11. **Advantage, abstraction:** It hides the implementation and gives a common standard to unrelated classes, e.g. Runnable.
 12. **Advantage, flexibility:** It gives multiple inheritance, loose coupling and run-time polymorphism. New classes can be added without changing old code.
 13. **Limitation:** Adding a new abstract method to an interface breaks all the classes that implement it.
-14. **Conclusion:** Thus an interface is a contract which every implementing class must follow.
+14. **Conclusion:** An interface is a contract which every implementing class must follow.
 
 **Program 1 (declaring and implementing an interface):**
 
@@ -1702,7 +1700,7 @@ Showing document
 11. **Default methods:** If both parents have the same default method, the class must override it. Otherwise there is a compile-time error.
 12. **Reference:** A parent interface reference can hold the object of the class, but it can call only the methods of that parent.
 13. **Advantage:** Big interfaces are built from small ones, so the code is reusable. Example: `List extends Collection` in java.util.
-14. **Conclusion:** Thus extending interfaces gives multiple inheritance in Java safely.
+14. **Conclusion:** Extending interfaces gives multiple inheritance in Java safely.
 
 **Program:**
 
@@ -1756,10 +1754,10 @@ Total = 95
 8. **Access by importing one class:** `import mypack.Calculator;` imports only that class.
 9. **Access by importing all classes:** `import mypack.*;` imports all the classes of the package, but not its sub-packages.
 10. **Access by fully qualified name:** Write `mypack.Calculator c = new mypack.Calculator();` without any import.
-11. **Sub-package:** A package inside a package, e.g. `package college.cse;` creates the folder college/cse. ⚠ It is imported by `import college.cse.*;` (not `import college.cse;`).
+11. **Sub-package:** A package inside a package, e.g. `package college.cse;` creates the folder college/cse. Note: It is imported by `import college.cse.*;` (not `import college.cse;`).
 12. **CLASSPATH:** It is an environment variable that tells the compiler and JVM where to find packages, e.g. `set CLASSPATH=.;C:\myclasses`.
 13. **Advantages:** Packages give reusability, access protection and easy searching of classes.
-14. **Conclusion:** Thus a package groups related classes so that they can be safely reused in many programs.
+14. **Conclusion:** A package groups related classes so that they can be safely reused in many programs.
 
 **Program:**
 
@@ -1824,7 +1822,7 @@ Product = 20
 11. **Compilation order:** Compile Student first, then Result, and then Main, using `javac -d .` for the packaged classes.
 12. **Execution:** `java Main` runs the program. The JVM finds the classes in the folders student and exam.
 13. **Advantage:** The work is divided into modules which can be reused and changed separately.
-14. **Conclusion:** Thus public classes are used across packages by import, and protected members by inheritance.
+14. **Conclusion:** Public classes are used across packages by import, and protected members by inheritance.
 
 **Program:**
 
@@ -1920,7 +1918,7 @@ Result : Pass
 11. **Benefit, normal flow:** The program continues with the statements after try-catch.
 12. **Other benefits:** It separates error code from normal code, passes errors to the caller and groups similar errors.
 13. **Application:** It is used in file handling, database access, networking and input checking.
-14. **Conclusion:** Thus exception handling makes Java programs robust.
+14. **Conclusion:** Exception handling makes Java programs robust.
 
 **Program:**
 
@@ -1972,7 +1970,7 @@ Program continues normally
 11. **NumberFormatException:** Occurs when a wrong string is converted to a number, e.g. `Integer.parseInt("12a")`.
 12. **Built-in checked exceptions:** IOException (input/output failure), FileNotFoundException (file missing), ClassNotFoundException (class missing), InterruptedException (sleeping thread disturbed) and SQLException (database error).
 13. **Advantage:** Their ready-made names and messages tell the exact error, so debugging is easy.
-14. **Conclusion:** Thus checked exceptions force the programmer to handle them, while unchecked exceptions show errors in logic.
+14. **Conclusion:** Checked exceptions force the programmer to handle them, while unchecked exceptions show errors in logic.
 
 | Point | Checked exception | Unchecked exception |
 |---|---|---|
@@ -2071,7 +2069,7 @@ Class not found : Sample
 11. **Order of catch:** Subclass exceptions must come before the superclass. Writing `catch(Exception e)` first gives a compile-time error.
 12. **Nested try:** A try block inside another try block is nested try. If the inner catch does not match, the exception goes to the outer catch.
 13. **Message methods:** `getMessage()` gives the message, `toString()` gives name and message, and `printStackTrace()` gives the line numbers also.
-14. **Conclusion:** Thus the three blocks together handle the error and release resources safely.
+14. **Conclusion:** The three blocks together handle the error and release resources safely.
 
 **Program:**
 
@@ -2136,7 +2134,7 @@ Finally executed
 11. **Unchecked exceptions:** For unchecked exceptions, throws is optional.
 12. **Used together:** throw creates the error inside the method, throws declares it, and try-catch in the caller handles it.
 13. **Advantage:** The method only reports the error, and the caller decides how to handle it. So the code is clean.
-14. **Conclusion:** Thus throw raises an exception and throws declares it.
+14. **Conclusion:** throw raises an exception and throws declares it.
 
 | Point | throw | throws |
 |---|---|---|
@@ -2191,7 +2189,7 @@ End of program
 11. **Extra data:** We can add our own variables and methods, e.g. an error code.
 12. **Advantages:** It gives meaningful names and messages. All the checking rules are kept separate from the main logic.
 13. **Applications:** It is used in banking (InsufficientBalanceException), voting (InvalidAgeException) and examinations (InvalidMarksException).
-14. **Conclusion:** Thus user-defined exceptions let us handle application errors just like built-in exceptions.
+14. **Conclusion:** User-defined exceptions let us handle application errors just like built-in exceptions.
 
 **Program (validating student age and marks):**
 
@@ -2255,7 +2253,7 @@ Marks error : Marks 120 not in 0-100
 11. **finally block:** If the method has a finally block, it is executed before the exception goes to the caller.
 12. **Exception chaining:** We can throw a new exception with the old one as its cause: `throw new RuntimeException("Failed", e);`.
 13. **Advantage:** An error is recorded where it occurs and handled where it is best understood. If nobody catches it finally, the program stops.
-14. **Conclusion:** Thus rethrowing lets more than one method take part in handling the same exception.
+14. **Conclusion:** Rethrowing lets more than one method take part in handling the same exception.
 
 **Program:**
 
@@ -2307,13 +2305,13 @@ Program ends normally
 5. **Life cycle:** From creation to end a thread passes through different states. This is called the thread life cycle.
 6. **New:** The thread object is created by `new Thread()`, but start() is not yet called.
 7. **Runnable:** After start() is called, the thread is ready and waits for the CPU.
-8. **Running:** The scheduler gives the CPU to the thread and its run() method executes. ⚠ In the enum Thread.State, running is also counted as RUNNABLE.
+8. **Running:** The scheduler gives the CPU to the thread and its run() method executes. Note: In the enum Thread.State, running is also counted as RUNNABLE.
 9. **Blocked:** The thread waits to get the lock of a synchronized method or block held by another thread.
 10. **Waiting:** The thread waits without time limit by wait() or join(), until it is notified or the other thread ends.
 11. **Timed waiting:** The thread waits for a fixed time, e.g. `sleep(1000)` or `join(1000)`. Then it becomes runnable again.
 12. **Terminated (dead):** run() has finished. A dead thread cannot be restarted; calling start() again gives IllegalThreadStateException.
 13. **Advantages:** Multithreading gives better CPU use, fast response and resource sharing. `getState()` tells the present state of a thread.
-14. **Conclusion:** Thus a thread moves through New, Runnable, Running, Blocked/Waiting and finally Terminated.
+14. **Conclusion:** A thread moves through New, Runnable, Running, Blocked/Waiting and finally Terminated.
 
 **Program:**
 
@@ -2363,7 +2361,7 @@ After run() : TERMINATED
 11. **Pausing:** `Thread.sleep(ms)` pauses the main thread. It throws the checked exception InterruptedException.
 12. **Uncaught exception:** If an exception is not caught in main, the message `Exception in thread "main"` is printed and the main thread ends.
 13. **Child threads continue:** Even if the main thread ends, the program runs until all child (non-daemon) threads finish.
-14. **Conclusion:** Thus the main thread is the starting point and parent of all the threads of a program.
+14. **Conclusion:** The main thread is the starting point and parent of all the threads of a program.
 
 **Program:**
 
@@ -2425,7 +2423,7 @@ New priority : 8
 10. **Advantage of way 2:** The class can still extend another class, and one Runnable object can be shared by many threads.
 11. **Rule:** start() must be called only once for a thread. A second call gives IllegalThreadStateException.
 12. **Order of output:** The order is decided by the thread scheduler, so the output may change on every run.
-13. **Conclusion:** Thus both ways create threads, but Runnable is preferred because it is more flexible.
+13. **Conclusion:** Both ways create threads, but Runnable is preferred because it is more flexible.
 
 | Point | Thread class | Runnable interface |
 |---|---|---|
@@ -2516,7 +2514,7 @@ Worker : 3
 11. **End:** When run() finishes, the thread becomes Terminated. At last main prints its message.
 12. **Advantages:** It gives better CPU use, quick response and less memory, because threads share the same memory.
 13. **Limitation:** Threads sharing the same data may give wrong results, so synchronization is needed.
-14. **Conclusion:** Thus multiple threads do different tasks concurrently in one program.
+14. **Conclusion:** Multiple threads do different tasks concurrently in one program.
 
 **Program:**
 
@@ -2596,7 +2594,7 @@ All threads completed
 11. **Other threads:** join() stops only the calling thread. The other threads continue to run.
 12. **Difference:** isAlive() only checks and returns at once, but join() actually waits. So join() is used more often.
 13. **Application:** Main waits for the threads that calculate parts of a sum, and then prints the total.
-14. **Conclusion:** Thus join() gives a fixed order of finishing, and isAlive() confirms it.
+14. **Conclusion:** join() gives a fixed order of finishing, and isAlive() confirms it.
 
 **Program:**
 
@@ -2659,7 +2657,7 @@ Without `t.join()`, main may print an incomplete sum.
 11. **Working:** The scheduler usually prefers the higher-priority thread. Threads of equal priority share the CPU time.
 12. **Limitation:** Priority is only a hint to the scheduler. The actual order depends on the operating system and the number of CPU cores.
 13. **Caution:** For a fixed order use join() or synchronization, not priority. Low-priority threads may suffer starvation.
-14. **Conclusion:** Thus priorities help the scheduler to give more CPU time to important threads.
+14. **Conclusion:** Priorities help the scheduler to give more CPU time to important threads.
 
 **Program:**
 
@@ -2723,7 +2721,7 @@ Low : 2
 11. **Advantages:** It prevents the race condition, keeps the data correct and gives thread safety.
 12. **Limitations:** Threads have to wait, so the program becomes slower. Wrong use may cause deadlock.
 13. **Application:** It is used in bank accounts, ticket booking and printers.
-14. **Conclusion:** Thus synchronization protects shared data in a multithreaded program.
+14. **Conclusion:** Synchronization protects shared data in a multithreaded program.
 
 **Program:**
 
@@ -2771,11 +2769,11 @@ Sorry Sita, no seats
 
 Sita may get the seat first in some runs. Without `synchronized`, both passengers may get the same seat.
 
-**L18. Explain inter-thread communication in Java. Discuss the purpose of wait(), notify() and notifyAll() with a suitable Producer–Consumer program.**
+**L18. Explain inter-thread communication in Java. Discuss the purpose of wait(), notify() and notifyAll() with a suitable Producer-Consumer program.**
 
-<img src="images/oopj/u2_producer_consumer.png" alt="Producer–consumer problem" width="380">
+<img src="images/oopj/u2_producer_consumer.png" alt="Producer-consumer problem" width="380">
 
-*Fig: Producer–consumer problem*
+*Fig: Producer-consumer problem*
 
 1. **Definition:** Inter-thread communication is the mechanism by which synchronized threads cooperate. One thread waits, and another thread informs it to continue.
 2. **Need:** It avoids polling, i.e. checking a condition again and again in a loop, which wastes CPU time.
@@ -2784,13 +2782,13 @@ Sita may get the seat first in some runs. Without `synchronized`, both passenger
 5. **notify():** It wakes up one thread that is waiting on the same object.
 6. **notifyAll():** It wakes up all the threads waiting on that object. They then compete for the lock and run one by one.
 7. **Rule:** These methods must be called inside a synchronized method or block. Otherwise IllegalMonitorStateException occurs.
-8. **Producer–Consumer problem:** The producer makes an item and the consumer uses it. Both share one slot.
+8. **Producer-Consumer problem:** The producer makes an item and the consumer uses it. Both share one slot.
 9. **Producer rule:** The producer must wait if the slot is full. Otherwise the old item would be lost.
 10. **Consumer rule:** The consumer must wait if the slot is empty. Otherwise the same item would be taken twice.
 11. **Flag:** The variable `full` tells the state of the slot. After put it is true and after get it is false, and then notify() is called.
 12. **while loop:** The condition is checked with while and not if, because it must be tested again after waking up.
 13. **Difference from sleep():** wait() releases the lock and is woken by notify(). sleep() does not release the lock and wakes after the time.
-14. **Conclusion:** Thus wait and notify make threads work in proper turn without wasting CPU time.
+14. **Conclusion:** wait and notify make threads work in proper turn without wasting CPU time.
 
 **Program:**
 
@@ -2874,7 +2872,7 @@ Consumed : 4
 11. **Prevention by lock ordering:** All the threads must take locks in the same order, e.g. always A first and then B.
 12. **Other prevention:** Avoid nested locks, use a timeout with `tryLock(time)`, and release locks quickly.
 13. **Program logic:** Each thread takes its first lock and sleeps for 100 ms. In this time the other thread takes its own lock, and deadlock occurs.
-14. **Conclusion:** Thus deadlock is due to wrong use of locks, and it must be avoided by careful design.
+14. **Conclusion:** Deadlock is due to wrong use of locks, and it must be avoided by careful design.
 
 **Program:**
 
@@ -2944,7 +2942,7 @@ To remove the deadlock, both threads must lock `pen` first and then `book`.
 11. **while loop:** The customer checks the balance again after waking up. If the money is still not enough, it waits again.
 12. **join() used:** The main thread waits for both threads and then prints the final balance.
 13. **Advantage and limitation:** The balance is always correct and no CPU time is wasted in waiting. But if no deposit comes, the customer waits forever.
-14. **Conclusion:** Thus the three concepts together make a safe real-time banking application.
+14. **Conclusion:** The three concepts together make a safe real-time banking application.
 
 **Program:**
 
@@ -3004,9 +3002,9 @@ Withdrawn : 3000
 Final balance : 3000
 ```
 
-## Unit 3 — Collections Framework, Utility Classes and Java I/O
+## Unit 3 - Collections Framework, Utility Classes and Java I/O
 
-### Unit 3 — Short Answers
+### Unit 3 - Short Answers
 
 **S1. What is the Java Collection Framework? Mention its advantages.**
 
@@ -3182,7 +3180,7 @@ int age = sc.nextInt();
 class Student implements Serializable { int rollNo; String name; }
 ```
 
-### Unit 3 — Long Answers
+### Unit 3 - Long Answers
 
 **L1. Explain the architecture of the Java Collection Framework. Discuss its important interfaces and commonly used implementation classes with a suitable diagram.**
 
@@ -3406,7 +3404,7 @@ After remove(1): [Ram, Raj]
 5. **HashSet:** It uses **hashing**. The `hashCode()` of the element decides the bucket where it is stored.
 6. **HashSet features:** No fixed order, one null allowed, not synchronized. `add`, `remove`, `contains` take O(1) time.
 7. **TreeSet:** It implements SortedSet (NavigableSet) and uses a **red-black tree** to keep elements in **ascending order**.
-8. **TreeSet features:** Elements must be comparable, and operations take O(log n) time. ⚠ Null is **not** allowed in TreeSet (NullPointerException).
+8. **TreeSet features:** Elements must be comparable, and operations take O(log n) time. Note: Null is **not** allowed in TreeSet (NullPointerException).
 9. **Extra TreeSet methods:** `first()`, `last()`, `higher()`, `lower()`, `headSet()`, `tailSet()`.
 10. **Set operations:** `addAll()` gives union, `retainAll()` gives intersection and `removeAll()` gives difference.
 11. **Advantage:** Duplicates are removed automatically without writing any checking code.
@@ -4406,9 +4404,9 @@ Name: Ravi
 Password: null
 ```
 
-## Unit 4 — AWT, Event Handling and JDBC
+## Unit 4 - AWT, Event Handling and JDBC
 
-### Unit 4 — Short Answers
+### Unit 4 - Short Answers
 
 **S1. What is AWT? List any four commonly used AWT components.**
 
@@ -4568,7 +4566,7 @@ f.addWindowListener(new WindowAdapter() {
 3. In JDBC, `executeQuery()` is used for Read and `executeUpdate()` for the other three.
 4. **Significance:** every database application, such as banking or student records, stores and maintains its data using these operations.
 
-### Unit 4 — Long Answers
+### Unit 4 - Long Answers
 
 **L1. Explain the AWT class hierarchy in Java with a neat diagram. Discuss the roles of Component, Container, Window, Frame, Panel and commonly used AWT controls.**
 
@@ -4589,7 +4587,7 @@ f.addWindowListener(new WindowAdapter() {
 11. **Selection controls:** `Button` performs an action, `Checkbox` is an on/off option, `Choice` is a drop-down list and `List` shows many items.
 12. **Layout managers:** A container arranges its controls automatically. Frame uses BorderLayout by default and Panel uses FlowLayout.
 13. **Limitation:** AWT components are heavyweight and platform dependent, so their look changes with the operating system; Swing overcomes this.
-14. **Conclusion:** Thus every AWT screen is built by adding controls to a Panel or Frame, all derived from Component.
+14. **Conclusion:** Every AWT screen is built by adding controls to a Panel or Frame, all derived from Component.
 
 **Program:**
 
@@ -4636,7 +4634,7 @@ A window titled "AWT Demo" opens with a label, text field, checkbox and Submit b
 11. **Multiple views:** The same model can be shown in many ways, for example the same marks as a table and as a chart.
 12. **Advantages:** It gives easy maintenance, reusable code, easier testing, and team members can work on different parts in parallel.
 13. **Limitation:** It needs more classes, so it is complex for very small programs.
-14. **Conclusion:** Thus MVC separates data, display and control, which makes large applications easy to build and modify.
+14. **Conclusion:** MVC separates data, display and control, which makes large applications easy to build and modify.
 
 **Program:**
 
@@ -4702,7 +4700,7 @@ Name: Ravi, Marks: 90
 11. **stop():** It is called when the user leaves the page, to pause threads and animation.
 12. **destroy():** It is called once when the applet is removed from memory, to release resources.
 13. **Security:** Applets run in a sandbox; they cannot read or write client files and can connect only to their own server.
-14. **Conclusion:** Thus the browser controls an applet through its life cycle methods. Applets are now deprecated (Java 9) and not run by modern browsers.
+14. **Conclusion:** The browser controls an applet through its life cycle methods. Applets are now deprecated (Java 9) and not run by modern browsers.
 
 **Program:**
 
@@ -4761,7 +4759,7 @@ destroy() called
 11. **Order:** At the beginning the order is `init()`, `start()`, `paint()`, and at the end it is `stop()`, `destroy()`.
 12. **Compile and run:** Save as `HelloApplet.java`, compile with `javac HelloApplet.java` and run with `appletviewer HelloApplet.java` (JDK 8).
 13. **Security:** The applet runs in a sandbox, so it cannot harm the client machine.
-14. **Conclusion:** Thus an applet only overrides the methods it needs; even `paint()` alone is enough to display a message.
+14. **Conclusion:** An applet only overrides the methods it needs; even `paint()` alone is enough to display a message.
 
 **Program:**
 
@@ -4811,7 +4809,7 @@ An applet window with cyan background shows:  Welcome to Java Applets
 11. **Steps:** Import `java.awt.event.*`, implement the listener interface, register the listener with the source, and write code in the listener method.
 12. **Multicasting:** One source can send the event to many listeners, and one listener can listen to many sources.
 13. **Advantages:** Application logic is separated from user interface logic, and only the interested listeners are notified, so it is efficient.
-14. **Conclusion:** Thus source, event object and listener together handle all events in AWT and Swing.
+14. **Conclusion:** Source, event object and listener together handle all events in AWT and Swing.
 
 **Program:**
 
@@ -4869,7 +4867,7 @@ A window opens with a button. On clicking it the label shows:  You pressed: Clic
 11. **Component events:** ComponentEvent occurs when a component is moved, resized, shown or hidden. ContainerEvent occurs when a component is added or removed.
 12. **Listeners:** Each event class has a listener interface, e.g. ActionEvent has ActionListener and `addActionListener()` registers it.
 13. **Use:** The event object is passed to the listener method, so the program knows which source caused the event.
-14. **Conclusion:** Thus event classes carry complete information about user actions from the source to the listener.
+14. **Conclusion:** Event classes carry complete information about user actions from the source to the listener.
 
 | Event class | Generated by | Listener interface |
 |---|---|---|
@@ -4954,7 +4952,7 @@ button shows that key, and the close button ends the program.
 11. **Other listeners:** WindowListener has seven methods such as `windowClosing()`, TextListener has `textValueChanged()`, and FocusListener has `focusGained()` and `focusLost()`.
 12. **Multiple listeners:** One class can implement many interfaces, e.g. `implements ActionListener, ItemListener`.
 13. **Limitation:** All methods must be written even if only one is needed; adapter classes such as MouseAdapter solve this.
-14. **Conclusion:** Thus listener interfaces connect event sources with the event handling code.
+14. **Conclusion:** Listener interfaces connect event sources with the event handling code.
 
 | Interface | Methods | Registered by |
 |---|---|---|
@@ -5024,7 +5022,7 @@ Choosing ECE shows "Selected ECE"; clicking the button shows "Submitted ECE".
 11. **Window closing:** A WindowAdapter with `windowClosing()` calls `System.exit(0)`, since an AWT frame does not close by itself.
 12. **Visibility:** `setSize()` fixes the window size and `setVisible(true)` shows it, because a frame is hidden by default.
 13. **Application:** The same idea is used in login screens, search boxes and data entry forms.
-14. **Conclusion:** Thus the Label, TextField and Button work together using the Delegation Event Model.
+14. **Conclusion:** The Label, TextField and Button work together using the Delegation Event Model.
 
 **Program:**
 
@@ -5093,7 +5091,7 @@ On entering Ravi and clicking Show, the label displays:  Welcome Ravi
 11. **Useful methods:** `getX()` and `getY()` give the pointer position, `getClickCount()` gives the number of clicks and `getButton()` tells which button was used.
 12. **Steps:** Implement MouseListener, call `addMouseListener(this)`, and write all five methods.
 13. **Application:** Mouse events are used in drawing programs, games and drag-and-drop screens.
-14. **Conclusion:** Thus MouseListener lets a program react to every mouse action; MouseAdapter can be used when only some methods are needed.
+14. **Conclusion:** MouseListener lets a program react to every mouse action; MouseAdapter can be used when only some methods are needed.
 
 **Program:**
 
@@ -5158,7 +5156,7 @@ The window text changes with each action, for example "Mouse Entered",
 11. **Registration:** The component is registered by `addKeyListener(this)`.
 12. **Focus:** Only the component having keyboard focus receives key events; `requestFocus()` gives it the focus.
 13. **Application:** It is used in games, shortcut keys and input checking, for example allowing only digits.
-14. **Conclusion:** Thus KeyListener lets a Java program detect every key action; KeyAdapter is used when only one method is needed.
+14. **Conclusion:** KeyListener lets a Java program detect every key action; KeyAdapter is used when only one method is needed.
 
 **Program:**
 
@@ -5225,7 +5223,7 @@ Released : 65
 11. **Why useful:** The code becomes shorter and easier to read, and no empty methods need to be written.
 12. **Limitation:** If the method name is misspelt, for example `mouseclicked()`, there is no error but the event is not handled. Using `@Override` detects this.
 13. **Application:** WindowAdapter is used in almost every AWT program to close the window.
-14. **Conclusion:** Thus adapter classes simplify event handling when only some of the events are needed.
+14. **Conclusion:** Adapter classes simplify event handling when only some of the events are needed.
 
 **Program 1: MouseAdapter and WindowAdapter**
 
@@ -5315,7 +5313,7 @@ On pressing b in the text field, the label shows:  Key: b
 11. **Event handling:** `actionPerformed()` reads all the components, forms one string and shows it in the result label.
 12. **Validation:** If the name is empty, the message "Please enter name" is shown instead of registering.
 13. **Window closing:** WindowAdapter's `windowClosing()` method ends the program.
-14. **Conclusion:** Thus a complete form is built with AWT controls and the Delegation Event Model; with JDBC the same data can be saved in a database.
+14. **Conclusion:** A complete form is built with AWT controls and the Delegation Event Model; with JDBC the same data can be saved in a database.
 
 **Program:**
 
@@ -5403,7 +5401,7 @@ Registered: Ravi, Male, CSE, Sports
 11. **Two-tier model:** The Java application talks directly to the database, as in a client-server system.
 12. **Three-tier model:** The client sends requests to a middle tier (application server), which talks to the database. It is more secure and is used in web applications.
 13. **Advantages:** It is platform independent and database independent; only the driver and URL change for another database.
-14. **Conclusion:** Thus the request flows from application to JDBC API, DriverManager, driver and database, and the result returns on the same path.
+14. **Conclusion:** The request flows from application to JDBC API, DriverManager, driver and database, and the result returns on the same path.
 
 **Example:**
 
@@ -5419,27 +5417,27 @@ con.close();
 
 **L14. Explain the different types of JDBC drivers. Discuss their architecture, working and advantages and disadvantages.**
 
-<img src="images/oopj/jdbc_type1_odbc_bridge.png" alt="Type 1 – JDBC-ODBC bridge driver" width="380">
+<img src="images/oopj/jdbc_type1_odbc_bridge.png" alt="Type 1 - JDBC-ODBC bridge driver" width="380">
 
-*Fig: Type 1 – JDBC-ODBC bridge driver*
-
-
-
-<img src="images/oopj/jdbc_type2_native_api.png" alt="Type 2 – Native API driver" width="380">
-
-*Fig: Type 2 – Native API driver*
+*Fig: Type 1 - JDBC-ODBC bridge driver*
 
 
 
-<img src="images/oopj/jdbc_type3_network_protocol.png" alt="Type 3 – Network protocol driver" width="380">
+<img src="images/oopj/jdbc_type2_native_api.png" alt="Type 2 - Native API driver" width="380">
 
-*Fig: Type 3 – Network protocol driver*
+*Fig: Type 2 - Native API driver*
 
 
 
-<img src="images/oopj/jdbc_type4_thin.png" alt="Type 4 – Thin driver" width="380">
+<img src="images/oopj/jdbc_type3_network_protocol.png" alt="Type 3 - Network protocol driver" width="380">
 
-*Fig: Type 4 – Thin driver*
+*Fig: Type 3 - Network protocol driver*
+
+
+
+<img src="images/oopj/jdbc_type4_thin.png" alt="Type 4 - Thin driver" width="380">
+
+*Fig: Type 4 - Thin driver*
 
 1. **Definition:** A JDBC driver is the software that converts JDBC method calls into calls the database understands. There are four types.
 2. **Need:** Every database has its own protocol, so a driver is needed between the Java application and the database.
@@ -5481,7 +5479,7 @@ con.close();
 10. **Step 6, close:** `con.close()` closes the connection and frees resources.
 11. **Exceptions:** Database errors give `SQLException`, so the code is written inside try-catch.
 12. **Automatic loading:** From JDBC 4.0 the driver is loaded automatically, so `Class.forName()` is optional but is still written.
-13. **Conclusion:** Thus the same six steps connect Java to any database; only the driver name and URL change.
+13. **Conclusion:** The same six steps connect Java to any database; only the driver name and URL change.
 
 **Program:**
 
@@ -5529,8 +5527,8 @@ Connected to MySQL successfully
 10. **Parameters:** CallableStatement supports IN, OUT and INOUT parameters. OUT parameters need `registerOutParameter()`.
 11. **executeQuery():** It executes SELECT and returns a ResultSet.
 12. **executeUpdate():** It executes INSERT, UPDATE and DELETE and returns the number of rows affected.
-13. **execute():** It executes any SQL and returns true if the result is a ResultSet, else false. ⚠ It does not mean success or failure.
-14. **Conclusion:** Thus Statement is for fixed SQL, PreparedStatement for SQL with values and CallableStatement for stored procedures.
+13. **execute():** It executes any SQL and returns true if the result is a ResultSet, else false. Note: It does not mean success or failure.
+14. **Conclusion:** Statement is for fixed SQL, PreparedStatement for SQL with values and CallableStatement for stored procedures.
 
 | Statement | PreparedStatement | CallableStatement |
 |---|---|---|
@@ -5598,7 +5596,7 @@ public class StatementDemo {
 11. **WHERE clause:** It must be given in UPDATE and DELETE, otherwise all the rows are changed or removed.
 12. **Exception handling:** Errors such as a duplicate id throw SQLException, which is handled by try-catch.
 13. **Closing:** `con.close()` is called at the end to release the connection.
-14. **Conclusion:** Thus using four SQL commands and two JDBC methods, a Java program can fully manage student records.
+14. **Conclusion:** Using four SQL commands and two JDBC methods, a Java program can fully manage student records.
 
 **Program:**
 
@@ -5680,7 +5678,7 @@ Updated
 11. **Metadata:** `rs.getMetaData()` returns ResultSetMetaData, which gives the number and names of the columns.
 12. **Closing:** A ResultSet is closed by `rs.close()`, or automatically when its Statement is closed.
 13. **Application:** It is used in reports, mark lists and salary statements.
-14. **Conclusion:** Thus ResultSet is the link through which the data of the database reaches the Java program.
+14. **Conclusion:** ResultSet is the link through which the data of the database reaches the Java program.
 
 **Program:**
 
@@ -5744,7 +5742,7 @@ ID  Name  Salary
 11. **Process:** Add the driver jar to the classpath, load the driver, get the connection using its URL, execute the query, read the ResultSet and close.
 12. **Advantage:** JDBC is independent of the data source, so the same Connection, Statement and ResultSet code is reused.
 13. **Limitation:** Some drivers support only part of SQL, and transactions may not be supported in files.
-14. **Conclusion:** Thus by choosing a suitable driver and URL, Java can connect to almost any data source.
+14. **Conclusion:** By choosing a suitable driver and URL, Java can connect to almost any data source.
 
 | Data source | Driver | Connection URL |
 |---|---|---|
@@ -5782,9 +5780,9 @@ public class SqliteDemo {
 
 **L20. Develop a Java JDBC application for a banking system to deposit and withdraw money. Explain how database transactions, commit and rollback can be used to maintain data consistency.**
 
-<img src="images/oopj/u4_transaction.png" alt="Transaction – commit and rollback" width="380">
+<img src="images/oopj/u4_transaction.png" alt="Transaction - commit and rollback" width="380">
 
-*Fig: Transaction – commit and rollback*
+*Fig: Transaction - commit and rollback*
 
 1. **Definition:** A transaction is a sequence of database operations performed as a single unit of work; either all succeed or none.
 2. **Need:** In a bank, if the balance is changed but the history entry fails, the data becomes wrong. A transaction prevents this.
@@ -5799,7 +5797,7 @@ public class SqliteDemo {
 11. **Withdraw:** The update has the extra condition `balance>=?`. If 0 rows change, the balance is not enough, so an exception is thrown.
 12. **Transaction in program:** Each deposit or withdrawal updates the `account` table and inserts a row in the `history` table; both are committed together.
 13. **Savepoint:** `con.setSavepoint()` marks a point in the transaction, and `con.rollback(sp)` cancels only the work after that point.
-14. **Conclusion:** Thus commit and rollback keep the bank data consistent even if an error occurs in the middle.
+14. **Conclusion:** Commit and rollback keep the bank data consistent even if an error occurs in the middle.
 
 **Tables used:**
 
@@ -5871,9 +5869,9 @@ Withdraw rolled back: Invalid account or low balance
 Balance = 4000.0
 ```
 
-## Unit 5 — Swing and Servlets
+## Unit 5 - Swing and Servlets
 
-### Unit 5 — Short Answers
+### Unit 5 - Short Answers
 
 **S1. What is Java Swing? Mention any four features of Swing.**
 
@@ -6041,7 +6039,7 @@ int age = Integer.parseInt(request.getParameter("age"));
 | Parent | ServletRequest | ServletResponse |
 | Methods | getParameter(), getSession() | setContentType(), getWriter() |
 
-### Unit 5 — Long Answers
+### Unit 5 - Long Answers
 
 **L1. Explain the features and architecture of Java Swing. Differentiate between AWT and Swing with suitable examples.**
 
@@ -6450,7 +6448,7 @@ scroll bar. Dragging the bar shows the remaining lines.
 8. **MULTIPLE_INTERVAL_SELECTION:** Any items can be selected using Ctrl + click; this is the default mode.
 9. **Setting the mode:** `list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);`
 10. **Reading one item:** `getSelectedValue()` returns the selected item and `getSelectedIndex()` returns its index (-1 if nothing is selected).
-11. **Reading many items:** `getSelectedValuesList()` returns all selected items as a List and `getSelectedIndices()` returns their indexes. ⚠ The old `getSelectedValues()` is deprecated.
+11. **Reading many items:** `getSelectedValuesList()` returns all selected items as a List and `getSelectedIndices()` returns their indexes. Note: The old `getSelectedValues()` is deprecated.
 12. **Event:** Selecting an item generates a ListSelectionEvent, handled by `valueChanged()` of ListSelectionListener in `javax.swing.event`.
 13. **Scrolling:** JList has no scroll bar, so it is put in a JScrollPane; `setVisibleRowCount(n)` fixes the number of visible rows.
 14. **Application:** Used to select courses, files, skills or email contacts. JComboBox is better when space is small and only one choice is needed.
@@ -6750,9 +6748,9 @@ Second number = 0, click /  -> Cannot divide by zero
 
 
 
-<img src="images/oopj/servlet_threads.png" alt="Servlet – one thread per request" width="380">
+<img src="images/oopj/servlet_threads.png" alt="Servlet - one thread per request" width="380">
 
-*Fig: Servlet – one thread per request*
+*Fig: Servlet - one thread per request*
 
 1. **Definition:** A servlet is a Java program that runs inside a web container on the server. Servlet architecture shows how the client, web server, container and servlet work together.
 2. **Need:** Static HTML pages cannot change. Servlets create dynamic pages from user input, and they are faster than CGI programs.
@@ -6863,7 +6861,7 @@ Tomcat console: init called      (only once)
 11. **Annotation:** From Servlet 3.0, `@WebServlet("/hello")` written above the class can be used in place of web.xml.
 12. **Step 5, start the server:** Run `startup.bat` from Tomcat's `bin` folder. Tomcat deploys all the applications kept in webapps.
 13. **Step 6, run:** Open the browser and type `http://localhost:8080/First/hello`, where 8080 is the default port of Tomcat.
-14. **Note:** ⚠ Tomcat 10 and above use the package name `jakarta.servlet`, so Tomcat 9 or lower is needed for `javax.servlet`.
+14. **Note:** Tomcat 10 and above use the package name `jakarta.servlet`, so Tomcat 9 or lower is needed for `javax.servlet`.
 
 **Program (HelloServlet.java):**
 
@@ -7075,9 +7073,9 @@ The browser shows:  Welcome Ravi
 
 **L17. Develop a simple servlet to accept a student's name and roll number from an HTML form and display the submitted details in the browser.**
 
-<img src="images/oopj/servlet_flow_1.png" alt="Working of a servlet – step 1" width="380">
+<img src="images/oopj/servlet_flow_1.png" alt="Working of a servlet - step 1" width="380">
 
-*Fig: Working of a servlet – step 1*
+*Fig: Working of a servlet - step 1*
 
 1. **Definition:** A form-handling servlet is a servlet that reads the data entered in an HTML form and sends back a dynamic web page.
 2. **Parts of the application:** It has three files: `student.html` (form), `StudentServlet.java` (logic) and `web.xml` (URL mapping).
@@ -7157,9 +7155,9 @@ The browser shows:  Student Details
 
 **L18. Explain how servlet parameters are read using getParameter(). Develop a servlet to accept username and password from an HTML form and display an appropriate response.**
 
-<img src="images/oopj/servlet_flow_1.png" alt="Working of a servlet – step 1" width="380">
+<img src="images/oopj/servlet_flow_1.png" alt="Working of a servlet - step 1" width="380">
 
-*Fig: Working of a servlet – step 1*
+*Fig: Working of a servlet - step 1*
 
 1. **Definition:** Servlet parameters are name-value pairs sent by the client to the servlet, through an HTML form or the query string of the URL.
 2. **getParameter():** A method of ServletRequest that returns the value of one parameter. Syntax: `String v = request.getParameter("name");`

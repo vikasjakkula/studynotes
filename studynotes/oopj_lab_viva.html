@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="light" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,18 +63,17 @@
 
 html{--bg:#fff;--card:#fff;--ink:#1c2330;--muted:#5b6678;--line:#cfd6e2;--accent:#1b55b5;--accent-soft:#e6edfa;--code-bg:#f4f6fa;--ok:#2b8a3e;--warn:#b45f06;--h2:#e6edfa}
 html[data-theme=light]{--bg:#fff;--card:#fff;--ink:#1c2330;--muted:#5b6678;--line:#cfd6e2;--accent:#1b55b5;--accent-soft:#e6edfa;--code-bg:#f4f6fa;--ok:#2b8a3e;--warn:#b45f06;--h2:#e6edfa}
-html[data-theme=dark]{--bg:#12161d;--card:#12161d;--ink:#e4e8ef;--muted:#a3aebd;--line:#39424f;--accent:#8db6ff;--accent-soft:#22304a;--code-bg:#1b212b;--ok:#4fbf6b;--warn:#e8b04f;--h2:#22304a;color-scheme:dark}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:112px;background:var(--bg)}
 body{font:17px/1.7 Inter,system-ui,Roboto,sans-serif;overflow-wrap:anywhere}
 header,.chips,.tools,main{max-width:800px}header{padding:18px 16px 8px}main{padding:8px 16px 90px}
 nav{background:#1b55b5;color:#fff;border:0}.chips a{color:#fff;background:transparent;border-color:#ffffff66}.chips a:active{background:#ffffff33}
 .tools button{background:transparent;color:#fff;border-color:#ffffff66;white-space:nowrap;min-height:38px}
-h2{font-size:1.3rem;line-height:1.3;border:0;padding:10px 12px;background:var(--h2);border-radius:8px;margin:2rem 0 .6rem}h3{font-size:1.13rem;color:var(--accent)}
+h2{font-size:1.32rem;line-height:1.35;margin:2.2rem 0 .7rem;padding:0 0 4px;color:var(--accent);background:none;border:0;border-bottom:4px double var(--accent);border-radius:0;text-align:center}h3{font-size:1.13rem;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 b,strong{color:inherit}summary{line-height:1.45;padding:13px 14px}li{margin:.35rem 0}
 @media(max-width:560px){.tools{flex-wrap:wrap}.tools input{flex:1 0 100%}.tools button{flex:1 0 auto}nav{max-height:none}html{scroll-padding-top:160px}}
 pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overflow-wrap:normal}
 </style>
-<script>try{document.documentElement.dataset.theme=localStorage.dsTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+
 </head>
 <body>
 
@@ -98,7 +97,7 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
     <input id="q" type="search" placeholder="Search: e.g. wait, serialization, ResultSet">
     <button id="expand">Open all</button>
     <button id="smaller" aria-label="Smaller text">A−</button>
-    <button id="bigger" aria-label="Bigger text">A+</button><button id="th">Dark</button>
+    <button id="bigger" aria-label="Bigger text">A+</button>
   </div>
 </nav>
 
@@ -158,7 +157,7 @@ public class TryCatchDemo {
   <div class="out">Error: / by zero
 finally block always runs
 Program continues...</div>
-  <ul><li>Without try-catch, the program would stop at <code>a / b</code>. With it, the program <b>continues normally</b>.</li></ul>
+  <ol><li>Without try-catch, the program would stop at <code>a / b</code>. With it, the program <b>continues normally</b>.</li></ol>
   </div></details>
 
   <details><summary>Program 2 — multiple catch clauses <span class="tag">lab record</span></summary><div class="in">
@@ -183,11 +182,11 @@ public class MultipleCatch {
 </script>
   <div class="out">Array index problem: Index 5 out of bounds for length 3
 End of program</div>
-  <ul>
+  <ol>
     <li>Only the <b>first matching</b> catch block runs.</li>
     <li><code>catch (Exception e)</code> must be <b>last</b>; if it came first, the more specific catches would be unreachable (compile error).</li>
     <li>On Java 8 the message is just <code>5</code>.</li>
-  </ul>
+  </ol>
   </div></details>
 
   <details><summary>Program 3 — throw, throws &amp; user-defined exception</summary><div class="in">
@@ -395,7 +394,7 @@ public class SyncDemo {
 }
 </script>
   <div class="out">Count = 2000</div>
-  <ul><li>Without <code>synchronized</code>, the count can come out <b>less than 2000</b> (a race condition).</li></ul>
+  <ol><li>Without <code>synchronized</code>, the count can come out <b>less than 2000</b> (a race condition).</li></ol>
   </div></details>
 
   <details><summary>Program 4 — Producer–Consumer with wait/notify (your class program) <span class="tag">must know</span></summary><div class="in">
@@ -1118,7 +1117,7 @@ public class MouseDemo extends Frame implements MouseListener {
 }
 </script>
   <div class="out">The label changes to Mouse Entered / Pressed / Released / Clicked at x, y / Exited.</div>
-  <ul><li>MouseListener has <b>5 methods</b>, and all must be written. For drag and move use <b>MouseMotionListener</b> (mouseDragged, mouseMoved).</li></ul>
+  <ol><li>MouseListener has <b>5 methods</b>, and all must be written. For drag and move use <b>MouseMotionListener</b> (mouseDragged, mouseMoved).</li></ol>
   </div></details>
 
   <details><summary>Program 4 — Key events using an Adapter class <span class="tag">lab record</span></summary><div class="in">
@@ -1155,7 +1154,7 @@ public class KeyDemo extends Frame {
 }
 </script>
   <div class="out">Typing "a" shows: Key pressed: a</div>
-  <ul><li>KeyListener has 3 methods: <b>keyPressed, keyReleased, keyTyped</b>. With KeyAdapter we override only the one we need.</li></ul>
+  <ol><li>KeyListener has 3 methods: <b>keyPressed, keyReleased, keyTyped</b>. With KeyAdapter we override only the one we need.</li></ol>
   </div></details>
 
   <details><summary>Program 5 — Calculator using GridLayout <span class="tag">lab record</span></summary><div class="in">
@@ -1392,7 +1391,7 @@ public class CreateInsert {
 }
 </script>
   <div class="out">2 rows inserted</div>
-  <ul><li>Running it a second time gives a <b>duplicate primary key</b> error (SQLIntegrityConstraintViolationException). Change the ids or delete the rows first.</li></ul>
+  <ol><li>Running it a second time gives a <b>duplicate primary key</b> error (SQLIntegrityConstraintViolationException). Change the ids or delete the rows first.</li></ol>
   </div></details>
 
   <details><summary>Program 2 — display records (SELECT + ResultSet) <span class="tag">must know</span></summary><div class="in">
@@ -1548,7 +1547,7 @@ public class PreparedDemo {
   </table></div>
 
   <h3>Last-minute one-liners</h3>
-  <div class="card"><ul>
+  <div class="card"><ol>
     <li><b>start()</b> creates a thread; <b>run()</b> alone does not.</li>
     <li><b>wait()</b> releases the lock; <b>sleep()</b> does not.</li>
     <li>wait/notify are in <b>Object</b> and need <b>synchronized</b> code.</li>
@@ -1561,12 +1560,12 @@ public class PreparedDemo {
     <li>Adapter class = empty listener methods; override only what you need.</li>
     <li>JDBC steps: <b>load driver → connect → statement → execute → close</b>.</li>
     <li>executeQuery → ResultSet (SELECT); executeUpdate → int (INSERT, UPDATE, DELETE).</li>
-  </ul></div>
+  </ol></div>
 </section>
 
 </main>
 
-<footer>All the best for the lab exam 👍 — tap a topic chip to jump, or search for a keyword.</footer>
+<footer>All the best for the lab exam — tap a topic chip to jump, or search for a keyword.</footer>
 
 <script>
   // Turn each raw Java block into a <pre> with a Copy button (no HTML escaping needed in the source).
@@ -1625,7 +1624,6 @@ public class PreparedDemo {
   document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
   document.getElementById('bigger').addEventListener('click', function () { setSize(size + 1); });
 </script>
-<script id="tpljs">(function(){var H=document.documentElement,b=document.getElementById('th');function set(t){H.dataset.theme=t;b.textContent=t=='dark'?'\u2600 Light':'\ud83c\udf19 Dark'}set(H.dataset.theme||'light');b.onclick=function(){var t=H.dataset.theme=='dark'?'light':'dark';set(t);try{localStorage.dsTheme=t}catch(e){}};
-document.querySelectorAll('main table').forEach(function(t){if(t.closest('.tw'))return;var w=document.createElement('div');w.className='tw';w.style.overflowX='auto';t.parentNode.insertBefore(w,t);w.appendChild(t)})})();</script>
+<script id="tpljs">(function(){document.querySelectorAll('main table').forEach(function(t){if(t.closest('.tw'))return;var w=document.createElement('div');w.className='tw';w.style.overflowX='auto';t.parentNode.insertBefore(w,t);w.appendChild(t)})})();</script>
 </body>
 </html>
