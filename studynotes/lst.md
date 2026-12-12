@@ -1,144 +1,459 @@
 # Logic and Switching Theory
 
+Each unit has the question bank answers first (Q1, Q2, ...), then concepts in short, then 2 mark answers.
+
 ## Unit 1 - Number Systems and Boolean Algebra
 
-### Information representation
-**Def:** A **digital system** represents information with discrete values, 0 and 1 (bits).
+### Q1. Convert (37.125), (369.3125), (47.625), (59), (16.5) from decimal to binary, octal and hex
 
-- **Analog** = continuous values; **digital** = discrete values (HIGH = 1, LOW = 0).
-- **Bit** = one binary digit, **nibble** = 4 bits, **byte** = 8 bits, **word** = group of bytes handled together.
-- Why binary: devices with two states are simple and noise does not disturb easily.
-- Digital systems process **numbers, letters and symbols** by coding them into groups of bits (binary codes like BCD, ASCII).
-- **Advantages of digital:** more accurate, easy to store, less affected by noise, easy to design with ICs.
+**Method:**
 
-### Computer structure
+1. **Integer part:** divide by 2 again and again; read the remainders from **bottom to top**.
+2. **Fraction part:** multiply by 2 again and again; read the integer parts from **top to bottom**.
+3. **Binary to octal:** make groups of **3 bits** on both sides of the point.
+4. **Binary to hex:** make groups of **4 bits** on both sides of the point.
 
-<img src="images/lst/u1_digital_computer.png" alt="Block diagram of digital computer" width="380">
+**(a) $(37.125)_{10}$**
 
-*Fig: Block diagram of digital computer*
-
-**Def:** A **digital computer** is a programmable digital system that processes binary information.
-
-- **CPU** = datapath + control unit.
-- **Datapath:** does the operations (ALU and registers).
-- **Control unit:** tells the datapath what to do, step by step.
-- **Memory:** stores programs, input, output and intermediate data.
-- **I/O devices:** keyboard, monitor etc. All are joined by a bus. Other blocks: FPU, MMU, cache.
-
-### Number systems
-**Def:** A number system with **base (radix) r** uses r symbols 0 to r − 1. It is positional (weighted): each digit has a weight which is a power of r.
-
-> $N=\sum a_i\,r^i$
-
-| System | Base | Symbols | Ex |
-|---|---|---|---|
-| Binary | 2 | 0, 1 | $(1011)_2$ |
-| Octal | 8 | 0 to 7 | $(27)_8$ |
-| Decimal | 10 | 0 to 9 | $(25)_{10}$ |
-| Hexadecimal | 16 | 0 to 9, A to F | $(1F)_{16}$ |
-
-**Signed numbers and ranges:** (imp)
-
-| Representation | n-bit range | 4-bit range | Zeros |
-|---|---|---|---|
-| Unsigned | 0 to $2^n-1$ | 0 to 15 | one |
-| Sign-magnitude | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | −7 to +7 | two (+0, −0) |
-| 1's complement | $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ | −7 to +7 | two |
-| 2's complement | $-2^{n-1}$ to $+(2^{n-1}-1)$ | −8 to +7 | one |
-
-- MSB = 0 positive, MSB = 1 negative.
-- **1's complement:** change every 1 to 0 and 0 to 1.
-- **2's complement:** 1's complement + 1. Shortcut: from LSB keep all bits up to the first 1, complement the rest. Ex: 01100100 → 10011100.
-- 2's complement has only one zero, so it is unambiguous.
-- **Overflow:** result goes outside the range. Happens when two numbers of same sign give a result of opposite sign.
-
-**Ex: $-17$ in 6 bits:** $+17=010001$. Sign-magnitude 110001, 1's complement 101110, 2's complement 101111.
-
-**Rule for carry:** 1's complement: add the **end-around carry** back. 2's complement: **discard** the end carry.
-
-**Q. Find $(-69)+(+28)$ using 1's and 2's complement.** (imp)
-
-**Sol:** 8 bits: $+69=01000101$, $+28=00011100$.
-
-1. 2's complement: $-69=10111010+1=10111011$.
-2. $10111011+00011100=11010111$. No carry and MSB = 1, so the answer is negative.
-3. 2's complement of 11010111 = 00101001 = 41.
-4. 1's complement: $-69=10111010$; $10111010+00011100=11010110$. No carry, so negative.
-5. 1's complement of 11010110 = 00101001 = 41.
-
-**∴ answer = −41 in both methods.**
-
-If the answer is positive: $69-28=01000101+11100100=1\,00101001$, discard the carry, +41.
-
-**Binary rules:** 0+0 = 0, 0+1 = 1, 1+1 = 0 carry 1; 0−0 = 0, 1−0 = 1, 1−1 = 0, 0−1 = 1 borrow 1.
-
-**Q. Add $(59F)_{16}$ and $(E46)_{16}$.** (imp)
-
-**Sol:**
-
-1. F + 6 = 21 = 16 + 5, write 5 carry 1.
-2. 9 + 4 + 1 = 14 = E.
-3. 5 + E = 19 = 16 + 3, write 3 carry 1.
-
-**∴ $(13E5)_{16}$.**
-
-### Conversion between bases (imp)
-
-**Definition:** A number system with base (radix) r uses r digits 0 to r − 1, and each position has a weight that is a power of r. Conversion is changing a number from one base to another without changing its value.
-
-| From → to | Method |
-|---|---|
-| Any → decimal | Multiply each digit by its weight and add |
-| Decimal → any | Integer: divide by r, read remainders bottom to top. Fraction: multiply by r, read top to bottom |
-| Binary ↔ octal | Group 3 bits from the point |
-| Binary ↔ hex | Group 4 bits from the point |
-| Octal ↔ hex | Go through binary |
-
-**Q. Convert $(37.125)_{10}$ to binary, octal and hexadecimal.** (imp)
-
-**Sol:**
-
-1. 37 ÷ 2: 18 r 1, 9 r 0, 4 r 1, 2 r 0, 1 r 0, 0 r 1. Read upward: 100101.
-2. 0.125 × 2 = 0.25 (0), 0.25 × 2 = 0.5 (0), 0.5 × 2 = 1.0 (1). So .001.
+1. 37 ÷ 2 = 18 r 1, 18 ÷ 2 = 9 r 0, 9 ÷ 2 = 4 r 1, 4 ÷ 2 = 2 r 0, 2 ÷ 2 = 1 r 0, 1 ÷ 2 = 0 r 1. So 37 = 100101.
+2. 0.125 × 2 = 0.25 (0), 0.25 × 2 = 0.5 (0), 0.5 × 2 = 1.0 (1). So 0.125 = .001.
 3. Binary = $(100101.001)_2$.
 4. Octal: 100 101 . 001 = $(45.1)_8$.
 5. Hex: 0010 0101 . 0010 = $(25.2)_{16}$.
 
-**More answers:**
+**(b) $(369.3125)_{10}$**
 
-| Number | Answer |
-|---|---|
-| $(47.625)_{10}$ | $(101111.101)_2=(57.5)_8=(2F.A)_{16}$ |
-| $(369.3125)_{10}$ | $(101110001.0101)_2=(561.24)_8=(171.5)_{16}$ |
-| $(59)_{10}$ | $(111011)_2=(73)_8=(3B)_{16}$ |
-| $(16.5)_{10}$ | $(10000.1)_2=(20.4)_8=(10.8)_{16}$ |
-| $(873.75)_{10}$ | $(1101101001.11)_2=(369.C)_{16}$ |
-| $(974.35)_{10}$ | $(1716.2631)_8$ |
-| $(53.1575)_{10}$ | $(110101.001010)_2=(65.1205)_8$ |
-| $(52.4)_8$ | $(101010.1)_2=(42.5)_{10}$ |
-| $(25.4)_8$ | $(10101.1)_2=(21.5)_{10}$ |
-| $(326.5)_8$ | $(214.625)_{10}=(11010110.101)_2=(D6.A)_{16}$ |
-| $(615)_8$ | $(110001101)_2=(18D)_{16}$ |
-| $(AB6.13)_{16}$ | $(5266.046)_8$ |
-| $(1101011)_2$ | $(6B)_{16}$ |
-| $(10010.1011)_2$ | $(22.54)_8$ |
+1. 369 ÷ 2 = 184 r 1, 92 r 0, 46 r 0, 23 r 0, 11 r 1, 5 r 1, 2 r 1, 1 r 0, 0 r 1. So 369 = 101110001.
+2. 0.3125 × 2 = 0.625 (0), 1.25 (1), 0.5 (0), 1.0 (1). So .0101.
+3. Binary = $(101110001.0101)_2$.
+4. Octal: 101 110 001 . 010 100 = $(561.24)_8$.
+5. Hex: 0001 0111 0001 . 0101 = $(171.5)_{16}$.
 
-**Q. Find r if $(365)_r=(194)_{10}$.** (imp)
+**(c) $(47.625)_{10}$**
 
-**Sol:**
+1. 47 ÷ 2 = 23 r 1, 11 r 1, 5 r 1, 2 r 1, 1 r 0, 0 r 1. So 47 = 101111.
+2. 0.625 × 2 = 1.25 (1), 0.5 (0), 1.0 (1). So .101.
+3. Binary = $(101111.101)_2$.
+4. Octal: 101 111 . 101 = $(57.5)_8$.
+5. Hex: 0010 1111 . 1010 = $(2F.A)_{16}$.
 
-1. $3r^2+6r+5=194$
-2. $3r^2+6r-189=0$, so $r^2+2r-63=0$
-3. $(r+9)(r-7)=0$, r must be positive.
+**(d) $(59)_{10}$**
 
-**∴ r = 7.** Check: 3(49) + 6(7) + 5 = 194.
+1. 59 ÷ 2 = 29 r 1, 14 r 1, 7 r 0, 3 r 1, 1 r 1, 0 r 1. So 59 = 111011.
+2. Octal: 111 011 = $(73)_8$.
+3. Hex: 0011 1011 = $(3B)_{16}$.
 
-### Binary codes
-**Definition:** A binary code is a group of n bits used to represent up to $2^n$ distinct elements (decimal digits, letters, symbols).
+**(e) $(16.5)_{10}$**
 
-**Weighted code:** each position has a fixed weight. Ex: 8421 (BCD), 2421, 5421, 5211.
+1. 16 = 10000 and 0.5 × 2 = 1.0 (1), so binary = $(10000.1)_2$.
+2. Octal: 010 000 . 100 = $(20.4)_8$.
+3. Hex: 0001 0000 . 1000 = $(10.8)_{16}$.
 
-**Unweighted code:** positions have no weight. Ex: Excess-3, Gray code.
+| Decimal | Binary | Octal | Hex |
+|---|---|---|---|
+| 37.125 | 100101.001 | 45.1 | 25.2 |
+| 369.3125 | 101110001.0101 | 561.24 | 171.5 |
+| 47.625 | 101111.101 | 57.5 | 2F.A |
+| 59 | 111011 | 73 | 3B |
+| 16.5 | 10000.1 | 20.4 | 10.8 |
+
+Check: $(25.2)_{16}$ $=2\times16+5+2/16$ $=37.125$.
+
+### Q2. Convert $(52.4)_8$ and $(25.4)_8$ to binary and decimal
+
+**Method:** octal to binary: write each octal digit as **3 bits**. Octal to decimal: multiply each digit by its weight $8^i$ and add.
+
+**(a) $(52.4)_8$**
+
+1. Binary: 5 = 101, 2 = 010, 4 = 100, so $(101010.100)_2=(101010.1)_2$.
+2. Decimal: $5\times8^1+2\times8^0+4\times8^{-1}$ $=40+2+0.5$.
+3. **∴ $(52.4)_8=(101010.1)_2=(42.5)_{10}$.**
+
+**(b) $(25.4)_8$**
+
+1. Binary: 2 = 010, 5 = 101, 4 = 100, so $(010101.100)_2=(10101.1)_2$.
+2. Decimal: $2\times8+5+4/8=16+5+0.5$.
+3. **∴ $(25.4)_8=(10101.1)_2=(21.5)_{10}$.**
+
+### Q3. Convert $(326.5)_8$ into decimal, binary and hexadecimal
+
+1. **Decimal:** $3\times8^2+2\times8^1+6\times8^0+5\times8^{-1}$ $=192+16+6+0.625=214.625$.
+2. **Binary:** 3 = 011, 2 = 010, 6 = 110, 5 = 101, so $(011\,010\,110.101)_2$ $=(11010110.101)_2$.
+3. **Hex:** group 4 bits from the point: 1101 0110 . 1010 = D 6 . A.
+4. Check: $(D6.A)_{16}$ $=13\times16+6+10/16$ $=208+6+0.625$ $=214.625$.
+
+**∴ $(326.5)_8$ $=(214.625)_{10}$ $=(11010110.101)_2$ $=(D6.A)_{16}$.**
+
+### Q4. Convert $(1101011)_2$ to hexadecimal
+
+1. Make groups of 4 bits from the right (add 0s on the left): 0110 1011.
+2. 0110 = 6 and 1011 = B.
+3. Check: $(1101011)_2=64+32+8+2+1=107$ and $(6B)_{16}=6\times16+11=107$.
+
+**∴ $(1101011)_2=(6B)_{16}$.**
+
+### Q5. Convert $(53.1575)_{10}$ to base 2 and base 8
+
+**Base 2:**
+
+1. 53 ÷ 2 = 26 r 1, 13 r 0, 6 r 1, 3 r 0, 1 r 1, 0 r 1. So 53 = 110101.
+2. 0.1575 × 2 = 0.315 (0); 0.63 (0); 1.26 (1); 0.52 (0); 1.04 (1); 0.08 (0).
+3. **$(53.1575)_{10}\approx(110101.001010)_2$** (6 bits of fraction).
+
+**Base 8:**
+
+1. 53 ÷ 8 = 6 r 5, 6 ÷ 8 = 0 r 6. So 53 = 65.
+2. 0.1575 × 8 = 1.26 (1); 0.26 × 8 = 2.08 (2); 0.08 × 8 = 0.64 (0); 0.64 × 8 = 5.12 (5).
+3. **$(53.1575)_{10}\approx(65.1205)_8$.**
+
+Note: the fraction does not end, so we stop after 4 to 6 digits.
+
+### Q6. Determine the value of r if $(365)_r=(194)_{10}$
+
+1. Expand: $3r^2+6r+5=194$.
+2. $3r^2+6r-189=0$. Divide by 3: $r^2+2r-63=0$.
+3. Factorise: $(r+9)(r-7)=0$, so r = −9 or r = 7.
+4. Base cannot be negative, and the digit 6 needs r > 6.
+5. Check: $3(49)+6(7)+5=147+42+5=194$.
+
+**∴ r = 7.**
+
+### Q7. Represent 694 and 835 in BCD and show the steps of their sum
+
+**BCD:** each decimal digit is written in 4 bits.
+
+- 694 = 0110 1001 0100
+- 835 = 1000 0011 0101
+
+**Rule:** add the digits in binary. If the sum is > 9 or a carry comes out, add 6 (0110).
+
+| Digit | Binary sum | > 9? | Corrected | Result |
+|---|---|---|---|---|
+| Units | 0100 + 0101 = 1001 | No | 1001 | 9, carry 0 |
+| Tens | 1001 + 0011 = 1100 | Yes | 1100 + 0110 = 1 0010 | 2, carry 1 |
+| Hundreds | 0110 + 1000 + 1 = 1111 | Yes | 1111 + 0110 = 1 0101 | 5, carry 1 |
+| Thousands | carry 1 | – | 0001 | 1 |
+
+**∴ Sum = 0001 0101 0010 1001 = (1529) in BCD.** Check: 694 + 835 = 1529.
+
+### Q8. Perform hexadecimal addition 59F + E46
+
+| Column | Sum | Write | Carry |
+|---|---|---|---|
+| 1st | F + 6 = 15 + 6 = 21 = 16 + 5 | 5 | 1 |
+| 2nd | 9 + 4 + 1 = 14 | E | 0 |
+| 3rd | 5 + E = 5 + 14 = 19 = 16 + 3 | 3 | 1 |
+| 4th | carry | 1 | |
+
+Check: $(59F)_{16}=1439$, $(E46)_{16}=3654$, 1439 + 3654 = 5093 = $(13E5)_{16}$.
+
+**∴ $(59F)_{16}+(E46)_{16}=(13E5)_{16}$.**
+
+### Q9. Prove that the dual of exclusive-OR is also its complement
+
+**Duality:** change + to · and · to + (and 0 to 1).
+
+1. $X\oplus Y=XY'+X'Y$
+2. Dual: $(X+Y')(X'+Y)$
+3. Multiply: $XX'+XY+Y'X'+Y'Y$
+4. $XX'=0$ and $YY'=0$, so dual $=XY+X'Y'$.
+5. $XY+X'Y'$ is **EX-NOR**, and EX-NOR $=(X\oplus Y)'$.
+
+| X | Y | $X\oplus Y$ | Dual $XY+X'Y'$ |
+|---|---|---|---|
+| 0 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+**∴ Dual of XOR = XNOR = complement of XOR. Hence proved.**
+
+### Q10. Draw the equivalent AND, OR, NOT gates using NAND gates
+
+<img src="images/lst/u1_universal_gates_nand.png" alt="Basic gates using NAND only" width="380">
+
+*Fig: Basic gates using NAND only*
+
+1. **NOT:** join both inputs of a NAND: $(A\cdot A)'=A'$. **1 NAND.**
+2. **AND:** NAND followed by a NAND inverter: $((AB)')'=AB$. **2 NAND.**
+3. **OR:** invert each input with a NAND, then NAND them: $(A'B')'=A+B$ (DeMorgan). **3 NAND.**
+4. NOR = OR + inverter = **4 NAND**.
+5. NAND is a **universal gate** because AND, OR and NOT can all be made with it.
+
+### Q11. Realize X-NOR gate using only NAND gates
+
+**XNOR:** $Y=(A\oplus B)'=AB+A'B'$.
+
+1. Gate 1: $P=(AB)'$.
+2. Gate 2: $Q=(A\cdot P)'=(A(AB)')'$.
+3. Gate 3: $R=(B\cdot P)'=(B(AB)')'$.
+4. Gate 4: $(QR)'$ $=A(AB)'+B(AB)'$ $=A(A'+B')+B(A'+B')$ $=AB'+A'B$ $=A\oplus B$.
+5. Gate 5: NAND with inputs joined inverts it: $(A\oplus B)'$.
+
+| A | B | P | Q | R | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 1 | 1 | 0 | 1 |
+
+**∴ XNOR needs 5 NAND gates (XOR needs 4).**
+
+### Q12. Realize basic gates using only NOR gates
+
+<img src="images/lst/u1_universal_gates_nor.png" alt="Basic gates using NOR only" width="380">
+
+*Fig: Basic gates using NOR only*
+
+1. **NOT:** join both inputs of a NOR: $(A+A)'=A'$. **1 NOR.**
+2. **OR:** NOR followed by a NOR inverter: $((A+B)')'=A+B$. **2 NOR.**
+3. **AND:** invert each input with a NOR, then NOR them: $(A'+B')'=AB$ (DeMorgan). **3 NOR.**
+4. NAND = AND + inverter = **4 NOR**.
+5. NOR is also a **universal gate**.
+
+### Q13. Draw the logic diagram and functional table for universal gates
+
+<img src="images/lst/u1_logic_gates.png" alt="Logic gates" width="380">
+
+*Fig: Logic gate symbols (NAND = AND with bubble, NOR = OR with bubble)*
+
+**Universal gate:** a gate with which **any** Boolean function (and all basic gates) can be built. NAND and NOR are universal gates.
+
+| A | B | NAND $(AB)'$ | NOR $(A+B)'$ |
+|---|---|---|---|
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+
+1. **NAND** = AND followed by NOT. Output is 0 only when **all inputs are 1**.
+2. **NOR** = OR followed by NOT. Output is 1 only when **all inputs are 0**.
+3. NAND = invert-OR ($A'+B'$), NOR = invert-AND ($A'B'$), by DeMorgan.
+4. SOP circuits are made with NAND-NAND; POS circuits with NOR-NOR.
+5. They are cheap and fast in IC technology, so most ICs use them (7400 NAND, 7402 NOR).
+
+### Q14. Write DeMorgan's law and prove it
+
+**Theorem 1:** the complement of a sum is the product of the complements.
+
+**Theorem 2:** the complement of a product is the sum of the complements.
+
+> $(X+Y)'$ $=X'\cdot Y',$ $(X\cdot Y)'$ $=X'+Y'$
+
+**Proof by truth table:**
+
+| X | Y | $X+Y$ | $(X+Y)'$ | $X'Y'$ | $XY$ | $(XY)'$ | $X'+Y'$ |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
+
+1. Column $(X+Y)'$ = column $X'Y'$, so theorem 1 is proved.
+2. Column $(XY)'$ = column $X'+Y'$, so theorem 2 is proved.
+3. **Algebraic proof:** $(X+Y)+X'Y'$ $=(X+Y+X')(X+Y+Y')$ $=1\cdot1$ $=1$ and $(X+Y)\cdot X'Y'=XX'Y'+YX'Y'=0$. So $X'Y'$ is the complement of $(X+Y)$.
+4. For n variables: $(A+B+C)'=A'B'C'$ and $(ABC)'=A'+B'+C'$.
+5. Use: NAND = bubbled OR, NOR = bubbled AND; finding the complement of a function.
+
+### Q15. Specify the rules used to perform addition of two BCD numbers
+
+1. Write each decimal digit in 4-bit BCD (0000 to 1001).
+2. Add the two BCD digits (and any carry) using **binary addition**.
+3. If the 4-bit sum is **≤ 9 (1001) and no carry**, the result is a valid BCD digit.
+4. If the sum is **> 9** (1010 to 1111), it is invalid: **add 6 (0110)**.
+5. If a **carry** comes out of the 4 bits (sum 16 to 19), **add 6 (0110)** also.
+6. The carry produced is added to the next higher BCD digit.
+
+Ex: 8 + 7 = 1000 + 0111 = 1111 (> 9), + 0110 = 1 0101 = 15.
+
+### Q16. Express $F=xy+x'z$ in sum-of-products and product-of-sums form
+
+**SOP (sum of minterms):**
+
+1. Missing variable: multiply by $(z+z')$ and $(y+y')$.
+2. $F$ $=xy(z+z')+x'z(y+y')$ $=xyz+xyz'+x'yz+x'y'z$
+3. $=m_7+m_6+m_3+m_1$
+
+**∴ $F=\Sigma m(1,3,6,7)$.**
+
+**POS (product of maxterms):**
+
+1. Use distributive law $A+BC=(A+B)(A+C)$: $xy+x'z$ $=(xy+x')(xy+z)$ $=(x+x')(y+x')(x+z)(y+z)$
+2. $=(x'+y)(x+z)(y+z)$; $(y+z)$ is the consensus term, so $F=(x+z)(x'+y)$.
+3. Add missing variable: $(x+z+yy')(x'+y+zz')$
+4. $=(x+y+z)(x+y'+z)$ $(x'+y+z)(x'+y+z')$ $=M_0M_2M_4M_5$
+
+**∴ $F=\Pi M(0,2,4,5)$.** Check: missing numbers of Σ(1,3,6,7) are 0, 2, 4, 5.
+
+### Q17. Find the minterms of $F(X,Y,Z)=XY+XZ+X'YZ$
+
+1. $XY=XY(Z+Z')=XYZ+XYZ'=m_7+m_6$
+2. $XZ=XZ(Y+Y')=XYZ+XY'Z=m_7+m_5$
+3. $X'YZ=m_3$
+4. Add and remove the repeated $m_7$.
+
+| X Y Z | 011 | 101 | 110 | 111 |
+|---|---|---|---|---|
+| F | 1 | 1 | 1 | 1 |
+
+**∴ $F$ $=\Sigma m(3,5,6,7)$ $=X'YZ+XY'Z+XYZ'+XYZ$.**
+
+### Q18. Express $F(x,y,z)=xy'+yz'$ in canonical sum of products form
+
+1. $xy'=xy'(z+z')=xy'z+xy'z'=m_5+m_4$
+2. $yz'=yz'(x+x')=xyz'+x'yz'=m_6+m_2$
+3. Add: $F=x'yz'+xy'z'+xy'z+xyz'$
+
+**∴ $F=\Sigma m(2,4,5,6)$.**
+
+### Q19. Convert $F(a,b,c)=a'b+b'c+ac$ into canonical form
+
+1. $a'b=a'b(c+c')=a'bc+a'bc'=m_3+m_2$
+2. $b'c=b'c(a+a')=ab'c+a'b'c=m_5+m_1$
+3. $ac=ac(b+b')=abc+ab'c=m_7+m_5$
+4. Remove repeated $m_5$.
+
+**∴ Canonical SOP: $F$ $=\Sigma m(1,2,3,5,7)$ $=a'b'c+a'bc'+a'bc+ab'c+abc$.**
+
+**Canonical POS: $F$ $=\Pi M(0,4,6)$ $=(a+b+c)(a'+b+c)(a'+b'+c)$.**
+
+### Q20. Convert $F(x,y,z)=xyz+xy'z'$ into product of maxterms
+
+1. $xyz=m_7$ and $xy'z'=m_4$, so $F=\Sigma m(4,7)$.
+2. Maxterms are the numbers **missing** from the minterm list: 0, 1, 2, 3, 5, 6.
+3. $F=M_0M_1M_2M_3M_5M_6$
+
+**∴ $F$ $=\Pi M(0,1,2,3,5,6)$ $=(x+y+z)(x+y+z')$ $(x+y'+z)(x+y'+z')$ $(x'+y+z')(x'+y'+z)$.**
+
+### Q21. Express the complement of $F(x,y,z)=\Sigma(0,3,6,7)$ and draw the logic diagram
+
+1. $F'$ has the minterms **not in F**: $F'=\Sigma m(1,2,4,5)$.
+2. $F'=x'y'z+x'yz'+xy'z'+xy'z$
+3. Simplify: $xy'z'+xy'z=xy'$, and $x'y'z+xy'z=y'z$.
+4. $F'=xy'+y'z+x'yz'$
+5. In POS form: $F'=\Pi M(0,3,6,7)$.
+
+**∴ $F'$ $=\Sigma m(1,2,4,5)$ $=xy'+y'z+x'yz'$.**
+
+**Logic diagram:**
+
+1. Three NOT gates give $x'$, $y'$, $z'$.
+2. AND-1 inputs x, y' → $xy'$. AND-2 inputs y', z → $y'z$. AND-3 inputs x', y, z' → $x'yz'$.
+3. One 3-input OR gate adds the three AND outputs to give $F'$.
+
+### Q22. Given $F(x,y,z)=x'y+xyz'$: truth table, $F'$, show $F\cdot F'=0$ and $F+F'=1$
+
+**(i) Truth table:** $x'y$ gives $m_2,m_3$; $xyz'$ gives $m_6$.
+
+| x | y | z | $x'y$ | $xyz'$ | F | F' |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+**(ii) $F'$:**
+
+1. $F=y(x'+xz')=y(x'+z')$
+2. DeMorgan: $F'=y'+(x'+z')'=y'+xz$
+3. Check: $F'=\Sigma(0,1,4,5,7)$ = rows where F = 0.
+
+**(iii) $F\cdot F'=0$:**
+
+1. $F\cdot F'=y(x'+z')\,(y'+xz)$
+2. $=yy'(x'+z')+y\,xz\,(x'+z')$
+3. $=0+xyz\,x'+xyz\,z'=0+0=0$
+
+**(iv) $F+F'=1$:**
+
+1. $F+F'=y(x'+z')+y'+xz$
+2. $y(x'+z')+y'$ $=(y+y')(x'+z'+y')$ $=x'+z'+y'$ (since $A'+AB=A'+B$)
+3. $F+F'$ $=x'+y'+z'+xz$ $=(xz)'+xz+y'$ $=1+y'$ $=1$
+
+Also from the table, F and F' are never 1 together and one of them is always 1. **Hence proved.**
+
+### Q23. Write the Boolean expression for the given truth table and draw the logic diagram
+
+| a | b | x | y |
+|---|---|---|---|
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+
+**Output x:**
+
+1. x = 1 in rows 00 and 10: $x=a'b'+ab'$
+2. $=b'(a'+a)=b'$
+
+**Output y:**
+
+1. y = 1 in rows 01, 10, 11: $y=a'b+ab'+ab$
+2. y = 0 only in row 00, so $y'=a'b'$ and $y=(a'b')'=a+b$
+
+**∴ $x=b'$ and $y=a+b$.**
+
+**Logic diagram:** b goes to a NOT gate to give x; a and b go to a 2-input OR gate to give y. Only 2 gates are needed.
+
+### Q24. Explain the significance of parity bit
+
+**Parity bit:** an **extra bit** added to a binary message so that the total number of 1s becomes even (even parity) or odd (odd parity).
+
+1. It is used to **detect errors** during transmission of data.
+2. **Even parity:** total 1s (data + parity) is even. **Odd parity:** total 1s is odd.
+3. Ex: data 1011001 has four 1s. Even parity bit = 0 (01011001); odd parity bit = 1 (11011001).
+4. The **parity generator** at the sender makes the bit; it is the XOR of the data bits.
+5. The **parity checker** at the receiver counts the 1s again. If the parity is wrong, an error has occurred.
+6. It detects any **single-bit (odd number of) errors**.
+7. Limitation: it cannot detect two-bit errors and cannot **correct** the error (it cannot find which bit is wrong).
+
+### Q25. What do you understand by ASCII?
+
+**ASCII:** American Standard Code for Information Interchange. It is the standard **alphanumeric code** used to represent letters, digits and symbols in computers.
+
+1. It is a **7-bit code**, so it represents $2^7=128$ characters.
+2. 94 are **printable** characters: 26 capital letters, 26 small letters, 10 digits and 32 special symbols.
+3. 34 are **control characters** (non-printing): format effectors (BS, CR, LF), information separators and communication control (STX, ETX, ACK).
+4. Examples: 'A' = $41_{16}$ = 100 0001, 'a' = $61_{16}$, '0' = $30_{16}$, space = $20_{16}$.
+5. Stored in one byte; the 8th bit is used as a **parity bit** or for extended characters.
+6. Other alphanumeric code: EBCDIC (8-bit, used by IBM).
+
+### Unit 1 - Concepts in short
+
+#### Number systems and complements
+**Def:** A number system with **base (radix) r** uses r symbols 0 to r − 1. It is positional: each digit has a weight which is a power of r.
+
+> $N=\sum a_i\,r^i$
+
+| System | Base | Symbols |
+|---|---|---|
+| Binary | 2 | 0, 1 |
+| Octal | 8 | 0 to 7 |
+| Decimal | 10 | 0 to 9 |
+| Hexadecimal | 16 | 0 to 9, A to F |
+
+| Representation | n-bit range | 4-bit range |
+|---|---|---|
+| Unsigned | 0 to $2^n-1$ | 0 to 15 |
+| Sign-magnitude | $-(2^{n-1}-1)$ to $2^{n-1}-1$ | −7 to +7 |
+| 1's complement | $-(2^{n-1}-1)$ to $2^{n-1}-1$ | −7 to +7 |
+| 2's complement | $-2^{n-1}$ to $2^{n-1}-1$ | −8 to +7 |
+
+1. **Bit** = 1 binary digit, **nibble** = 4 bits, **byte** = 8 bits.
+2. **1's complement:** change every 0 to 1 and 1 to 0. **2's complement:** 1's complement + 1.
+3. Sign-magnitude and 1's complement have two zeros; 2's complement has only one.
+4. In 1's complement subtraction add the **end-around carry**; in 2's complement **discard** the end carry.
+5. No end carry means the answer is negative: take its complement and put a − sign.
+6. **Overflow:** two numbers of the same sign give a result of the opposite sign.
+
+**Ex: (−69) + (+28) in 8 bits:** −69 = 10111011 (2's complement). 10111011 + 00011100 = 11010111. MSB = 1, so negative; 2's complement of 11010111 = 00101001 = 41. **∴ −41.**
+
+#### Binary codes
+**Def:** A binary code is a group of n bits that represents up to $2^n$ distinct elements.
 
 | Decimal | 8421 | 2421 | Excess-3 | Gray |
 |---|---|---|---|---|
@@ -153,711 +468,1089 @@ If the answer is positive: $69-28=01000101+11100100=1\,00101001$, discard the ca
 | 8 | 1000 | 1110 | 1011 | 1100 |
 | 9 | 1001 | 1111 | 1100 | 1101 |
 
-- **Excess-3:** add 3 to each decimal digit, then write in BCD. It is self-complementing. Ex: 82 → 1011 0101.
-- **Gray code:** only **one bit changes** between two consecutive numbers (unit distance code). Used in K-map.
-- **Binary to Gray:** keep MSB; next Gray bit = XOR of two neighbouring binary bits. Ex: 1001101 → 1101011.
-- **Gray to binary:** keep MSB; next binary bit = previous binary bit XOR next Gray bit. Ex: 1101 → 1001; 1101011 → 1001101.
-- **Alphanumeric codes:** for letters, digits and symbols. Ex: ASCII (7-bit), EBCDIC (8-bit, IBM).
+1. **Weighted codes:** each position has a fixed weight (8421, 2421, 5421).
+2. **Unweighted codes:** Excess-3 and Gray.
+3. **Excess-3** = BCD + 3; it is **self-complementing**.
+4. **Gray code:** only **one bit changes** between consecutive numbers (unit distance code).
+5. **Binary to Gray:** keep MSB; each next Gray bit = XOR of two neighbouring binary bits. Ex: 1001101 → 1101011.
+6. **Gray to binary:** keep MSB; next binary bit = previous binary bit XOR next Gray bit.
+7. **BCD subtraction:** add the 10's complement of the subtrahend and discard the carry. Ex: 85 − 37 = 85 + 63 = 148 → 48.
 
-### BCD addition and subtraction (imp)
-**Def:** **BCD (8421 code)** writes each decimal digit in **4 bits** (0000 to 1001). 1010 to 1111 are invalid. BCD is not same as binary: 12 is 1100 in binary but 0001 0010 in BCD.
+#### Digital computer and information
+<img src="images/lst/u1_digital_computer.png" alt="Block diagram of digital computer" width="380">
 
-Other: **BCO** = binary coded octal (3 bits), **BCH** = binary coded hexadecimal (4 bits).
+*Fig: Block diagram of digital computer*
 
-**Rules of BCD addition:**
+1. A **digital system** uses discrete values 0 and 1; an analog system uses continuous values.
+2. **CPU** = datapath (ALU + registers) + control unit.
+3. **Memory** stores program and data; **I/O** devices connect with the user; all are joined by a bus.
+4. Binary is used because two-state devices are simple, reliable and less affected by noise.
+5. Digital information is coded in bits: numbers (binary, BCD), letters (ASCII).
 
-1. Add the digits in binary.
-2. If the sum is ≤ 9 and no carry, it is correct.
-3. If the sum is **> 9 or there is a carry, add 6 (0110)**.
-4. Pass the carry to the next digit.
+#### Boolean algebra postulates and laws
+**Def:** Boolean algebra (George Boole, 1854) is the algebra of binary variables with the operations AND, OR and NOT.
 
-**Q. Add 694 and 835 in BCD.** (imp)
+**Huntington postulates:** closure, identity ($a+0=a$, $a\cdot1=a$), commutative, distributive ($a+bc=(a+b)(a+c)$), complement ($a+a'=1$, $aa'=0$), and at least two distinct elements.
 
-**Sol:**
+| Law | OR form | AND form |
+|---|---|---|
+| Identity | $X+0=X$ | $X\cdot1=X$ |
+| Null | $X+1=1$ | $X\cdot0=0$ |
+| Idempotent | $X+X=X$ | $XX=X$ |
+| Complement | $X+X'=1$ | $XX'=0$ |
+| Involution | $(X')'=X$ | |
+| Absorption | $X+XY=X$ | $X(X+Y)=X$ |
+| Simplification | $X+X'Y=X+Y$ | $X(X'+Y)=XY$ |
+| Consensus | $XY+X'Z+YZ=XY+X'Z$ | dual |
 
-| Digit | Binary sum | > 9? | Corrected | Digit, carry |
-|---|---|---|---|---|
-| Units | 0100 + 0101 = 1001 | No | 1001 | 9, 0 |
-| Tens | 1001 + 0011 = 1100 | Yes | 1100 + 0110 = 1 0010 | 2, 1 |
-| Hundreds | 0110 + 1000 + 1 = 1111 | Yes | 1111 + 0110 = 1 0101 | 5, 1 |
-| Thousands | carry 1 | – | 0001 | 1 |
+1. **Duality principle:** interchange + and ·, 0 and 1; the dual of a true identity is also true.
+2. **Postulate:** a statement assumed true without proof; theorems are proved from postulates.
+3. **Literal:** a variable or its complement.
+4. **Minterm** $m_i$: AND of all variables, 1 for one row only. **Maxterm** $M_i$: OR of all variables, 0 for one row only. $M_i=m_i'$.
+5. **Canonical form:** every term has all the variables. **Standard form:** reduced SOP or POS.
 
-**∴ 0001 0101 0010 1001 = 1529.**
+| xyz | Minterm | Maxterm |
+|---|---|---|
+| 000 | $x'y'z'$ | $x+y+z$ |
+| 001 | $x'y'z$ | $x+y+z'$ |
+| 010 | $x'yz'$ | $x+y'+z$ |
+| 011 | $x'yz$ | $x+y'+z'$ |
+| 100 | $xy'z'$ | $x'+y+z$ |
+| 101 | $xy'z$ | $x'+y+z'$ |
+| 110 | $xyz'$ | $x'+y'+z$ |
+| 111 | $xyz$ | $x'+y'+z'$ |
 
-**BCD subtraction:** add the 9's complement (then add end carry back) or 10's complement (then discard carry) of the number to be subtracted. No carry means the answer is negative.
-
-**Q. Find 85 − 37 in BCD using 10's complement.**
-
-**Sol:** 10's complement of 37 = 99 − 37 + 1 = 63.
-
-1. 85 + 63 = 1000 0101 + 0110 0011.
-2. Units: 0101 + 0011 = 1000, valid.
-3. Tens: 1000 + 0110 = 1110 > 9, add 0110 = 1 0100.
-4. Result 1 0100 1000. Discard the carry.
-
-**∴ 0100 1000 = 48.**
-
-### ASCII and parity bit
-**ASCII:** American Standard Code for Information Interchange. It is a **7-bit code** for 128 characters (94 printable + 34 control). 'A' = $41_{16}$, 'a' = $61_{16}$, '0' = $30_{16}$.
-
-**Parity bit:** (imp) an extra bit added to the data to **detect errors** in transmission.
-
-- **Even parity:** total number of 1s (with parity bit) is even. **Odd parity:** total is odd.
-- It detects single-bit errors but cannot correct them.
-- Ex: data 1011001 has four 1s: even parity bit = 0, odd parity bit = 1.
-- The receiver counts the 1s again; if the parity is wrong, an error has occurred.
-- A **parity generator** makes the bit (XOR of data bits); a **parity checker** tests it.
-
-### Binary logic and logic gates (imp)
-**Binary logic:** logic with variables having two values 0 and 1 and the operations AND (·), OR (+), NOT (').
-
-- **AND:** output is 1 only if **all** inputs are 1.
-- **OR:** output is 1 if **any one** input is 1.
-- **NOT:** complements the input.
-
-**Logic gate:** a logic circuit with one or more inputs but **only one output**.
-
-**Truth table:** a table of outputs for all possible input combinations ($2^n$ rows for n inputs).
-
-**Boolean function:** expression made of binary variables, constants 0 and 1 and the logic operations. Ex: $Y=AB+C'$.
-
-<img src="images/lst/u1_logic_gates.png" alt="Logic gates" width="380">
-
-*Fig: Symbols of logic gates*
-
-| A | B | AND | OR | NAND | NOR | EX-OR | EX-NOR |
+#### Logic gates
+| A | B | AND | OR | NAND | NOR | XOR | XNOR |
 |---|---|---|---|---|---|---|---|
 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-- **Basic gates:** AND, OR, NOT. **Universal gates:** NAND, NOR. **Special gates:** EX-OR, EX-NOR.
-- EX-OR output is 1 for odd number of 1s; EX-NOR output is 1 for even number of 1s.
-- **Propagation delay:** time from the input change to the output change.
+1. **Logic gate:** circuit with one or more inputs and **only one output**.
+2. Basic gates: AND, OR, NOT. Universal gates: NAND, NOR. Special: XOR, XNOR.
+3. **Truth table** of n inputs has $2^n$ rows.
+4. **Propagation delay:** time from an input change to the output change.
 
-**Universal gates:** NAND and NOR are called universal because **any function can be made with only NAND or only NOR**.
-
-<img src="images/lst/u1_universal_gates_nand.png" alt="Basic gates using NAND only" width="380">
-
-*Fig: Basic gates using NAND only*
-
-<img src="images/lst/u1_universal_gates_nor.png" alt="Basic gates using NOR only" width="380">
-
-*Fig: Basic gates using NOR only*
-
-- NAND only: NOT = inputs tied together, AND = NAND + NOT, OR = NAND with inverted inputs.
-- XOR = 4 NAND, **XNOR = 5 NAND** (XOR + 1 inverter).
-
-### Boolean algebra (imp)
-**Definition:** Boolean algebra is an algebra of binary variables (0 and 1) with the operations AND, OR and NOT, used to describe and simplify logic circuits.
-
-Introduced by **George Boole (1854)**.
-
-**Postulate:** a statement which is not proved but **assumed to be true**. Theorems are derived from postulates.
-
-**Huntington postulates:**
-
-1. **Closure:** a + b and a · b also belong to the set B.
-2. **Identity:** $a+0=a$, $a\cdot1=a$.
-3. **Commutative:** $a+b=b+a$, $ab=ba$.
-4. **Distributive:** $a(b+c)=ab+ac$, $a+bc=(a+b)(a+c)$.
-5. **Complement:** $a+a'=1$, $a\cdot a'=0$.
-6. There are at least **two different elements** in B ($0\ne1$).
-
-**Laws:**
-
-| Law | OR form | AND form |
-|---|---|---|
-| Identity | $X+0=X$ | $X\cdot1=X$ |
-| Null | $X+1=1$ | $X\cdot0=0$ |
-| Idempotent | $X+X=X$ | $X\cdot X=X$ |
-| Complement | $X+X'=1$ | $X\cdot X'=0$ |
-| Involution | $(X')'=X$ | |
-| Commutative | $X+Y=Y+X$ | $XY=YX$ |
-| Associative | $X+(Y+Z)=(X+Y)+Z$ | $X(YZ)=(XY)Z$ |
-| Distributive | $X+YZ=(X+Y)(X+Z)$ | $X(Y+Z)=XY+XZ$ |
-| Absorption | $X+XY=X$ | $X(X+Y)=X$ |
-| Simplification | $X+X'Y=X+Y$ | $X(X'+Y)=XY$ |
-| DeMorgan | $(X+Y)'=X'Y'$ | $(XY)'=X'+Y'$ |
-| Consensus | $XY+X'Z+YZ=XY+X'Z$ | $(X+Y)(X'+Z)(Y+Z)=(X+Y)(X'+Z)$ |
-
-**Duality principle:** change + to · and 0 to 1 (and reverse). The dual of a true identity is also true.
-
-**Q. State and prove DeMorgan's theorems.** (imp)
-
-**Sol:** 1) Complement of a sum = product of complements. 2) Complement of a product = sum of complements.
-
-> $(X+Y)'=X'Y',\qquad (XY)'=X'+Y'$
-
-| X | Y | $(X+Y)'$ | $X'Y'$ | $(XY)'$ | $X'+Y'$ |
-|---|---|---|---|---|---|
-| 0 | 0 | 1 | 1 | 1 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 1 |
-| 1 | 0 | 0 | 0 | 1 | 1 |
-| 1 | 1 | 0 | 0 | 0 | 0 |
-
-Columns 3, 4 are same and columns 5, 6 are same. Hence proved.
-
-**Q. Prove idempotent law $X+X=X$.**
-
-**Sol:** $X+X=(X+X)\cdot1=(X+X)(X+X')=X+XX'=X+0=X$. Hence proved. By duality $X\cdot X=X$.
-
-**Q. Prove that dual of EX-OR is its complement.** (imp)
-
-**Sol:**
-
-1. $X\oplus Y=XY'+X'Y$
-2. Dual: $(X+Y')(X'+Y)=XX'+XY+X'Y'+YY'=XY+X'Y'$
-3. This is EX-NOR, which is the complement of EX-OR. Hence proved.
-
-### Algebraic manipulation
-**Def:** Using the laws to reduce the number of terms and literals, so that the circuit becomes cheaper.
-
-**Q. Prove $Y+X'Z+XY'=X+Y+Z$.** (imp)
-
-**Sol:**
-
-1. LHS $=(Y+XY')+X'Z$
-2. $=(Y+X)(Y+Y')+X'Z$ (distributive)
-3. $=X+Y+X'Z$
-4. $=X+Z+Y$, since $X+X'Z=X+Z$. Hence proved.
-
-**Others:**
-
-- $ABC+A'B+ABC'=AB(C+C')+A'B=AB+A'B=B$
-- $X'Y'Z+YZ+XZ=Z(X'Y'+X+Y)=Z((X+Y)'+(X+Y))=Z$
-- $XY'Z+X'Y'Z+XYZ=Y'Z+XYZ=Z(Y'+X)=XZ+Y'Z$
-
-### Complement of a function
-**Definition:** The complement F' of a Boolean function F is the function whose value is 1 wherever F is 0 and 0 wherever F is 1.
-
-$F'$ is 1 wherever F is 0. Use **DeMorgan**, or take the dual and complement each literal. From minterms: $F=\Sigma(0,3,6,7)$ gives $F'=\Sigma(1,2,4,5)$.
-
-**Q. $F=x'y+xyz'$. Find $F'$ and show $F\cdot F'=0$ and $F+F'=1$.** (imp)
-
-**Sol:**
-
-1. $F=y(x'+xz')=y(x'+z')$
-2. $F'=y'+(x'+z')'=y'+xz$
-3. $F\cdot F'=y(x'+z')(y'+xz)=y(x'xz+xz'z)=0$
-4. $F+F'=y(xz)'+y'+xz=(y+y')\,((xz)'+y')+xz=(xz)'+y'+xz=1+y'=1$
-
-### Minterms, maxterms, SOP and POS (imp)
-**Definition:** Minterms and maxterms are the standard product and sum terms containing all the variables; any Boolean function can be written as a sum of minterms (SOP) or a product of maxterms (POS).
-
-- **Minterm $m_i$:** AND term having **all variables**; it is 1 for one row only.
-- **Maxterm $M_i$:** OR term having all variables; it is 0 for one row only. $M_i=m_i'$.
-- **Literal:** a variable or its complement.
-
-| xyz | Minterm | Maxterm |
-|---|---|---|
-| 000 | $m_0=x'y'z'$ | $M_0=x+y+z$ |
-| 001 | $m_1=x'y'z$ | $M_1=x+y+z'$ |
-| 010 | $m_2=x'yz'$ | $M_2=x+y'+z$ |
-| 011 | $m_3=x'yz$ | $M_3=x+y'+z'$ |
-| 100 | $m_4=xy'z'$ | $M_4=x'+y+z$ |
-| 101 | $m_5=xy'z$ | $M_5=x'+y+z'$ |
-| 110 | $m_6=xyz'$ | $M_6=x'+y'+z$ |
-| 111 | $m_7=xyz$ | $M_7=x'+y'+z'$ |
-
-| Canonical form | Standard form |
-|---|---|
-| Every term has all variables | Terms need not have all variables |
-| Σm (SOP) or ΠM (POS) | Reduced SOP or POS |
-| Ex: $xyz+xyz'$ | Ex: $xy$ |
-
-- SOP → ΠM: write the missing numbers. Ex: Σ(0,3,4,6) = Π(1,2,5,7).
-- Missing variable in SOP: multiply by $(x+x')$. In POS: add $xx'$.
-
-**Q. Write $F=xy+x'z$ in canonical SOP and POS.** (imp)
-
-**Sol:**
-
-1. SOP: $xy(z+z')+x'z(y+y')=xyz+xyz'+x'yz+x'y'z$
-2. $=m_7+m_6+m_3+m_1=\Sigma(1,3,6,7)$
-3. POS: $xy+x'z=(x+z)(x'+y)$
-4. $=(x+z+yy')(x'+y+zz')=(x+y+z)(x+y'+z)(x'+y+z)(x'+y+z')$
-5. $=M_0M_2M_4M_5$
-
-**∴ $F=\Sigma(1,3,6,7)=\Pi(0,2,4,5)$.**
-
-**Other answers:**
-
-- $XY+XZ+X'YZ=\Sigma(3,5,6,7)$
-- $xy'+yz'=\Sigma(2,4,5,6)$
-- $a'b+b'c+ac=\Sigma(1,2,3,5,7)$
-- $xyz+xy'z'=\Sigma(4,7)=\Pi(0,1,2,3,5,6)$
-- $A+AB+ABC=A=\Sigma(4,5,6,7)$
-- $(A+B)(B+C)(C+A)=\Pi(0,1,2,4)$
-
-### Unit 1 - 2 marks
-- **Radix?** Base of a number system = number of different symbols used.
-- **Logic gate?** Logic circuit with one or more inputs but only one output.
-- **Postulate?** Statement assumed to be true without proof.
-- **Range of 8-bit 2's complement?** −128 to +127.
-- **BCD addition rule?** If the sum is > 9 or has a carry, add 0110.
-- **Significance of parity bit?** Detects single-bit errors in transmission.
-- **Universal gates?** NAND and NOR, because any function can be made with one of them alone.
-- **Duality principle?** Interchange + and ·, 0 and 1; the identity remains true.
-- **Why is Gray code called unit distance code?** Consecutive numbers differ in one bit only.
-- **Canonical form?** Form in which every term has all the variables.
+### Unit 1 - 2 mark answers
+1. **Radix?** The base of a number system, i.e. the number of different symbols used.
+2. **Bit, nibble, byte?** 1 binary digit, 4 bits, 8 bits.
+3. **Range of 8-bit 2's complement?** −128 to +127.
+4. **Why 2's complement is preferred?** Only one zero and subtraction is done by addition.
+5. **BCD?** Each decimal digit written in 4 bits (0000 to 1001); 1010 to 1111 are invalid.
+6. **BCD addition rule?** If the digit sum is > 9 or gives a carry, add 0110.
+7. **Excess-3 code?** BCD + 3; it is a self-complementing, unweighted code.
+8. **Gray code, unit distance code?** Successive numbers differ in only one bit.
+9. **Parity bit?** Extra bit to make the number of 1s even or odd; detects single-bit errors.
+10. **ASCII?** 7-bit alphanumeric code for 128 characters (94 printable, 34 control).
+11. **Logic gate?** Circuit with one or more inputs but only one output.
+12. **Universal gates?** NAND and NOR; any function can be made using only one of them.
+13. **Postulate?** A statement assumed to be true without proof.
+14. **Duality principle?** Interchange + and ·, 0 and 1; the identity remains true.
+15. **DeMorgan's laws?** $(X+Y)'=X'Y'$ and $(XY)'=X'+Y'$.
+16. **Minterm and maxterm?** AND term / OR term containing all the variables; $M_i=m_i'$.
+17. **Canonical form?** Every term (minterm or maxterm) contains all the variables.
+18. **Dual of XOR?** XNOR, which is the complement of XOR.
+19. **NAND gates for XNOR?** 5 (XOR needs 4).
+20. **Complement of Σ(0,3,6,7) for 3 variables?** Σ(1,2,4,5).
 
 ## Unit 2 - Minimization, NAND, NOR and XOR
 
-### Why we minimize
-**Def:** Minimization is reducing a Boolean function to the form with the fewest literals and terms.
+### Q1. Realize the odd parity generator circuit
 
-1. The simplified expression needs **fewer gates** and fewer inputs.
-2. So the **size and cost** of the circuit decrease.
-3. **Complexity** decreases and the circuit is easy to build and test.
-4. **Redundancy** (repeated terms) is removed.
-5. Less gates means less propagation delay, so **speed increases**, and power is saved.
+<img src="images/lst/u2_odd_parity_generator.png" alt="Odd parity generator" width="380">
 
-**Methods:** 1. Boolean laws, 2. Karnaugh map (K-map), 3. Tabulation (Quine-McCluskey) method.
+*Fig: Odd parity generator (4-bit message shown; for 3 bits drop D)*
 
-### K-map method (imp)
-**Def:** A **Karnaugh map** is made of boxes called **cells**. An n-variable map has $2^n$ cells. **Gray code** is used for numbering, so adjacent cells differ in only one variable.
+**Odd parity generator:** a circuit that produces the parity bit P so that the total number of 1s (message + P) is **odd**.
 
-- Make groups of 1, 2, 4, 8, 16 adjacent cells (square or rectangle), as **big** as possible. Groups may overlap and wrap around the edges.
-- A group of $2^k$ cells removes k variables.
-- **Groups of 1s give SOP, groups of 0s give POS.**
-- **Don't care (X):** input combination that never occurs. Take it as 1 only if it makes a bigger group.
-- **5-variable map:** two 4-variable maps (v = 0 and v = 1); same cell of both maps is adjacent.
+1. Let the 3-bit message be x, y, z and the parity bit P.
+2. P = 1 when the message has an **even** number of 1s (0 or 2).
 
-**Steps:**
+| x y z | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|---|---|---|---|---|---|---|---|---|
+| P (odd) | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
 
-1. Draw the map, mark the 1s and Xs.
-2. Circle the 1s which can join only one group (essential prime implicants).
-3. Make the largest groups.
-4. Cover all 1s with the least number of groups.
-5. Write one term for each group and add them.
+3. $P=\Sigma m(0,3,5,6)$. The K-map is a checkerboard, so no two 1s are adjacent.
+4. $P$ $=x'y'z'+x'yz+xy'z+xyz'$ $=x'(y\odot z)+x(y\oplus z)$ $=x'(y\oplus z)'+x(y\oplus z)$
 
-**Q. Simplify $F(w,x,y,z)=\Sigma(0,1,2,3,7,8,10)+d(5,6,11,15)$ in SOP and POS.** (imp)
+> $P_{odd}$ $=(x\oplus y\oplus z)'$ $=x\odot y\odot z$
+
+5. Circuit: two XOR gates give $x\oplus y\oplus z$, then a NOT gate (or use one XOR and one XNOR).
+6. For a 4-bit message: $P=(A\oplus B\oplus C\oplus D)'$.
+
+### Q2. Design a 3-bit parity checker circuit
+
+<img src="images/lst/u2_even_parity_checker.png" alt="Even parity checker" width="380">
+
+*Fig: Even parity checker (3 data bits + parity bit)*
+
+**Parity checker:** circuit at the receiver that checks the received message with its parity bit. Output C = 1 means **error**, C = 0 means no error.
+
+1. Inputs: 3 message bits x, y, z and the received even parity bit P. Output: C.
+2. With even parity the 4 received bits must have an even number of 1s. C = 1 if the count is odd.
+
+| x y z P | C | x y z P | C |
+|---|---|---|---|
+| 0000 | 0 | 1000 | 1 |
+| 0001 | 1 | 1001 | 0 |
+| 0010 | 1 | 1010 | 0 |
+| 0011 | 0 | 1011 | 1 |
+| 0100 | 1 | 1100 | 0 |
+| 0101 | 0 | 1101 | 1 |
+| 0110 | 0 | 1110 | 1 |
+| 0111 | 1 | 1111 | 0 |
+
+3. $C=\Sigma m(1,2,4,7,8,11,13,14)$: the 4-variable odd function, a checkerboard K-map.
+
+> $C=x\oplus y\oplus z\oplus P$
+
+4. Circuit: three 2-input XOR gates.
+5. For odd parity checking: $C=(x\oplus y\oplus z\oplus P)'$ (error when the count is even).
+6. It detects any single-bit error in the 4 received bits.
+
+### Q3. Derive the even parity generator truth table
+
+<img src="images/lst/u2_even_parity_generator.png" alt="Even parity generator" width="380">
+
+*Fig: Even parity generator (4-bit message; for 3 bits drop D)*
+
+**Even parity generator:** produces P so that the total number of 1s (message + P) is **even**. P = 1 when the message has an **odd** number of 1s.
+
+| x | y | z | P |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 1 |
+
+1. $P$ $=\Sigma m(1,2,4,7)$ $=x'y'z+x'yz'+xy'z'+xyz$
+2. $=x'(y'z+yz')+x(y'z'+yz)$ $=x'(y\oplus z)+x(y\oplus z)'$
+
+> $P_{even}=x\oplus y\oplus z$
+
+3. Circuit: two XOR gates. For 4 bits: $P=A\oplus B\oplus C\oplus D$.
+
+### Q4. What is essential prime implicant?
+
+1. **Implicant:** a product term (a group of 1s in the K-map) for which F = 1.
+2. **Prime implicant (PI):** a group that is as large as possible, i.e. it cannot be combined with any other adjacent group.
+3. **Essential prime implicant (EPI):** a prime implicant that covers **at least one minterm which no other prime implicant covers**.
+4. EPIs must **always** appear in the minimal expression.
+5. In the K-map: a 1 that can be put in only one largest group makes that group an EPI.
+6. In the tabulation method: a column of the PI chart with only one x gives an EPI.
+
+Ex: $F$ $=\Sigma(0,1,2,3,4,8,9,11)+d(10,13)$: PIs are $x'$, $w'y'z'$, $wy'z$. Minterm 4 is covered only by $w'y'z'$ and minterm 2 only by $x'$, so EPIs are $x'$ and $w'y'z'$. Then $F=x'+w'y'z'$.
+
+### Q5. Distinguish between prime implicant and essential prime implicant
+
+| Prime implicant (PI) | Essential prime implicant (EPI) |
+|---|---|
+| Largest possible group of adjacent 1s | PI that covers a 1 not covered by any other PI |
+| Cannot be combined further | Its minterm has only one PI |
+| May or may not appear in the minimal form | Must always appear in the minimal form |
+| Every PI is not an EPI | Every EPI is a PI |
+| Found first (all groups) | Selected from PIs using the PI chart |
+| Ex: $wy'z$ in Q4 | Ex: $x'$ and $w'y'z'$ in Q4 |
+
+### Q6. Implement $F=\overline{x}y+x\overline{y}+z$ using NOR gates
+
+1. NOR-NOR gives **POS**, so first find the POS of F.
+2. F = 0 only when z = 0 and $x\oplus y=0$, i.e. rows 000 and 110.
+3. $F'=x'y'z'+xyz'$, so $F=(x+y+z)(x'+y'+z)$.
+4. Two-level NOR: NOR-1 gives $(x+y+z)'$, NOR-2 gives $(x'+y'+z)'$.
+5. Output NOR: $((x+y+z)'+(x'+y'+z)')'$ $=(x+y+z)(x'+y'+z)$ $=F$.
+6. $x'$ and $y'$ are made by NOR gates with inputs tied.
+
+**Circuit:**
+
+1. NOR-a (x, x) gives $x'$; NOR-b (y, y) gives $y'$.
+2. NOR-1 (x, y, z) and NOR-2 ($x'$, $y'$, z).
+3. NOR-3 (outputs of NOR-1, NOR-2) gives F.
+
+**∴ $F=(x+y+z)(x'+y'+z)$ needs 5 NOR gates.**
+
+### Q7. Realize $F(x,y)=xy+x'y'$ using NAND gates
+
+1. F is in SOP form, so use **NAND-NAND**.
+2. By double complement and DeMorgan: $F$ $=((xy+x'y')')'$ $=((xy)'\cdot(x'y')')'$.
+3. NAND-a (x, x) gives $x'$; NAND-b (y, y) gives $y'$.
+4. NAND-1 (x, y) gives $(xy)'$; NAND-2 ($x'$, $y'$) gives $(x'y')'$.
+5. NAND-3 (outputs of NAND-1 and NAND-2) gives $xy+x'y'$.
+
+| x | y | F |
+|---|---|---|
+| 0 | 0 | 1 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+**∴ F = XNOR, made with 5 NAND gates.**
+
+### Q8. Prove that $AB\overline{C}+\overline{A}B\overline{C}+A\overline{B}\overline{C}+\overline{A}\overline{B}\overline{C}$ $=\overline{C}$
+
+1. LHS $=AB\overline C+\overline AB\overline C+A\overline B\,\overline C+\overline A\,\overline B\,\overline C$
+2. $=B\overline C(A+\overline A)+\overline B\,\overline C(A+\overline A)$
+3. $=B\overline C+\overline B\,\overline C$ (since $A+\overline A=1$)
+4. $=\overline C(B+\overline B)$
+5. $=\overline C$ = RHS. **Hence proved.**
+
+### Q9. Prove that $Y+X'Z+XY'=X+Y+Z$
+
+1. LHS $=Y+XY'+X'Z$
+2. $Y+XY'=(Y+X)(Y+Y')=X+Y$ (distributive, $Y+Y'=1$)
+3. LHS $=X+Y+X'Z$
+4. $X+X'Z=(X+X')(X+Z)=X+Z$
+5. LHS $=X+Y+Z$ = RHS. **Hence proved.**
+
+### Q10. Simplify to minimum literals: (i) $XY+X'Z+YZ$, (ii) $ABC+A'B+ABC'$
+
+**(i)**
+
+1. $XY+X'Z+YZ=XY+X'Z+YZ(X+X')$
+2. $=XY+X'Z+XYZ+X'YZ$
+3. $=XY(1+Z)+X'Z(1+Y)$
+4. $=XY+X'Z$ (consensus theorem)
+
+**∴ $XY+X'Z$ (4 literals).**
+
+**(ii)**
+
+1. $ABC+ABC'=AB(C+C')=AB$
+2. $AB+A'B=B(A+A')=B$
+
+**∴ $B$ (1 literal).**
+
+### Q11. Algebraic proofs: (a) $X'Y'Z+YZ+XZ=Z$, (b) $(X+Y)[X'(Y'+Z')]'+X'Y'+X'Z'=1$
+
+**(a)**
+
+1. LHS $=Z(X'Y'+Y+X)$
+2. $X'Y'=(X+Y)'$ by DeMorgan
+3. LHS $=Z((X+Y)'+(X+Y))=Z\cdot1=Z$. **Hence proved.**
+
+**(b)**
+
+1. $[X'(Y'+Z')]'=X+(Y'+Z')'=X+YZ$ (DeMorgan)
+2. $(X+Y)(X+YZ)=X+Y\cdot YZ=X+YZ$ (distributive)
+3. $X'Y'+X'Z'=X'(Y'+Z')=X'(YZ)'$
+4. LHS $=X+YZ+X'(YZ)'=X+YZ+(YZ)'$ (since $X+X'A=X+A$)
+5. $=X+1=1$. **Hence proved.**
+
+### Q12. Simplify using theorems: (i) $ABC+AB'+ABCD+AB'D$, (ii) $(X+Y)(X+Y+Z')(X+Y'+Z)$
+
+**(i)**
+
+1. $ABC+ABCD=ABC(1+D)=ABC$ (absorption)
+2. $AB'+AB'D=AB'(1+D)=AB'$
+3. $ABC+AB'=A(BC+B')=A(B'+C)$ (since $B'+BC=B'+C$)
+
+**∴ $AB'+AC=A(B'+C)$.**
+
+**(ii)**
+
+1. $(X+Y)(X+Y+Z')=X+Y$ (absorption: $P(P+Q)=P$ with $P=X+Y$)
+2. $(X+Y)(X+Y'+Z)=X+Y(Y'+Z)$ (distributive)
+3. $=X+YY'+YZ=X+YZ$
+
+**∴ $X+YZ$.**
+
+### Q13. Simplify $F(x,y,z)=\Sigma(3,4,6,7)$ using Boolean theorems
+
+1. $F=x'yz+xy'z'+xyz'+xyz$
+2. Use $xyz$ twice (idempotent): $F=(x'yz+xyz)+(xy'z'+xyz')$
+3. $=yz(x'+x)+xz'(y'+y)$
+4. $=yz+xz'$
+
+| x \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 | 1 |
+
+**∴ $F=xz'+yz$.** (Check with the K-map: pairs (3,7) = yz and (4,6) = xz'.)
+
+### Q14. Simplify $F=xy'z+x'y'z+xyz$ using Boolean algebra
+
+1. $xy'z+x'y'z=y'z(x+x')=y'z$
+2. $F=y'z+xyz=z(y'+xy)$
+3. $y'+xy=(y'+x)(y'+y)=x+y'$
+4. $F=z(x+y')=xz+y'z$
+
+**∴ $F=xz+y'z$.**
+
+### Q15. Express the complement of $F(x,y,z)=\Sigma m(0,3,6,7)$ and draw the logic diagram
+
+1. $F'$ = minterms not present: $F'=\Sigma m(1,2,4,5)$.
+2. $F'=x'y'z+x'yz'+xy'z'+xy'z$
+
+| x \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 | 0 |
+
+(map of F', the 1s are 1, 2, 4, 5)
+
+3. Groups: (4,5) = $xy'$, (1,5) = $y'z$, 2 alone = $x'yz'$.
+
+**∴ $F'=xy'+y'z+x'yz'$.** (Also $F'=\Pi M(0,3,6,7)$.)
+
+**Logic diagram:** NOT gates give $x'$, $y'$, $z'$. AND gates give $xy'$, $y'z$, $x'yz'$. A 3-input OR gives $F'$.
+
+### Q16. Complement of $F(X,Y,Z)=\Pi M(0,2,4)$ and logic diagram using only NAND gates
+
+1. $F=\Pi M(0,2,4)$, so $F=\Sigma m(1,3,5,6,7)$.
+2. $F'$ has the remaining minterms: $F'$ $=\Sigma m(0,2,4)$ $=\Pi M(1,3,5,6,7)$.
+3. $F'=X'Y'Z'+X'YZ'+XY'Z'$
+
+| X \ YZ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 0 |
+
+(map of F')
+
+4. Groups: (0,2) = $X'Z'$ and (0,4) = $Y'Z'$.
+5. $F'=X'Z'+Y'Z'=Z'(X'+Y')$
+
+**NAND only (NAND-NAND for SOP):**
+
+1. $F'=((X'Z')'\cdot(Y'Z')')'$
+2. NAND gates with tied inputs give $X'$, $Y'$, $Z'$.
+3. NAND-1 ($X'$, $Z'$) gives $(X'Z')'$; NAND-2 ($Y'$, $Z'$) gives $(Y'Z')'$.
+4. NAND-3 of these two gives $F'$.
+
+**∴ $F'=X'Z'+Y'Z'$, using 6 NAND gates.** (Also $F=Z+XY$.)
+
+### Q17. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,2,4,5,6,8,9,12,13,14)$ by K-map and draw the circuit
+
+| wx \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 0 | 1 |
+| 01 | 1 | 1 | 0 | 1 |
+| 11 | 1 | 1 | 0 | 1 |
+| 10 | 1 | 1 | 0 | 0 |
+
+1. **Octet:** first two columns (yz = 00, 01): 0, 1, 4, 5, 8, 9, 12, 13 → $y'$.
+2. **Quad:** first and last column of rows 00, 01: 0, 2, 4, 6 → $w'z'$.
+3. **Quad:** first and last column of rows 01, 11: 4, 6, 12, 14 → $xz'$.
+4. All 1s are covered; all three are EPIs.
+
+**∴ $F=y'+w'z'+xz'$.**
+
+**Circuit:** NOT gates for $y'$, $w'$, $z'$; AND($w'$, $z'$); AND(x, $z'$); 3-input OR of $y'$ and the two AND outputs.
+
+### Q18. Simplify $F(A,B,C,D)$ $=\Sigma m(2,3,5,7,8,10,12,13)$ into SOP and POS
+
+| AB \ CD | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 0 | 0 | 1 | 1 |
+| 01 | 0 | 1 | 1 | 0 |
+| 11 | 1 | 1 | 0 | 0 |
+| 10 | 1 | 0 | 0 | 1 |
+
+**SOP (group the 1s):** no quads are possible, so use pairs.
+
+1. (2,3) → $A'B'C$
+2. (5,7) → $A'BD$
+3. (12,13) → $ABC'$
+4. (8,10) → $AB'D'$
+
+**∴ $F=A'B'C+A'BD+ABC'+AB'D'$.** (Another equal answer: $A'CD+BC'D+AC'D'+B'CD'$.)
+
+**POS (group the 0s: 0, 1, 4, 6, 9, 11, 14, 15):**
+
+1. (0,1) → $A'B'C'$, (4,6) → $A'BD'$, (14,15) → $ABC$, (9,11) → $AB'D$.
+2. $F'=A'B'C'+A'BD'+ABC+AB'D$
+3. DeMorgan on each term:
+
+**∴ $F$ $=(A+B+C)(A+B'+D)$ $(A'+B'+C')(A'+B+D')$.**
+
+### Q19. Simplify $F(A,B,C,D)$ $=\Sigma m(0,1,2,4,5,8,10,11,14)$ and realize using basic gates
+
+| AB \ CD | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 0 | 1 |
+| 01 | 1 | 1 | 0 | 0 |
+| 11 | 0 | 0 | 0 | 1 |
+| 10 | 1 | 0 | 1 | 1 |
+
+1. Quad (0,1,4,5) → $A'C'$
+2. Quad, four corners (0,2,8,10) → $B'D'$
+3. Pair (10,14) → $ACD'$
+4. Pair (10,11) → $AB'C$
+5. All four are EPIs (minterms 1, 2, 14, 11 decide).
+
+**∴ $F=A'C'+B'D'+ACD'+AB'C$.**
+
+**Circuit:** 4 NOT gates; 2-input AND for $A'C'$ and $B'D'$; 3-input AND for $ACD'$ and $AB'C$; one 4-input OR.
+
+### Q20. Simplify $F(x,y,z)$ $=\Sigma m(0,1,2,4,5)+\Sigma d(3,6,7)$
+
+| x \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 1 | 1 | X | 1 |
+| 1 | 1 | 1 | X | X |
+
+1. Every cell is either 1 or X (don't care).
+2. Take all X as 1: all 8 cells form one group of 8.
+3. A group of $2^3$ cells removes all 3 variables.
+
+**∴ $F=1$.**
+
+### Q21. Simplify $F(w,x,y,z)$ $=\Sigma m(0,6,8,13,14)+\Sigma d(2,4,10)$
+
+| wx \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 0 | 0 | X |
+| 01 | X | 0 | 0 | 1 |
+| 11 | 0 | 1 | 0 | 1 |
+| 10 | 1 | 0 | 0 | X |
+
+1. Four corners (0, 2, 8, 10) with X at 2 and 10 → $x'z'$.
+2. Quad (2, 6, 10, 14) last column with X at 2, 10 → $yz'$.
+3. 13 has no neighbour 1 → $wxy'z$.
+
+**∴ $F=x'z'+yz'+wxy'z$.**
+
+### Q22. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,3,5,7)+\Sigma d(4,8,10)$ with minimum gates
+
+| wx \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 1 | 0 |
+| 01 | X | 1 | 1 | 0 |
+| 11 | 0 | 0 | 0 | 0 |
+| 10 | X | 0 | 0 | X |
+
+1. Quad (1, 3, 5, 7) → $w'z$.
+2. Quad (0, 1, 4, 5) with X at 4 → $w'y'$.
+3. X at 8 and 10 are not needed (taken as 0).
+4. $F=w'z+w'y'=w'(y'+z)$.
+
+**∴ $F=w'(y'+z)$: one OR gate, one AND gate and NOT gates for w and y.**
+
+### Q23. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,2,3,7,8,10)+\Sigma d(5,6,11,15)$ in SOP and POS
 
 <img src="images/lst/u2_kmap_example.png" alt="K-map example" width="380">
 
-*Fig: K-map for SOP*
+*Fig: K-map of the function*
 
-**Sol:**
+| wx \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 1 | 1 |
+| 01 | 0 | X | 1 | X |
+| 11 | 0 | 0 | X | 0 |
+| 10 | 1 | 0 | X | 1 |
 
-1. Top row (0,1,2,3) → $w'x'$
-2. Four corners (0,2,8,10) → $x'z'$
-3. Column (3,7,11,15), taking X at 11 and 15 → $yz$
+**(i) SOP:**
 
-**∴ SOP: $F=w'x'+x'z'+yz$.**
+1. Four corners (0, 2, 8, 10) → $x'z'$.
+2. Quad (1, 3, 5, 7) with X at 5 → $w'z$.
+3. These two cover 0, 1, 2, 3, 7, 8, 10.
 
-4. For POS group the 0s (4, 9, 12, 13, 14): (4,12,14 with X6) → $xz'$ and (9,13 with X11, X15) → $wz$.
-5. $F'=xz'+wz$
+**∴ SOP: $F=x'z'+w'z$.** (Also correct but longer: $w'x'+x'z'+yz$.)
 
-**∴ POS: $F=(x'+z)(w'+z')$.**
+**(ii) POS (group the 0s: 4, 9, 12, 13, 14):**
 
-**Answers of other K-map questions:**
+1. Quad (4, 6, 12, 14) with X at 6 → $xz'$.
+2. Quad (9, 11, 13, 15) with X at 11, 15 → $wz$.
+3. $F'=xz'+wz$
 
-| F | Minimal SOP |
+**∴ POS: $F=(x'+z)(w'+z')$.** Check: $(x'+z)(w'+z')=w'x'+x'z'+w'z$, same as SOP.
+
+### Q24. Minimize $F(A,B,C,D,E)$ $=\Sigma m(0,2,3,4,5,6,7,11,15,$ $16,18,19,23,27,31)$ using K-maps
+
+**5-variable map:** two 4-variable maps, A = 0 (m0 to m15) and A = 1 (m16 to m31). The same cell in both maps is adjacent.
+
+**A = 0:**
+
+| BC \ DE | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 0 | 1 | 1 |
+| 01 | 1 | 1 | 1 | 1 |
+| 11 | 0 | 0 | 1 | 0 |
+| 10 | 0 | 0 | 1 | 0 |
+
+**A = 1:**
+
+| BC \ DE | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 0 | 1 | 1 |
+| 01 | 0 | 0 | 1 | 0 |
+| 11 | 0 | 0 | 1 | 0 |
+| 10 | 0 | 0 | 1 | 0 |
+
+1. **Octet:** column DE = 11 in both maps (3, 7, 11, 15, 19, 23, 27, 31) → $DE$.
+2. **Quad:** row BC = 01 of map A = 0 (4, 5, 6, 7) → $A'B'C$.
+3. **Quad:** row BC = 00, columns DE = 00 and 10, in both maps (0, 2, 16, 18) → $B'C'E'$.
+4. All 1s are covered.
+
+**∴ $F=DE+A'B'C+B'C'E'$.**
+
+### Q25. Simplify $F(A,B,C,D)$ $=\Sigma m(0,1,2,4,6,10,13,14)$ in SOP and POS
+
+| AB \ CD | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 0 | 1 |
+| 01 | 1 | 0 | 0 | 1 |
+| 11 | 0 | 1 | 0 | 1 |
+| 10 | 0 | 0 | 0 | 1 |
+
+**SOP:**
+
+1. Quad (2, 6, 10, 14), column CD = 10 → $CD'$.
+2. Quad (0, 2, 4, 6), rows 00, 01 with columns 00 and 10 → $A'D'$.
+3. Pair (0, 1) → $A'B'C'$.
+4. 13 alone → $ABC'D$.
+
+**∴ SOP: $F=CD'+A'D'+A'B'C'+ABC'D$.**
+
+**POS (0s at 3, 5, 7, 8, 9, 11, 12, 15):**
+
+1. Quad (3, 7, 11, 15), column CD = 11 → $CD$.
+2. Pair (8, 12) → $AC'D'$; pair (8, 9) → $AB'C'$; pair (5, 7) → $A'BD$.
+3. $F'=CD+AC'D'+AB'C'+A'BD$
+
+**∴ POS: $F$ $=(C'+D')(A'+C+D)$ $(A'+B+C)(A+B'+D')$.**
+
+### Q26. Find all prime implicants of $F(w,x,y,z)$ $=\Sigma m(0,1,2,3,4,8,9,11)+d(10,13)$
+
+| wx \ yz | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 1 | 1 | 1 |
+| 01 | 1 | 0 | 0 | 0 |
+| 11 | 0 | X | 0 | 0 |
+| 10 | 1 | 1 | 1 | X |
+
+1. **Octet** (0, 1, 2, 3, 8, 9, 10, 11), rows 00 and 10 with X at 10 → $x'$.
+2. **Pair** (0, 4) → $w'y'z'$. It cannot be made bigger (12 and 5 are 0).
+3. **Pair** (9, 13) with X at 13 → $wy'z$.
+
+**Prime implicants: $x'$, $w'y'z'$, $wy'z$.**
+
+4. EPIs: $x'$ (only PI covering 2, 3) and $w'y'z'$ (only PI covering 4).
+5. $wy'z$ is not essential because 9 is already covered by $x'$.
+
+**∴ Minimal $F=x'+w'y'z'$.**
+
+### Q27. Simplify $F(A,B,C,D)$ $=\Sigma m(0,1,2,8,10,11,14,15)$ by tabulation and draw the logic diagram
+
+**Step 1, group by number of 1s:**
+
+| 1s | Minterms |
 |---|---|
-| Σ(0,1,2,4,5,6,8,9,12,13,14) | $y'+w'z'+xz'$ |
-| Σ(0,1,2,4,5,8,10,11,14) | $w'y'+x'z'+wyz'+wx'y$ |
-| Σ(2,3,5,7,8,10,12,13) | $w'x'y+w'xz+wx'z'+wxy'$ |
-| Σ(0,1,2,4,6,10,13,14) | $w'z'+yz'+w'x'y'+wxy'z$ |
-| Σ(0,6,8,13,14) + d(2,4,10) | $x'z'+yz'+wxy'z$ |
-| Σ(0,1,3,5,7) + d(4,8,10) | $w'y'+w'z$ |
-| Σ(0,1,2,4,5) + d(3,6,7), 3 variable | 1 |
-| Σ(0,2,5,9,15) + d(6,7,8,10,12,13) | $x'z'+xz+wy'$ |
-| Σ(1,4,6,7,8,9,10,11,15) | $wx'+w'xz'+xyz+x'y'z$ |
-| 5 variable Σ(0,2,3,4,5,6,7,11,15,16,18,19,23,27,31) | $yz+w'x'z'+v'w'x$ |
+| 0 | 0 (0000) |
+| 1 | 1 (0001), 2 (0010), 8 (1000) |
+| 2 | 10 (1010) |
+| 3 | 11 (1011), 14 (1110) |
+| 4 | 15 (1111) |
 
-(variables are w, x, y, z with w = MSB; v is the MSB for 5 variables)
+**Step 2, pairs (differ in one bit):** (0,1) 000–, (0,2) 00–0, (0,8) –000, (2,10) –010, (8,10) 10–0, (10,11) 101–, (10,14) 1–10, (11,15) 1–11, (14,15) 111–. (0,1) cannot combine further.
 
-POS of two of them:
+**Step 3, quads:** (0,2,8,10) –0–0 and (10,11,14,15) 1–1–.
 
-- Σ(2,3,5,7,8,10,12,13): $F=(w+x+y)(w+x'+z)(w'+x+z')(w'+x'+y')$
-- Σ(0,1,2,4,6,10,13,14): $F=(y'+z')(w+x'+z')(w'+x+y)(w'+y+z)$
+**Prime implicants:** (0,1) = $A'B'C'$, (0,2,8,10) = $B'D'$, (10,11,14,15) = $AC$.
 
-**Q. Simplify $F(A,B,C,D)=\Pi M(4,5,6,14,15)$.**
+**PI chart:**
 
-**Sol:** Group the 0s: (4,5), (6,14), (14,15).
+| PI | 0 | 1 | 2 | 8 | 10 | 11 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|
+| $A'B'C'$ | x | x | | | | | | |
+| $B'D'$ | x | | x | x | x | | | |
+| $AC$ | | | | | x | x | x | x |
 
-**∴ $F=(A+B'+C)(B'+C'+D)(A'+B'+C')$.**
+1. 1 is covered only by $A'B'C'$; 2, 8 only by $B'D'$; 11, 14, 15 only by $AC$.
+2. All three are EPIs.
 
-### Prime implicants and minimal function (imp)
-**Definition:** A minimal function is the simplest SOP (or POS) form of a function; it is formed from prime implicants, taking all essential prime implicants first.
+**∴ $F=A'B'C'+B'D'+AC$.**
 
-- **Implicant:** any product term (group of 1s) of the function.
-- **Prime implicant (PI):** the largest possible group; it cannot be made bigger.
-- **Essential prime implicant (EPI):** a PI which covers at least one 1 that **no other PI covers**. It must be in the answer.
-- **Minimal function:** least number of terms, then least number of literals. Minimal SOP = all EPIs + fewest other PIs. It need not be unique.
+**Logic diagram:** NOT gates for A', B', C', D'; 3-input AND ($A'B'C'$), 2-input AND ($B'D'$), 2-input AND ($AC$); one 3-input OR.
 
-| PI | EPI |
+### Q28. Simplify $F(v,w,x,y,z)$ $=\Sigma m(2,3,7,9,11,18,23,31)$ by tabulation and realize using NAND gates
+
+**Step 1:**
+
+| 1s | Minterms |
 |---|---|
-| Largest group of 1s | PI covering a 1 not covered by others |
-| May or may not be in the answer | Always in the answer |
-| All PIs are not EPIs | All EPIs are PIs |
+| 1 | 2 (00010) |
+| 2 | 3 (00011), 9 (01001), 18 (10010) |
+| 3 | 7 (00111), 11 (01011) |
+| 4 | 23 (10111) |
+| 5 | 31 (11111) |
 
-Ex: Σ(0,1,2,3,4,8,9,11) + d(10,13): PIs are $x'$, $w'y'z'$, $wy'z$. EPIs are $x'$ and $w'y'z'$.
+**Step 2, pairs:**
 
-### Tabulation (Quine-McCluskey) method (imp)
-**Def:** Tabular method of minimization which combines minterms differing in **one bit**. It is used for **any number of variables** and can be done on a computer.
+| Pair | Code | Term |
+|---|---|---|
+| (2,3) | 0001– | $v'w'x'y$ |
+| (2,18) | –0010 | $w'x'yz'$ |
+| (3,7) | 00–11 | $v'w'yz$ |
+| (3,11) | 0–011 | $v'x'yz$ |
+| (7,23) | –0111 | $w'xyz$ |
+| (9,11) | 010–1 | $v'wx'z$ |
+| (23,31) | 1–111 | $vxyz$ |
 
-**Steps:**
+No two pairs differ in one bit with the same dash position, so no quads. **All 7 pairs are PIs.**
 
-1. Group the minterms according to the **number of 1s**.
-2. Combine pairs from neighbouring groups that differ in one bit, put –, and tick them.
-3. Combine again into groups of four. Unticked terms = **prime implicants**.
-4. Draw the **prime implicant table**. A column with only one mark gives an **EPI**.
-5. Cover the remaining minterms with the fewest PIs.
+**PI chart:**
 
-(Don't cares are used in steps 1 to 3 but not written in the PI table.)
+| PI | 2 | 3 | 7 | 9 | 11 | 18 | 23 | 31 |
+|---|---|---|---|---|---|---|---|---|
+| $v'w'x'y$ | x | x | | | | | | |
+| $w'x'yz'$ | x | | | | | x | | |
+| $v'w'yz$ | | x | x | | | | | |
+| $v'x'yz$ | | x | | | x | | | |
+| $w'xyz$ | | | x | | | | x | |
+| $v'wx'z$ | | | | x | x | | | |
+| $vxyz$ | | | | | | | x | x |
 
-**Q. Simplify $F(w,x,y,z)=\Sigma(2,3,7,9,11,13)+d(1,10,15)$ by tabulation.** (imp)
+1. 18 → only $w'x'yz'$ (EPI). 9 → only $v'wx'z$ (EPI). 31 → only $vxyz$ (EPI).
+2. These cover 2, 9, 11, 18, 23, 31. Left: 3 and 7.
+3. $v'w'yz$ covers both 3 and 7, so choose it.
 
-**Sol:** Step 1:
+**∴ $F=w'x'yz'+v'wx'z+vxyz+v'w'yz$.**
 
-| Group | Minterms (wxyz) |
+**NAND realization (NAND-NAND):** $F$ $=((w'x'yz')'\,(v'wx'z)'\,(vxyz)'\,(v'w'yz)')'$. Four 4-input NAND gates at level 1, one 4-input NAND at level 2, and NAND inverters for the complemented inputs.
+
+### Q29. Simplify $F(w,x,y,z)$ $=\Sigma m(0,1,2,4,5,6,8,9,12,13,14)$ by tabulation
+
+**Step 1:**
+
+| 1s | Minterms |
 |---|---|
-| One 1 | 1 (0001), 2 (0010) |
-| Two 1s | 3 (0011), 9 (1001), 10 (1010) |
-| Three 1s | 7 (0111), 11 (1011), 13 (1101) |
-| Four 1s | 15 (1111) |
+| 0 | 0 |
+| 1 | 1, 2, 4, 8 |
+| 2 | 5, 6, 9, 12 |
+| 3 | 13, 14 |
 
-Step 2, pairs: (1,3) (1,9) (2,3) (2,10) (3,7) (3,11) (9,11) (9,13) (10,11) (7,15) (11,15) (13,15). All get ticked in step 3.
+**Step 2, pairs (all get ticked):** (0,1) (0,2) (0,4) (0,8) (1,5) (1,9) (2,6) (4,5) (4,6) (4,12) (5,13) (6,14) (8,9) (8,12) (9,13) (12,13) (12,14).
 
-Step 3, quads:
+**Step 3, quads:** (0,1,4,5) 0–0–, (0,1,8,9) –00–, (0,2,4,6) 0––0, (0,4,8,12) ––00, (1,5,9,13) ––01, (4,5,12,13) –10–, (4,6,12,14) –1–0, (8,9,12,13) 1–0–.
 
-1. (1,3,9,11) = –0–1 = $x'z$
-2. (2,3,10,11) = –01– = $x'y$
-3. (3,7,11,15) = – –11 = $yz$
-4. (9,11,13,15) = 1– –1 = $wz$
+**Step 4, octet:** (0,1,4,5,8,9,12,13) ––0– = $y'$. Quads not used in the octet: (0,2,4,6) and (4,6,12,14).
 
-Step 4, PI table:
+**Prime implicants:** $y'$, $w'z'$ (0,2,4,6), $xz'$ (4,6,12,14).
 
-| PI | 2 | 3 | 7 | 9 | 11 | 13 |
-|---|---|---|---|---|---|---|
-| $x'z$ | | x | | x | x | |
-| $x'y$ | x | x | | | x | |
-| $yz$ | | x | x | | x | |
-| $wz$ | | | | x | x | x |
+| PI | 0 | 1 | 2 | 4 | 5 | 6 | 8 | 9 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $y'$ | x | x | | x | x | | x | x | x | x | |
+| $w'z'$ | x | | x | x | | x | | | | | |
+| $xz'$ | | | | x | | x | | | x | | x |
 
-EPIs: $x'y$ (only one for 2), $yz$ (only one for 7), $wz$ (only one for 13). They cover all.
+1. 1, 5, 8, 9, 13 only in $y'$; 2 only in $w'z'$; 14 only in $xz'$. All are EPIs.
 
-**∴ $F=x'y+yz+wz$.**
+**∴ $F=y'+w'z'+xz'$** (same as Q17 by K-map).
 
-**Other tabulation answers:**
+### Q30. Simplify $F(A,B,C,D)$ $=\Sigma m(0,2,8,9,10,11,14,15)$ by tabulation
 
-| F | Minimal SOP |
+**Step 1:**
+
+| 1s | Minterms |
 |---|---|
-| Σ(0,1,2,8,10,11,14,15) | $x'z'+wy+w'x'y'$ |
-| Σ(0,2,8,9,10,11,14,15) | $x'z'+wx'+wy$ |
-| Σ(0,3,5,7,8,11,15) | $yz+x'y'z'+w'xz$ |
-| Σ(1,2,3,5,7,9,10,11,13,15) | $z+x'y$ |
-| Σ(1,3,7,11,15) + d(0,2,5), ABCD | $CD+A'D$ (or $CD+A'B'$) |
-| 5 variable Σ(2,3,7,9,11,18,23,31) | $v'w'yz+v'wx'z+vxyz+w'x'yz'$ |
+| 0 | 0 (0000) |
+| 1 | 2 (0010), 8 (1000) |
+| 2 | 9 (1001), 10 (1010) |
+| 3 | 11 (1011), 14 (1110) |
+| 4 | 15 (1111) |
 
-**POS by tabulation:** do the same with the maxterms. Ex: ΠM(1,3,5,7,13,15): $F'=a'd+bd$, so $F=(a+d')(b'+d')$.
+**Step 2, pairs:** (0,2) 00–0, (0,8) –000, (2,10) –010, (8,9) 100–, (8,10) 10–0, (9,11) 10–1, (10,11) 101–, (10,14) 1–10, (11,15) 1–11, (14,15) 111–. All ticked.
 
-### NAND circuits, two-level (imp)
-**Definition:** A two-level NAND circuit implements a Boolean function in SOP form using only NAND gates (NAND is a universal gate).
+**Step 3, quads:** (0,2,8,10) –0–0 = $B'D'$, (8,9,10,11) 10–– = $AB'$, (10,11,14,15) 1–1– = $AC$.
 
-Any **SOP (AND-OR)** becomes **NAND-NAND**.
+| PI | 0 | 2 | 8 | 9 | 10 | 11 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|
+| $B'D'$ | x | x | x | | x | | | |
+| $AB'$ | | | x | x | x | x | | |
+| $AC$ | | | | | x | x | x | x |
 
-> $F=AB+CD=((AB)'(CD)')'$
+1. 0, 2 only in $B'D'$; 9 only in $AB'$; 14, 15 only in $AC$. All are EPIs.
 
-NAND = AND-invert = invert-OR. A single literal going to the second level must be complemented.
+**∴ $F=B'D'+AB'+AC$.**
 
-**Q. Implement $F=xy+x'y'$ using NAND gates only.** (imp)
+### Q31. Simplify $F(A,B,C,D)$ $=\Sigma m(0,3,5,7,8,11,15)$ by tabulation and realize it
 
-**Sol:**
+**Step 1:**
 
-1. $x'$ and $y'$: two NANDs with inputs tied.
-2. NAND-1 gives $(xy)'$, NAND-2 gives $(x'y')'$.
-3. NAND-3: $((xy)'(x'y')')'=xy+x'y'$.
+| 1s | Minterms |
+|---|---|
+| 0 | 0 (0000) |
+| 1 | 8 (1000) |
+| 2 | 3 (0011), 5 (0101) |
+| 3 | 7 (0111), 11 (1011) |
+| 4 | 15 (1111) |
 
-**∴ 5 NAND gates.**
+**Step 2, pairs:** (0,8) –000, (3,7) 0–11, (3,11) –011, (5,7) 01–1, (7,15) –111, (11,15) 1–11.
 
-### Alternate gate symbols
+**Step 3, quads:** (3,7,11,15) ––11 = $CD$. (0,8) and (5,7) are not ticked.
 
+**Prime implicants:** $B'C'D'$ (0,8), $A'BD$ (5,7), $CD$ (3,7,11,15).
+
+| PI | 0 | 3 | 5 | 7 | 8 | 11 | 15 |
+|---|---|---|---|---|---|---|---|
+| $B'C'D'$ | x | | | | x | | |
+| $A'BD$ | | | x | x | | | |
+| $CD$ | | x | | x | | x | x |
+
+All three are EPIs.
+
+**∴ $F=CD+B'C'D'+A'BD$.** Circuit: NOT gates, three AND gates (2, 3, 3 inputs), one 3-input OR.
+
+### Q32. Simplify $F(A,B,C,D)$ $=\Sigma m(1,2,3,5,7,9,10,11,13,15)$ by tabulation
+
+**Step 1:**
+
+| 1s | Minterms |
+|---|---|
+| 1 | 1 (0001), 2 (0010) |
+| 2 | 3 (0011), 5 (0101), 9 (1001), 10 (1010) |
+| 3 | 7 (0111), 11 (1011), 13 (1101) |
+| 4 | 15 (1111) |
+
+**Step 2, pairs (all ticked):** (1,3) (1,5) (1,9) (2,3) (2,10) (3,7) (3,11) (5,7) (5,13) (7,15) (9,11) (9,13) (10,11) (11,15) (13,15).
+
+**Step 3, quads:** (1,3,5,7) 0––1, (1,3,9,11) –0–1, (1,5,9,13) ––01, (2,3,10,11) –01–, (3,7,11,15) ––11, (5,7,13,15) –1–1, (9,11,13,15) 1––1.
+
+**Step 4, octet:** (1,3,5,7,9,11,13,15) –––1 = $D$. Quad (2,3,10,11) is not used, so it is a PI = $B'C$.
+
+| PI | 1 | 2 | 3 | 5 | 7 | 9 | 10 | 11 | 13 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $D$ | x | | x | x | x | x | | x | x | x |
+| $B'C$ | | x | x | | | | x | x | | |
+
+**∴ $F=D+B'C$.**
+
+### Unit 2 - Concepts in short
+
+#### Why minimize, and methods
+**Def:** Minimization is reducing a Boolean function to the form with the fewest terms and literals.
+
+1. Fewer gates and fewer gate inputs, so **less cost and size**.
+2. Less propagation delay, so **more speed**; less power.
+3. Methods: Boolean laws, **K-map**, **tabulation (Quine-McCluskey)**.
+
+#### K-map rules
+1. An n-variable map has $2^n$ cells, numbered in **Gray code**, so adjacent cells differ in one variable.
+2. Make groups of 1, 2, 4, 8, 16 cells (rectangles), as **large** as possible; groups may overlap and wrap around edges and corners.
+3. A group of $2^k$ cells removes k variables (pair 1, quad 2, octet 3).
+4. Group 1s for **SOP**; group 0s to get $F'$ and then DeMorgan for **POS**.
+5. **Don't care (X):** input that never occurs; use it as 1 only if it makes a bigger group.
+6. **5-variable map:** two 4-variable maps (MSB = 0 and MSB = 1); the same cell of both maps is adjacent.
+7. Steps: plot 1s and Xs → circle EPIs first → larger groups → cover all 1s with fewest groups → write terms.
+
+#### Tabulation (Quine-McCluskey) steps
+1. Group the minterms (and don't cares) by the number of 1s.
+2. Compare neighbouring groups; combine terms differing in one bit, put a dash, tick both.
+3. Repeat with pairs to get quads, quads to get octets (dashes must be in the same place).
+4. Unticked terms are the **prime implicants**.
+5. Make the PI chart (only minterms, not don't cares). A column with one x gives an **EPI**.
+6. Cover the remaining minterms with the fewest PIs.
+7. Advantage: works for any number of variables and can be programmed; K-map is hard above 5 variables.
+
+#### NAND and NOR implementation
 <img src="images/lst/u2_alternate_gate_symbols.png" alt="Alternate gate symbols" width="380">
 
 *Fig: Alternate (bubbled) gate symbols*
 
-**Def:** Every gate can be drawn in two equivalent forms; the second form uses the opposite gate with bubbles (inversions) on inputs and output.
-
-1. NAND = OR with bubbled inputs (invert-OR), since $(AB)'=A'+B'$.
-2. NOR = AND with bubbled inputs (invert-AND), since $(A+B)'=A'B'$.
-3. AND = NOR with inverted inputs.
-4. OR = NAND with inverted inputs.
-5. NOT = NAND or NOR with inputs tied together.
-6. All these come from **DeMorgan's theorem**; they help in drawing NAND-only and NOR-only circuits.
-
-### Multilevel NAND circuits
+1. NAND = AND-invert = invert-OR; NOR = OR-invert = invert-AND.
+2. **SOP (AND-OR) → NAND-NAND.** **POS (OR-AND) → NOR-NOR.**
+3. A single literal going straight to the second level must be complemented.
+4. **Multilevel NAND:** draw AND-OR circuit, change AND → NAND and OR → invert-OR; two bubbles on one line cancel; a single bubble needs an inverter.
 
 <img src="images/lst/u2_nand_multilevel_steps.png" alt="AND-OR to NAND conversion" width="380">
 
-*Fig: AND-OR to NAND conversion*
+*Fig: AND-OR to multilevel NAND conversion*
 
-**Definition:** A multilevel NAND circuit implements a function that has more than two levels of gates using only NAND gates, by the bubble method.
+#### Exclusive-OR and odd function
+> $X\oplus Y$ $=XY'+X'Y,$ $X\odot Y$ $=XY+X'Y'$
 
-1. Draw the AND-OR circuit.
-2. Change AND to NAND, and OR to invert-OR.
-3. Two bubbles on a line cancel. If a single bubble remains, put an inverter or complement the literal.
-4. Replace all symbols by NAND; inverter = NAND with inputs tied.
+1. XOR is 1 when the inputs are different; XNOR is 1 when they are equal.
+2. $X\oplus0=X$, $X\oplus1=X'$, $X\oplus X=0$, $X\oplus X'=1$; XOR is commutative and associative.
+3. **Odd function:** multi-input XOR is 1 when an odd number of inputs are 1. 3 variables: Σ(1,2,4,7).
+4. **Even function** is its complement (XNOR).
+5. Uses: parity generator and checker, adder sum bit, comparator, controlled inverter.
 
-Ex: $F=A(CD+B)+BC'$, $F=xy'+x'y+z$, $F=(AB'+A'B)\,E\,(C+D')$.
-
-### NOR circuits
-**Definition:** A NOR circuit implements a Boolean function in POS form using only NOR gates (NOR is also a universal gate).
-
-Any **POS (OR-AND)** becomes **NOR-NOR**. NOR is the dual of NAND. If SOP is given, first get POS from the 0s.
-
-> $F=(A+B)(C+D)=((A+B)'+(C+D)')'$
-
-Ex: $F=(A+B)(C+D)E$ uses the same bubble method with NOR symbols (E is complemented before the last NOR).
-
-**Q. Implement $F=x'y+xy'+z$ using NOR gates only.** (imp)
-
-**Sol:**
-
-1. F = 0 only when z = 0 and x = y (rows 000, 110), so $F'=x'y'z'+xyz'$.
-2. POS: $F=(x+y+z)(x'+y'+z)$.
-3. NOR-1 gives $(x+y+z)'$, NOR-2 gives $(x'+y'+z)'$.
-4. Output NOR of these two gives F.
-
-**∴ 5 NOR gates (2 for x' and y').**
-
-### Exclusive-OR and odd function
-
-**Definition:** Exclusive-OR (XOR) is a logic operation whose output is 1 when the two inputs are different; XNOR (equivalence) is its complement.
-
-> $X\oplus Y=XY'+X'Y,\qquad X\odot Y=XY+X'Y'$
-
-- XOR is 1 when the inputs are **different**; XNOR is 1 when they are same (equivalence).
-- $X\oplus0=X$, $X\oplus1=X'$, $X\oplus X=0$, $X\oplus X'=1$. XOR is commutative and associative.
-- **Odd function:** multi-input XOR is 1 for an **odd number of 1s**. 3 variables: Σ(1,2,4,7). Its complement is the **even function**.
-- **Uses:** parity generator and checker, comparator, adder (sum bit), controlled inverter.
-- XOR is not a universal gate; it needs 4 NAND gates to build.
-
-### Parity generator and checker (imp)
-**Definition:** A parity generator produces the parity bit to be sent with the data; a parity checker tests the received data with the parity bit to detect an error.
-
-- **Parity bit generator:** circuit that produces the parity bit at the sender.
-- **Parity checker:** circuit that checks the parity at the receiver. C = 1 means error, C = 0 means no error.
-
-Word 10001: even parity → **0**10001, odd parity → **1**10001.
-
-**Even parity generator:** P = 1 if the word has an odd number of 1s.
-
-<img src="images/lst/u2_even_parity_generator.png" alt="Even parity generator" width="380">
-
-*Fig: Even parity generator (4-bit)*
-
-> $P_{even}=A\oplus B\oplus C\oplus D$
-
-**Odd parity generator:** P = 1 if the word has an even number of 1s.
-
-<img src="images/lst/u2_odd_parity_generator.png" alt="Odd parity generator" width="380">
-
-*Fig: Odd parity generator (4-bit)*
-
-> $P_{odd}=(A\oplus B\oplus C\oplus D)'$
-
-**Q. Design a 3-bit even parity generator.** (imp)
-
-**Sol:**
-
-| x y z | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
-|---|---|---|---|---|---|---|---|---|
-| P (even) | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
-| P (odd) | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
-
-1. $P=\Sigma(1,2,4,7)$, checkerboard, no groups.
-2. $P=x'(y'z+yz')+x(y'z'+yz)=x'(y\oplus z)+x(y\oplus z)'$
-
-**∴ $P=x\oplus y\oplus z$, two XOR gates.** For odd parity $P=(x\oplus y\oplus z)'$.
-
-**Parity checker:** receives x, y, z and P.
-
-<img src="images/lst/u2_even_parity_checker.png" alt="Even parity checker" width="380">
-
-*Fig: Even parity checker*
-
-> Even: $C=x\oplus y\oplus z\oplus P$, Odd: $C=(x\oplus y\oplus z\oplus P)'$
-
-### Unit 2 - 2 marks
-- **Why Gray code in K-map?** Adjacent cells differ by one bit, so one variable can be removed.
-- **Essential PI?** PI which covers a minterm that no other PI covers.
-- **Don't care?** Input combination that never occurs; taken as 0 or 1.
-- **Why QM and not K-map?** K-map is difficult above 5 variables; QM works for any number and on computer.
-- **NAND-NAND / NOR-NOR gives?** SOP / POS.
-- **Cells in a 5-variable K-map?** 32.
-- **What does a quad remove?** 2 variables (pair 1, octet 3).
-- **Odd function?** Function which is 1 when an odd number of inputs are 1 (XOR).
+### Unit 2 - 2 mark answers
+1. **Why Gray code in K-map?** Adjacent cells differ in one variable, so it can be removed.
+2. **Cells in 4 and 5 variable K-map?** 16 and 32.
+3. **Pair, quad, octet remove?** 1, 2 and 3 variables.
+4. **Implicant?** A product term for which the function is 1.
+5. **Prime implicant?** A group that cannot be combined with another to make a bigger group.
+6. **Essential prime implicant?** A PI covering a minterm that no other PI covers.
+7. **Don't care condition?** Input combination that never occurs; can be taken as 0 or 1.
+8. **Why tabulation method?** Works for any number of variables and on computer.
+9. **NAND-NAND and NOR-NOR implement?** SOP and POS respectively.
+10. **Odd function?** Function that is 1 when an odd number of inputs are 1 (XOR).
+11. **Even parity bit for 3 bits?** $P=x\oplus y\oplus z$.
+12. **Parity checker output for even parity?** $C=x\oplus y\oplus z\oplus P$; C = 1 means error.
+13. **Consensus theorem?** $XY+X'Z+YZ=XY+X'Z$.
+14. **Minimal function?** Expression with fewest terms, then fewest literals; may not be unique.
+15. **XOR using NAND?** 4 NAND gates.
 
 ## Unit 3 - Combinational Logic Design
 
-### Combinational circuits
-**Def:** A **combinational logic circuit** is a digital circuit whose outputs at any instant of time depend only on the inputs present at that instant. It has no memory and no feedback.
+### Q1. Realize half adder using basic gates
 
-- Block diagram: n inputs → combinational logic circuit → m outputs.
-- Logic gates are its building blocks.
-- Ex: half adder, full adder, subtractors, parallel adder, multiplexer, demultiplexer, decoder, encoder, comparator.
+<img src="images/lst/u3_half_adder.png" alt="Half adder" width="380">
 
-**Sequential logic circuit:** outputs depend on the present inputs and also on the **previous outputs**. It needs gates and flip-flops. Ex: serial adder, shift registers, counters.
+*Fig: Half adder*
 
-### Design hierarchy and top-down design (imp)
-**Def:** **Design hierarchy** means breaking a big circuit into smaller reusable blocks (modules), till each block is simple enough to design with gates.
+**Half adder:** a combinational circuit that adds **two 1-bit numbers** A and B and gives two outputs, **sum S** and **carry C**.
 
-- **Top-down:** start from a high level description of the whole system, then divide it into lower level blocks.
-- **Bottom-up:** build the small blocks first, then join them to get the big circuit.
-- Ex: 4-bit adder → 4 full adders → each FA has 2 half adders + OR → each HA has XOR + AND gates.
+| A | B | S | C |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
 
-### CAD, HDL, simulation and synthesis
-**Definition:** Computer aided design uses software tools to describe, test and build digital circuits: an HDL describes the circuit, simulation checks its working and synthesis converts it into gates.
+1. S = 1 in rows 01 and 10: $S=A'B+AB'=A\oplus B$.
+2. C = 1 only in row 11: $C=AB$.
 
-- **CAD** (Computer Aided Design) tools automate the design: schematic capture, HDL, simulation, synthesis.
-- **HDL** (Hardware Description Language): a language that describes the hardware of a digital system in **textual form**. It looks like a programming language but its statements work in parallel.
-- Two IEEE standard HDLs: **VHDL** (VHSIC HDL) and **Verilog HDL**.
-- **Logic simulation:** the simulator reads the HDL description and gives a readable output such as a **timing diagram**, which tells how the hardware will behave before it is made. Errors are found without building the circuit.
-- **Test bench:** the HDL program that gives the input signals (stimulus) to test a design.
-- **Logic synthesis:** conversion of the HDL description into an optimized **gate-level netlist** (list of gates and their connections). Steps: translation → optimization → technology mapping.
+> $S=A\oplus B,\qquad C=AB$
 
-### Verilog basics
-**Definition:** Verilog is an IEEE standard hardware description language used to describe a digital circuit in text form for simulation and synthesis.
+3. Circuit: one **XOR** gate for S and one **AND** gate for C.
+4. With basic gates only: $S=A'B+AB'$ needs 2 NOT, 2 AND and 1 OR.
+5. **Drawback:** it cannot add the carry from the previous column, so it is used only for the LSB; the full adder solves this.
 
-- **module** is the building block: starts with `module`, ends with `endmodule` (no semicolon after it).
-- Ports: `input`, `output`. Internal connection: `wire`. `reg` holds its value and is used inside `always`.
-- `//` is a comment. Names are case-sensitive. Vector: `input [3:0] A` means A3 A2 A1 A0.
-- Four logic values: **0, 1, x** (unknown), **z** (high impedance).
-- Delay: `#5`, with `` `timescale 1ns/100ps `` (time unit / precision).
-- **Blocking** `=` runs one after another (used in combinational). **Non-blocking** `<=` runs all together (used in sequential with clock).
-- `always @(A or B)` is level sensitive; `always @(posedge clk)` is edge sensitive.
-- Operators: `&` AND, `|` OR, `~` NOT, `^` XOR, `? :` conditional, `{ , }` joining bits.
-- **UDP** (User Defined Primitive): own gate given by its truth table using `primitive ... endprimitive`; it has only one output.
+### Q2. Design a half adder using NAND gates
 
-| Style | What it describes | Keyword |
+<img src="images/lst/u3_half_adder_nand.png" alt="Half adder using NAND gates" width="380">
+
+*Fig: Half adder using 5 NAND gates*
+
+1. Gate 1: $P=(AB)'$.
+2. Gate 2: $Q=(A\cdot P)'=(A(AB)')'$; Gate 3: $R=(B\cdot P)'=(B(AB)')'$.
+3. Gate 4: $S$ $=(QR)'$ $=A(AB)'+B(AB)'$ $=A(A'+B')+B(A'+B')$ $=AB'+A'B$ $=A\oplus B$.
+4. Gate 5: $C=(P\cdot P)'=((AB)')'=AB$ (NAND used as inverter).
+5. Truth table is the same as the half adder (Q1).
+
+**∴ Half adder needs 5 NAND gates.**
+
+### Q3. Realize half subtractor
+
+<img src="images/lst/u3_half_subtractor.png" alt="Half subtractor" width="380">
+
+*Fig: Half subtractor*
+
+**Half subtractor:** a combinational circuit that subtracts one bit B from another bit A and gives **difference d** and **borrow b**.
+
+| A | B | d | b |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+
+1. d = 1 in rows 01, 10: $d=A'B+AB'=A\oplus B$.
+2. b = 1 only when 0 − 1: $b=A'B$.
+
+> $d=A\oplus B,\qquad b=A'B$
+
+3. Circuit: one XOR, one NOT (on A) and one AND.
+4. Difference is the same as the sum of a half adder; only the borrow differs (A' instead of A).
+5. With NAND only it also needs 5 gates.
+
+### Q4. Design a full subtractor
+
+<img src="images/lst/u3_full_subtractor.png" alt="Full subtractor" width="380">
+
+*Fig: Full subtractor*
+
+**Full subtractor:** subtracts three bits: A (minuend), B (subtrahend) and $b_i$ (borrow from the previous stage). Outputs: difference d and borrow $b_o$.
+
+| A | B | $b_i$ | d | $b_o$ |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 1 |
+
+**K-map for d** = Σ(1,2,4,7): checkerboard, no groups.
+
+1. $d$ $=A'B'b_i+A'Bb_i'+AB'b_i'+ABb_i$ $=A\oplus B\oplus b_i$
+
+**K-map for $b_o$** = Σ(1,2,3,7):
+
+| A \ $Bb_i$ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+
+2. Pairs: (1,3) = $A'b_i$, (2,3) = $A'B$, (3,7) = $Bb_i$.
+
+> $d$ $=A\oplus B\oplus b_i,$ $b_o$ $=A'B+A'b_i+Bb_i$
+
+3. Circuit: two XOR gates for d; one NOT, three AND and one OR gate for $b_o$.
+
+### Q5. Realize full subtractor using half subtractors
+
+<img src="images/lst/u3_full_subtractor_two_half_subtractors.png" alt="Full subtractor using two half subtractors" width="380">
+
+*Fig: Full subtractor using two half subtractors and an OR gate*
+
+1. **HS-1** inputs A, B: $d_1=A\oplus B$, $b_1=A'B$.
+2. **HS-2** inputs $d_1$, $b_i$: $d$ $=d_1\oplus b_i$ $=A\oplus B\oplus b_i$, $b_2=(A\oplus B)'b_i$.
+3. **OR gate:** $b_o=b_1+b_2=A'B+(A\oplus B)'b_i$.
+4. Proof: $(A\oplus B)'b_i$ $=(AB+A'B')b_i$ $=ABb_i+A'B'b_i$, so $b_o=A'B+ABb_i+A'B'b_i$.
+5. This gives minterms 1, 2, 3, 7, the same as $A'B+A'b_i+Bb_i$.
+
+**∴ Full subtractor = 2 half subtractors + 1 OR gate.**
+
+### Q6. Design a full adder circuit using NAND gates
+
+<img src="images/lst/u3_full_adder_nand.png" alt="Full adder using NAND gates" width="380">
+
+*Fig: Full adder using 9 NAND gates*
+
+**Full adder:** adds three bits A, B, $C_{in}$ and gives sum S and carry $C_{out}$.
+
+> $S$ $=A\oplus B\oplus C_{in},$ $C_{out}$ $=AB+(A\oplus B)C_{in}$
+
+1. Gates 1 to 4 make $X=A\oplus B$ (same as the half adder): G1 = $(AB)'$, G2 = $(A\cdot G1)'$, G3 = $(B\cdot G1)'$, G4 = $X=(G2\cdot G3)'$.
+2. Gates 5 to 8 make $S=X\oplus C_{in}$ in the same way: G5 = $(XC_{in})'$, G6 = $(X\cdot G5)'$, G7 = $(C_{in}\cdot G5)'$, G8 = $S=(G6\cdot G7)'$.
+3. Gate 9: $C_{out}$ $=(G1\cdot G5)'$ $=((AB)'(XC_{in})')'$ $=AB+XC_{in}$.
+4. $AB+(A\oplus B)C_{in}$ $=AB+AC_{in}+BC_{in}$, the normal carry.
+
+**∴ Full adder needs 9 NAND gates.**
+
+### Q7. Draw a circuit diagram of a full adder using half adders
+
+<img src="images/lst/u3_full_adder_two_half_adders.png" alt="Full adder using two half adders" width="380">
+
+*Fig: Full adder using two half adders and an OR gate*
+
+1. **HA-1** adds A and B: $S_1=A\oplus B$, $C_1=AB$.
+2. **HA-2** adds $S_1$ and $C_{in}$: $S$ $=S_1\oplus C_{in}$ $=A\oplus B\oplus C_{in}$, $C_2=(A\oplus B)C_{in}$.
+3. **OR gate:** $C_{out}$ $=C_1+C_2$ $=AB+(A\oplus B)C_{in}$.
+4. Proof: $(A\oplus B)C_{in}$ $=AB'C_{in}+A'BC_{in}$, so $C_{out}$ $=AB+AB'C_{in}+A'BC_{in}$ $=AB+AC_{in}+BC_{in}$.
+5. This matches the full adder truth table (minterms 3, 5, 6, 7).
+
+**∴ Full adder = 2 half adders + 1 OR gate.**
+
+### Q8. Design full adder using a universal gate and also using 4×1 multiplexer
+
+<img src="images/lst/u3_full_adder.png" alt="Full adder logic circuit" width="380">
+
+*Fig: Full adder with basic gates*
+
+| A | B | $C_{in}$ | S | $C_{out}$ |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+1. S = Σ(1,2,4,7): checkerboard → $S=A\oplus B\oplus C_{in}$.
+2. $C_{out}$ = Σ(3,5,6,7): pairs (6,7) = AB, (5,7) = $AC_{in}$, (3,7) = $BC_{in}$.
+
+> $S$ $=A\oplus B\oplus C_{in},$ $C_{out}$ $=AB+AC_{in}+BC_{in}$
+
+**(a) Using NAND (universal gate):** 9 NAND gates as in Q6 ($C_{out}$ $=((AB)'((A\oplus B)C_{in})')'$).
+
+<img src="images/lst/u3_full_adder_nor.png" alt="Full adder using NOR gates" width="380">
+
+*Fig: Full adder using NOR gates (the other universal gate)*
+
+**(b) Using 4×1 MUX:**
+
+<img src="images/lst/u3_full_adder_mux.png" alt="Full adder using 4x1 MUX" width="380">
+
+*Fig: Full adder using two 4×1 MUX*
+
+1. Put A and B on the select lines $S_1S_0$.
+2. For each value of AB write S and $C_{out}$ in terms of $C_{in}$:
+
+| A B | S | $C_{out}$ |
 |---|---|---|
-| Gate-level | gates and their connections | `and, or, not, xor` |
-| Data flow | Boolean equation | `assign` |
-| Behavioral | what the circuit does | `always`, `if`, `case` |
-| Structural | joining smaller modules | module instances |
+| 0 0 | $C_{in}$ | 0 |
+| 0 1 | $C_{in}'$ | $C_{in}$ |
+| 1 0 | $C_{in}'$ | $C_{in}$ |
+| 1 1 | $C_{in}$ | 1 |
 
-**Q. Write Verilog code for AND gate in three styles, with test bench.**
+3. **MUX for S:** $I_0=C_{in}$, $I_1=C_{in}'$, $I_2=C_{in}'$, $I_3=C_{in}$.
+4. **MUX for $C_{out}$:** $I_0=0$, $I_1=C_{in}$, $I_2=C_{in}$, $I_3=1$.
 
-```verilog
-// gate-level
-module and_g(output Y, input A, B);
-  and (Y, A, B);
-endmodule
+**∴ Two 4×1 MUX and one NOT gate make a full adder.**
 
-// data flow
-module and_d(output Y, input A, B);
-  assign Y = A & B;
-endmodule
+### Q9. Design a full adder circuit using carry look-ahead and draw the circuit
 
-// behavioral
-module and_b(output reg Y, input A, B);
-  always @(A or B)
-    if (A == 1 && B == 1) Y = 1;
-    else Y = 0;
-endmodule
+<img src="images/lst/u3_carry_lookahead_adder.png" alt="4-bit look-ahead carry adder" width="380">
 
-// test bench
-module and_tb;
-  reg A, B;
-  wire Y;
-  and_g g1(Y, A, B);
-  initial begin
-    $monitor("%t A=%b B=%b Y=%b", $time, A, B, Y);
-    A = 0; B = 0;
-    #1 A = 0; B = 1;
-    #1 A = 1; B = 0;
-    #1 A = 1; B = 1;
-    #1 $finish;   // $finish stops simulation
-  end
-endmodule
-```
+*Fig: 4-bit adder with look-ahead carry*
 
-Inputs of the test bench are `reg`, outputs are `wire`.
+1. Write the full adder in terms of two new signals:
+   - **Carry generate:** $G_i=A_iB_i$ (a carry is made when both bits are 1).
+   - **Carry propagate:** $P_i=A_i\oplus B_i$ (the input carry is passed on).
+2. Then $S_i=P_i\oplus C_i$ and $C_{i+1}=G_i+P_iC_i$.
+3. Expand the carries so that each depends only on G, P and $C_0$:
 
-### Analysis procedure
-**Def:** Finding the Boolean function or truth table of a given circuit.
+> $C_1=G_0+P_0C_0$
+>
+> $C_2=G_1+P_1G_0+P_1P_0C_0$
+>
+> $C_3$ $=G_2+P_2G_1+P_2P_1G_0+P_2P_1P_0C_0$
+>
+> $C_4$ $=G_3+P_3G_2+P_3P_2G_1$ $+P_3P_2P_1G_0+P_3P_2P_1P_0C_0$
 
-1. Label all gate outputs.
-2. Write the function of each gate, level by level.
-3. Substitute till the outputs are in terms of the inputs only.
-4. Make the truth table: list all $2^n$ input combinations.
-5. Find each gate output for every combination, then the final output.
-6. Verify by logic simulation and state what the circuit does (adder, comparator etc.).
+4. Each carry is a **two-level AND-OR** circuit, so all carries come at the same time.
 
-### Design procedure
-**Definition:** Design of a combinational circuit is the process of starting from the problem statement and arriving at the logic diagram.
+<img src="images/lst/u3_carry_lookahead_generator.png" alt="Look-ahead carry generator" width="380">
 
-1. Find the number of inputs and outputs and name them.
-2. Make the **truth table**.
-3. Simplify each output by **K-map**.
-4. Draw the **logic diagram**.
-5. Verify.
+*Fig: Look-ahead carry generator*
 
-### Code converters
-**Def:** Logic circuits whose inputs are bit patterns of numbers in **one code** and whose outputs are the same numbers in a **different code**.
+5. **Circuit:** XOR and AND gates make P and G for each bit; the look-ahead carry generator makes $C_1$ to $C_4$; XOR gates make $S_i=P_i\oplus C_i$.
+6. Delay is fixed (about 3 gate levels) for any number of bits, but more gates are needed.
 
-Types: binary to Gray, Gray to binary, binary to BCD, BCD to Excess-3, Excess-3 to BCD.
+### Q10. Write short notes on ripple carry adder
 
-**4-bit binary to Gray:**
+<img src="images/lst/u3_ripple_carry_adder_4bit.png" alt="4-bit parallel adder" width="380">
 
-<img src="images/lst/u3_binary_to_gray.png" alt="Binary to Gray code converter" width="380">
+*Fig: 4-bit ripple carry (parallel) adder*
 
-*Fig: Binary to Gray code converter*
+**Ripple carry adder:** an n-bit parallel adder made by cascading **n full adders**, where the carry-out of each stage is the carry-in of the next stage.
 
-> $G_3=B_3,\quad G_2=B_3\oplus B_2,\quad G_1=B_2\oplus B_1,\quad G_0=B_1\oplus B_0$
+1. Inputs: $A_3A_2A_1A_0$, $B_3B_2B_1B_0$ and input carry $C_0$.
+2. FA0 adds $A_0$, $B_0$, $C_0$ and gives $S_0$ and carry $C_1$.
+3. $C_1$ goes to FA1, which gives $S_1$ and $C_2$, and so on.
+4. The last full adder gives $S_3$ and the output carry $C_4$.
+5. The carry **ripples** from stage to stage, hence the name.
+6. **Drawback:** each stage must wait for the carry of the previous stage. Total delay ≈ n × (carry delay of one FA), so it is **slow** for large n.
+7. Advantage: simple and needs fewer gates. IC 7483 is a 4-bit adder; two can be cascaded for 8 bits.
+8. The carry look-ahead adder removes the ripple delay.
 
-| Dec | $B_3B_2B_1B_0$ | $G_3G_2G_1G_0$ | Dec | $B_3B_2B_1B_0$ | $G_3G_2G_1G_0$ |
-|---|---|---|---|---|---|
-| 0 | 0000 | 0000 | 8 | 1000 | 1100 |
-| 1 | 0001 | 0001 | 9 | 1001 | 1101 |
-| 2 | 0010 | 0011 | 10 | 1010 | 1111 |
-| 3 | 0011 | 0010 | 11 | 1011 | 1110 |
-| 4 | 0100 | 0110 | 12 | 1100 | 1010 |
-| 5 | 0101 | 0111 | 13 | 1101 | 1011 |
-| 6 | 0110 | 0101 | 14 | 1110 | 1001 |
-| 7 | 0111 | 0100 | 15 | 1111 | 1000 |
+### Q11. Write short notes on carry look-ahead adder
 
-**4-bit Gray to binary:**
+**Carry look-ahead adder (CLA):** a fast adder in which the carries of all stages are generated **at the same time** directly from the inputs, instead of waiting for the ripple.
 
-<img src="images/lst/u3_gray_to_binary.png" alt="Gray to binary code converter" width="380">
+1. **Carry generate** $G_i=A_iB_i$: the stage makes a carry by itself.
+2. **Carry propagate** $P_i=A_i\oplus B_i$: the stage passes the incoming carry.
+3. $C_{i+1}=G_i+P_iC_i$ and $S_i=P_i\oplus C_i$.
+4. Substituting again and again: $C_2=G_1+P_1G_0+P_1P_0C_0$, $C_3$ $=G_2+P_2G_1+P_2P_1G_0+P_2P_1P_0C_0$.
+5. Every carry is a sum of products of P, G and $C_0$, so it needs only **two gate levels**.
+6. All carries and sums are ready after a fixed delay, so it is much **faster** than the ripple carry adder.
+7. Drawback: number of gates and gate inputs grows fast with n; so it is used in groups of 4 bits (IC 74182).
 
-*Fig: Gray to binary code converter*
+| Ripple carry adder | Carry look-ahead adder |
+|---|---|
+| Carry passes stage by stage | All carries generated together |
+| Slow, delay grows with n | Fast, delay almost constant |
+| Simple, fewer gates | Complex, more gates |
 
-> $B_3=G_3,\quad B_2=B_3\oplus G_2,\quad B_1=B_2\oplus G_1,\quad B_0=B_1\oplus G_0$
+### Q12. Design a circuit whose input is a 4-bit number and output is its 2's complement
 
-**4-bit binary to BCD:** input ABCD (0 to 15), output $B_4B_3B_2B_1B_0$, because 15 is 1 0101 in BCD.
-
-> $B_4=AB+AC,\quad B_3=AB'C',\quad B_2=A'B+BC,\quad B_1=ABC'+A'C,\quad B_0=D$
-
-**Q. Design a BCD to Excess-3 code converter.**
-
-**Sol:** Let inputs be ABCD (BCD 0 to 9) and outputs wxyz = input + 3. 1010 to 1111 are don't cares.
-
-| Dec | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ABCD | 0000 | 0001 | 0010 | 0011 | 0100 | 0101 | 0110 | 0111 | 1000 | 1001 |
-| wxyz | 0011 | 0100 | 0101 | 0110 | 0111 | 1000 | 1001 | 1010 | 1011 | 1100 |
-
-Draw four 4-variable K-maps with X at 10 to 15:
-
-1. $z=D'$
-2. $y=CD+C'D'=(C\oplus D)'$
-3. $x=B'C+B'D+BC'D'$
-4. $w=A+BC+BD$
-
-Check: 0101 gives w = BD = 1, x = 0, y = 0, z = 0, so 1000.
-
-**Excess-3 to BCD:** subtract 3. Input ABCD = 0011 to 1100, other six are don't cares.
-
-> $B_3=AB+ACD,\quad B_2=B'C'+B'D'+BCD,\quad B_1=C\oplus D,\quad B_0=D'$
-
-**Q. Design a circuit whose input is a 4-bit number and output is its 2's complement.** (imp)
-
-**Sol:** Let input = ABCD, output = wxyz.
+**2's complement** = 1's complement + 1. Let input = ABCD (A = MSB), output = wxyz.
 
 | ABCD | wxyz | ABCD | wxyz |
 |---|---|---|---|
@@ -870,149 +1563,108 @@ Check: 0101 gives w = BD = 1, x = 0, y = 0, z = 0, so 1000.
 | 0110 | 1010 | 1110 | 0010 |
 | 0111 | 1001 | 1111 | 0001 |
 
-From the K-maps:
+From the four K-maps:
 
 1. $z=D$
 2. $y=C'D+CD'=C\oplus D$
 3. $x=B'C+B'D+BC'D'=B\oplus(C+D)$
-4. $w=A'B+A'C+A'D+AB'C'D'=A\oplus(B+C+D)$
+4. $w$ $=A'B+A'C+A'D+AB'C'D'$ $=A\oplus(B+C+D)$
 
-**∴ 3 XOR gates and 2 OR gates are needed.**
+> $z$ $=D,$ $y$ $=C\oplus D,$ $x$ $=B\oplus(C+D),$ $w$ $=A\oplus(B+C+D)$
 
-**9's complement of a BCD digit** (output = 9 − input, 10 to 15 don't care):
+5. Rule behind it: keep bits up to and including the first 1 from the right; complement every bit after it.
+6. Circuit: 3 XOR gates and 2 OR gates ($C+D$ and $B+C+D$).
 
-> $w=A'B'C',\quad x=B\oplus C,\quad y=C,\quad z=D'$
+Check: input 0110 (6): z = 0, y = 1⊕0 = 1, x = 1⊕1 = 0, w = 0⊕1 = 1 → 1010 (−6).
 
-### Decoders
-**Def:** A **decoder** is a combinational circuit that converts binary information from **n input lines** to a maximum of **$2^n$ output lines**. For each input combination only one output line is active.
-
-- A decoder gives all the $2^n$ minterms, so any function = n to $2^n$ decoder + OR gate.
-- **Applications:** binary to octal, BCD to decimal, memory address decoding.
-
-**2-to-4 decoder:**
-
-<img src="images/lst/u3_decoder_2to4.png" alt="2 to 4 line decoder" width="380">
-
-*Fig: 2 to 4 line decoder*
-
-| x y | $Y_0$ | $Y_1$ | $Y_2$ | $Y_3$ |
-|---|---|---|---|---|
-| 0 0 | 1 | 0 | 0 | 0 |
-| 0 1 | 0 | 1 | 0 | 0 |
-| 1 0 | 0 | 0 | 1 | 0 |
-| 1 1 | 0 | 0 | 0 | 1 |
-
-$Y_0=x'y'$, $Y_1=x'y$, $Y_2=xy'$, $Y_3=xy$.
-
-**Active-low output** decoder: the selected output is 0 and all others are 1.
-
-<img src="images/lst/u3_decoder_2to4_enable.png" alt="2 to 4 decoder with enable" width="380">
-
-*Fig: 2 to 4 decoder with enable*
-
-**Enable (E):** decoder works only when enable is active, otherwise all outputs are 0. Enable is used to make bigger decoders.
-
-**3-to-8 decoder (binary to octal):**
+### Q13. Draw the functional diagram of a 3-to-8 line decoder
 
 <img src="images/lst/u3_decoder_3to8.png" alt="3 to 8 line decoder" width="380">
 
-*Fig: 3 to 8 line decoder*
+*Fig: 3-to-8 line decoder*
 
-$Y_0=x'y'z'$, $Y_1=x'y'z$, $Y_2=x'yz'$, $Y_3=x'yz$, $Y_4=xy'z'$, $Y_5=xy'z$, $Y_6=xyz'$, $Y_7=xyz$.
+**Decoder:** a combinational circuit that converts n input lines into a maximum of $2^n$ output lines; only one output is active for each input combination.
 
-**BCD to decimal (4-to-10) decoder:** 4 inputs, 10 outputs; for 1010 to 1111 all outputs are 0.
+| x y z | $D_0$ | $D_1$ | $D_2$ | $D_3$ | $D_4$ | $D_5$ | $D_6$ | $D_7$ |
+|---|---|---|---|---|---|---|---|---|
+| 000 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 001 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 010 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 011 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 100 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 101 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 110 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 111 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
-**3-to-8 decoder using two 2-to-4:**
-
-<img src="images/lst/u3_decoder_3to8_from_2to4.png" alt="3 to 8 decoder using two 2 to 4 decoders" width="380">
-
-*Fig: 3 to 8 decoder using two 2 to 4 decoders*
-
-MSB A goes to the enables: A = 0 selects the first decoder, A = 1 selects the second.
-
-**4-to-16 decoder using two 3-to-8:** (imp)
-
-<img src="images/lst/u3_decoder_4to16_from_3to8.png" alt="4 to 16 decoder using 3 to 8 decoders" width="380">
-
-*Fig: 4 to 16 decoder using two 3 to 8 decoders*
-
-**4-to-16 decoder using five 2-to-4:**
-
-<img src="images/lst/u3_decoder_4to16_from_2to4.png" alt="4 to 16 decoder using 2 to 4 decoders" width="380">
-
-*Fig: 4 to 16 decoder using 2 to 4 decoders*
-
-First decoder (inputs A, B) enables one of the other four; C and D go to all four.
-
-**Q. Implement a full adder using a 3-to-8 decoder.**
+1. $D_0=x'y'z'$, $D_1=x'y'z$, $D_2=x'yz'$, $D_3=x'yz$, $D_4=xy'z'$, $D_5=xy'z$, $D_6=xyz'$, $D_7=xyz$.
+2. Circuit: 3 NOT gates and 8 three-input AND gates.
+3. Each output is one **minterm**, so it is also called a **minterm generator** or binary to octal decoder.
+4. Any 3-variable function = 3-to-8 decoder + an OR gate. Ex: full adder S = $D_1+D_2+D_4+D_7$, $C_{out}=D_3+D_5+D_6+D_7$.
 
 <img src="images/lst/u3_full_adder_using_decoder.png" alt="Full adder using 3 to 8 decoder" width="380">
 
-*Fig: Full adder using 3 to 8 decoder*
+*Fig: Full adder using a 3-to-8 decoder*
 
-**Sol:**
+### Q14. Design a 3-to-8 decoder using 2-to-4 decoders
 
-1. A, B, $C_{in}$ are the decoder inputs; outputs $D_0$ to $D_7$ are the minterms.
-2. $S=\Sigma(1,2,4,7)$, so S = OR of $D_1,D_2,D_4,D_7$.
-3. $C_{out}=\Sigma(3,5,6,7)$, so $C_{out}$ = OR of $D_3,D_5,D_6,D_7$.
+<img src="images/lst/u3_decoder_3to8_from_2to4.png" alt="3 to 8 decoder using two 2 to 4 decoders" width="380">
 
-**∴ one 3-to-8 decoder + two 4-input OR gates.**
+*Fig: 3-to-8 decoder using two 2-to-4 decoders*
 
-**Verilog for 2-to-4 decoder:** (imp)
+1. Number of 2-to-4 decoders = 8 / 4 = **2**, each must have an **enable (E)** input.
+2. Inputs A (MSB), B, C. B and C go to the inputs of **both** decoders.
+3. A goes through a NOT gate to E of decoder-1, and directly to E of decoder-2.
+4. **A = 0:** decoder-1 is enabled and gives $D_0$ to $D_3$ (000 to 011).
+5. **A = 1:** decoder-2 is enabled and gives $D_4$ to $D_7$ (100 to 111).
 
-```verilog
-// data flow
-module decoder(input A, B, output [3:0] D);
-  assign D[0] = ~A & ~B;
-  assign D[1] = ~A &  B;
-  assign D[2] =  A & ~B;
-  assign D[3] =  A &  B;
-endmodule
+| A | Enabled | Outputs |
+|---|---|---|
+| 0 | Decoder-1 | $D_0$ to $D_3$ |
+| 1 | Decoder-2 | $D_4$ to $D_7$ |
 
-// behavioral
-module decoder_b(input [1:0] A, output reg [3:0] D);
-  always @(A)
-    case (A)
-      2'b00: D = 4'b0001;
-      2'b01: D = 4'b0010;
-      2'b10: D = 4'b0100;
-      2'b11: D = 4'b1000;
-    endcase
-endmodule
-```
+<img src="images/lst/u3_decoder_2to4_enable.png" alt="2 to 4 decoder with enable" width="380">
 
-**VHDL for 2-to-4 decoder:**
+*Fig: 2-to-4 decoder with enable (the building block)*
 
-```vhdl
-library ieee;
-use ieee.std_logic_1164.all;
+### Q15. Design a 4-to-16 decoder using 2-to-4 decoders
 
-entity decoder is
-  port (A : in std_logic_vector(1 downto 0);
-        Y : out std_logic_vector(3 downto 0));
-end decoder;
+<img src="images/lst/u3_decoder_4to16_from_2to4.png" alt="4 to 16 decoder using 2 to 4 decoders" width="380">
 
-architecture dataflow of decoder is
-begin
-  with A select
-    Y <= "0001" when "00",
-         "0010" when "01",
-         "0100" when "10",
-         "1000" when others;
-end dataflow;
-```
+*Fig: 4-to-16 decoder using five 2-to-4 decoders*
 
-### BCD to 7-segment decoder (imp)
+1. Outputs needed = 16, each 2-to-4 gives 4, so **4 decoders** for outputs + **1 decoder** to select them = **5 decoders**.
+2. Inputs A, B (MSBs) go to the **first** decoder; its 4 outputs drive the enables of the other four.
+3. Inputs C, D (LSBs) go to all four output decoders.
+4. AB = 00 enables decoder-1 ($D_0$ to $D_3$), 01 enables decoder-2 ($D_4$ to $D_7$), 10 enables decoder-3 ($D_8$ to $D_{11}$), 11 enables decoder-4 ($D_{12}$ to $D_{15}$).
+5. Inside the selected decoder, CD chooses one of the 4 outputs.
+
+| AB | Enabled decoder | Outputs |
+|---|---|---|
+| 00 | 1 | $D_0$–$D_3$ |
+| 01 | 2 | $D_4$–$D_7$ |
+| 10 | 3 | $D_8$–$D_{11}$ |
+| 11 | 4 | $D_{12}$–$D_{15}$ |
+
+### Q16. Design a 4-to-16 decoder using 3-to-8 decoders
+
+<img src="images/lst/u3_decoder_4to16_from_3to8.png" alt="4 to 16 decoder using 3 to 8 decoders" width="380">
+
+*Fig: 4-to-16 decoder using two 3-to-8 decoders*
+
+1. 16 / 8 = **2** decoders with enable inputs are needed.
+2. Inputs B, C, D (3 LSBs) go to both decoders.
+3. A (MSB) goes through NOT to the enable of decoder-1 and directly to the enable of decoder-2.
+4. **A = 0:** decoder-1 works and gives $D_0$ to $D_7$ (0000 to 0111).
+5. **A = 1:** decoder-2 works and gives $D_8$ to $D_{15}$ (1000 to 1111).
+6. Only one output among the 16 is 1 at a time.
+
+### Q17. Design a BCD to 7-segment decoder with minimum number of gates
 
 <img src="images/lst/u3_bcd_7segment_block.png" alt="BCD to 7 segment decoder block diagram" width="380">
 
-*Fig: BCD to 7 segment decoder, block diagram*
+*Fig: BCD to 7-segment decoder, block diagram*
 
-**Definition:** A BCD to 7-segment decoder is a combinational circuit that accepts a BCD digit (0 to 9) and gives seven outputs a to g that light the segments of a display to show that digit.
-
-- A 7-segment display has seven LED segments a to g and shows 0 to 9. Used in calculators and watches.
-- Inputs: BCD digit ABCD. Outputs: a, b, c, d, e, f, g (1 = glow). 1010 to 1111 are don't cares.
-- Order: a top, b right top, c right bottom, d bottom, e left bottom, f left top, g middle.
+**BCD to 7-segment decoder:** takes a BCD digit ABCD (0 to 9) and gives 7 outputs a to g that light the segments of a display. 1010 to 1111 are **don't cares**.
 
 | Digit | ABCD | a | b | c | d | e | f | g |
 |---|---|---|---|---|---|---|---|---|
@@ -1027,44 +1679,51 @@ end dataflow;
 | 8 | 1000 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 9 | 1001 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
 
-From seven K-maps (X at 10 to 15):
+**K-maps (X at 10 to 15):**
 
-1. $a=A+C+BD+B'D'$
-2. $b=B'+CD+C'D'$
-3. $c=B+C'+D$
-4. $d=A+B'C+B'D'+BC'D+CD'$
-5. $e=B'D'+CD'$
-6. $f=A+BC'+BD'+C'D'$
-7. $g=A+BC'+B'C+CD'$
+1. $a=\Sigma(0,2,3,5,6,7,8,9)$ → $a=A+C+BD+B'D'$
+2. $b=\Sigma(0,1,2,3,4,7,8,9)$ → $b=B'+CD+C'D'$
+3. $c=\Sigma(0,1,3,4,5,6,7,8,9)$ → $c=B+C'+D$
+4. $d=\Sigma(0,2,3,5,6,8,9)$ → $d=A+B'C+B'D'+CD'+BC'D$
+5. $e=\Sigma(0,2,6,8)$ → $e=B'D'+CD'$
+6. $f=\Sigma(0,4,5,6,8,9)$ → $f=A+C'D'+BC'+BD'$
+7. $g=\Sigma(2,3,4,5,6,8,9)$ → $g=A+B'C+BC'+CD'$
 
-Note: in d the term $CD'$ must be there, otherwise segment d will not glow for 6.
+Ex K-map of a:
+
+| AB \ CD | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 1 | 0 | 1 | 1 |
+| 01 | 0 | 1 | 1 | 1 |
+| 11 | X | X | X | X |
+| 10 | 1 | 1 | X | X |
+
+Groups: A (rows 11, 10), C (columns 11, 10), BD (5, 7, 13, 15), B'D' (0, 2, 8, 10).
 
 <img src="images/lst/u3_bcd_7segment_logic.png" alt="BCD to 7 segment decoder logic circuit" width="380">
 
-*Fig: BCD to 7 segment decoder, logic circuit*
+*Fig: BCD to 7-segment decoder, logic circuit*
 
-### Encoders
-**Def:** An **encoder** is a digital circuit with **$m\le 2^n$ input lines and n output lines**. The outputs give the binary code of the input line which is 1. It is the reverse of a decoder.
+Common terms (B'D', CD', BC', B'C) are shared between outputs, which gives the minimum number of gates.
 
-**8-to-3 (octal to binary) encoder:**
-
-<img src="images/lst/u3_octal_to_binary_encoder.png" alt="Octal to binary encoder" width="380">
-
-*Fig: Octal to binary (8 to 3) encoder*
-
-Only one input is assumed to be 1 at a time.
-
-> $Y_2=D_4+D_5+D_6+D_7,\quad Y_1=D_2+D_3+D_6+D_7,\quad Y_0=D_1+D_3+D_5+D_7$
-
-**Decimal to BCD encoder:** 10 inputs ($D_0$ to $D_9$), 4 outputs.
-
-> $A_3=D_8+D_9,\ A_2=D_4+D_5+D_6+D_7,\ A_1=D_2+D_3+D_6+D_7,\ A_0=D_1+D_3+D_5+D_7+D_9$
-
-**Priority encoder:** (imp) if two or more inputs are 1 at the same time, the input having the **highest priority** takes precedence.
+### Q18. Write short notes on priority encoder
 
 <img src="images/lst/u3_priority_encoder_4to2.png" alt="4 to 2 priority encoder" width="380">
 
-*Fig: 4 to 2 priority encoder*
+*Fig: 4-to-2 priority encoder*
+
+**Priority encoder:** an encoder in which, if two or more inputs are 1 at the same time, the input with the **highest priority** is encoded.
+
+1. **Encoder:** $2^n$ inputs, n outputs; gives the binary code of the active input. It is the reverse of a decoder.
+2. **Problem of a normal encoder:** if two inputs are 1 together the output is wrong (ex: $D_3$ and $D_5$ give 111). Also all inputs 0 gives 000, the same as $D_0=1$.
+3. The priority encoder solves both: it gives the code of the highest priority input and has a **valid output V**.
+4. **V = 0** when no input is active (outputs are don't care); V = 1 otherwise.
+5. Inputs with lower priority are don't cares (X) when a higher input is 1.
+6. Uses: interrupt controllers, keyboard encoders. IC 74148 is an 8-to-3 priority encoder.
+
+### Q19. Design a 4-bit priority encoder circuit
+
+**Inputs** $D_0$ to $D_3$ ($D_3$ = highest priority). **Outputs** $Y_1Y_0$ and valid bit V.
 
 | $D_3$ | $D_2$ | $D_1$ | $D_0$ | $Y_1$ | $Y_0$ | V |
 |---|---|---|---|---|---|---|
@@ -1074,30 +1733,63 @@ Only one input is assumed to be 1 at a time.
 | 0 | 1 | X | X | 1 | 0 | 1 |
 | 1 | X | X | X | 1 | 1 | 1 |
 
-> $Y_1=D_2+D_3,\quad Y_0=D_3+D_1D_2',\quad V=D_0+D_1+D_2+D_3$
+**K-map of $Y_1$** (rows $D_3D_2$, columns $D_1D_0$):
 
-$D_3$ has the highest priority. V = valid output indicator; V = 0 means no input is active.
+| $D_3D_2$ \ $D_1D_0$ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | X | 0 | 0 | 0 |
+| 01 | 1 | 1 | 1 | 1 |
+| 11 | 1 | 1 | 1 | 1 |
+| 10 | 1 | 1 | 1 | 1 |
 
-### Multiplexers (imp)
-**Def:** A **multiplexer** is a combinational circuit that selects binary information from **one of many input lines** and directs it to a **single output line**. The selection is controlled by select lines.
+1. $Y_1=D_3+D_2$
 
-- $2^n$ inputs, n select lines, 1 output, so called **$2^n\times1$ MUX**.
-- Also called **data selector**.
+**K-map of $Y_0$:**
 
-**2×1 MUX:**
+| $D_3D_2$ \ $D_1D_0$ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | X | 0 | 1 | 1 |
+| 01 | 0 | 0 | 0 | 0 |
+| 11 | 1 | 1 | 1 | 1 |
+| 10 | 1 | 1 | 1 | 1 |
+
+2. $Y_0=D_3+D_1D_2'$
+3. $V=D_0+D_1+D_2+D_3$
+
+> $Y_1$ $=D_2+D_3,$ $Y_0$ $=D_3+D_1D_2',$ $V$ $=D_0+D_1+D_2+D_3$
+
+4. Circuit: one NOT, one AND, two 2-input OR and one 4-input OR (figure in Q18).
+
+### Q20. Distinguish between a decoder and encoder
+
+| Decoder | Encoder |
+|---|---|
+| n inputs, $2^n$ outputs | $2^n$ (or fewer) inputs, n outputs |
+| Converts binary code into one active line | Converts one active line into binary code |
+| Output is a minterm of the inputs | Output is the code of the input |
+| Built mainly with AND gates | Built mainly with OR gates |
+| Has enable input to expand | Priority type needs valid output |
+| Ex: 3-to-8, BCD to 7-segment | Ex: octal to binary, priority encoder |
+| Used in memory address decoding | Used in keyboards, interrupts |
+
+### Q21. Define multiplexer with diagram
 
 <img src="images/lst/u3_mux_2x1.png" alt="2x1 multiplexer" width="380">
 
 *Fig: 2×1 multiplexer*
 
-| S | Y |
-|---|---|
-| 0 | $I_0$ |
-| 1 | $I_1$ |
+**Multiplexer (MUX):** a combinational circuit that selects binary information from **one of many input lines** and directs it to a **single output line**. The selection is done by the **select lines**.
+
+1. $2^n$ data inputs, n select lines and 1 output: a **$2^n\times1$ MUX**.
+2. It is also called a **data selector** (many to one).
+3. **2×1 MUX:** S = 0 gives $Y=I_0$, S = 1 gives $Y=I_1$.
 
 > $Y=S'I_0+SI_1$
 
-**4×1 MUX:**
+4. It works like a rotary switch controlled by the select bits.
+5. Uses: data selection, parallel to serial conversion, implementing Boolean functions, communication (time division multiplexing).
+
+### Q22. Draw the logic diagram of a 4×1 line multiplexer
 
 <img src="images/lst/u3_mux_4x1.png" alt="4x1 multiplexer" width="380">
 
@@ -1110,46 +1802,29 @@ $D_3$ has the highest priority. V = valid output indicator; V = 0 means no input
 | 1 | 0 | $I_2$ |
 | 1 | 1 | $I_3$ |
 
-> $Y=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3$
+> $Y$ $=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3$
 
-**4×1 MUX using 2×1 MUX:** three 2×1 MUX are needed.
+1. 4 data inputs, 2 select lines ($2^2=4$), 1 output.
+2. Two NOT gates make $S_1'$ and $S_0'$.
+3. Four 3-input AND gates: each AND has one data input and one combination of select lines.
+4. One 4-input OR gate adds the four AND outputs.
+5. Only the AND gate whose select combination is true passes its input to Y.
 
 <img src="images/lst/u3_mux_4x1_from_2x1.png" alt="4x1 MUX using 2x1 MUX" width="380">
 
 *Fig: 4×1 MUX using three 2×1 MUX*
 
-**8×1 MUX:**
-
-<img src="images/lst/u3_mux_8x1.png" alt="8x1 multiplexer" width="380">
-
-*Fig: 8×1 multiplexer*
-
-8×1 needs **seven** 2×1 MUX, or two 4×1 MUX + one more MUX.
-
-**Gates using 2×1 MUX** (B on select line):
-
-| Gate | $I_0$ | $I_1$ |
-|---|---|---|
-| NOT (A on select) | 1 | 0 |
-| AND | 0 | A |
-| OR | A | 1 |
-| NAND | 1 | A' |
-| NOR | A' | 0 |
-| XOR | A | A' |
-| XNOR | A' | A |
-
-With a 4×1 MUX just put the truth table on the inputs. Ex: XNOR: $I_0I_1I_2I_3$ = 1, 0, 0, 1.
-
-**Q. Implement $F(A,B,C,D)=\Sigma m(0,1,3,4,8,9,15)$ using 8×1 MUX.** (imp)
+### Q23. Implement $F(A,B,C,D)$ $=\Sigma m(0,1,3,4,8,9,15)$ with a multiplexer
 
 <img src="images/lst/u3_mux_function_example.png" alt="F using 8x1 MUX" width="380">
 
-*Fig: F = Σm(0,1,3,4,8,9,15) using 8×1 MUX*
+*Fig: F using an 8×1 MUX*
 
-**Sol:** 4 variables, so use $2^{4-1}=8$, i.e. 8×1 MUX. B, C, D go to select lines and A to the inputs.
+**Method:** n = 4 variables, so use a $2^{n-1}=8$ input MUX. B, C, D go to the select lines; A is used at the inputs.
 
-1. Draw the implementation table and circle the minterms of F.
-2. Both circled → 1, none → 0, only upper → A', only lower → A.
+1. Write minterms 0 to 7 in the first row (A' row) and 8 to 15 in the second row (A row).
+2. Circle the minterms of F.
+3. For each column: both circled → 1; none → 0; only upper → A'; only lower → A.
 
 | Input | $I_0$ | $I_1$ | $I_2$ | $I_3$ | $I_4$ | $I_5$ | $I_6$ | $I_7$ |
 |---|---|---|---|---|---|---|---|---|
@@ -1157,248 +1832,115 @@ With a 4×1 MUX just put the truth table on the inputs. Ex: XNOR: $I_0I_1I_2I_3$
 | A row | **8** | **9** | 10 | 11 | 12 | 13 | 14 | **15** |
 | Connect | 1 | 1 | 0 | A' | A' | 0 | 0 | A |
 
-**∴ $I_0=I_1=1$, $I_3=I_4=A'$, $I_7=A$, others 0.**
+4. $I_0=1$ (0, 8), $I_1=1$ (1, 9), $I_3=A'$ (3 only), $I_4=A'$ (4 only), $I_7=A$ (15 only).
+5. $I_2=I_5=I_6=0$.
 
-**Q. Implement full adder using 4×1 MUX.** (imp)
+**∴ 8×1 MUX with $S_2S_1S_0=BCD$; $I_0=I_1=1$, $I_3=I_4=A'$, $I_7=A$, others 0, plus one NOT gate.**
 
-<img src="images/lst/u3_full_adder_mux.png" alt="Full adder using 4x1 MUX" width="380">
+Check: minterm 3 = 0011: A = 0, BCD = 011 selects $I_3=A'=1$.
 
-*Fig: Full adder using two 4×1 MUX*
+### Q24. Distinguish between decoder and multiplexer
 
-**Sol:** A, B on select lines. Write S and $C_{out}$ in terms of $C_{in}$ for each AB.
+| Decoder | Multiplexer |
+|---|---|
+| n inputs, $2^n$ outputs | $2^n$ data inputs, 1 output |
+| No separate select lines | n select lines |
+| Each output is a minterm of the inputs | Output is one of the data inputs |
+| One-to-many (code to line) | Many-to-one (data selector) |
+| Made of AND gates (and NOT) | Made of AND gates and one OR gate |
+| Function needs decoder + OR gate | Function needs only the MUX |
+| Used in memory addressing | Used in data routing, P to S conversion |
 
-| A B | S | $C_{out}$ |
-|---|---|---|
-| 0 0 | $C_{in}$ | 0 |
-| 0 1 | $C_{in}'$ | $C_{in}$ |
-| 1 0 | $C_{in}'$ | $C_{in}$ |
-| 1 1 | $C_{in}$ | 1 |
-
-**∴ S inputs: $C_{in},C_{in}',C_{in}',C_{in}$ and $C_{out}$ inputs: $0,C_{in},C_{in},1$.**
-
-**Shannon's expansion theorem:** any function can be expanded about a variable, so it can be made with a 2×1 MUX.
-
-> $F(A,B,\dots)=A'\,F(0,B,\dots)+A\,F(1,B,\dots)$
-
-Ex: $F=AB+A'C$ gives $F(0)=C$, $F(1)=B$, so 2×1 MUX with $S=A$, $I_0=C$, $I_1=B$.
-
-**Verilog for MUX:** (imp)
-
-```verilog
-// 2x1 MUX, data flow
-module mux2(input I0, I1, S, output Y);
-  assign Y = S ? I1 : I0;
-endmodule
-
-// 4x1 MUX, data flow
-module mux4(input [3:0] I, input S1, S0, output Y);
-  assign Y = (~S1 & ~S0 & I[0]) | (~S1 & S0 & I[1]) |
-             ( S1 & ~S0 & I[2]) | ( S1 & S0 & I[3]);
-endmodule
-
-// 4x1 MUX, behavioral
-module mux4b(input [3:0] I, input [1:0] S, output reg Y);
-  always @(I or S)
-    case (S)
-      2'b00: Y = I[0];
-      2'b01: Y = I[1];
-      2'b10: Y = I[2];
-      2'b11: Y = I[3];
-    endcase
-endmodule
-
-// 4x1 MUX using 2x1 MUX, structural
-module mux4s(input [3:0] I, input S1, S0, output Y);
-  wire w1, w2;
-  mux2 m1(I[0], I[1], S0, w1);
-  mux2 m2(I[2], I[3], S0, w2);
-  mux2 m3(w1, w2, S1, Y);
-endmodule
-```
-
-**VHDL for 4×1 MUX, and 4×1 using 2×1:**
-
-```vhdl
-library ieee;
-use ieee.std_logic_1164.all;
-
-entity mux4 is
-  port (I : in std_logic_vector(3 downto 0);
-        S : in std_logic_vector(1 downto 0);
-        Y : out std_logic);
-end mux4;
-
-architecture dataflow of mux4 is
-begin
-  with S select
-    Y <= I(0) when "00",
-         I(1) when "01",
-         I(2) when "10",
-         I(3) when others;
-end dataflow;
-
--- same 4x1 MUX using 2x1 MUX (entity mux2: ports A, B, Sel, Y)
-architecture struct of mux4 is
-  component mux2
-    port (A, B, Sel : in std_logic; Y : out std_logic);
-  end component;
-  signal w1, w2 : std_logic;
-begin
-  m1 : mux2 port map (I(0), I(1), S(0), w1);
-  m2 : mux2 port map (I(2), I(3), S(0), w2);
-  m3 : mux2 port map (w1, w2, S(1), Y);
-end struct;
-```
-
-### Demultiplexer
-**Def:** A **demultiplexer** is a combinational circuit that takes data from a **single input line** and transmits it to **one of several output lines**. The output line is chosen by the select lines.
-
-- 1 input, n select lines, $2^n$ outputs, so called **$1\times2^n$ DEMUX**. Also called **data distributor**.
-- A decoder with enable works as a demux (enable = data input).
+### Q25. Explain about demultiplexer
 
 <img src="images/lst/u3_demux_1x4.png" alt="1x4 demultiplexer" width="380">
 
 *Fig: 1×4 demultiplexer*
 
-$Y_0=S_1'S_0'I$, $Y_1=S_1'S_0I$, $Y_2=S_1S_0'I$, $Y_3=S_1S_0I$.
+**Demultiplexer (DEMUX):** a combinational circuit that takes data from a **single input line** and sends it to **one of many output lines**, selected by the select lines.
+
+1. 1 input, n select lines, $2^n$ outputs: **$1\times2^n$ DEMUX**. Also called **data distributor**.
+2. It is the reverse of a multiplexer.
+
+| $S_1$ | $S_0$ | $Y_0$ | $Y_1$ | $Y_2$ | $Y_3$ |
+|---|---|---|---|---|---|
+| 0 | 0 | I | 0 | 0 | 0 |
+| 0 | 1 | 0 | I | 0 | 0 |
+| 1 | 0 | 0 | 0 | I | 0 |
+| 1 | 1 | 0 | 0 | 0 | I |
+
+> $Y_0$ $=S_1'S_0'I,$ $Y_1$ $=S_1'S_0I,$ $Y_2$ $=S_1S_0'I,$ $Y_3$ $=S_1S_0I$
+
+3. Circuit: 2 NOT gates and 4 three-input AND gates.
+4. A decoder with enable works as a DEMUX: enable = data input, decoder inputs = select lines.
+5. 1×8 DEMUX has 3 select lines; it can also be made with seven 1×2 DEMUX.
+6. Uses: serial to parallel conversion, sending data to many devices, communication receivers.
 
 <img src="images/lst/u3_demux_1x8.png" alt="1x8 demultiplexer" width="380">
 
 *Fig: 1×8 demultiplexer*
 
-1×4 demux needs three 1×2 demux; 1×8 needs seven 1×2 demux.
-
-**Differences:** (imp)
-
-| Decoder | Encoder |
-|---|---|
-| n inputs, $2^n$ outputs | $2^n$ inputs, n outputs |
-| Binary code to one active line | One active line to binary code |
-| Made with AND gates | Made with OR gates |
-| Ex: 3 to 8, BCD to 7-segment | Ex: octal to binary, priority encoder |
-
-| Decoder | Multiplexer |
-|---|---|
-| n inputs, $2^n$ outputs | $2^n$ inputs, 1 output |
-| No select lines | n select lines |
-| Outputs are minterms of inputs | Output is one of the inputs |
-| Used in memory addressing | Used as data selector |
+### Q26. Distinguish between a decoder and demultiplexer
 
 | Decoder | Demultiplexer |
 |---|---|
+| n inputs, $2^n$ outputs | 1 data input, n select lines, $2^n$ outputs |
 | Has no data input | Has one data input |
-| n inputs decide the active output | n select lines decide the output |
-| Detects a code | Distributes data |
+| Inputs decide which output is 1 | Select lines decide where data goes |
+| Selected output is always 1 | Selected output = data input (0 or 1) |
+| Detects / converts a code | Distributes data |
+| Ex: 3-to-8 decoder | Ex: 1×8 DEMUX |
 
-| Multiplexer | Demultiplexer |
-|---|---|
-| Many inputs, one output | One input, many outputs |
-| Data selector | Data distributor |
-| Parallel to serial | Serial to parallel |
+Note: a decoder **with enable** can be used as a DEMUX by applying data at the enable.
 
-### Half adder and full adder (imp)
-**Half adder:** a combinational circuit that adds **two one-bit numbers** and gives two outputs, sum and carry.
+### Q27. Explain the concept of design hierarchy with a suitable example
 
-**Full adder:** a combinational circuit that adds **three bits** (two bits and a carry bit) and gives sum and carry.
+**Design hierarchy:** breaking a large digital circuit into smaller blocks (modules), which are again broken into smaller blocks, till each block is simple enough to design with gates.
 
-| A | B | S | C |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 0 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
+1. A big circuit is hard to design as one piece, so it is **divided** into functional blocks.
+2. The blocks form a **tree**: the whole system at the top, simple gates at the bottom.
+3. **Top-down design:** start from the specification of the whole system and divide it into lower blocks.
+4. **Bottom-up design:** design small blocks first and join them to build bigger blocks.
+5. **Reuse:** a block (ex: full adder) is designed once and used many times; this reduces effort and errors.
+6. Each block can be tested separately, so finding faults is easy.
+7. HDLs support hierarchy: a module can contain instances of other modules.
 
-<img src="images/lst/u3_half_adder.png" alt="Half adder" width="380">
+**Example: 4-bit ripple carry adder**
 
-*Fig: Half adder*
+1. Top: 4-bit adder.
+2. Level 2: 4 full adders.
+3. Level 3: each full adder = 2 half adders + 1 OR gate.
+4. Level 4: each half adder = 1 XOR + 1 AND gate.
 
-> $S=A'B+AB'=A\oplus B,\qquad C=AB$
+So the whole adder is built from only XOR, AND and OR gates, but designed block by block.
 
-<img src="images/lst/u3_half_adder_nand.png" alt="Half adder using NAND gates" width="380">
+### Q28. What is logic simulation?
 
-*Fig: Half adder using NAND gates (5 NAND)*
+**Logic simulation:** using a computer program (simulator) to predict how a digital circuit described in HDL or schematic will behave, **before** it is built in hardware.
 
-With NOR gates also 5 are needed.
+1. The simulator reads the HDL description and applies input values.
+2. The input signals are given by a **test bench** (stimulus program).
+3. It computes the outputs and shows them as a **timing diagram (waveform)** or a table.
+4. The designer compares the output with the expected truth table to check the **function**.
+5. **Timing simulation** also includes gate delays, to check speed and glitches.
+6. Errors are found and corrected early, without making the hardware, so time and cost are saved.
+7. Ex tools: ModelSim, Xilinx ISim, Icarus Verilog.
 
-**Drawback of half adder:** in the second and higher columns we must add two bits plus the carry from the previous column. Half adder cannot do it, so full adder is used.
+### Q29. Write short notes on logic synthesis
 
-**Full adder:**
+**Logic synthesis:** automatic conversion of a circuit description in HDL (RTL or behavioral) into an optimized **gate-level netlist** (list of gates and their connections).
 
-| A | B | $C_{in}$ | S | $C_{out}$ |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 | 0 |
-| 0 | 1 | 0 | 1 | 0 |
-| 0 | 1 | 1 | 0 | 1 |
-| 1 | 0 | 0 | 1 | 0 |
-| 1 | 0 | 1 | 0 | 1 |
-| 1 | 1 | 0 | 0 | 1 |
-| 1 | 1 | 1 | 1 | 1 |
+1. Input: HDL description + design constraints (speed, area, power) + cell library.
+2. **Translation:** HDL is converted into a generic Boolean (unoptimized) form.
+3. **Optimization:** Boolean expressions are minimized to reduce gates, area and delay.
+4. **Technology mapping:** the optimized logic is mapped to the gates or cells of the target technology (ASIC library or FPGA LUTs).
+5. Output: netlist that can be placed and routed to make the chip.
+6. Advantage: designer works at a high level; tool does the gate-level work quickly and correctly.
+7. Only **synthesizable** HDL can be converted (delays like `#5` and `initial` blocks are ignored).
 
-S: K-map of Σ(1,2,4,7) is a checkerboard, no groups, so XOR:
+### Q30. Write the VHDL code for full adder
 
-1. $S=A'B'C_{in}+A'BC_{in}'+AB'C_{in}'+ABC_{in}$
-2. $=(A'B+AB')C_{in}'+(A'B'+AB)C_{in}$
-3. $=(A\oplus B)C_{in}'+(A\oplus B)'C_{in}$
-
-> $S=A\oplus B\oplus C_{in},\qquad C_{out}=AB+AC_{in}+BC_{in}$
-
-$C_{out}$ = Σ(3,5,6,7): pairs (6,7) = AB, (5,7) = $AC_{in}$, (3,7) = $BC_{in}$.
-
-<img src="images/lst/u3_full_adder.png" alt="Full adder logic circuit" width="380">
-
-*Fig: Full adder*
-
-**FA using two half adders + OR gate:** $C_{out}=(A\oplus B)C_{in}+AB$.
-
-<img src="images/lst/u3_full_adder_two_half_adders.png" alt="Full adder using two half adders" width="380">
-
-*Fig: Full adder using two half adders*
-
-**FA using NAND only (9 gates):** let $X=A\oplus B=((A(AB)')'\,(B(AB)')')'$, then $S=X\oplus C_{in}$ in the same way and $C_{out}=((XC_{in})'(AB)')'$.
-
-<img src="images/lst/u3_full_adder_nand.png" alt="Full adder using NAND gates" width="380">
-
-*Fig: Full adder using NAND gates (9 gates)*
-
-<img src="images/lst/u3_full_adder_nor.png" alt="Full adder using NOR gates" width="380">
-
-*Fig: Full adder using NOR gates*
-
-**Verilog for HA and FA:** (imp)
-
-```verilog
-module halfadder(input A, B, output S, C);
-  assign S = A ^ B;
-  assign C = A & B;
-endmodule
-
-// FA, data flow
-module fulladder(input A, B, Cin, output S, Cout);
-  assign S = A ^ B ^ Cin;
-  assign Cout = (A & B) | (A & Cin) | (B & Cin);
-endmodule
-
-// FA, gate-level
-module fa_gate(input A, B, Cin, output S, Cout);
-  wire a1, a2, a3;
-  xor (S, A, B, Cin);
-  and (a1, A, B);
-  and (a2, A, Cin);
-  and (a3, B, Cin);
-  or  (Cout, a1, a2, a3);
-endmodule
-
-// FA using two half adders, structural
-module fa_struct(input A, B, Cin, output S, Cout);
-  wire s1, c1, c2;
-  halfadder HA1(A, B, s1, c1);
-  halfadder HA2(s1, Cin, S, c2);
-  or (Cout, c1, c2);
-endmodule
-```
-
-**VHDL for full adder:** (imp)
+**Logic:** $S=A\oplus B\oplus C_{in}$, $C_{out}=AB+AC_{in}+BC_{in}$. Data flow style.
 
 ```vhdl
 library ieee;
@@ -1416,483 +1958,451 @@ begin
 end dataflow;
 ```
 
-### Parallel (ripple carry) adder
-**Def:** A **parallel adder** is a digital circuit that adds two n-bit binary numbers at a time. A 4-bit parallel adder is made by cascading **4 full adders**; carry-out of each FA is the carry-in of the next, so it is also called **ripple carry adder**.
+1. `library` and `use` lines give the std_logic type.
+2. **entity** declares the ports: three inputs and two outputs.
+3. **architecture** gives the behaviour; `<=` is signal assignment.
+4. Both statements run in parallel (concurrent).
 
-<img src="images/lst/u3_ripple_carry_adder_4bit.png" alt="4-bit parallel adder" width="380">
+Sample: A = 1, B = 1, Cin = 0 gives S = 0, Cout = 1.
 
-*Fig: 4-bit parallel (ripple carry) adder*
+### Q31. Write a Verilog data flow description for 2-to-4 decoder
 
-1. Inputs: $A_3A_2A_1A_0$, $B_3B_2B_1B_0$ and input carry $C_0$.
-2. FA0 adds $A_0, B_0, C_0$ and gives $S_0$ and carry $C_1$.
-3. $C_1$ goes to FA1, which gives $S_1$ and $C_2$, and so on.
-4. The last full adder gives $S_3$ and the output carry $C_4$.
-5. Two 4-bit adders cascaded give an 8-bit adder (IC 7483 is a 4-bit adder).
-6. **Drawback:** slow, because each stage waits for the carry of the previous stage (carry propagation delay). The look-ahead carry adder removes this delay.
+<img src="images/lst/u3_decoder_2to4.png" alt="2-to-4 line decoder" width="380">
 
-**Verilog code** (first module uses data flow, second uses four full adders):
+*Fig: 2-to-4 line decoder*
+
+**Logic:** $D_0=E\,A'B'$, $D_1=E\,A'B$, $D_2=E\,AB'$, $D_3=E\,AB$ (E = enable).
 
 ```verilog
-module adder4(input [3:0] A, B, input Cin, output [3:0] SUM, output Cout);
-  assign {Cout, SUM} = A + B + Cin;
-endmodule
-
-// using four full adders
-module ripple4(input [3:0] A, B, input Cin, output [3:0] S, output Cout);
-  wire c1, c2, c3;
-  fulladder f0(A[0], B[0], Cin, S[0], c1);
-  fulladder f1(A[1], B[1], c1, S[1], c2);
-  fulladder f2(A[2], B[2], c2, S[2], c3);
-  fulladder f3(A[3], B[3], c3, S[3], Cout);
+module decoder2to4(input A, B, E, output [3:0] D);
+  assign D[0] = E & ~A & ~B;
+  assign D[1] = E & ~A &  B;
+  assign D[2] = E &  A & ~B;
+  assign D[3] = E &  A &  B;
 endmodule
 ```
 
-### Look-ahead carry adder (imp)
-In the parallel adder the speed depends on the time taken by the carry to ripple through all stages. In the **look-ahead carry adder** the carry of all stages is generated **at the same time** from the inputs.
+1. **Data flow** style uses continuous `assign` statements with Boolean equations.
+2. `~` is NOT, `&` is AND.
+3. `output [3:0] D` is a 4-bit vector.
+4. E = 0 makes all outputs 0.
 
-<img src="images/lst/u3_carry_lookahead_adder.png" alt="4-bit look-ahead carry adder" width="380">
+| E A B | D3 D2 D1 D0 |
+|---|---|
+| 0 x x | 0000 |
+| 1 0 0 | 0001 |
+| 1 0 1 | 0010 |
+| 1 1 0 | 0100 |
+| 1 1 1 | 1000 |
 
-*Fig: 4-bit adder with look-ahead carry*
+### Q32. Write a VHDL code for 2-to-4 line decoder
 
-- **Carry propagate:** $P_i=A_i\oplus B_i$ (carry passes from $C_{i-1}$ to $C_i$).
-- **Carry generate:** $G_i=A_iB_i$ (carry is produced when both bits are 1).
+<img src="images/lst/u3_decoder_2to4.png" alt="2-to-4 line decoder" width="380">
 
-> $C_i=G_i+P_iC_{i-1},\qquad S_i=P_i\oplus C_{i-1}$
+*Fig: 2-to-4 line decoder*
 
-Let $C_{-1}$ be the input carry. Then:
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
 
-1. $C_0=G_0+P_0C_{-1}$
-2. $C_1=G_1+P_1C_0=G_1+P_1G_0+P_1P_0C_{-1}$
-3. $C_2=G_2+P_2G_1+P_2P_1G_0+P_2P_1P_0C_{-1}$
-4. $C_3=G_3+P_3G_2+P_3P_2G_1+P_3P_2P_1G_0+P_3P_2P_1P_0C_{-1}$
+entity decoder2to4 is
+  port (A : in std_logic_vector(1 downto 0);
+        Y : out std_logic_vector(3 downto 0));
+end decoder2to4;
 
-All carries depend only on P, G and $C_{-1}$, so all come together. Fast, but needs more gates.
+architecture dataflow of decoder2to4 is
+begin
+  with A select
+    Y <= "0001" when "00",
+         "0010" when "01",
+         "0100" when "10",
+         "1000" when others;
+end dataflow;
+```
 
-<img src="images/lst/u3_carry_lookahead_generator.png" alt="Look-ahead carry generator" width="380">
+1. Input A is a 2-bit vector, output Y is a 4-bit vector.
+2. `with ... select` is a selected signal assignment (like a truth table).
+3. Exactly one bit of Y is 1 for each input.
+4. `when others` covers the last case and any unknown values.
 
-*Fig: Look-ahead carry generator*
+Sample: A = "10" gives Y = "0100".
 
-### Half subtractor and full subtractor
-**Half subtractor:** subtracts one bit B from one bit A and gives **difference d** and **borrow b**.
+### Q33. Write a VHDL code for 4×1 multiplexer
 
-**Full subtractor:** subtracts three one-bit numbers A, B, $b_i$ (minuend, subtrahend, borrow) and gives difference d and borrow $b_o$.
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
 
-| A | B | b | d |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 1 |
-| 1 | 0 | 0 | 1 |
-| 1 | 1 | 0 | 0 |
+entity mux4 is
+  port (I : in std_logic_vector(3 downto 0);
+        S : in std_logic_vector(1 downto 0);
+        Y : out std_logic);
+end mux4;
 
-<img src="images/lst/u3_half_subtractor.png" alt="Half subtractor" width="380">
+architecture behav of mux4 is
+begin
+  process (I, S)
+  begin
+    case S is
+      when "00" => Y <= I(0);
+      when "01" => Y <= I(1);
+      when "10" => Y <= I(2);
+      when others => Y <= I(3);
+    end case;
+  end process;
+end behav;
+```
 
-*Fig: Half subtractor*
+1. Behavioral style using a **process** with a sensitivity list (I, S).
+2. `case` checks the select lines and passes the selected input to Y.
+3. Equivalent equation: $Y$ $=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3$.
 
-> $d=A\oplus B,\qquad b=A'B$
+Sample: S = "11", I = "1000" gives Y = 1.
 
-NAND form: $b=(B\cdot(AB)')$, so half subtractor also needs 5 NAND gates.
+### Q34. Write a VHDL code to realize 4×1 MUX using 2×1 MUX
 
-**Q. Design a full subtractor.** (imp)
+**Logic:** two 2×1 MUX select with $S_0$ (between $I_0,I_1$ and $I_2,I_3$); a third 2×1 MUX selects between their outputs with $S_1$.
 
-<img src="images/lst/u3_full_subtractor.png" alt="Full subtractor" width="380">
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
 
-*Fig: Full subtractor*
+entity mux2 is
+  port (A, B, Sel : in std_logic;
+        Y : out std_logic);
+end mux2;
 
-**Sol:**
+architecture dataflow of mux2 is
+begin
+  Y <= A when Sel = '0' else B;
+end dataflow;
 
-| A B $b_i$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
-|---|---|---|---|---|---|---|---|---|
-| d | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
-| $b_o$ | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+library ieee;
+use ieee.std_logic_1164.all;
 
-1. d = Σ(1,2,4,7), checkerboard, so $d=A\oplus B\oplus b_i$.
-2. $b_o$ = Σ(1,2,3,7): pairs (1,3) = $A'b_i$, (2,3) = $A'B$, (3,7) = $Bb_i$.
+entity mux4 is
+  port (I : in std_logic_vector(3 downto 0);
+        S : in std_logic_vector(1 downto 0);
+        Y : out std_logic);
+end mux4;
 
-> $d=A\oplus B\oplus b_i,\qquad b_o=A'B+A'b_i+Bb_i$
+architecture struct of mux4 is
+  component mux2
+    port (A, B, Sel : in std_logic; Y : out std_logic);
+  end component;
+  signal w1, w2 : std_logic;
+begin
+  m1 : mux2 port map (I(0), I(1), S(0), w1);
+  m2 : mux2 port map (I(2), I(3), S(0), w2);
+  m3 : mux2 port map (w1, w2, S(1), Y);
+end struct;
+```
 
-**FS using two half subtractors + OR:** $b_o=A'B+(A\oplus B)'b_i$.
+1. **Structural** style: the 2×1 MUX is declared as a **component** and used three times.
+2. `port map` connects the component ports to signals.
+3. w1 and w2 are internal signals (outputs of the first level).
+4. Sample: S = "10": w1 = I(0), w2 = I(2), Y = w2 = I(2).
 
-<img src="images/lst/u3_full_subtractor_two_half_subtractors.png" alt="Full subtractor using two half subtractors" width="380">
-
-*Fig: Full subtractor using two half subtractors*
-
-### 4-bit adder / subtractor (imp)
-
-<img src="images/lst/u3_adder_subtractor_4bit.png" alt="4-bit adder subtractor" width="380">
-
-*Fig: 4-bit 2's complement adder / subtractor*
-
-**Definition:** A 4-bit adder-subtractor is a combinational circuit that adds or subtracts two 4-bit numbers using the same four full adders, controlled by a mode signal.
-
-Subtraction is done by addition: A − B = A + (2's complement of B) = A + (1's complement of B) + 1.
-
-- Four full adders and four EX-OR gates are used; one EX-OR gate with each full adder, controlled by signal $\overline{A}/S$.
-- **$\overline{A}/S=0$:** XOR gives B, carry-in = 0, so output = A + B (adder).
-- **$\overline{A}/S=1$:** XOR gives B', carry-in = 1, so output = A + B' + 1 = A − B (subtractor).
-- Final carry $C_3$ is neglected. Overflow $V=C_3\oplus C_2$.
-- **Advantage:** one circuit does both addition and subtraction, so hardware is saved (used in the ALU).
-
-### Binary multiplier
+### Q35. Write a VHDL code to perform binary multiplication
 
 <img src="images/lst/u3_multiplier_2x2.png" alt="2-bit by 2-bit multiplier" width="380">
 
-*Fig: 2-bit by 2-bit multiplier (4 AND + 2 HA)*
+*Fig: 2-bit × 2-bit binary multiplier (4 AND + 2 half adders)*
 
-**Def:** Multiplication uses **AND gates** for partial products and **adders** to add them.
+**Logic:** partial products are made by AND gates and added by adders. For $A_1A_0\times B_1B_0$: $P_0=A_0B_0$, $P_1=A_1B_0\oplus A_0B_1$, $c_1=A_1B_0A_0B_1$, $P_2=A_1B_1\oplus c_1$, $P_3=A_1B_1c_1$.
 
-For $A_1A_0\times B_1B_0$:
+**(a) 2-bit multiplier, data flow:**
 
-1. $C_0=A_0B_0$
-2. $C_1=A_1B_0\oplus A_0B_1$ (first HA, carry $c$)
-3. $C_2=A_1B_1\oplus c$, $C_3$ = carry of second HA
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
 
-Ex: 11 × 10 = 00 + 110 = 0110, i.e. 3 × 2 = 6.
+entity mult2 is
+  port (A, B : in std_logic_vector(1 downto 0);
+        P : out std_logic_vector(3 downto 0));
+end mult2;
 
-- J bits × K bits: J·K AND gates, (J − 1) K-bit adders, product of (J + K) bits.
+architecture dataflow of mult2 is
+  signal c1 : std_logic;
+begin
+  P(0) <= A(0) and B(0);
+  P(1) <= (A(1) and B(0)) xor (A(0) and B(1));
+  c1   <= (A(1) and B(0)) and (A(0) and B(1));
+  P(2) <= (A(1) and B(1)) xor c1;
+  P(3) <= (A(1) and B(1)) and c1;
+end dataflow;
+```
+
+**(b) 4-bit multiplier, behavioral:**
 
 ```vhdl
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity mult is
+entity mult4 is
   port (A, B : in std_logic_vector(3 downto 0);
         P : out std_logic_vector(7 downto 0));
-end mult;
+end mult4;
 
-architecture behav of mult is
+architecture behav of mult4 is
 begin
   P <= std_logic_vector(unsigned(A) * unsigned(B));
 end behav;
 ```
 
-### Magnitude comparator
-**Def:** A **magnitude comparator** is a combinational circuit that compares two numbers A and B and gives three outputs: A > B, A = B, A < B. For n-bit numbers the truth table has $2^{2n}$ rows.
+1. n-bit × n-bit gives a **2n-bit** product.
+2. `numeric_std` gives the `unsigned` type and the `*` operator.
+3. Sample: A = 11 (3), B = 10 (2) gives P = 0110 (6).
 
-**1-bit comparator:**
+### Unit 3 - Concepts in short
 
+#### Combinational circuits, analysis and design
+**Def:** A combinational circuit is a logic circuit whose outputs at any time depend **only on the present inputs**; it has no memory and no feedback.
+
+1. **Design procedure:** find inputs and outputs → truth table → K-map for each output → logic diagram → verify.
+2. **Analysis procedure:** label gate outputs → write equations level by level → truth table → state the function.
+3. Examples: adders, subtractors, MUX, DEMUX, decoder, encoder, comparator, code converters.
+
+#### HDL and Verilog basics
+1. **HDL:** language that describes hardware in text form; statements run in parallel. IEEE standards: **VHDL** and **Verilog**.
+2. Verilog **module ... endmodule**; ports `input`, `output`; `wire` for connections, `reg` for values set inside `always`.
+3. Styles: **gate-level** (`and`, `or`), **data flow** (`assign`), **behavioral** (`always`, `if`, `case`), **structural** (module instances).
+4. Four logic values: 0, 1, x (unknown), z (high impedance).
+5. Blocking `=` for combinational code; non-blocking `<=` for clocked code.
+6. VHDL has **entity** (ports) and **architecture** (behaviour); `process` with sensitivity list for behavioral code.
+
+```verilog
+module fulladder(input A, B, Cin, output S, Cout);
+  assign S = A ^ B ^ Cin;
+  assign Cout = (A & B) | (A & Cin) | (B & Cin);
+endmodule
+```
+
+#### Code converters
+<img src="images/lst/u3_binary_to_gray.png" alt="Binary to Gray code converter" width="380">
+
+*Fig: Binary to Gray code converter*
+
+> $G_3$ $=B_3,$ $G_2$ $=B_3\oplus B_2,$ $G_1$ $=B_2\oplus B_1,$ $G_0$ $=B_1\oplus B_0$
+
+<img src="images/lst/u3_gray_to_binary.png" alt="Gray to binary code converter" width="380">
+
+*Fig: Gray to binary code converter*
+
+> $B_3$ $=G_3,$ $B_2$ $=B_3\oplus G_2,$ $B_1$ $=B_2\oplus G_1,$ $B_0$ $=B_1\oplus G_0$
+
+1. **BCD to Excess-3** (output = input + 3, 10 to 15 don't care): $w=A+BC+BD$, $x=B'C+B'D+BC'D'$, $y=(C\oplus D)'$, $z=D'$.
+2. **Excess-3 to BCD:** subtract 3.
+3. **9's complement of BCD digit:** $w=A'B'C'$, $x=B\oplus C$, $y=C$, $z=D'$.
+
+#### Encoders
+<img src="images/lst/u3_octal_to_binary_encoder.png" alt="Octal to binary encoder" width="380">
+
+*Fig: Octal to binary (8-to-3) encoder*
+
+> $Y_2$ $=D_4+D_5+D_6+D_7,$ $Y_1$ $=D_2+D_3+D_6+D_7,$ $Y_0$ $=D_1+D_3+D_5+D_7$
+
+#### Multiplexer extras
+<img src="images/lst/u3_mux_8x1.png" alt="8x1 multiplexer" width="380">
+
+*Fig: 8×1 multiplexer*
+
+1. 8×1 MUX = seven 2×1 MUX, or two 4×1 + one 2×1.
+2. **Shannon's expansion:** $F=A'F(0,\dots)+AF(1,\dots)$, so any function can be made with a 2×1 MUX.
+3. Gates with 2×1 MUX (B on select): AND ($I_0=0,I_1=A$), OR ($A,1$), XOR ($A,A'$), NOT (A on select, $I_0=1,I_1=0$).
+
+#### 4-bit adder-subtractor
+<img src="images/lst/u3_adder_subtractor_4bit.png" alt="4-bit adder subtractor" width="380">
+
+*Fig: 4-bit adder / subtractor*
+
+1. Four full adders and four XOR gates controlled by mode M.
+2. M = 0: XOR passes B, $C_0=0$ → A + B.
+3. M = 1: XOR gives B', $C_0=1$ → A + B' + 1 = A − B.
+4. Overflow $V=C_4\oplus C_3$.
+
+#### Magnitude comparator
 <img src="images/lst/u3_comparator_1bit.png" alt="1-bit comparator" width="380">
 
 *Fig: 1-bit magnitude comparator*
 
-| A | B | A > B | A = B | A < B |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 1 | 0 |
-| 0 | 1 | 0 | 0 | 1 |
-| 1 | 0 | 1 | 0 | 0 |
-| 1 | 1 | 0 | 1 | 0 |
+> $(A>B)$ $=AB',$ $(A=B)$ $=A\odot B,$ $(A<B)$ $=A'B$
 
-> $(A>B)=AB',\quad (A=B)=A\odot B,\quad (A<B)=A'B$
+1. 2-bit: $(A=B)=x_1x_0$ with $x_i=A_i\odot B_i$; $(A>B)=A_1B_1'+x_1A_0B_0'$; $(A<B)=A_1'B_1+x_1A_0'B_0$.
+2. 4-bit: compare from MSB; $(A=B)=x_3x_2x_1x_0$.
 
-**2-bit comparator** ($A_1A_0$ and $B_1B_0$): check MSB first; if equal, check the next bit.
+#### Static hazard
+1. **Hazard:** unwanted short glitch at the output due to unequal gate delays.
+2. **Static-1:** output should stay 1 but dips to 0; **static-0:** should stay 0 but rises to 1.
+3. Removal: add the consensus group covering adjacent 1s in different groups. Ex: $AB+A'C$ → $AB+A'C+BC$.
 
-1. $(A>B)=A_1B_1'+(A_1\odot B_1)A_0B_0'$
-2. $(A=B)=(A_1\odot B_1)(A_0\odot B_0)$
-3. $(A<B)=A_1'B_1+(A_1\odot B_1)A_0'B_0$
-
-**4-bit comparator:** same way, let $x_i=A_i\odot B_i$:
-
-1. $(A>B)=A_3B_3'+x_3A_2B_2'+x_3x_2A_1B_1'+x_3x_2x_1A_0B_0'$
-2. $(A=B)=x_3x_2x_1x_0$
-3. $(A<B)=A_3'B_3+x_3A_2'B_2+x_3x_2A_1'B_1+x_3x_2x_1A_0'B_0$
-
-```verilog
-module comparator(input [3:0] A, B, output GT, EQ, LT);
-  assign GT = (A > B);
-  assign EQ = (A == B);
-  assign LT = (A < B);
-endmodule
-```
-
-### Static hazard
-**Def:** A **hazard** is an unwanted short pulse (glitch) at the output when one input changes, because of different gate delays.
-
-- **Static-1 hazard:** output should stay 1 but goes to 0 for a moment.
-- **Static-0 hazard:** output should stay 0 but goes to 1 for a moment.
-- **Removal:** in the K-map add an extra group which covers the two adjacent 1s that are in different groups. Ex: $F=AB+A'C$ has a hazard at B = C = 1; write $F=AB+A'C+BC$.
-
-### Unit 3 - 2 marks
-- **Combinational vs sequential?** Output depends on present inputs only / on present inputs and previous outputs (memory needed).
-- **HDL?** A language that describes digital hardware in textual form. Ex: VHDL, Verilog.
-- **Logic synthesis?** Automatic conversion of HDL into an optimized gate netlist.
-- **Logic simulation?** Simulator reads the HDL and gives the timing diagram, so behaviour is known before making the hardware. Stimulus is called test bench.
-- **Why look-ahead carry adder?** All carries are generated at the same time, so no ripple delay.
-- **Data selector / data distributor?** Multiplexer / demultiplexer.
-- **Decoder vs demux?** Demux is a decoder whose enable is used as data input.
-- **Define encoder.** Circuit with $2^n$ inputs and n outputs, gives binary code of the active input.
-- **Define decoder.** Circuit with n inputs and $2^n$ outputs, only one output active for each input.
-- **Drawback of normal encoder?** If two inputs are 1 together, output is wrong; priority encoder solves it.
-- **Select lines in 16×1 MUX?** 4.
-- **Gates in HA and FA using NAND only?** 5 and 9.
+### Unit 3 - 2 mark answers
+1. **Combinational circuit?** Output depends only on present inputs; no memory.
+2. **Half adder equations?** $S=A\oplus B$, $C=AB$.
+3. **Full adder equations?** $S=A\oplus B\oplus C_{in}$, $C_{out}=AB+AC_{in}+BC_{in}$.
+4. **Half subtractor equations?** $d=A\oplus B$, $b=A'B$.
+5. **Full subtractor borrow?** $b_o=A'B+A'b_i+Bb_i$.
+6. **NAND gates for HA and FA?** 5 and 9.
+7. **Carry generate and propagate?** $G_i=A_iB_i$, $P_i=A_i\oplus B_i$.
+8. **Why look-ahead carry adder?** All carries are generated together, so no ripple delay.
+9. **Decoder?** n inputs, $2^n$ outputs; only one output is active for each input.
+10. **Encoder?** $2^n$ inputs, n outputs; gives the code of the active input.
+11. **Priority encoder?** Encodes the highest priority active input; V shows a valid input.
+12. **Multiplexer?** Selects one of $2^n$ inputs to one output using n select lines (data selector).
+13. **Demultiplexer?** Sends one input to one of $2^n$ outputs (data distributor).
+14. **Select lines in a 16×1 MUX?** 4.
+15. **2-to-4 decoders for a 4-to-16 decoder?** 5.
+16. **HDL?** Language describing hardware in text form; ex: VHDL, Verilog.
+17. **Logic simulation?** Predicting circuit behaviour (waveforms) by a simulator before making hardware.
+18. **Logic synthesis?** Converting HDL into an optimized gate-level netlist.
+19. **Test bench?** HDL program that applies inputs to test a design.
+20. **Design hierarchy?** Dividing a big design into smaller reusable modules.
 
 ## Unit 4 - Sequential Circuits
 
-### Definitions
-**Def:** A **sequential logic circuit** is a digital circuit whose outputs depend on the **present inputs and the past outputs**. It is a combinational circuit + memory elements (latches or flip-flops) with feedback. The stored binary information is called the **state** of the circuit.
+### Q1. Distinguish between combinational and sequential circuits
 
-- Inputs to the combinational part: **external inputs** (not controlled by the circuit) and **internal inputs** (from the previous output state).
-- **Clock signal:** a periodic signal; when ON time = OFF time it is a square wave.
-
-**Triggering:** the clock change which makes the output change.
-
-- **Level (pulse) triggering:** output changes while the clock is HIGH (+ve level) or LOW (−ve level).
-- **Edge triggering:** output changes only at the rising edge (+ve) or falling edge (−ve). In the symbol, > means edge triggered and a bubble means −ve edge.
-
-| Combinational | Sequential |
+| Combinational circuit | Sequential circuit |
 |---|---|
-| Outputs depend on present inputs only | Depend on present inputs and past outputs |
-| No memory | Memory needed |
-| No clock, no feedback | Clock and feedback present |
-| Faster, easy to design | Slower, difficult to design |
-| Ex: parallel adder, MUX, decoder | Ex: serial adder, FF, registers, counters |
+| Output depends only on **present inputs** | Output depends on present inputs and **past outputs (state)** |
+| No memory element | Has memory (latches / flip-flops) |
+| No feedback path | Has feedback from output to input |
+| No clock needed | Clock is used (synchronous type) |
+| Faster and easy to design | Slower and harder to design |
+| Described by a truth table | Described by state table / state diagram |
+| Ex: adder, MUX, decoder, encoder | Ex: flip-flops, registers, counters, serial adder |
 
-| Synchronous sequential | Asynchronous sequential |
+**Sequential circuit** = combinational circuit + memory elements with feedback. The stored information is called the **state**.
+
+### Q2. Distinguish between latch and flip-flop
+
+| Latch | Flip-flop |
 |---|---|
-| State changes only with the clock | State changes when input changes, no clock |
-| Memory: clocked flip-flops | Memory: latches or delay elements |
-| Easy to design | Difficult to design |
-| Slower (waits for clock) | Faster |
+| No clock; may have an enable input | Has a clock input |
+| **Level triggered** (works while enable is high) | **Edge triggered** (works only at the clock edge) |
+| Output changes any time the input changes while enabled | Output changes only at the rising or falling edge |
+| Asynchronous | Synchronous |
+| Fewer gates, less power, faster | More gates, more power |
+| Transparent, so timing problems | No transparency, timing is easy |
+| Used in asynchronous circuits | Used in registers, counters |
+| Ex: SR latch, D latch | Ex: SR, JK, D, T flip-flops |
 
-### Latches (imp)
-**Def:** A **latch** is a sequential circuit which stores **1 bit** based on the inputs at that instant. It has no clock (inputs are asynchronous) and is **level sensitive**.
-
-- **1-bit memory cell:** two inverters connected back to back. One gives Q and the other Q'. It has two stable states, so it is called **bistable multivibrator**.
-
-**SR latch:** two cross-coupled NOR (or NAND) gates, inputs S (set) and R (reset). It is the basic block of all flip-flops.
+**Both** store one bit and have two stable states (bistable multivibrator).
 
 <img src="images/lst/u4_sr_latch_nor.png" alt="SR latch using NOR gates" width="380">
 
 *Fig: SR latch using NOR gates*
 
-<img src="images/lst/u4_sr_latch_nand.png" alt="SR latch using NAND gates" width="380">
+### Q3. Define characteristic equation, characteristic table and excitation table
 
-*Fig: SR latch using NAND gates*
+1. **Characteristic table:** a table that gives the **next state** $Q_{n+1}$ of a flip-flop for every combination of its **inputs and present state** $Q_n$. It is used for **analysis**.
+2. **Characteristic equation:** the Boolean expression of the next state $Q_{n+1}$ in terms of the inputs and $Q_n$, obtained from the K-map of the characteristic table. Ex: JK: $Q_{n+1}=JQ_n'+K'Q_n$.
+3. **Excitation table:** a table that gives the **inputs required** to make a flip-flop go from a present state $Q_n$ to a desired next state $Q_{n+1}$. It is used for **design** (counters, sequential circuits).
+4. Characteristic table: inputs → next state. Excitation table: state change → inputs (reverse).
 
-| S | R | $Q_{n+1}$ | State |
+Ex for D flip-flop: characteristic table D = 0 → $Q_{n+1}=0$, D = 1 → 1; equation $Q_{n+1}=D$; excitation: for any change, D = $Q_{n+1}$.
+
+### Q4. Obtain characteristic equations and excitation tables for RS, JK, T and D flip-flops
+
+<img src="images/lst/u4_ff_state_diagrams.png" alt="State diagrams of SR, JK, D, T flip-flops" width="380">
+
+*Fig: State diagrams of SR, JK, D and T flip-flops*
+
+**1. SR flip-flop**
+
+| S | R | $Q_n$ | $Q_{n+1}$ |
 |---|---|---|---|
-| 0 | 0 | $Q_n$ | No change |
-| 0 | 1 | 0 | Reset |
-| 1 | 0 | 1 | Set |
-| 1 | 1 | ? | Invalid (undetermined) |
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | X |
+| 1 | 1 | 1 | X |
 
-**Gated SR latch:** works only when enable E = 1. When E = 0, no change.
+K-map ($Q_{n+1}$ = Σ(1,4,5) + d(6,7)): S covers 4, 5, 6, 7 and $R'Q_n$ covers 1, 5.
 
-<img src="images/lst/u4_gated_sr_latch_nand.png" alt="Gated SR latch using NAND gates" width="380">
+> $Q_{n+1}=S+R'Q_n$ with $SR=0$
 
-*Fig: Gated SR latch using NAND gates*
+**2. JK flip-flop:** same as SR but J = K = 1 toggles. $Q_{n+1}$ = Σ(1,4,5,6): $JQ_n'$ covers 4, 6 and $K'Q_n$ covers 1, 5.
 
-<img src="images/lst/u4_gated_sr_latch_and_nor.png" alt="Gated SR latch using AND and NOR gates" width="380">
+> $Q_{n+1}=JQ_n'+K'Q_n$
 
-*Fig: Gated SR latch using AND and NOR gates*
+**3. T flip-flop:** T = 0 no change, T = 1 toggle.
 
-**D latch:** output follows the input D, $Q_{n+1}=D$, after the delay of the latch. Gated D latch follows D only when E = 1, so it is called **transparent latch**.
+> $Q_{n+1}=TQ_n'+T'Q_n=T\oplus Q_n$
 
-> $Q_{n+1}=E\cdot D+E'\cdot Q_n$
+**4. D flip-flop:** output follows D.
 
-<img src="images/lst/u4_gated_d_latch_nand.png" alt="Gated D latch using NAND gates" width="380">
+> $Q_{n+1}=D$
 
-*Fig: Gated D latch using NAND gates*
+**Excitation tables:**
 
-<img src="images/lst/u4_gated_d_latch_and_nor.png" alt="Gated D latch using AND and NOR gates" width="380">
+| $Q_n$ | $Q_{n+1}$ | S R | J K | T | D |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 X | 0 X | 0 | 0 |
+| 0 | 1 | 1 0 | 1 X | 1 | 1 |
+| 1 | 0 | 0 1 | X 1 | 1 | 0 |
+| 1 | 1 | X 0 | X 0 | 0 | 1 |
 
-*Fig: Gated D latch using AND and NOR gates*
+How to read: for 0 → 1 in JK, either J = 1, K = 0 (set) or J = 1, K = 1 (toggle) works, so J = 1, K = X.
 
-Advantages of latch: simple, fast, low power, low cost. Disadvantages: no clock, can go to unstable state, timing is difficult.
-
-| Latch | Flip-flop |
-|---|---|
-| No clock (only enable) | Has clock |
-| Level triggered | Edge triggered |
-| Output changes any time when enabled | Output changes only at the clock edge |
-| Asynchronous | Synchronous |
-| Less gates, less power | More gates, more power |
-| Used in asynchronous circuits | Used in registers, counters |
-
-### Flip-flops (imp)
-**Def:** A **flip-flop** is a 1-bit memory element with two stable states, whose output changes with the inputs **only when the clock signal is present**.
-
-**SR flip-flop:**
-
-<img src="images/lst/u4_sr_flipflop.png" alt="SR flip-flop" width="380">
-
-*Fig: SR flip-flop, symbol and NAND circuit*
-
-- S = 1, R = 0 → Q = 1 (set). S = 0, R = 1 → Q = 0 (reset). S = R = 0 → no change.
-- S = R = 1 → both outputs try to become 1, so **invalid**. This is the drawback.
-
-**JK flip-flop:** improved SR flip-flop. The invalid state is removed by giving **feedback** from the outputs, so S = JQ', R = KQ.
+### Q5. Draw the JK flip-flop and write its characteristic table and excitation table
 
 <img src="images/lst/u4_jk_flipflop.png" alt="JK flip-flop" width="380">
 
 *Fig: JK flip-flop, symbol and NAND circuit*
 
-- J = 0, K = 0 → no change. J = 0, K = 1 → reset. J = 1, K = 0 → set.
-- J = K = 1: if Q = 0 then S = 1, R = 0, so Q becomes 1; if Q = 1 then S = 0, R = 1, so Q becomes 0. So it **toggles**.
+**JK flip-flop:** an improved SR flip-flop in which the invalid state S = R = 1 is removed by **feedback** from the outputs: the J gate also gets $Q'$ and the K gate also gets Q.
+
+1. J = 0, K = 0: both gates closed → **no change**.
+2. J = 0, K = 1: **reset**, Q = 0.
+3. J = 1, K = 0: **set**, Q = 1.
+4. J = 1, K = 1: if Q = 0 only the J gate works → Q = 1; if Q = 1 only the K gate works → Q = 0. So it **toggles**.
+
+**Characteristic table:**
+
+| J | K | $Q_n$ | $Q_{n+1}$ | Action |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | No change |
+| 0 | 0 | 1 | 1 | No change |
+| 0 | 1 | 0 | 0 | Reset |
+| 0 | 1 | 1 | 0 | Reset |
+| 1 | 0 | 0 | 1 | Set |
+| 1 | 0 | 1 | 1 | Set |
+| 1 | 1 | 0 | 1 | Toggle |
+| 1 | 1 | 1 | 0 | Toggle |
+
+> $Q_{n+1}=JQ_n'+K'Q_n$
+
+**Excitation table:**
+
+| $Q_n$ | $Q_{n+1}$ | J | K |
+|---|---|---|---|
+| 0 | 0 | 0 | X |
+| 0 | 1 | 1 | X |
+| 1 | 0 | X | 1 |
+| 1 | 1 | X | 0 |
 
 <img src="images/lst/u4_jk_timing.png" alt="JK flip-flop timing diagram" width="380">
 
 *Fig: JK flip-flop timing diagram*
 
-**D flip-flop:** data or delay flip-flop. Made from SR with S = D, R = D'. Output = input D at the clock.
+### Q6. Draw the excitation table of JK flip-flop and specify a method to convert JK flip-flop to D flip-flop
 
-<img src="images/lst/u4_d_flipflop.png" alt="D flip-flop" width="380">
+**JK excitation table:** 0 → 0: 0X; 0 → 1: 1X; 1 → 0: X1; 1 → 1: X0 (as in Q5).
 
-*Fig: D flip-flop, symbol and circuit*
+**General method of flip-flop conversion:**
 
-**T flip-flop:** toggle flip-flop. Made from JK by connecting J and K together.
+1. Identify the **required** FF (D) and the **available** FF (JK).
+2. Write the characteristic table of the required FF.
+3. Add columns for the available FF inputs using its **excitation table**.
+4. Draw K-maps for each input of the available FF.
+5. Get the equations and draw the circuit.
 
-<img src="images/lst/u4_t_flipflop.png" alt="T flip-flop" width="380">
-
-*Fig: T flip-flop, symbol and NAND circuit*
-
-**Truth tables:** ($Q$ = present state $Q_n$, $Q^+$ = next state $Q_{n+1}$)
-
-| S | R | $Q^+$ | | J | K | $Q^+$ |
-|---|---|---|---|---|---|---|
-| 0 | 0 | Q (no change) | | 0 | 0 | Q (no change) |
-| 0 | 1 | 0 | | 0 | 1 | 0 |
-| 1 | 0 | 1 | | 1 | 0 | 1 |
-| 1 | 1 | invalid | | 1 | 1 | Q' (toggle) |
-
-| D | $Q^+$ | | T | $Q^+$ |
-|---|---|---|---|---|
-| 0 | 0 | | 0 | Q |
-| 1 | 1 | | 1 | Q' |
-
-**Three terms:**
-
-- **Characteristic table:** gives the next state $Q_{n+1}$ for given inputs and present state $Q_n$.
-- **Characteristic equation:** Boolean equation of $Q_{n+1}$ in terms of inputs and $Q_n$.
-- **Excitation table:** gives the **inputs required** for a given change from $Q_n$ to $Q_{n+1}$.
-
-**Characteristic table of SR and JK:**
-
-| Inputs | $Q_n$ | $Q_{n+1}$ (SR) | $Q_{n+1}$ (JK) |
-|---|---|---|---|
-| 00 | 0 | 0 | 0 |
-| 00 | 1 | 1 | 1 |
-| 01 | 0 | 0 | 0 |
-| 01 | 1 | 0 | 0 |
-| 10 | 0 | 1 | 1 |
-| 10 | 1 | 1 | 1 |
-| 11 | 0 | X | 1 |
-| 11 | 1 | X | 0 |
-
-**Characteristic equations:** (imp)
-
-> SR: $Q_{n+1}=S+R'Q_n\ (SR=0)$, JK: $Q_{n+1}=JQ_n'+K'Q_n$, D: $Q_{n+1}=D$, T: $Q_{n+1}=T\oplus Q_n$
-
-**Excitation table:** (imp)
-
-| $Q_n$ → $Q_{n+1}$ | S R | J K | D | T |
-|---|---|---|---|---|
-| 0 → 0 | 0 X | 0 X | 0 | 0 |
-| 0 → 1 | 1 0 | 1 X | 1 | 1 |
-| 1 → 0 | 0 1 | X 1 | 0 | 1 |
-| 1 → 1 | X 0 | X 0 | 1 | 0 |
-
-**State diagrams:**
-
-<img src="images/lst/u4_ff_state_diagrams.png" alt="State diagrams of SR, JK, D, T flip-flops" width="380">
-
-*Fig: State diagrams of all flip-flops*
-
-**Timing terms:**
-
-- **Setup time:** minimum time the data must be stable **before** the clock edge.
-- **Hold time:** minimum time the data must be stable **after** the clock edge.
-- **Propagation delay:** time from the clock edge to the change in output ($t_{PLH}$ for LOW to HIGH, $t_{PHL}$ for HIGH to LOW, measured at 50 %).
-- **Preset / clear:** direct (asynchronous) inputs which make Q = 1 / Q = 0 without clock.
-
-**Applications of flip-flops:** memory element, data transfer and conversion (serial to parallel, parallel to serial), delay element, frequency division (one FF divides frequency by 2), counters and registers.
-
-### Race-around condition (imp)
-
-<img src="images/lst/u4_race_around.png" alt="Race around condition" width="380">
-
-*Fig: Race-around condition (J = K = 1)*
-
-**Def:** In a JK flip-flop when **J = K = 1** and the clock pulse stays high for a long time, the output keeps on toggling 0 → 1 → 0 → 1 after every Δt. At the end of the pulse **Q is uncertain**. This is called race-around condition.
-
-- Δt = propagation delay of the gates, $t_p$ = clock pulse width.
-- It happens because the outputs are fed back to the inputs while the clock is still high.
-
-> Race-around occurs when $t_p\ge\Delta t$ with $J=K=1$
-
-**How to avoid:**
-
-1. Keep $t_p<\Delta t$. Not practical, as Δt is only a few ns.
-2. Use edge triggering.
-3. Use **master-slave flip-flop** (best way).
-
-### Master-slave JK flip-flop (imp)
-
-<img src="images/lst/u4_master_slave_jk_block.png" alt="Master slave JK block diagram" width="380">
-
-*Fig: Master-slave JK flip-flop, block diagram*
-
-**Def:** Two JK flip-flops connected in series. First is the **master**, second is the **slave**. Master's outputs go to the slave's inputs, and the slave's outputs are fed back to the master's inputs. Clock goes directly to the master and through a **NOT gate** to the slave.
-
-**Working:**
-
-1. Clock = 1: master works and takes J, K. Slave is off, so Q does not change.
-2. Clock = 0: master is off. Slave works and copies the master's output to Q.
-3. J = 1, K = 0: master sets at clock 1, slave sets at clock 0.
-4. J = 0, K = 1: master resets, then slave resets.
-5. J = K = 1: master toggles once, then slave copies it. Feedback to the master changes only when the master is off, so it **cannot toggle again**.
-
-∴ Output changes only once per clock pulse, so race-around is removed.
-
-<img src="images/lst/u4_master_slave_jk_circuit.png" alt="Master slave JK NAND circuit" width="380">
-
-*Fig: Master-slave JK flip-flop, NAND circuit*
-
-<img src="images/lst/u4_master_slave_jk_timing.png" alt="Master slave JK timing diagram" width="380">
-
-*Fig: Master-slave JK flip-flop, timing diagram*
-
-**Master-slave SR flip-flop:** same thing with two SR flip-flops and a NOT gate in the clock of the slave. No feedback from slave to master, so S = R = 1 is still invalid.
-
-### Flip-flop conversion (imp)
-**Def:** Making the **required** flip-flop from the **available** flip-flop + gates.
-
-1. Write the characteristic table of the **required** FF.
-2. Add the excitation table of the **available** FF.
-3. Draw K-maps for the available FF inputs.
-4. Draw the circuit.
-
-| Required ← available | Equation |
-|---|---|
-| D ← SR | $S=D,\ R=D'$ |
-| T ← SR | $S=TQ_n',\ R=TQ_n$ |
-| JK ← SR | $S=JQ_n',\ R=KQ_n$ |
-| T ← JK | $J=K=T$ |
-| D ← JK | $J=D,\ K=D'$ |
-| SR ← JK | $J=S,\ K=R$ |
-| T ← D | $D=T\oplus Q_n$ |
-| SR ← D | $D=S+R'Q_n$ |
-| JK ← D | $D=JQ_n'+K'Q_n$ |
-| D ← T | $T=D\oplus Q_n$ |
-| SR ← T | $T=SQ_n'+RQ_n$ |
-| JK ← T | $T=JQ_n'+KQ_n$ |
-
-**Q. Convert JK flip-flop to SR flip-flop.** (imp)
-
-**Sol:** Required: SR. Available: JK.
-
-| S R Q | 000 | 001 | 010 | 011 | 100 | 101 | 11– |
-|---|---|---|---|---|---|---|---|
-| $Q^+$ | 0 | 1 | 0 | 0 | 1 | 1 | invalid |
-| J K | 0X | X0 | 0X | X1 | 1X | X0 | XX |
-
-1. K-map of J: 1 at 100, 0 at 000 and 010, so J = S.
-2. K-map of K: 1 at 011, 0 at 001 and 101, so K = R.
-
-**∴ J = S and K = R** (connect S to J, R to K).
-
-**Q. Convert JK flip-flop to D flip-flop.** (imp)
-
-**Sol:**
+**JK to D:**
 
 | D | $Q_n$ | $Q_{n+1}$ | J | K |
 |---|---|---|---|---|
@@ -1901,199 +2411,154 @@ Advantages of latch: simple, fast, low power, low cost. Disadvantages: no clock,
 | 1 | 0 | 1 | 1 | X |
 | 1 | 1 | 1 | X | 0 |
 
-**∴ J = D and K = D'** (D directly to J, through a NOT gate to K).
+1. K-map of J: 1 at (D=1, Q=0), X at Q = 1 → $J=D$.
+2. K-map of K: 1 at (D=0, Q=1), X at Q = 0 → $K=D'$.
 
-**Q. Convert SR flip-flop to JK flip-flop.**
+**∴ J = D and K = D'**: connect D to J directly and through a NOT gate to K.
 
-**Sol:**
+### Q7. Design a D type flip-flop using JK flip-flop
 
-| J | K | $Q_n$ | $Q_{n+1}$ | S | R |
+<img src="images/lst/u4_d_flipflop.png" alt="D flip-flop" width="380">
+
+*Fig: D flip-flop symbol and circuit*
+
+1. Required: D flip-flop ($Q_{n+1}=D$). Available: JK flip-flop.
+2. Conversion table:
+
+| D | $Q_n$ | $Q_{n+1}$ | J | K |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | X |
+| 0 | 1 | 0 | X | 1 |
+| 1 | 0 | 1 | 1 | X |
+| 1 | 1 | 1 | X | 0 |
+
+3. K-map for J (rows D, columns $Q_n$): 1 at D = 1, $Q_n$ = 0; X in the $Q_n$ = 1 column → $J=D$.
+4. K-map for K: 1 at D = 0, $Q_n$ = 1; X in the $Q_n$ = 0 column → $K=D'$.
+5. Circuit: D goes to J; D through a NOT gate goes to K; same clock.
+6. Check: D = 1 → J = 1, K = 0 → set; D = 0 → J = 0, K = 1 → reset. So Q follows D.
+
+**∴ D flip-flop = JK flip-flop with J = D, K = D'.**
+
+### Q8. Convert JK flip-flop to SR flip-flop and write Verilog code for JK flip-flop
+
+**Required:** SR. **Available:** JK.
+
+| S | R | $Q_n$ | $Q_{n+1}$ | J | K |
 |---|---|---|---|---|---|
 | 0 | 0 | 0 | 0 | 0 | X |
 | 0 | 0 | 1 | 1 | X | 0 |
 | 0 | 1 | 0 | 0 | 0 | X |
-| 0 | 1 | 1 | 0 | 0 | 1 |
-| 1 | 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 1 | 0 | X | 1 |
+| 1 | 0 | 0 | 1 | 1 | X |
 | 1 | 0 | 1 | 1 | X | 0 |
-| 1 | 1 | 0 | 1 | 1 | 0 |
-| 1 | 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 0 | invalid | X | X |
+| 1 | 1 | 1 | invalid | X | X |
 
-**∴ $S=JQ_n'$ and $R=KQ_n$** (two AND gates with feedback).
+1. K-map of J: 1 at 100; 0 at 000, 010; rest X → $J=S$.
+2. K-map of K: 1 at 011; 0 at 001, 101; rest X → $K=R$.
 
-### Verilog and VHDL for flip-flops (imp)
+**∴ J = S and K = R** (connect S to J and R to K directly; S = R = 1 must not be applied).
 
-**Definition:** Flip-flops are described in HDL using behavioral code that changes the output only at a clock edge.
-
-**Points:**
-
-1. A flip-flop is written in **behavioral** style using an `always` block.
-2. `posedge clk` makes it edge triggered; a latch uses a level (`if (E)`).
-3. `output reg Q` is used because Q is assigned inside `always`.
-4. Non-blocking assignment `<=` is used for sequential circuits.
-5. JK: J K = 00 no change, 01 reset, 10 set, 11 toggle (written with `case`).
-6. T: if T = 1 then Q toggles, else no change. `rst` gives asynchronous reset.
-7. In VHDL, `rising_edge(clk)` inside a `process` gives the positive edge.
+**Verilog code for JK flip-flop:**
 
 ```verilog
-// D latch
-module dlatch(input D, E, output reg Q);
-  always @(D or E)
-    if (E) Q <= D;
-endmodule
-
-// D flip-flop with asynchronous reset
-module dff(input D, clk, rst, output reg Q);
-  always @(posedge clk or posedge rst)
-    if (rst) Q <= 0;
-    else     Q <= D;
-endmodule
-
-// JK flip-flop
 module jkff(input J, K, clk, output reg Q, output Qbar);
   initial Q = 0;
   assign Qbar = ~Q;
   always @(posedge clk)
     case ({J, K})
-      2'b00: Q <= Q;    // no change
-      2'b01: Q <= 0;    // reset
-      2'b10: Q <= 1;    // set
-      2'b11: Q <= ~Q;   // toggle
+      2'b00: Q <= Q;
+      2'b01: Q <= 1'b0;
+      2'b10: Q <= 1'b1;
+      2'b11: Q <= ~Q;
     endcase
 endmodule
-
-// T flip-flop
-module tff(input T, clk, rst, output reg Q);
-  always @(posedge clk or posedge rst)
-    if (rst)    Q <= 0;
-    else if (T) Q <= ~Q;
-endmodule
 ```
 
-```vhdl
--- D flip-flop
-library ieee;
-use ieee.std_logic_1164.all;
+1. `always @(posedge clk)` makes it positive edge triggered.
+2. `{J, K}` joins J and K into a 2-bit value for the `case`.
+3. 00 no change, 01 reset, 10 set, 11 toggle.
+4. `<=` (non-blocking) is used for clocked circuits.
 
-entity dff is
-  port (D, clk : in std_logic; Q : out std_logic);
-end dff;
+### Q9. What is race-around condition? How is it overcome?
 
-architecture behav of dff is
-begin
-  process (clk)
-  begin
-    if rising_edge(clk) then
-      Q <= D;
-    end if;
-  end process;
-end behav;
-```
+<img src="images/lst/u4_race_around.png" alt="Race around condition" width="380">
 
-### Analysis of sequential circuits
-**Def:** Finding the state table and state diagram of a given circuit.
+*Fig: Race-around condition in JK flip-flop (J = K = 1)*
 
-1. Write the FF **input equations** and the **output equation** from the circuit.
-2. Put them in the characteristic equation to get the **next state equation**.
-3. Make the **state table**.
-4. Draw the **state diagram**.
+**Race-around condition:** in a level-triggered JK flip-flop with **J = K = 1**, if the clock pulse width $t_p$ is **greater than** the propagation delay Δt, the output toggles many times (0 → 1 → 0 → 1 ...) during one clock pulse. At the end of the pulse the output is **uncertain**.
 
-**Q. $D_A=AX+BX$, $D_B=A'X$, $Y=(A+B)X'$. Find state table and state diagram.** (imp)
+1. Cause: the outputs Q and Q' are **fed back** to the inputs; while the clock is still high, every new output causes another toggle.
+2. It occurs when $J=K=1$ and $t_p>\Delta t$.
 
-<img src="images/lst/u4_state_diagram_analysis.png" alt="State diagram" width="380">
+> Race-around occurs if $J=K=1$ and $t_p>\Delta t$
 
-*Fig: State diagram (arrow marked X/Y)*
+**Methods to overcome:**
 
-**Sol:** For D flip-flop next state = D, so $A^+=AX+BX$, $B^+=A'X$.
+1. **Keep $t_p<\Delta t$:** the clock pulse ends before the output changes. Not practical, because Δt is only a few ns.
+2. **Edge triggering:** the FF responds only at the clock edge, which is very short.
+3. **Master-slave JK flip-flop** (best method):
 
-| AB | X=0: $A^+B^+$ / Y | X=1: $A^+B^+$ / Y |
-|---|---|---|
-| 00 | 00 / 0 | 01 / 0 |
-| 01 | 00 / 1 | 11 / 0 |
-| 10 | 00 / 1 | 10 / 0 |
-| 11 | 00 / 1 | 10 / 0 |
+<img src="images/lst/u4_master_slave_jk_block.png" alt="Master slave JK block diagram" width="380">
 
-On X = 1 it goes 00 → 01 → 11 → 10 → 10. On X = 0 every state goes back to 00 with Y = 1 (Y = 0 from 00).
+*Fig: Master-slave JK flip-flop*
 
-### Design of sequential circuits (SR, D, T, JK)
-**Definition:** Design of a sequential circuit means finding the flip-flop input equations and the output equations from a state diagram or state table, and drawing the circuit.
+4. Two JK FFs in series; the clock goes to the master and through a NOT gate to the slave.
+5. Clock = 1: master takes the input; slave is disabled, so Q does not change.
+6. Clock = 0: master is disabled; slave copies the master.
+7. The feedback reaches the master only when it is disabled, so the output changes **only once per clock pulse**.
 
-1. Draw the **state diagram** and **state table**.
-2. Choose the number of FFs ($2^n\ge$ number of states) and assign binary codes.
-3. Write the **excitation table** for the chosen FF.
-4. Draw **K-maps** for each FF input and output (unused states = X).
-5. Draw the logic diagram and check it is **self-starting** (unused states come back to the main count).
+### Q10. Write short notes on shift registers
 
-A full example with all four flip-flops is in Unit 5.
+**Register:** a group of flip-flops with a common clock that stores binary data; an n-bit register has n flip-flops.
 
-### Registers
-**Def:** A **register** is a group of flip-flops with a **common clock**, used to store binary data. One FF stores 1 bit, so an **n-bit register has n FFs** (mostly D FFs). A common clear makes all bits 0.
+**Shift register:** a register in which the stored data **moves (shifts) one position** left or right at every clock pulse. D flip-flops are connected in a chain, Q of one to D of the next.
 
-1. **Buffer register:** simplest register, only stores data. At the clock edge $Q_4Q_3Q_2Q_1=X_4X_3X_2X_1$.
-2. **Shift register:** data moves one position left or right at every clock pulse.
-3. Types of shift registers: SISO, SIPO, PISO, PIPO and bidirectional (universal).
-4. **Load:** putting data into the register; **clear:** making all bits 0.
-5. **Uses:** temporary storage, data transfer, serial to parallel conversion, counters (ring, Johnson).
+**Types (by input and output):**
 
-### Shift registers (imp)
-**Def:** A **shift register** is a register which can shift its data one position left or right at each clock pulse.
+1. **SISO** (serial in, serial out): one bit in and one bit out per clock. Used as a **time delay**.
+2. **SIPO** (serial in, parallel out): serial data in, all bits read together. **Serial to parallel** conversion.
+3. **PISO** (parallel in, serial out): all bits loaded together, shifted out one by one. **Parallel to serial** conversion.
+4. **PIPO** (parallel in, parallel out): load and read all bits in one clock. Used for **storage (buffer)**.
+5. **Bidirectional:** can shift left or right (mode control M).
+6. **Universal shift register:** shift left, shift right, parallel load and hold (selected by $S_1S_0$).
 
-**Four types:** SISO, SIPO, PISO, PIPO.
-
-**1. SISO (serial in serial out):** data enters one bit per clock and leaves one bit per clock. Slowest. Used as **time delay**.
-
-<img src="images/lst/u4_siso.png" alt="SISO shift register" width="380">
-
-*Fig: SISO shift register*
-
-**2. SIPO (serial in parallel out):** data enters one bit per clock, all outputs are read together. Converts **serial to parallel**.
-
-<img src="images/lst/u4_sipo.png" alt="SIPO shift register" width="380">
-
-*Fig: SIPO shift register*
-
-**3. PISO (parallel in serial out):** all bits are loaded together (Shift/Load' = 0), then shifted out one by one (Shift/Load' = 1). Converts **parallel to serial**.
-
-<img src="images/lst/u4_piso.png" alt="PISO shift register" width="380">
-
-*Fig: PISO shift register*
-
-**4. PIPO (parallel in parallel out):** all bits are loaded in one clock and read together. Fastest. Works as a buffer / storage register.
-
-<img src="images/lst/u4_pipo.png" alt="PIPO shift register" width="380">
-
-*Fig: PIPO shift register*
-
-**Clock pulses for n bits:**
-
-| Type | To store | To store and read |
+| Type | Clocks to load n bits | Clocks to load and read |
 |---|---|---|
 | SISO | n | 2n − 1 |
 | SIPO | n | n |
 | PISO | 1 | n |
 | PIPO | 1 | 1 |
 
-**Ex: entering 110 into a 3-bit SIPO register** (LSB first, shift right):
+**Applications:** delay line, serial ↔ parallel conversion, ring and Johnson counters, sequence generators, multiply / divide by 2 (shift left / right).
 
-| Clock | Input | $Q_2$ | $Q_1$ | $Q_0$ |
-|---|---|---|---|---|
-| start | – | 0 | 0 | 0 |
-| 1 | 0 | 0 | 0 | 0 |
-| 2 | 1 | 1 | 0 | 0 |
-| 3 | 1 | 1 | 1 | 0 |
+### Q11. What are shift registers? Explain with diagram
 
-After 3 clocks 110 is stored. In SISO the output is taken only at $Q_0$, so two more clocks are needed.
+<img src="images/lst/u4_siso.png" alt="SISO shift register" width="380">
 
-**Ex: 4-bit, word 1011** entered LSB first (1, 1, 0, 1): 0000 → 1000 → 1100 → 0110 → 1011. Stored after 4 clocks.
+*Fig: SISO shift register*
 
-**Bidirectional shift register:** M = 1 shift right, M = 0 shift left.
+<img src="images/lst/u4_sipo.png" alt="SIPO shift register" width="380">
 
-<img src="images/lst/u4_bidirectional_shift_register.png" alt="Bidirectional shift register" width="380">
+*Fig: SIPO shift register*
 
-*Fig: Bidirectional shift register*
+<img src="images/lst/u4_piso.png" alt="PISO shift register" width="380">
 
-Left shift by one = multiply by 2 (11 → 110, i.e. 3 → 6). Right shift by one = divide by 2.
+*Fig: PISO shift register*
 
-**Universal shift register:** (imp) can shift left, shift right, load parallel and hold. Made of four D FFs, each with a 4×1 MUX.
+<img src="images/lst/u4_pipo.png" alt="PIPO shift register" width="380">
+
+*Fig: PIPO shift register*
+
+**Shift register:** a group of flip-flops connected in a chain with a common clock, in which data shifts by one position at every clock pulse.
+
+1. **SISO:** data enters at the first FF and leaves at the last FF; n clocks to store, n − 1 more to read.
+2. **SIPO:** data enters serially; all FF outputs are available as parallel outputs after n clocks.
+3. **PISO:** Shift/Load' = 0 loads all bits at once through gates; Shift/Load' = 1 shifts them out at the last FF.
+4. **PIPO:** each FF has its own input and output; all bits are stored and read in one clock.
+5. Common clock makes all FFs shift together; a clear input resets all bits to 0.
+
+**Ex: storing 1011 in a 4-bit SIPO** (LSB first, shift right): 0000 → 1000 → 1100 → 0110 → 1011 after 4 clocks.
 
 <img src="images/lst/u4_universal_shift_register.png" alt="4-bit universal shift register" width="380">
 
@@ -2106,109 +2571,157 @@ Left shift by one = multiply by 2 (11 → 110, i.e. 3 → 6). Right shift by one
 | 10 | Shift left |
 | 11 | Parallel load |
 
-```verilog
-module usr(input clk, rst, SR, SL, input [1:0] S, input [3:0] I,
-           output reg [3:0] Q);
-  always @(posedge clk or posedge rst)
-    if (rst) Q <= 4'b0000;
-    else
-      case (S)
-        2'b00: Q <= Q;              // no change
-        2'b01: Q <= {SR, Q[3:1]};   // shift right
-        2'b10: Q <= {Q[2:0], SL};   // shift left
-        2'b11: Q <= I;              // parallel load
-      endcase
-endmodule
-```
+### Q12. Draw the diagram of a 3-bit shift register and explain its operation
 
-**Applications of shift register:** time delay, serial to parallel and parallel to serial conversion, ring counter, Johnson counter, sequence generator.
+<img src="images/lst/u4_sipo.png" alt="SIPO shift register" width="380">
 
-> Time delay: $\Delta t=N\times\dfrac{1}{f_c}$
+*Fig: Shift register (use the first 3 flip-flops for 3 bits)*
 
-### Counters (imp)
-**Def:** A **counter** is a sequential circuit that counts the number of clock pulses. Its states change in a fixed order, one state for each clock pulse. It is used to measure time and frequency.
+**Circuit:** three D flip-flops $FF_2$, $FF_1$, $FF_0$ with a common clock. Serial input goes to $D_2$; $Q_2\to D_1$, $Q_1\to D_0$. Outputs $Q_2Q_1Q_0$ (parallel) and $Q_0$ (serial out).
 
-- **Types:** asynchronous (ripple) counter and synchronous counter.
-- **Modes:** up counter, down counter, up/down counter.
-- **Modulus (mod number):** number of states of the counter. Mod-N counter = divide-by-N counter.
-- n FFs give maximum $2^n$ states and highest count $2^n-1$.
+**Operation (shift right):** at every clock edge each FF takes the value of the FF on its left:
 
-> Number of FFs for mod-N counter: $2^{n-1}<N\le 2^n$
+> $Q_2^+$ $=D_{in},$ $Q_1^+$ $=Q_2,$ $Q_0^+$ $=Q_1$
 
-Ex: mod-5 needs 3 FFs, mod-10 needs 4, mod-12 needs 4.
+**Ex: enter 110** (LSB 0 first, then 1, 1):
 
-| Synchronous counter | Asynchronous counter |
+| Clock | Input | $Q_2$ | $Q_1$ | $Q_0$ |
+|---|---|---|---|---|
+| start | – | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 0 |
+| 2 | 1 | 1 | 0 | 0 |
+| 3 | 1 | 1 | 1 | 0 |
+
+1. After **3 clocks** the word 110 is stored ($Q_2Q_1Q_0$ = 110), read in parallel (SIPO).
+2. For serial output (SISO) the bits come out at $Q_0$; 2 more clocks are needed to get the last bit out.
+3. Data moves one place per clock, so a 3-bit register delays data by 3 clock periods.
+4. Shifting left multiplies by 2 and shifting right divides by 2.
+
+### Q13. Differentiate between synchronous and asynchronous counters
+
+| Synchronous counter | Asynchronous (ripple) counter |
 |---|---|
-| Same clock to all FFs | Clock only to the first FF |
-| Faster, less delay | Slower, delays add up |
-| No decoding errors | Decoding errors (glitches) |
-| Also called parallel counter | Also called serial / ripple counter |
-| Complex design, any sequence | Simple design, only up / down sequence |
-| Ex: ring, Johnson counter | Ex: ripple up, ripple down counter |
+| Same clock to **all** flip-flops | Clock only to the first FF; each FF output clocks the next |
+| All FFs change together | FFs change one after another (ripple) |
+| **Faster**, delay = one FF delay | **Slower**, delay = n × FF delay |
+| No decoding glitches | Glitches (false states) during ripple |
+| Needs extra gates (design by excitation table) | Simple, no extra gates for basic count |
+| Any sequence can be designed | Mostly binary up / down, mod-N by reset |
+| Also called parallel counter | Also called serial counter |
+| Ex: ring, Johnson, mod-10 synchronous | Ex: ripple up / down counter |
 
-### Synchronous counters
-**Definition:** A synchronous counter is a counter in which all the flip-flops are driven by the same clock, so all of them change state together.
+<img src="images/lst/u4_ripple_up_counter_3bit.png" alt="3-bit ripple up counter" width="380">
 
-**Design steps:** number of FFs → state diagram → excitation table → K-maps → circuit.
-
-**3-bit (mod-8) up counter with JK:** (imp)
+*Fig: 3-bit asynchronous (ripple) up counter*
 
 <img src="images/lst/u4_sync_up_counter_3bit.png" alt="3-bit synchronous up counter" width="380">
 
 *Fig: 3-bit synchronous up counter*
 
-> $J_0=K_0=1,\quad J_1=K_1=Q_0,\quad J_2=K_2=Q_1Q_0$
+### Q14. Design mod-8 counter with JK flip-flops
 
-In general $T_0=1$, $T_1=Q_0$, $T_i=Q_0Q_1\cdots Q_{i-1}$. Down counter: use Q' in place of Q.
+<img src="images/lst/u4_sync_up_counter_3bit.png" alt="3-bit synchronous up counter" width="380">
 
-**Q. Design mod-8 synchronous up counter using D flip-flops.** (imp)
+*Fig: Mod-8 synchronous counter with JK flip-flops*
 
-**Sol:** 8 states, so 3 FFs. For D FF, D = next state.
+**Step 1:** mod-8 has 8 states (0 to 7), so $2^n\ge8$ gives **n = 3** flip-flops A (MSB), B, C (LSB).
 
-| $Q_2Q_1Q_0$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
-|---|---|---|---|---|---|---|---|---|
-| $D_2D_1D_0$ | 001 | 010 | 011 | 100 | 101 | 110 | 111 | 000 |
+**Step 2: state diagram:** 000 → 001 → 010 → 011 → 100 → 101 → 110 → 111 → 000.
 
-**∴ $D_0=Q_0'$, $D_1=Q_1\oplus Q_0$, $D_2=Q_2\oplus Q_1Q_0$.**
+**Step 3: excitation table** (JK: 0→0 = 0X, 0→1 = 1X, 1→0 = X1, 1→1 = X0):
 
-**Q. Design mod-6 counter (0, 1, 2, 3, 4, 5) using JK flip-flops.** (imp)
-
-**Sol:** 6 states, so 3 FFs. States 110 and 111 are unused (X).
-
-| $Q_2Q_1Q_0$ | Next | $J_2K_2$ | $J_1K_1$ | $J_0K_0$ |
+| ABC | Next | $J_AK_A$ | $J_BK_B$ | $J_CK_C$ |
 |---|---|---|---|---|
 | 000 | 001 | 0X | 0X | 1X |
 | 001 | 010 | 0X | 1X | X1 |
 | 010 | 011 | 0X | X0 | 1X |
 | 011 | 100 | 1X | X1 | X1 |
 | 100 | 101 | X0 | 0X | 1X |
-| 101 | 000 | X1 | 0X | X1 |
+| 101 | 110 | X0 | 1X | X1 |
+| 110 | 111 | X0 | X0 | 1X |
+| 111 | 000 | X1 | X1 | X1 |
 
-From K-maps:
+**Step 4: K-maps:**
 
-1. $J_0=K_0=1$
-2. $J_1=Q_2'Q_0$, $K_1=Q_0$
-3. $J_2=Q_1Q_0$, $K_2=Q_0$
+1. $J_C$ = 1 or X everywhere → $J_C=1$; $K_C=1$.
+2. $J_B$ = Σ(1,5) + d(2,3,6,7) → $J_B=C$; $K_B$ = Σ(3,7) + d(0,1,4,5) → $K_B=C$.
+3. $J_A$ = Σ(3) + d(4,5,6,7) → $J_A=BC$; $K_A$ = Σ(7) + d(0,1,2,3) → $K_A=BC$.
 
-Self-starting check: 110 → 111 → 000, so it is self-starting.
+> $J_C$ $=K_C$ $=1,$ $J_B$ $=K_B$ $=C,$ $J_A$ $=K_A$ $=BC$
 
-**Q. Design mod-5 counter using D flip-flops.** (imp)
+**Step 5: circuit:** three JK FFs with a common clock; C FF has J = K = 1; B FF gets Q_C; one AND gate gives BC for the A FF.
 
-**Sol:** Count 000, 001, 010, 011, 100, back to 000. States 5, 6, 7 are X.
+### Q15. Design mod-8 synchronous up counter using D flip-flops
 
-| ABC | 000 | 001 | 010 | 011 | 100 |
-|---|---|---|---|---|---|
-| $D_AD_BD_C$ | 001 | 010 | 011 | 100 | 000 |
+1. 8 states, so 3 D flip-flops A (MSB), B, C.
+2. For a D flip-flop, **D = next state**.
 
-**∴ $D_A=BC$, $D_B=B\oplus C$, $D_C=A'C'$.**
+| ABC | Next | $D_A$ | $D_B$ | $D_C$ |
+|---|---|---|---|---|
+| 000 | 001 | 0 | 0 | 1 |
+| 001 | 010 | 0 | 1 | 0 |
+| 010 | 011 | 0 | 1 | 1 |
+| 011 | 100 | 1 | 0 | 0 |
+| 100 | 101 | 1 | 0 | 1 |
+| 101 | 110 | 1 | 1 | 0 |
+| 110 | 111 | 1 | 1 | 1 |
+| 111 | 000 | 0 | 0 | 0 |
 
-**Q. Design mod-10 (BCD) counter using JK flip-flops.** (imp)
+**K-maps:**
+
+1. $D_C$ = Σ(0,2,4,6) → $D_C=C'$.
+2. $D_B$ = Σ(1,2,5,6) → $D_B=B'C+BC'=B\oplus C$.
+3. $D_A$ = Σ(3,4,5,6) → $D_A=AB'+AC'+A'BC=A\oplus BC$.
+
+| A \ BC | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 1 |
+
+(K-map of $D_A$)
+
+> $D_C$ $=C',$ $D_B$ $=B\oplus C,$ $D_A$ $=A\oplus BC$
+
+**Circuit:** three D FFs with common clock; NOT gate (or Q') for $D_C$; XOR for $D_B$; AND + XOR for $D_A$.
+
+### Q16. Design a synchronous mod-5 counter using D flip-flops
+
+1. 5 states (0 to 4), $2^3\ge5$, so **3 D flip-flops** A (MSB), B, C.
+2. Sequence: 000 → 001 → 010 → 011 → 100 → 000. States 5, 6, 7 are unused (X).
+
+| ABC | Next | $D_A$ | $D_B$ | $D_C$ |
+|---|---|---|---|---|
+| 000 | 001 | 0 | 0 | 1 |
+| 001 | 010 | 0 | 1 | 0 |
+| 010 | 011 | 0 | 1 | 1 |
+| 011 | 100 | 1 | 0 | 0 |
+| 100 | 000 | 0 | 0 | 0 |
+
+**K-maps (X at 5, 6, 7):**
+
+1. $D_A$ = Σ(3) + d(5,6,7) → pair (3,7) → $D_A=BC$.
+2. $D_B$ = Σ(1,2) + d(5,6,7) → (1,5) = $B'C$, (2,6) = $BC'$ → $D_B=B\oplus C$.
+3. $D_C$ = Σ(0,2) + d(5,6,7) → (0,2) → $D_C=A'C'$.
+
+| A \ BC | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 1 |
+| 1 | 0 | X | X | X |
+
+(K-map of $D_C$)
+
+> $D_A$ $=BC,$ $D_B$ $=B\oplus C,$ $D_C$ $=A'C'$
+
+**Self-starting check:** 101 → 010, 110 → 010, 111 → 100. All unused states enter the main count, so it is **self-starting**.
+
+### Q17. Design a synchronous mod-10 counter with JK flip-flops
 
 <img src="images/lst/u4_mod10_sync_counter.png" alt="Mod-10 synchronous counter" width="380">
 
-*Fig: Mod-10 (BCD) synchronous counter*
+*Fig: Mod-10 synchronous counter*
 
-**Sol:** Count 0000 to 1001, so 4 FFs. States 10 to 15 are X. Let A = MSB, D = LSB.
+1. 10 states (0 to 9), $2^4\ge10$, so **4 JK flip-flops** A (MSB), B, C, D (LSB).
+2. Count 0000 to 1001 then back to 0000. States 10 to 15 are don't cares.
 
 | ABCD | Next | $J_AK_A$ | $J_BK_B$ | $J_CK_C$ | $J_DK_D$ |
 |---|---|---|---|---|---|
@@ -2223,59 +2736,385 @@ Self-starting check: 110 → 111 → 000, so it is self-starting.
 | 1000 | 1001 | X0 | 0X | 0X | 1X |
 | 1001 | 0000 | X1 | 0X | 0X | X1 |
 
-1. $J_A=BCD$, $K_A=D$
-2. $J_B=K_B=CD$
-3. $J_C=A'D$, $K_C=D$
-4. $J_D=K_D=1$
+**K-maps (X at 10 to 15):**
 
-With D flip-flops: $D_A=AD'+BCD$, $D_B=BC'+BD'+B'CD$, $D_C=CD'+A'C'D$, $D_D=D'$.
+1. $J_D=K_D=1$.
+2. $J_C$ = Σ(1,5) + d → $J_C=A'D$; $K_C$ = Σ(3,7) + d → $K_C=D$.
+3. $J_B$ = Σ(3) + d → $J_B=CD$; $K_B$ = Σ(7) + d → $K_B=CD$.
+4. $J_A$ = Σ(7) + d → $J_A=BCD$; $K_A$ = Σ(9) + d → $K_A=D$.
+
+> $J_D$ $=K_D$ $=1,$ $J_C$ $=A'D,$ $K_C$ $=D,$ $J_B$ $=K_B$ $=CD,$ $J_A$ $=BCD,$ $K_A$ $=D$
 
 <img src="images/lst/u4_mod10_sync_timing.png" alt="Mod-10 counter timing diagram" width="380">
 
 *Fig: Mod-10 counter timing diagram*
 
-**Mod-12 counter with JK** (0 to 11, A = MSB):
+**Self-starting:** 1010 → 1011 → 0100, 1100 → 1101 → 0100, 1110 → 1111 → 0000. So it is self-starting.
 
-> $J_A=BCD,\ K_A=CD,\ J_B=A'CD,\ K_B=CD,\ J_C=K_C=D,\ J_D=K_D=1$
+### Q18. Design a BCD counter with JK flip-flops
 
-**Q. Design a counter for the sequence 0, 1, 3, 6, 7, 5, 4, 2 using D flip-flops.** (imp)
+**BCD (decade) counter** counts 0000 to 1001 (0 to 9) and then resets to 0000, so it is the **same as the mod-10 counter**.
 
-**Sol:**
+1. 4 JK flip-flops A (MSB), B, C, D; states 1010 to 1111 are don't cares.
+2. The excitation table and K-maps are exactly as in Q17.
 
-| ABC | 000 | 001 | 011 | 110 | 111 | 101 | 100 | 010 |
-|---|---|---|---|---|---|---|---|---|
-| $D_AD_BD_C$ | 001 | 011 | 110 | 111 | 101 | 100 | 010 | 000 |
+> $J_D$ $=K_D$ $=1,$ $J_C$ $=A'D,$ $K_C$ $=D,$ $J_B$ $=K_B$ $=CD,$ $J_A$ $=BCD,$ $K_A$ $=D$
 
-K-maps:
+3. $Q_D$ toggles at every clock.
+4. $Q_C$ toggles when D = 1, but not when the count is 9 (A = 1 blocks $J_C$).
+5. $Q_B$ toggles when C = D = 1 (at 3 and 7).
+6. $Q_A$ sets at 7 → 8 (BCD = 111) and resets at 9 → 0 (D = 1).
+7. Output frequency of $Q_A$ = clock / 10, so it is also a **divide-by-10** counter.
 
-1. $D_A=\Sigma(3,5,6,7)=AB+AC+BC$
-2. $D_B=\Sigma(1,3,4,6)=A'C+AC'=A\oplus C$
-3. $D_C=\Sigma(0,1,6,7)=A'B'+AB=A\odot B$
+### Q19. Design a synchronous mod-10 counter using D flip-flops
 
-**Q. Design a counter for 0 → 2 → 3 → 6 → 1 → 0 using JK flip-flops.**
+1. 4 D flip-flops A (MSB), B, C, D. D input = next state. States 10 to 15 are X.
 
-**Sol:** Unused states 4, 5, 7 are X.
+| ABCD | Next | $D_A$ | $D_B$ | $D_C$ | $D_D$ |
+|---|---|---|---|---|---|
+| 0000 | 0001 | 0 | 0 | 0 | 1 |
+| 0001 | 0010 | 0 | 0 | 1 | 0 |
+| 0010 | 0011 | 0 | 0 | 1 | 1 |
+| 0011 | 0100 | 0 | 1 | 0 | 0 |
+| 0100 | 0101 | 0 | 1 | 0 | 1 |
+| 0101 | 0110 | 0 | 1 | 1 | 0 |
+| 0110 | 0111 | 0 | 1 | 1 | 1 |
+| 0111 | 1000 | 1 | 0 | 0 | 0 |
+| 1000 | 1001 | 1 | 0 | 0 | 1 |
+| 1001 | 0000 | 0 | 0 | 0 | 0 |
+
+**K-maps (X at 10 to 15):**
+
+1. $D_D$ = Σ(0,2,4,6,8) → $D_D=D'$.
+2. $D_C$ = Σ(1,2,5,6) → $D_C=CD'+A'C'D$.
+3. $D_B$ = Σ(3,4,5,6) → $D_B=BC'+BD'+B'CD$.
+4. $D_A$ = Σ(7,8) → $D_A=AD'+BCD$.
+
+> $D_D$ $=D',$ $D_C$ $=CD'+A'C'D,$ $D_B$ $=BC'+BD'+B'CD,$ $D_A$ $=AD'+BCD$
+
+**Self-starting:** 1010 → 1011 → 0100, 1100 → 1101 → 0100, 1110 → 1111 → 1000. Yes, self-starting.
+
+### Q20. Design a mod-12 synchronous counter using JK flip-flops
+
+1. 12 states (0 to 11), $2^4\ge12$, so 4 JK flip-flops A (MSB), B, C, D. States 12 to 15 are X.
+
+| ABCD | Next | $J_AK_A$ | $J_BK_B$ | $J_CK_C$ | $J_DK_D$ |
+|---|---|---|---|---|---|
+| 0000 | 0001 | 0X | 0X | 0X | 1X |
+| 0001 | 0010 | 0X | 0X | 1X | X1 |
+| 0010 | 0011 | 0X | 0X | X0 | 1X |
+| 0011 | 0100 | 0X | 1X | X1 | X1 |
+| 0100 | 0101 | 0X | X0 | 0X | 1X |
+| 0101 | 0110 | 0X | X0 | 1X | X1 |
+| 0110 | 0111 | 0X | X0 | X0 | 1X |
+| 0111 | 1000 | 1X | X1 | X1 | X1 |
+| 1000 | 1001 | X0 | 0X | 0X | 1X |
+| 1001 | 1010 | X0 | 0X | 1X | X1 |
+| 1010 | 1011 | X0 | 0X | X0 | 1X |
+| 1011 | 0000 | X1 | 0X | X1 | X1 |
+
+**K-maps (X at 12 to 15):**
+
+1. $J_D=K_D=1$.
+2. $J_C$ = Σ(1,5,9) + d → $J_C=D$; $K_C$ = Σ(3,7,11) + d → $K_C=D$.
+3. $J_B$ = Σ(3) + d(4–7, 12–15) → $J_B=A'CD$; $K_B$ = Σ(7) + d → $K_B=CD$.
+4. $J_A$ = Σ(7) + d(8–15) → $J_A=BCD$; $K_A$ = Σ(11) + d(0–7, 12–15) → $K_A=CD$.
+
+> $J_D$ $=K_D$ $=1,$ $J_C$ $=K_C$ $=D,$ $J_B$ $=A'CD,$ $K_B$ $=CD,$ $J_A$ $=BCD,$ $K_A$ $=CD$
+
+**Check 11 → 0:** at 1011, $J_A$=0, $K_A$=1 → A = 0; $J_B$ = 0 → B stays 0; C, D toggle → 0000.
+
+### Q21. Use JK flip-flops to design a counter with the repeated sequence 0, 1, 2, 3, 4, 5
+
+1. 6 states, so 3 JK flip-flops A (MSB), B, C. States 110 and 111 are X.
 
 | ABC | Next | $J_AK_A$ | $J_BK_B$ | $J_CK_C$ |
 |---|---|---|---|---|
-| 000 | 010 | 0X | 1X | 0X |
+| 000 | 001 | 0X | 0X | 1X |
+| 001 | 010 | 0X | 1X | X1 |
 | 010 | 011 | 0X | X0 | 1X |
-| 011 | 110 | 1X | X0 | X1 |
-| 110 | 001 | X1 | X1 | 1X |
-| 001 | 000 | 0X | 0X | X1 |
+| 011 | 100 | 1X | X1 | X1 |
+| 100 | 101 | X0 | 0X | 1X |
+| 101 | 000 | X1 | 0X | X1 |
 
-**∴ $J_A=BC$, $K_A=1$; $J_B=C'$, $K_B=A$; $J_C=B$, $K_C=1$.**
+**K-maps (X at 6, 7):**
 
-**More answers for practice:**
+1. $J_C=K_C=1$.
+2. $J_B$ = Σ(1) + d(2,3,6,7) → $J_B=A'C$; $K_B$ = Σ(3) + d(0,1,4,5,6,7) → $K_B=C$.
+3. $J_A$ = Σ(3) + d(4,5,6,7) → $J_A=BC$; $K_A$ = Σ(5) + d(0,1,2,3,6,7) → $K_A=C$.
 
-- 0 → 2 → 5 → 6 → 0 (JK): $J_A=B$, $K_A=B$; $J_B=K_B=1$; $J_C=A'B$, $K_C=1$.
-- Odd counter 1, 3, 5, ... 15 (D): $D_A=A\oplus BC$, $D_B=B\oplus C$, $D_C=C'$, $D_D=1$.
+| A \ BC | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 0 | 1 | X | X |
+| 1 | 0 | 0 | X | X |
 
-### Ring and Johnson counters
-**Def:** Ring and Johnson counters are **shift register counters**: the output of the last flip-flop is fed back to the input of the first.
+(K-map of $J_B$: 1 at 001, so $J_B=A'C$)
 
-**Ring counter:** shift register in which the **last output Q is fed back** to the first input. Only one 1 moves round: 1000 → 0100 → 0010 → 0001 → 1000. n FFs give **n states**.
+> $J_C$ $=K_C$ $=1,$ $J_B$ $=A'C,$ $K_B$ $=C,$ $J_A$ $=BC,$ $K_A$ $=C$
 
+**Self-starting:** 110 → 111 → 000. (mod-6 counter)
+
+### Q22. Write a Verilog code for JK flip-flop
+
+**Logic:** $Q_{n+1}=JQ_n'+K'Q_n$; 00 hold, 01 reset, 10 set, 11 toggle at the positive clock edge.
+
+```verilog
+module jkff(input J, K, clk, rst, output reg Q, output Qbar);
+  assign Qbar = ~Q;
+  always @(posedge clk or posedge rst)
+    if (rst)
+      Q <= 1'b0;
+    else
+      case ({J, K})
+        2'b00: Q <= Q;
+        2'b01: Q <= 1'b0;
+        2'b10: Q <= 1'b1;
+        2'b11: Q <= ~Q;
+      endcase
+endmodule
+```
+
+1. **Behavioral** style; Q is `reg` because it is assigned inside `always`.
+2. `posedge rst` in the list gives an **asynchronous reset**.
+3. Non-blocking `<=` is used for sequential logic.
+4. Test: rst = 1 → Q = 0; J K = 10 → Q = 1; 11 → Q = 0; 11 → Q = 1; 00 → Q = 1.
+
+### Q23. Write VHDL code for D-type flip-flop
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity dff is
+  port (D, clk : in std_logic;
+        Q : out std_logic);
+end dff;
+
+architecture behav of dff is
+begin
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      Q <= D;
+    end if;
+  end process;
+end behav;
+```
+
+1. **Characteristic equation:** $Q_{n+1}=D$.
+2. `process (clk)` runs whenever the clock changes.
+3. `rising_edge(clk)` makes it **positive edge triggered**.
+4. Q is not assigned at other times, so it **holds** its value (memory).
+
+### Q24. Write VHDL code to construct D flip-flop
+
+(D flip-flop with asynchronous reset and both outputs.)
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity dff_r is
+  port (D, clk, rst : in std_logic;
+        Q, Qbar : out std_logic);
+end dff_r;
+
+architecture behav of dff_r is
+  signal t : std_logic;
+begin
+  process (clk, rst)
+  begin
+    if rst = '1' then
+      t <= '0';
+    elsif clk'event and clk = '1' then
+      t <= D;
+    end if;
+  end process;
+  Q <= t;
+  Qbar <= not t;
+end behav;
+```
+
+1. `rst` is in the sensitivity list and checked first, so reset works **without the clock** (asynchronous).
+2. `clk'event and clk = '1'` detects the rising edge (same as `rising_edge(clk)`).
+3. Internal signal t is used because an `out` port cannot be read back for Qbar.
+4. Truth: rst = 1 → Q = 0; at the rising edge Q = D; otherwise no change.
+
+### Q25. Write VHDL code to design mod-10 counter using JK flip-flops
+
+**Equations (from Q17):** $J_D=K_D=1$, $J_C=A'D$, $K_C=D$, $J_B=K_B=CD$, $J_A=BCD$, $K_A=D$.
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity jkff is
+  port (J, K, clk, rst : in std_logic;
+        Q : out std_logic);
+end jkff;
+
+architecture behav of jkff is
+  signal t : std_logic;
+begin
+  process (clk, rst)
+  begin
+    if rst = '1' then
+      t <= '0';
+    elsif rising_edge(clk) then
+      if J = '1' and K = '1' then
+        t <= not t;
+      elsif J = '1' then
+        t <= '1';
+      elsif K = '1' then
+        t <= '0';
+      end if;
+    end if;
+  end process;
+  Q <= t;
+end behav;
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity mod10 is
+  port (clk, rst : in std_logic;
+        Q : out std_logic_vector(3 downto 0));
+end mod10;
+
+architecture struct of mod10 is
+  component jkff
+    port (J, K, clk, rst : in std_logic; Q : out std_logic);
+  end component;
+  signal A, B, C, D, jc, jb, ja : std_logic;
+begin
+  jc <= (not A) and D;
+  jb <= C and D;
+  ja <= B and C and D;
+  ffD : jkff port map ('1', '1', clk, rst, D);
+  ffC : jkff port map (jc, D, clk, rst, C);
+  ffB : jkff port map (jb, jb, clk, rst, B);
+  ffA : jkff port map (ja, D, clk, rst, A);
+  Q <= A & B & C & D;
+end struct;
+```
+
+1. First a **JK flip-flop entity** is written (behavioral).
+2. The counter uses it **four times** as a component (structural style).
+3. The J and K inputs are connected using the equations of Q17.
+4. `A & B & C & D` joins the four bits into the output vector.
+5. Output counts 0000 to 1001 and then 0000 again.
+
+### Unit 4 - Concepts in short
+
+#### Sequential circuits and triggering
+**Def:** A sequential circuit is a combinational circuit + memory with feedback; outputs depend on present inputs and the present state.
+
+1. **Synchronous:** state changes only at clock edges (clocked FFs). **Asynchronous:** changes whenever inputs change (latches, delays).
+2. **Level triggering:** responds while the clock is HIGH (or LOW). **Edge triggering:** only at the rising (+ve) or falling (−ve) edge.
+3. Symbol: > at the clock input = edge triggered; a bubble = negative edge.
+4. **Setup time:** data must be stable before the edge. **Hold time:** stable after the edge.
+5. **Preset / clear:** asynchronous inputs that force Q = 1 / Q = 0 without the clock.
+
+#### Latches
+<img src="images/lst/u4_sr_latch_nand.png" alt="SR latch using NAND gates" width="380">
+
+*Fig: SR latch using NAND gates (active-low inputs)*
+
+| S | R | $Q_{n+1}$ |
+|---|---|---|
+| 0 | 0 | $Q_n$ |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | invalid |
+
+1. **SR latch:** two cross-coupled NOR (or NAND) gates; basic memory cell.
+2. **Gated SR latch:** works only when enable E = 1.
+
+<img src="images/lst/u4_gated_sr_latch_nand.png" alt="Gated SR latch using NAND gates" width="380">
+
+*Fig: Gated SR latch using NAND gates*
+
+<img src="images/lst/u4_gated_sr_latch_and_nor.png" alt="Gated SR latch using AND and NOR gates" width="380">
+
+*Fig: Gated SR latch using AND and NOR gates*
+
+3. **D latch:** $Q=D$ while E = 1 (transparent latch); removes the invalid state since S = D, R = D'.
+
+<img src="images/lst/u4_gated_d_latch_nand.png" alt="Gated D latch using NAND gates" width="380">
+
+*Fig: Gated D latch*
+
+<img src="images/lst/u4_gated_d_latch_and_nor.png" alt="Gated D latch using AND and NOR gates" width="380">
+
+*Fig: Gated D latch using AND and NOR gates*
+
+#### SR, D and T flip-flops
+<img src="images/lst/u4_sr_flipflop.png" alt="SR flip-flop" width="380">
+
+*Fig: SR flip-flop*
+
+<img src="images/lst/u4_t_flipflop.png" alt="T flip-flop" width="380">
+
+*Fig: T flip-flop (JK with J = K = T)*
+
+1. **SR FF:** S = R = 1 is invalid, the main drawback.
+2. **D FF:** data / delay flip-flop, $Q_{n+1}=D$; used in registers.
+3. **T FF:** toggle flip-flop, $Q_{n+1}=T\oplus Q_n$; used in counters; divides frequency by 2.
+
+#### Master-slave JK
+<img src="images/lst/u4_master_slave_jk_circuit.png" alt="Master slave JK NAND circuit" width="380">
+
+*Fig: Master-slave JK flip-flop circuit*
+
+<img src="images/lst/u4_master_slave_jk_timing.png" alt="Master slave JK timing diagram" width="380">
+
+*Fig: Master-slave JK timing*
+
+1. Master is active when clock = 1, slave when clock = 0.
+2. Output changes only once per clock, so race-around is removed.
+
+#### Flip-flop conversion table
+| Required ← available | Equations |
+|---|---|
+| D ← JK | $J=D,\ K=D'$ |
+| T ← JK | $J=K=T$ |
+| SR ← JK | $J=S,\ K=R$ |
+| JK ← SR | $S=JQ',\ R=KQ$ |
+| D ← SR | $S=D,\ R=D'$ |
+| T ← SR | $S=TQ',\ R=TQ$ |
+| T ← D | $D=T\oplus Q$ |
+| JK ← D | $D=JQ'+K'Q$ |
+| D ← T | $T=D\oplus Q$ |
+| JK ← T | $T=JQ'+KQ$ |
+
+#### Analysis and design of sequential circuits
+1. **Analysis:** write FF input equations and output equations → next state equations → state table → state diagram.
+2. **Design:** state diagram → state table → number of FFs ($2^n\ge$ states) → excitation table → K-maps → circuit → self-start check.
+3. Counter FFs: $2^{n-1}<N\le2^n$ (mod-5: 3, mod-10: 4, mod-12: 4).
+
+#### Ripple counters
+<img src="images/lst/u4_ripple_counter_2bit.png" alt="2-bit ripple counter (divide by 4)" width="380">
+
+*Fig: 2-bit ripple counter (divide by 4)*
+
+<img src="images/lst/u4_ripple_up_counter_3bit_timing.png" alt="3-bit ripple up counter timing" width="380">
+
+*Fig: 3-bit ripple up counter timing*
+
+1. All FFs in toggle mode; clock to the LSB FF only; each Q drives the next FF clock.
+2. −ve edge FFs: Q to next clock = up counter; Q' to next clock = down counter.
+3. Outputs are f/2, f/4, f/8 (frequency divider).
+4. **Mod-N ripple:** NAND gate detects N and clears all FFs. Mod-6: NAND($Q_2,Q_1$); mod-10: NAND($Q_3,Q_1$).
+
+<img src="images/lst/u4_mod6_async_counter.png" alt="Mod-6 asynchronous counter" width="380">
+
+*Fig: Mod-6 asynchronous counter*
+
+<img src="images/lst/u4_async_up_down_counter.png" alt="3-bit asynchronous up/down counter" width="380">
+
+*Fig: 3-bit asynchronous up / down counter*
+
+#### Ring and Johnson counters
 <img src="images/lst/u4_ring_counter.png" alt="4-bit ring counter" width="380">
 
 *Fig: 4-bit ring counter*
@@ -2283,8 +3122,6 @@ K-maps:
 <img src="images/lst/u4_ring_counter_timing.png" alt="Ring counter timing diagram" width="380">
 
 *Fig: Ring counter timing diagram*
-
-**Johnson counter** (twisted ring / Moebius / creeping counter): the **complement Q'** of the last FF is fed back. 0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000. n FFs give **2n states**, unused states = $2^n-2n$.
 
 <img src="images/lst/u4_johnson_counter.png" alt="4-bit Johnson counter" width="380">
 
@@ -2296,163 +3133,65 @@ K-maps:
 
 | Ring counter | Johnson counter |
 |---|---|
-| Q of last FF fed back | Q' of last FF fed back |
+| Q of last FF fed back to first | Q' of last FF fed back |
 | n FFs give n states | n FFs give 2n states |
-| Must be preset to 1000 | Starts from 0000 (clear) |
-| Decoding needs no gates | Needs 2-input AND gates |
+| Preset to 1000 | Cleared to 0000 |
+| 1000 → 0100 → 0010 → 0001 | 0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 |
 
-### Ripple (asynchronous) counter (imp)
-**Def:** Clock is given only to the **first FF (LSB)**. The output of each FF is the clock of the next FF. All FFs are in **toggle mode** (J = K = 1 or T = 1).
+#### Bidirectional shift register
+<img src="images/lst/u4_bidirectional_shift_register.png" alt="Bidirectional shift register" width="380">
 
-<img src="images/lst/u4_ripple_counter_2bit.png" alt="2-bit ripple counter" width="380">
+*Fig: Bidirectional shift register (M = 1 right, M = 0 left)*
 
-*Fig: 2-bit ripple counter (divide by 4)*
-
-<img src="images/lst/u4_ripple_up_counter_3bit.png" alt="3-bit ripple up counter" width="380">
-
-*Fig: 3-bit ripple up counter*
-
-<img src="images/lst/u4_ripple_up_counter_3bit_timing.png" alt="3-bit ripple up counter timing" width="380">
-
-*Fig: 3-bit ripple up counter, timing diagram*
-
-**Working (3-bit, −ve edge):**
-
-1. $Q_0$ toggles at every falling edge of the clock.
-2. $Q_1$ toggles at every falling edge of $Q_0$.
-3. $Q_2$ toggles at every falling edge of $Q_1$.
-4. Count: 000, 001, 010, ... 111, 000.
-5. Frequencies are f/2, f/4, f/8, so it is also a **frequency divider**.
-
-- With −ve edge FFs: Q to next clock gives **up** counter; Q' to next clock gives **down** counter (111, 110, ... 000).
-- Total delay = $n\,t_{pd}$, so slow. While going 011 → 100 it passes through 010 and 000 for a moment (glitch).
-
-**Mod-N ripple counter:** a NAND gate detects the count N and clears all FFs. Mod-6: NAND of $Q_2,Q_1$ (count 110). Mod-10: NAND of $Q_3,Q_1$ (count 1010).
-
-<img src="images/lst/u4_mod6_async_counter.png" alt="Mod-6 asynchronous counter" width="380">
-
-*Fig: Mod-6 asynchronous counter*
-
-**Asynchronous up/down counter:** mode input M selects up or down. AND-OR gates pass Q or Q' to the clock of the next FF.
-
-<img src="images/lst/u4_async_up_down_counter.png" alt="3-bit asynchronous up/down counter" width="380">
-
-*Fig: 3-bit asynchronous up/down counter*
-
-**Verilog and VHDL for counters:**
-
-```verilog
-// 4-bit synchronous up counter
-module counter(input clk, rst, output reg [3:0] Q);
-  always @(posedge clk or posedge rst)
-    if (rst) Q <= 0;
-    else     Q <= Q + 1;
-endmodule
-
-// 3-bit ripple counter using T FF (T = 1)
-module ripple(input clk, rst, output [2:0] Q);
-  tff t0(1'b1, ~clk, rst, Q[0]);
-  tff t1(1'b1, ~Q[0], rst, Q[1]);
-  tff t2(1'b1, ~Q[1], rst, Q[2]);
-endmodule
-```
-
-```vhdl
--- mod-10 counter using JK equations (JD=KD=1, JC=A'D, KC=D, JB=KB=CD, JA=BCD, KA=D)
-library ieee;
-use ieee.std_logic_1164.all;
-
-entity mod10 is
-  port (clk, rst : in std_logic;
-        Q : out std_logic_vector(3 downto 0));
-end mod10;
-
-architecture behav of mod10 is
-  signal A, B, C, D : std_logic;
-begin
-  process (clk, rst)
-  begin
-    if rst = '1' then
-      A <= '0'; B <= '0'; C <= '0'; D <= '0';
-    elsif rising_edge(clk) then      -- Q+ = JQ' + K'Q
-      D <= not D;
-      C <= (not A and D and not C) or (not D and C);
-      B <= ((C and D) and not B) or (not (C and D) and B);
-      A <= (B and C and D and not A) or (not D and A);
-    end if;
-  end process;
-  Q <= A & B & C & D;
-end behav;
-```
-
-### Unit 4 - 2 marks
-- **Latch vs FF?** Latch: no clock, level sensitive. FF: has clock, edge triggered.
-- **Counter?** A sequential circuit that counts clock pulses.
-- **Mod number?** Number of states of a counter (mod-n = divide-by-n).
-- **Characteristic equation of JK?** $Q_{n+1}=JQ_n'+K'Q_n$.
-- **JK excitation for 1 → 0?** J = X, K = 1.
-- **JK to D?** J = D, K = D'.
-- **States in a 4-bit Johnson counter?** 8 (ring counter: 4).
-- **Condition for race-around?** J = K = 1 and $t_p\ge\Delta t$.
-- **Universal shift register modes?** 00 no change, 01 shift right, 10 shift left, 11 parallel load.
-- **Why is D FF called delay FF?** Output gets the input after one clock pulse.
-- **Why is SR = 11 not allowed?** Both Q and Q' try to become same, so state is undetermined.
-- **FFs needed for mod-12?** 4, since $2^3<12\le2^4$.
-- **Register?** Group of FFs with common clock; n-bit register has n FFs.
+### Unit 4 - 2 mark answers
+1. **Sequential circuit?** Output depends on present inputs and past outputs; has memory.
+2. **Latch vs flip-flop?** Latch is level triggered without clock; FF is edge triggered with clock.
+3. **Characteristic equation of SR, JK, D, T?** $S+R'Q$; $JQ'+K'Q$; $D$; $T\oplus Q$.
+4. **Excitation table?** Gives the inputs needed for a required change of state.
+5. **JK excitation for 1 → 0?** J = X, K = 1.
+6. **JK to D?** J = D, K = D'.
+7. **JK to T?** J = K = T.
+8. **Why SR = 11 is not allowed?** Both outputs try to become equal; next state is undetermined.
+9. **Race-around condition?** Repeated toggling of JK FF when J = K = 1 and $t_p>\Delta t$.
+10. **How to avoid race-around?** Master-slave JK or edge triggering.
+11. **Why D FF is called delay FF?** Output follows input after one clock pulse.
+12. **Register?** Group of FFs with common clock; n-bit register has n FFs.
+13. **Shift register types?** SISO, SIPO, PISO, PIPO.
+14. **Clock pulses to load and read 4 bits in SISO?** 2n − 1 = 7.
+15. **Counter and modulus?** Circuit that counts clock pulses; modulus = number of states.
+16. **FFs for mod-12?** 4, since $2^3<12\le2^4$.
+17. **Synchronous vs asynchronous counter?** Common clock (fast) / ripple clock (slow).
+18. **States of 4-bit ring and Johnson counters?** 4 and 8.
+19. **Self-starting counter?** Unused states lead back to the main count sequence.
+20. **Setup and hold time?** Time data must be stable before / after the clock edge.
 
 ## Unit 5 - Design of Sequential Circuits
 
-### FSM and basic design steps (imp)
-**Synchronous (clocked) sequential circuits:** clocked FFs are used as memory elements; the state changes only at the clock transition. They are of 2 models: **Moore** and **Mealy**.
+### Q1. Explain finite state machine, state diagram, state table and state assignment
 
-**FSM (Finite State Machine):** a sequential circuit is called FSM because its behaviour can be represented using a **finite number of states**.
+1. **Finite state machine (FSM):** a sequential circuit whose behaviour can be described by a **finite number of states**, the transitions between them and the outputs. A clocked synchronous sequential circuit is an FSM. Types: **Mealy** and **Moore**.
+2. **State:** the binary information stored in the flip-flops at a given time.
+3. **State diagram:** the **pictorial** representation of an FSM. Each state is a **circle**, each transition is an **arrow** labelled with the input (and output). An arrow returning to the same circle means the state does not change.
+   - Mealy: arrow labelled **input/output** (ex: 1/0).
+   - Moore: arrow labelled with input only; output written **inside the circle** (ex: S2/1).
+4. **State table:** the **tabular** form of the state diagram with three parts: **present state**, **next state** (for each input) and **output**.
+5. **State assignment:** giving a unique **binary code** to each state. m flip-flops give up to $2^m$ codes ($2^m\ge$ number of states).
+6. Rules of good state assignment (to reduce gates):
+   - States having the **same next state** for an input get adjacent codes.
+   - States that are **next states of the same state** get adjacent codes.
+   - States with the same output get adjacent codes.
 
-**Design steps:**
+Ex state table:
 
-1. From the problem get the **state diagram**, then the **state table**.
-2. Reduce the number of states by **state reduction**.
-3. Give binary values to each state (**state assignment**).
-4. Find the **number of FFs** and give a letter to each.
-5. Choose the **type of FF**.
-6. From the state table write the **excitation table and output table**.
-7. Using **K-maps** find the FF input functions and output functions.
-8. Draw the **logic diagram**.
-
-> Number of FFs: $2^m\ge$ number of states
-
-### State diagram, state table, state assignment (imp)
-- **State diagram:** pictorial representation of a sequential circuit. State = **circle**, transition = **arrow**. An arrow from a circle to itself means next state = present state.
-- **State table:** state diagram in table form. It has 3 sections: **present state** (before the clock pulse), **next state** (after the clock pulse) and **output**.
-- **State assignment:** giving **binary codes** to the states.
-- **Mealy diagram:** arrow marked **input/output** (ex: 1/0).
-- **Moore diagram:** arrow marked with **input only**; output is written inside the circle (ex: a/0).
-
-**Rules of state assignment:**
-
-1. States having the **same next state** for a given input should get adjacent codes.
-2. States which are **next states of the same state** should get adjacent codes.
-
-**Ex:**
-
-| PS | NS X=0 | NS X=1 | Z X=0 | Z X=1 |
+| PS | NS X = 0 | NS X = 1 | Z X = 0 | Z X = 1 |
 |---|---|---|---|---|
-| a | b | c | 0 | 0 |
-| b | d | e | 0 | 0 |
-| c | e | d | 0 | 0 |
-| d | a | a | 0 | 1 |
-| e | a | a | 1 | 0 |
+| a | a | b | 0 | 0 |
+| b | c | b | 0 | 0 |
+| c | a | b | 0 | 1 |
 
-- Random codes a = 000, b = 001, c = 010, d = 011, e = 100: $D_A=BC'X'+B'CX$, $D_B=A'C'X+B'CX'$, $D_C=A'B'X'+BC'X$. It takes about 12 gates, 31 inputs.
-- By rules, b–c adjacent and d–e adjacent: a = 000, b = 001, c = 011, d = 101, e = 111.
+### Q2. Explain the Mealy and Moore models with suitable diagrams
 
-With these codes $D_A=A'C$, $D_B=A'B'X+A'BX'$, $D_C=A'$, $Z=ABX'+AB'X$.
-
-**∴ only 7 gates, 18 inputs. Good assignment gives a cheaper circuit.**
-
-### Moore and Mealy models (imp)
-**Moore circuit:** output depends **only on the present state**.
-
-**Mealy circuit:** output depends on the **present state and the present input**.
+**Moore model:** the output depends **only on the present state** of the flip-flops.
 
 <img src="images/lst/u5_moore_model_block.png" alt="Moore model block diagram" width="380">
 
@@ -2462,108 +3201,63 @@ With these codes $D_A=A'C$, $D_B=A'B'X+A'BX'$, $D_C=A'$, $Z=ABX'+AB'X$.
 
 *Fig: Moore model with output decoder*
 
+1. Blocks: next-state logic (combinational) → memory (flip-flops) → output logic that gets **only the state**.
+2. Output changes only after a clock edge, so it is synchronized with the clock.
+3. Output is written inside the state circle.
+
+> Moore: $Z=f(\text{present state})$
+
+<img src="images/lst/u5_moore_state_diagram.png" alt="Moore circuit state diagram" width="380">
+
+*Fig: Moore state diagram*
+
+**Mealy model:** the output depends on the **present state and the present inputs**.
+
 <img src="images/lst/u5_mealy_model_block.png" alt="Mealy model block diagram" width="380">
 
 *Fig: Mealy model*
 
-| Moore | Mealy |
-|---|---|
-| Z = f(present state) | Z = f(present state, input) |
-| Output inside the circle | Output on the arrow (X/Z) |
-| Needs more states | Needs fewer states |
-| Output changes only at the clock | Output can change when input changes |
-| No glitches, slower response | Glitches possible, faster response |
-| One output column in state table | Two output columns (X = 0, X = 1) |
+4. The output logic gets both the state and the external input.
+5. Output can change when the input changes, even between clock edges.
+6. Output is written on the arrow as input/output.
+
+> Mealy: $Z$ $=f(\text{present state},\ \text{input})$
 
 <img src="images/lst/u5_mealy_state_diagram.png" alt="Mealy circuit state diagram" width="380">
 
-*Fig: Mealy circuit, state diagram*
+*Fig: Mealy state diagram*
 
-<img src="images/lst/u5_moore_state_diagram.png" alt="Moore circuit state diagram" width="380">
+### Q3. Differentiate Mealy and Moore models
 
-*Fig: Moore circuit, state diagram*
+| Mealy model | Moore model |
+|---|---|
+| Output depends on present state **and input** | Output depends on **present state only** |
+| Output written on the arrow (X/Z) | Output written inside the circle |
+| Needs **fewer states** (n states for n-bit sequence) | Needs **more states** (n + 1) |
+| Output can change when input changes (asynchronous output) | Output changes only at the clock (synchronous output) |
+| Faster response (same clock cycle) | Response delayed by one clock |
+| Glitches possible at the output | Glitch-free output |
+| Two output columns in the state table | One output column in the state table |
+| ASM chart uses conditional boxes for outputs | ASM chart shows output in the state box |
 
-### Design example with D, T, RS and JK flip-flops (imp)
-**Definition:** The same state table can be built with any type of flip-flop; only the excitation table used to find the flip-flop inputs changes.
+### Q4. Explain the basic design steps of synchronous sequential circuits
 
-**Q. Design the circuit for this state table** (input X, output Y, FFs A and B).
+1. **Word description → state diagram:** understand the problem and draw the state diagram.
+2. **State table:** convert the state diagram into a state table.
+3. **State reduction:** remove equivalent states (same outputs and same next states).
+4. **State assignment:** give binary codes to the states.
+5. **Number of flip-flops:** m such that $2^m\ge$ number of states; name them A, B, ...
+6. **Choose the flip-flop type** (D, JK, T or SR).
+7. **Excitation and output table:** from the state table and the excitation table of the chosen flip-flop, find the flip-flop inputs for every present state and input.
+8. **K-maps:** simplify the flip-flop input equations and the output equations (unused states = X).
+9. **Logic diagram:** draw the flip-flops with the combinational logic.
+10. **Verify:** check unused states (self-starting) and simulate.
 
-| AB | NS X=0 | NS X=1 | Y X=0 | Y X=1 |
-|---|---|---|---|---|
-| 00 | 00 | 10 | 0 | 1 |
-| 01 | 11 | 00 | 0 | 0 |
-| 10 | 10 | 01 | 1 | 0 |
-| 11 | 00 | 10 | 1 | 0 |
+> Number of flip-flops: $2^m\ge$ number of states
 
-**Sol:** No equivalent states. 4 states, so 2 FFs. Excitation table:
+### Q5. Reduce the state table and draw the minimized state diagram
 
-| A B X | $A^+B^+$ | $T_AT_B$ | $S_AR_A$ | $S_BR_B$ | $J_AK_A$ | $J_BK_B$ |
-|---|---|---|---|---|---|---|
-| 000 | 00 | 00 | 0X | 0X | 0X | 0X |
-| 001 | 10 | 10 | 10 | 0X | 1X | 0X |
-| 010 | 11 | 10 | 10 | X0 | 1X | X0 |
-| 011 | 00 | 01 | 0X | 01 | 0X | X1 |
-| 100 | 10 | 00 | X0 | 0X | X0 | 0X |
-| 101 | 01 | 11 | 01 | 10 | X1 | 1X |
-| 110 | 00 | 11 | 01 | 01 | X1 | X1 |
-| 111 | 10 | 01 | X0 | 01 | X0 | X1 |
-
-1. **D FF** (D = next state): $D_A=A'B'X+A'BX'+AB'X'+ABX=A\oplus B\oplus X$, $D_B=A'BX'+AB'X$.
-2. **T FF:** $T_A=B'X+BX'$, $T_B=AB+AX+BX$.
-3. **RS FF:** $S_A=A'BX'+A'B'X$, $R_A=ABX'+AB'X$, $S_B=AB'X$, $R_B=AB+BX$.
-4. **JK FF:** $J_A=K_A=B'X+BX'$, $J_B=AX$, $K_B=A+X$.
-5. Output in all cases:
-
-> $Y=AX'+A'B'X$
-
-D FF is the easiest because next state = D input. JK gives the simplest circuit.
-
-**Q. Analyse: one T flip-flop, $T=\alpha Q+\alpha'Q'$, $Z=\alpha Q$.**
-
-**Sol:** $Q^+=T\oplus Q$.
-
-| Q | T, α=0 | T, α=1 | $Q^+$ α=0 | $Q^+$ α=1 | Z α=0 | Z α=1 |
-|---|---|---|---|---|---|---|
-| 0 | 1 | 0 | 1 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 1 | 0 | 0 | 1 |
-
-**∴ $Q^+=\alpha'$.** Z depends on the input also, so it is a Mealy circuit.
-
-### State minimization (state reduction) (imp)
-**Def:** Two states are **equivalent** if for every input they give the **same output** and go to the **same (or equivalent) next state**. One of them is removed and replaced by the other. This reduces the number of FFs and the cost.
-
-**Q. Reduce the state table.**
-
-| PS | NS X=0 | NS X=1 | Out X=0 | Out X=1 |
-|---|---|---|---|---|
-| a | b | c | 0 | 0 |
-| b | d | e | 1 | 0 |
-| c | c | d | 0 | 1 |
-| d | a | d | 0 | 0 |
-| e | c | d | 0 | 1 |
-
-**Sol:** Rows c and e are same (next states c, d and outputs 0, 1), so c ≡ e. Remove e and put c in place of e.
-
-| PS | NS X=0 | NS X=1 | Out X=0 | Out X=1 |
-|---|---|---|---|---|
-| a | b | c | 0 | 0 |
-| b | d | **c** | 1 | 0 |
-| c | c | d | 0 | 1 |
-| d | a | d | 0 | 0 |
-
-**∴ 5 states reduced to 4.**
-
-**Partition method** (when rows are not exactly same):
-
-1. $P_0$: group the states having the **same outputs**.
-2. See in which group the next states of each state fall.
-3. Split the states whose next states fall in different groups.
-4. Repeat till $P_k=P_{k+1}$.
-5. Each final group = one state.
-
-**Q. Reduce the state table by partition method.** (imp)
-
-| PS | NS x=0 | NS x=1 | z x=0 | z x=1 |
+| PS | NS x = 0 | NS x = 1 | z x = 0 | z x = 1 |
 |---|---|---|---|---|
 | A | A | B | 0 | 0 |
 | B | D | C | 0 | 1 |
@@ -2573,434 +3267,511 @@ D FF is the easiest because next state = D input. JK gives the simplest circuit.
 | F | G | C | 0 | 1 |
 | G | A | F | 0 | 0 |
 
-**Sol:**
+**Equivalent states:** two states are equivalent if for every input they give the **same output** and go to the **same or equivalent next states**.
 
-1. $P_0$ = (A C D E G)(B F), by outputs.
-2. $P_1$ = (A D G)(C E)(B F), because C and E go to B F on x = 0.
-3. $P_2$ = (A D G)(C)(E)(B F), because on x = 1 C goes to E and E goes to G.
-4. $P_3=P_2$, so stop.
+**Partition method:**
 
-| PS | NS x=0 | NS x=1 | z x=0 | z x=1 |
+1. **$P_0$ (by outputs):** outputs 00 → (A C D E G); outputs 01 → (B F).
+   $P_0$ = (A C D E G) (B F). Call them group 1 and group 2.
+2. **Check next states of each state** (group of NS for x = 0, x = 1):
+
+| State | x = 0 | x = 1 |
+|---|---|---|
+| A | A (1) | B (2) |
+| C | F (2) | E (1) |
+| D | D (1) | F (2) |
+| E | B (2) | G (1) |
+| G | A (1) | F (2) |
+| B | D (1) | C (1) |
+| F | G (1) | C (1) |
+
+3. A, D, G have pattern (1, 2); C, E have (2, 1). So split:
+   $P_1$ = (A D G) (C E) (B F).
+4. **Check again with $P_1$** groups (ADG = 1, CE = 2, BF = 3):
+   - A → (A, B) = (1, 3); D → (D, F) = (1, 3); G → (A, F) = (1, 3). Same.
+   - C → (F, E) = (3, 2); E → (B, G) = (3, 1). **Different**, so C and E split.
+   - B → (D, C) = (1, 2); F → (G, C) = (1, 2). Same.
+   $P_2$ = (A D G) (C) (E) (B F).
+5. **Check with $P_2$:** A, D, G → (ADG, BF) for all; B, F → (ADG, C) for both. No change, so $P_3=P_2$. Stop.
+
+**Result:** A ≡ D ≡ G (call A), B ≡ F (call B), C, E. **7 states reduced to 4.**
+
+Replace D, G by A and F by B:
+
+| PS | NS x = 0 | NS x = 1 | z x = 0 | z x = 1 |
 |---|---|---|---|---|
 | A | A | B | 0 | 0 |
 | B | A | C | 0 | 1 |
 | C | B | E | 0 | 0 |
 | E | B | A | 0 | 0 |
 
-**∴ 7 states reduced to 4: A (= A, D, G), B (= B, F), C, E.**
+**Minimized state diagram (Mealy, arrow = x/z):**
 
-### Sequence detector (imp)
-**Def:** A **sequence detector** gives output 1 when a particular bit pattern appears at its serial input. **Overlapping:** last bits of one pattern can be used for the next.
+1. A: on 0/0 to A (self loop); on 1/0 to B.
+2. B: on 0/0 to A; on 1/1 to C.
+3. C: on 0/0 to B; on 1/0 to E.
+4. E: on 0/0 to B; on 1/0 to A.
 
-**Steps:**
+4 states need only **2 flip-flops** instead of 3.
 
-1. One state for each matched bit. n-bit sequence: **Mealy needs n states, Moore needs n + 1 states**.
-2. Draw the 0 and 1 arrows. If a bit does not match, go to the state of the longest matched part.
-3. State table, state assignment.
-4. Excitation table, K-maps.
-5. Logic diagram.
+### Q6. Draw the state diagram of 3-bit binary counter
 
-**Q. Design a Mealy 101 sequence detector.** (imp)
+<img src="images/lst/u5_state_diagram_3bit_counter.png" alt="State diagram of 3-bit binary counter" width="380">
 
-<img src="images/lst/u5_mealy_101_detector.png" alt="Mealy 101 sequence detector" width="380">
+*Fig: State diagram of 3-bit binary counter*
 
-*Fig: Mealy 101 sequence detector (overlapping)*
+1. A 3-bit counter needs **3 flip-flops** and has $2^3=$ **8 states**, 000 to 111.
+2. Each circle is one state $Q_2Q_1Q_0$.
+3. At every clock pulse the state goes to the next count: 000 → 001 → 010 → 011 → 100 → 101 → 110 → 111.
+4. After 111 it returns to 000, so it is a **mod-8** counter.
+5. There is no external input, so arrows have no labels (or only the clock). The output is the state itself (Moore type).
+6. If a count enable input X is used: X = 0 → self loop (stay); X = 1 → go to next state.
 
-**Sol:**
+| PS | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|---|---|---|---|---|---|---|---|---|
+| NS | 001 | 010 | 011 | 100 | 101 | 110 | 111 | 000 |
 
-| PS | NS X=0 | NS X=1 | Z X=0 | Z X=1 |
-|---|---|---|---|---|
-| a | a | b | 0 | 0 |
-| b | c | b | 0 | 0 |
-| c | a | b | 0 | 1 |
+### Q7. Two D flip-flops, input X, output Y: $D_A=AX+BX$, $D_B=A'X$, $Y=(A+B)X'$. Draw logic diagram, state table and state diagram
 
-3 states, so 2 FFs. a = 00, b = 01, c = 10, 11 = X. Using D FFs:
+**(a) Logic diagram:**
 
-**∴ $D_A=BX'$, $D_B=X$, $Z=AX$.**
+1. Two D flip-flops A and B with a common clock.
+2. $D_A$: AND(A, X) and AND(B, X) into an OR gate → $D_A=AX+BX=(A+B)X$.
+3. $D_B$: AND(A', X) → $D_B=A'X$.
+4. Output: OR(A, B) and NOT X into an AND gate → $Y=(A+B)X'$.
 
-Check: X = 0011011100101011, Z = 0000010000001010.
+**(b) State table:** for a D flip-flop next state = D, so $A^+=AX+BX$, $B^+=A'X$.
 
-**Q. Design a Moore 101 sequence detector.** (imp)
+| A | B | X | $A^+$ | $B^+$ | Y |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
 
-<img src="images/lst/u5_moore_101_detector.png" alt="Moore 101 sequence detector" width="380">
+Compact form:
 
-*Fig: Moore 101 sequence detector*
-
-**Sol:**
-
-| PS | NS X=0 | NS X=1 | Z |
-|---|---|---|---|
-| a | a | b | 0 |
-| b | c | b | 0 |
-| c | a | d | 0 |
-| d | c | b | 1 |
-
-a = 00, b = 01, c = 10, d = 11.
-
-**∴ $D_A=BX'+AB'X$, $D_B=X$, $Z=AB$.**
-
-Note: $D_A=X'(A\oplus B)$ is wrong, it does not take c to d.
-
-Check: X = 10101101, Z = 00101001.
-
-**Q. Design a Mealy 110 sequence detector using JK flip-flops.**
-
-**Sol:** a = start, b = "1", c = "11".
-
-| PS | X=0 | X=1 |
+| AB | X = 0: $A^+B^+$ / Y | X = 1: $A^+B^+$ / Y |
 |---|---|---|
-| a | a / 0 | b / 0 |
-| b | a / 0 | c / 0 |
-| c | a / 1 | c / 0 |
+| 00 | 00 / 0 | 01 / 0 |
+| 01 | 00 / 1 | 11 / 0 |
+| 10 | 00 / 1 | 10 / 0 |
+| 11 | 00 / 1 | 10 / 0 |
 
-a = 00, b = 01, c = 10:
+**(c) State diagram:**
 
-**∴ $J_A=BX$, $K_A=X'$, $J_B=A'X$, $K_B=1$, $Y=AX'$.**
+<img src="images/lst/u4_state_diagram_analysis.png" alt="State diagram" width="380">
 
-Note: if c goes to b on 1 (then $K_A=1$, $J_B=X$), the pattern in 1110 is missed. So c must stay in c.
+*Fig: State diagram (arrow = X/Y)*
 
-**Q. Design a Mealy 1001 sequence detector.** (imp)
+1. With X = 1 the circuit goes 00 → 01 → 11 → 10 → 10 (stays), output 0.
+2. With X = 0 every state goes to 00; output Y = 1 from 01, 10, 11 and 0 from 00.
+3. Output depends on X, so it is a **Mealy** circuit.
+
+### Q8. Design a Mealy type sequence detector for the sequence 1001
 
 <img src="images/lst/u5_mealy_1001_detector.png" alt="Mealy 1001 sequence detector" width="380">
 
-*Fig: Mealy 1001 sequence detector*
+*Fig: Mealy 1001 sequence detector (overlapping)*
 
-**Sol:** S1 = "1", S2 = "10", S3 = "100".
+**Step 1, states:** S0 = reset (nothing matched), S1 = "1", S2 = "10", S3 = "100". Mealy needs 4 states for a 4-bit sequence.
 
-| PS | x=0 | x=1 |
+**Step 2, state diagram:**
+
+1. S0: input 1 → S1 (0); input 0 → S0 (0).
+2. S1: input 0 → S2 (0); input 1 → S1 (0) (a new "1").
+3. S2: input 0 → S3 (0); input 1 → S1 (0).
+4. S3: input 1 → S1 with **output 1** (1001 found; the last 1 starts a new sequence); input 0 → S0 (0).
+
+**Step 3, state table:**
+
+| PS | x = 0 | x = 1 |
 |---|---|---|
 | S0 | S0 / 0 | S1 / 0 |
 | S1 | S2 / 0 | S1 / 0 |
 | S2 | S3 / 0 | S1 / 0 |
 | S3 | S0 / 0 | S1 / 1 |
 
-S0 = 00, S1 = 01, S2 = 10, S3 = 11. Using D FFs:
+**Step 4, state assignment:** 4 states → 2 D flip-flops A, B. S0 = 00, S1 = 01, S2 = 10, S3 = 11.
 
-**∴ $D_A=x'(A\oplus B)$, $D_B=x+AB'$, $Z=ABx$.**
+**Step 5, excitation table (D = next state):**
 
-Check: x = 1001001, Z = 0001001.
-
-**Q. Design a Moore 1101 sequence detector.**
-
-**Sol:** 4 bits, so 5 states a to e, 3 FFs.
-
-| PS | NS X=0 | NS X=1 | Y |
-|---|---|---|---|
-| a (000) | a | b | 0 |
-| b (001) | a | c | 0 |
-| c (010) | d | c | 0 |
-| d (011) | a | e | 0 |
-| e (100) | a | c | 1 |
-
-**∴ $D_A=BCX$, $D_B=BC'+B'CX+AX$, $D_C=A'B'C'X+BC'X'$, $Y=A$.**
-
-(For non-overlapping, e goes to b on X = 1.)
-
-**Verilog for Mealy 1101 detector:** (imp)
-
-```verilog
-module seq1101(input clk, rst, X, output reg Z);
-  reg [1:0] state, next;
-  parameter A = 2'b00, B = 2'b01, C = 2'b10, D = 2'b11;
-
-  always @(posedge clk or posedge rst)    // state register
-    if (rst) state <= A;
-    else     state <= next;
-
-  always @(state or X) begin              // next state and output
-    Z = 0;
-    case (state)
-      A: next = X ? B : A;
-      B: next = X ? C : A;
-      C: next = X ? C : D;
-      D: begin
-           next = X ? B : A;
-           Z = X;
-         end
-    endcase
-  end
-endmodule
-```
-
-### Sequence generator (imp)
-**Def:** A **sequence (pulse) generator** produces a given bit pattern again and again with the clock.
-
-Methods: direct logic, indirect logic, shift register.
-
-**1. Direct logic:** output is taken directly from the Q of one FF. Write the sequence as the column of that FF and fill the other FFs so that all states are different.
-
-> Number of FFs: $\max(\text{number of 0s},\ \text{number of 1s})\le 2^{n-1}$
-
-Ex: 1101011 has five 1s and two 0s, so 5 ≤ $2^{n-1}$, n = 4.
-
-Note: the form $\le 2^n-1$ is wrong, it gives n = 3 here.
-
-**2. Indirect logic:** a counter of N states + a combinational circuit.
-
-**3. Shift register:** next bit is fed back to the first FF.
-
-**Q. Generate 110011... using D flip-flops (direct logic).** (imp)
-
-**Sol:** Four 1s and two 0s, so 4 ≤ $2^{n-1}$, n = 3. Output at $Q_A$ (MSB).
-
-States: 111 → 110 → 001 → 000 → 100 → 101 → 111 (7, 6, 1, 0, 4, 5). 010 and 011 are X.
-
-| $Q_AQ_BQ_C$ | 111 | 110 | 001 | 000 | 100 | 101 |
-|---|---|---|---|---|---|---|
-| $D_AD_BD_C$ | 110 | 001 | 000 | 100 | 101 | 111 |
-
-**∴ $D_A=Q_B'Q_C'+Q_AQ_C$, $D_B=Q_AQ_C$, $D_C=Q_A(Q_BQ_C)'$.**
-
-Note: for state 111 the next state is 110, not 011.
-
-**Q. Generate 0111 using JK flip-flops (direct logic).**
-
-**Sol:** Output at LSB. Three 1s, so n = 3. States 000, 001, 011, 101 (0, 1, 3, 5).
-
-| $Q_AQ_BQ_C$ | Next | $J_AK_A$ | $J_BK_B$ | $J_CK_C$ |
+| A B x | $A^+B^+$ | $D_A$ | $D_B$ | z |
 |---|---|---|---|---|
-| 000 | 001 | 0X | 0X | 1X |
-| 001 | 011 | 0X | 1X | X0 |
-| 011 | 101 | 1X | X1 | X0 |
-| 101 | 000 | X1 | 0X | X1 |
+| 0 0 0 | 00 | 0 | 0 | 0 |
+| 0 0 1 | 01 | 0 | 1 | 0 |
+| 0 1 0 | 10 | 1 | 0 | 0 |
+| 0 1 1 | 01 | 0 | 1 | 0 |
+| 1 0 0 | 11 | 1 | 1 | 0 |
+| 1 0 1 | 01 | 0 | 1 | 0 |
+| 1 1 0 | 00 | 0 | 0 | 0 |
+| 1 1 1 | 01 | 0 | 1 | 1 |
 
-**∴ $J_A=Q_B$, $K_A=1$, $J_B=Q_A'Q_C$, $K_B=1$, $J_C=1$, $K_C=Q_A$.**
+**Step 6, K-maps:**
 
-**1101011 with JK:** states 1, 3, 0, 5, 2, 7, 9 (LSB gives the output).
+1. $D_A$ = Σ(2,4) = $A'Bx'+AB'x'=x'(A\oplus B)$.
+2. $D_B$ = Σ(1,3,4,5,7): all x = 1 cells + 4 → $D_B=x+AB'$.
+3. z = Σ(7) → $z=ABx$.
 
-$J_A=BC$, $K_A=1$, $J_B=D'$, $K_B=1$, $J_C=A'D$, $K_C=D$, $J_D=1$, $K_D=B\oplus C$.
+> $D_A$ $=x'(A\oplus B),$ $D_B$ $=x+AB',$ $z$ $=ABx$
 
-**Q. Generate $f_1$ = 10011000 and $f_2$ = 11111100 by indirect logic.**
+**Step 7, circuit:** 2 D flip-flops; XOR + AND for $D_A$; AND + OR for $D_B$; 3-input AND for z.
 
-**Sol:** 8 bits, so mod-8 counter. Let ABC = counter output (A = MSB).
+Check: x = 1001001 gives z = 0001001 (overlapping).
 
-| ABC | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
-|---|---|---|---|---|---|---|---|---|
-| $f_1$ | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
-| $f_2$ | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |
+### Q9. Design the Moore type sequence detector for the serial input sequence 101
 
-**∴ $f_1=B'C'+A'BC$ and $f_2=A'+B'$.**
+<img src="images/lst/u5_moore_101_detector.png" alt="Moore 101 sequence detector" width="380">
 
-Another: 10110 with mod-5 counter gives $f=Q_2+Q_3'Q_1'$ ($Q_3$ = MSB, $Q_1$ = LSB).
+*Fig: Moore 101 sequence detector (overlapping)*
 
-**Q. Generate 1011010110... using shift register.** (imp)
+**Step 1, states:** Moore needs n + 1 = 4 states. a = reset, b = "1", c = "10", d = "101" (output 1).
 
-**Sol:** Repeating part is 10110, so N = 5.
+**Step 2, state diagram:**
 
-1. Try n = 3: 101, 011, 110, 101. 101 is repeated, so not enough.
-2. n = 4: 1011, 0110, 1101, 1010, 0101. All different.
+1. a/0: 1 → b, 0 → a.
+2. b/0: 0 → c, 1 → b.
+3. c/0: 1 → d, 0 → a.
+4. d/1: 0 → c (the last "1" + "0" = "10"), 1 → b.
 
-| $Q_1Q_2Q_3Q_4$ | 1011 | 0110 | 1101 | 1010 | 0101 |
-|---|---|---|---|---|---|
-| Next bit D | 0 | 1 | 0 | 1 | 1 |
+**Step 3, state table:**
 
-3. K-map (other 11 states X): $D=Q_1'+Q_4'=(Q_1Q_4)'$.
-4. Shift left, start with 1011, take output at $Q_1$.
+| PS | NS X = 0 | NS X = 1 | Z |
+|---|---|---|---|
+| a | a | b | 0 |
+| b | c | b | 0 |
+| c | a | d | 0 |
+| d | c | b | 1 |
 
-**∴ one NAND gate is the feedback.**
+**Step 4:** 4 states → 2 D flip-flops. a = 00, b = 01, c = 10, d = 11.
 
-### State diagram of 3-bit binary counter
+**Step 5, excitation table:**
 
-<img src="images/lst/u5_state_diagram_3bit_counter.png" alt="State diagram of 3-bit binary counter" width="380">
+| A B X | $A^+B^+$ | $D_A$ | $D_B$ | Z |
+|---|---|---|---|---|
+| 0 0 0 | 00 | 0 | 0 | 0 |
+| 0 0 1 | 01 | 0 | 1 | 0 |
+| 0 1 0 | 10 | 1 | 0 | 0 |
+| 0 1 1 | 01 | 0 | 1 | 0 |
+| 1 0 0 | 00 | 0 | 0 | 0 |
+| 1 0 1 | 11 | 1 | 1 | 0 |
+| 1 1 0 | 10 | 1 | 0 | 1 |
+| 1 1 1 | 01 | 0 | 1 | 1 |
 
-*Fig: State diagram of 3-bit binary counter*
+**Step 6, K-maps:**
 
-**Def:** A state diagram shows the states of a sequential circuit as circles and the transitions as arrows.
+1. $D_A$ = Σ(2,5,6): (2,6) = $BX'$, 5 = $AB'X$ → $D_A=BX'+AB'X$.
+2. $D_B$ = Σ(1,3,5,7) → $D_B=X$.
+3. Z = 1 in state d only → $Z=AB$.
 
-1. A 3-bit counter needs **3 flip-flops** and has $2^3=$ **8 states** (000 to 111).
-2. Each circle is one state ($Q_2Q_1Q_0$).
-3. The state changes at every clock pulse: 000 → 001 → 010 → ... → 111.
-4. After 111 it goes back to 000, so it is a **mod-8** counter.
-5. There is no input, so arrows have no labels (or only the clock).
+> $D_A$ $=BX'+AB'X,$ $D_B$ $=X,$ $Z$ $=AB$
 
-### ASM charts (imp)
-**Def:** An **Algorithmic State Machine (ASM) chart** is a flowchart of a digital hardware algorithm. It shows the **sequence of events** and the **timing** between the states.
+**Step 7, circuit:** 2 D FFs; $D_B$ = X directly; AND-OR for $D_A$; AND gate for Z (depends only on the state).
 
-<img src="images/lst/u5_asm_symbols.png" alt="ASM chart symbols" width="380">
+Check: X = 10101101 gives Z = 00101001 (Z appears one clock after the last bit).
 
-*Fig: ASM chart symbols*
+### Q10. Design the Mealy type sequence detector for the serial input sequence 101
 
-**3 elements:**
+<img src="images/lst/u5_mealy_101_detector.png" alt="Mealy 101 sequence detector" width="380">
 
-1. **State box** (rectangle): state name on the left, code at top right, operations or Moore output inside.
-2. **Decision box** (diamond): input condition, two exit paths 0 and 1.
-3. **Conditional box** (oval): Mealy output. It comes only after a decision box.
+*Fig: Mealy 101 sequence detector (overlapping)*
 
-- **ASM block** = one state box + its decision and conditional boxes. It has **one entrance** and any number of exits. **One block = one state = one clock pulse.**
-- Rules: only one exit path for each input combination; no feedback inside a block.
-- Mealy → conditional boxes. Moore → output in the state box.
-- **ASM chart vs flowchart:** flowchart gives only the sequence of steps; ASM chart also gives the **timing** (one block per clock).
+**Step 1, states:** Mealy needs n = 3 states. a = reset, b = "1", c = "10".
 
-**Digital system = control logic + datapath:**
+**Step 2, state diagram:**
 
-<img src="images/lst/u5_control_datapath.png" alt="Control logic and datapath" width="380">
+1. a: 1/0 → b; 0/0 → a.
+2. b: 0/0 → c; 1/0 → b.
+3. c: 1/**1** → b (101 found; last 1 is the start of the next); 0/0 → a.
 
-*Fig: Control logic and datapath*
+**Step 3, state table:**
 
-Datapath (adders, MUX, counters, registers) works on the data. Control logic gives the command signals and gets the status back.
+| PS | NS X = 0 | NS X = 1 | Z X = 0 | Z X = 1 |
+|---|---|---|---|---|
+| a | a | b | 0 | 0 |
+| b | c | b | 0 | 0 |
+| c | a | b | 0 | 1 |
 
-**ASM chart of a Mealy circuit:**
+**Step 4:** 3 states → 2 D flip-flops. a = 00, b = 01, c = 10; 11 unused (X).
 
-<img src="images/lst/u5_asm_chart_mealy_example.png" alt="ASM chart for a Mealy state diagram" width="380">
+**Step 5, excitation table:**
 
-*Fig: ASM chart for a Mealy state diagram*
+| A B X | $A^+B^+$ | $D_A$ | $D_B$ | Z |
+|---|---|---|---|---|
+| 0 0 0 | 00 | 0 | 0 | 0 |
+| 0 0 1 | 01 | 0 | 1 | 0 |
+| 0 1 0 | 10 | 1 | 0 | 0 |
+| 0 1 1 | 01 | 0 | 1 | 0 |
+| 1 0 0 | 00 | 0 | 0 | 0 |
+| 1 0 1 | 01 | 0 | 1 | 1 |
+| 1 1 x | XX | X | X | X |
 
-**Q. Draw the ASM chart for JK flip-flop.** (imp)
+**Step 6, K-maps (X at 6, 7):**
+
+1. $D_A$ = Σ(2) + d(6,7) → $D_A=BX'$.
+2. $D_B$ = Σ(1,3,5) + d(7) → $D_B=X$.
+3. Z = Σ(5) + d(7) → $Z=AX$.
+
+> $D_A=BX',\quad D_B=X,\quad Z=AX$
+
+**Step 7, circuit:** 2 D FFs, one NOT and two AND gates.
+
+Check: X = 0011011100101011 gives Z = 0000010000001010. (Mealy gives Z in the same clock as the last bit.)
+
+### Q11. Design a pulse train generator for 110011... using D flip-flops
+
+**Direct logic method:** output is taken from one flip-flop; states are chosen so that this flip-flop gives the sequence.
+
+1. Sequence length N = 6 (1, 1, 0, 0, 1, 1). Four 1s and two 0s.
+2. Number of FFs: $\max(4,2)\le2^{n-1}$ → $4\le2^{n-1}$ → **n = 3**.
+3. Output from $Q_A$ (MSB). Write the sequence in the A column and choose B, C to make all states different:
+
+| Clock | $Q_A$ | $Q_B$ | $Q_C$ | State |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 7 |
+| 2 | 1 | 1 | 0 | 6 |
+| 3 | 0 | 0 | 1 | 1 |
+| 4 | 0 | 0 | 0 | 0 |
+| 5 | 1 | 0 | 0 | 4 |
+| 6 | 1 | 0 | 1 | 5 |
+
+4. Sequence of states: 7 → 6 → 1 → 0 → 4 → 5 → 7. States 2 and 3 are unused (X).
+
+**Excitation table (D = next state):**
+
+| $Q_AQ_BQ_C$ | Next | $D_A$ | $D_B$ | $D_C$ |
+|---|---|---|---|---|
+| 111 | 110 | 1 | 1 | 0 |
+| 110 | 001 | 0 | 0 | 1 |
+| 001 | 000 | 0 | 0 | 0 |
+| 000 | 100 | 1 | 0 | 0 |
+| 100 | 101 | 1 | 0 | 1 |
+| 101 | 111 | 1 | 1 | 1 |
+
+**K-maps (X at 2, 3):**
+
+1. $D_A$ = Σ(0,4,5,7) + d(2,3) → $D_A=Q_B'Q_C'+Q_AQ_C$.
+2. $D_B$ = Σ(5,7) + d(2,3) → $D_B=Q_AQ_C$.
+3. $D_C$ = Σ(4,5,6) + d(2,3) → $D_C=Q_AQ_B'+Q_AQ_C'$.
+
+> $D_A$ $=Q_B'Q_C'+Q_AQ_C,$ $D_B$ $=Q_AQ_C,$ $D_C$ $=Q_A(Q_B'+Q_C')$
+
+5. Circuit: 3 D flip-flops; AND-OR gates as above; output **$Q_A$** gives 110011 110011 ...
+
+### Q12. Generate the sequence 10110101101011010... using shift registers
+
+**Shift register method:** the sequence is taken from one end of a shift register; a combinational circuit feeds the next bit back to the input.
+
+1. The sequence 10110 10110 10110 10... repeats every **N = 5** bits (10110).
+2. **Find number of FFs n:** take groups of n bits; all N groups must be different.
+   - n = 3: 101, 011, 110, 101 – 101 repeats, so not enough.
+   - n = 4: 1011, 0110, 1101, 1010, 0101 – all different. So **n = 4**.
+3. Shift left: $Q_1\leftarrow Q_2\leftarrow Q_3\leftarrow Q_4\leftarrow D$. Output at $Q_1$. Start state 1011.
+4. Next bit D for each state = the bit that follows the 4-bit group:
+
+| $Q_1Q_2Q_3Q_4$ | Next state | D (next bit) |
+|---|---|---|
+| 1011 | 0110 | 0 |
+| 0110 | 1101 | 1 |
+| 1101 | 1010 | 0 |
+| 1010 | 0101 | 1 |
+| 0101 | 1011 | 1 |
+
+5. **K-map of D** (states 11, 6, 13, 10, 5; other 11 states X):
+   - D = 0 at 1011 and 1101, where $Q_1=Q_4=1$.
+   - D = 1 at 0110, 1010, 0101.
+   - So $D=Q_1'+Q_4'=(Q_1Q_4)'$.
+
+> $D=(Q_1Q_4)'$, a single NAND gate
+
+6. Circuit: 4-bit shift register (shift left) preset to 1011; NAND($Q_1$, $Q_4$) to the serial input; output at $Q_1$ gives 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, ...
+
+### Q13. Design a synchronous counter for the sequence 0, 1, 3, 6, 7, 5, 4, 2
+
+1. 8 states, so **n = 3** flip-flops A (MSB), B, C. Using **D flip-flops** (D = next state).
+
+| PS ABC | NS | $D_A$ | $D_B$ | $D_C$ |
+|---|---|---|---|---|
+| 000 (0) | 001 (1) | 0 | 0 | 1 |
+| 001 (1) | 011 (3) | 0 | 1 | 1 |
+| 011 (3) | 110 (6) | 1 | 1 | 0 |
+| 110 (6) | 111 (7) | 1 | 1 | 1 |
+| 111 (7) | 101 (5) | 1 | 0 | 1 |
+| 101 (5) | 100 (4) | 1 | 0 | 0 |
+| 100 (4) | 010 (2) | 0 | 1 | 0 |
+| 010 (2) | 000 (0) | 0 | 0 | 0 |
+
+**K-maps:**
+
+1. $D_A$ = Σ(3,5,6,7) → $D_A=AB+AC+BC$.
+2. $D_B$ = Σ(1,3,4,6) → $D_B=A'C+AC'=A\oplus C$.
+3. $D_C$ = Σ(0,1,6,7) → $D_C=A'B'+AB=A\odot B$.
+
+| A \ BC | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 1 | 1 |
+
+(K-map of $D_A$: pairs (3,7) BC, (5,7) AC, (6,7) AB)
+
+> $D_A$ $=AB+BC+CA,$ $D_B$ $=A\oplus C,$ $D_C$ $=A\odot B$
+
+**With JK flip-flops** (same table with JK excitation): $J_A=BC$, $K_A=B'C'$; $J_B=A\oplus C$, $K_B=A\odot C$; $J_C=A\odot B$, $K_C=A\oplus B$.
+
+4. Circuit: 3 FFs with common clock, a majority circuit for $D_A$, XOR for $D_B$, XNOR for $D_C$.
+5. All 8 states are used, so there are no unused states (always self-starting).
+
+### Q14. Draw ASM chart for JK flip-flop
 
 <img src="images/lst/u5_asm_jk_flipflop.png" alt="ASM chart of JK flip-flop" width="380">
 
 *Fig: ASM chart of JK flip-flop*
 
-**Sol:**
+1. A JK flip-flop has **two states**: $S_0$ (Q = 0) and $S_1$ (Q = 1). Each is a **state box** with output Q written inside (Moore type).
+2. **In $S_0$** (Q = 0): a **decision box** tests J.
+   - J = 0 (JK = 00 or 01): stay in $S_0$.
+   - J = 1 (JK = 10 or 11): go to $S_1$. K does not matter.
+3. **In $S_1$** (Q = 1): a decision box tests K.
+   - K = 0 (JK = 00 or 10): stay in $S_1$.
+   - K = 1 (JK = 01 or 11): go to $S_0$. J does not matter.
+4. Each ASM block = one state box + its decision box = one clock period.
+5. This matches the excitation table: 0 → 1 needs J = 1, K = X; 1 → 0 needs J = X, K = 1.
+6. No conditional box is needed because the output depends only on the state.
 
-1. Two states: $S_0$ (Q = 0) and $S_1$ (Q = 1).
-2. In $S_0$ check J: J = 0 stay in $S_0$; J = 1 go to $S_1$ (K any value).
-3. In $S_1$ check K: K = 0 stay in $S_1$; K = 1 go to $S_0$ (J any value).
-4. 2 state boxes + 2 decision boxes, no conditional box as it is Moore type.
+### Q15. Write short notes on ASM charts
 
-**Q. Draw the ASM chart for 3-bit binary counter.** (imp)
+<img src="images/lst/u5_asm_symbols.png" alt="ASM chart symbols" width="380">
+
+*Fig: ASM chart symbols*
+
+**ASM (Algorithmic State Machine) chart:** a special flowchart used to describe the **sequence of operations and the timing** of a digital system (its control unit).
+
+**Three elements:**
+
+1. **State box (rectangle):** one state. State name on the top left, binary code on the top right. Register operations and **Moore outputs** are written inside.
+2. **Decision box (diamond):** tests an input or condition; has two exits, 1 (true) and 0 (false).
+3. **Conditional box (oval / rounded rectangle):** **Mealy outputs** or operations that happen only when a condition is true. It always comes after a decision box.
+
+**ASM block:**
+
+4. One state box with all the decision and conditional boxes connected to it.
+5. It has **one entrance** and one or more exits; **one ASM block = one state = one clock period**.
+6. Rules: every input combination must lead to exactly one exit path; no feedback loop inside a block.
+
+**Uses and points:**
+
+7. A digital system = **control logic** + **datapath**. The ASM chart describes the control logic.
+
+<img src="images/lst/u5_control_datapath.png" alt="Control logic and datapath" width="380">
+
+*Fig: Control logic and datapath*
+
+8. **ASM chart vs flowchart:** a flowchart shows only the order of steps; an ASM chart also shows the **clock timing** (all operations of a block happen in the same clock).
+9. It is easy to convert an ASM chart into a state diagram, state table and then a circuit or HDL code.
+
+<img src="images/lst/u5_asm_chart_mealy_example.png" alt="ASM chart for a Mealy state diagram" width="380">
+
+*Fig: ASM chart for a Mealy state diagram*
 
 <img src="images/lst/u5_asm_3bit_counter.png" alt="ASM chart of 3-bit binary counter" width="380">
 
-*Fig: ASM chart of 3-bit binary counter*
+*Fig: ASM chart of a 3-bit binary counter (8 state boxes, no decision box)*
 
-**Sol:**
+### Unit 5 - Concepts in short
 
-1. 8 states, $S_0$ to $S_7$, codes 000 to 111.
-2. Output Z = count value, written inside the state box.
-3. Each clock goes to the next state, $S_7$ goes back to $S_0$. No input, so no decision box.
-4. If a count input X is given, put a decision box below each state: X = 0 stay, X = 1 go to next.
+#### State assignment example
+| PS | NS X = 0 | NS X = 1 | Z X = 0 | Z X = 1 |
+|---|---|---|---|---|
+| a | b | c | 0 | 0 |
+| b | d | e | 0 | 0 |
+| c | e | d | 0 | 0 |
+| d | a | a | 0 | 1 |
+| e | a | a | 1 | 0 |
 
-### Symmetric functions (imp)
-**Def:** A Boolean function is **symmetric** if it does not change when its variables are **interchanged** in any way. Its value depends only on the **number of 1s** in the inputs.
+1. Random codes (a = 000, b = 001, c = 010, d = 011, e = 100) need about 12 gates.
+2. By the rules, b–c and d–e are adjacent: a = 000, b = 001, c = 011, d = 101, e = 111.
+3. Then $D_A=A'C$, $D_B=A'B'X+A'BX'$, $D_C=A'$, $Z=ABX'+AB'X$: only 7 gates.
 
-> $S_{a_1,a_2,\dots}(x_1,x_2,\dots,x_n)=1$ when the number of 1s is $a_1$ or $a_2$ or $\dots$
+#### Same table with D, T, SR, JK flip-flops
+| AB | NS X = 0 | NS X = 1 | Y X = 0 | Y X = 1 |
+|---|---|---|---|---|
+| 00 | 00 | 10 | 0 | 1 |
+| 01 | 11 | 00 | 0 | 0 |
+| 10 | 10 | 01 | 1 | 0 |
+| 11 | 00 | 10 | 1 | 0 |
 
-- $a_1,a_2,\dots$ are called **a-numbers** (characteristic numbers).
-- Also written $S_n(a_1,a_2)$, ex: carry = $S_3(2,3)$.
+1. **D:** $D_A=A\oplus B\oplus X$, $D_B=A'BX'+AB'X$.
+2. **T:** $T_A=B\oplus X$, $T_B=AB+AX+BX$.
+3. **SR:** $S_A=A'BX'+A'B'X$, $R_A=ABX'+AB'X$, $S_B=AB'X$, $R_B=AB+BX$.
+4. **JK:** $J_A=K_A=B\oplus X$, $J_B=AX$, $K_B=A+X$.
+5. Output in all cases: $Y=AX'+A'B'X$.
 
-**Test:** count the 1s in each minterm. All minterms with the same number of 1s must be **all present or all absent**.
+#### Simple state reduction (row matching)
+If two rows have the same next states and the same outputs, they are equivalent: remove one and replace it by the other everywhere. Ex: rows c (c, d / 0, 1) and e (c, d / 0, 1) are equal, so e is replaced by c.
 
-**Properties:**
+#### More sequence detectors
+1. **Mealy 110 (JK):** a = start, b = "1", c = "11"; c on 1 stays in c. $J_A=BX$, $K_A=X'$, $J_B=A'X$, $K_B=1$, $Y=AX'$.
+2. **Moore 1101 (D):** 5 states a to e (3 FFs). $D_A=BCX$, $D_B=BC'+B'CX+AX$, $D_C=A'B'C'X+BC'X'$, $Y=A$.
+3. Rule: n-bit sequence → Mealy n states, Moore n + 1 states. In overlapping, after detection go to the state of the longest matching suffix.
 
-1. $S_A+S_B=S_{A\cup B}$
-2. $S_A\cdot S_B=S_{A\cap B}$
-3. $S_A\oplus S_B$ = S with a-numbers present in only one of A, B.
-4. Complement: S with the remaining a-numbers. Ex: $(S_{1,2}(x,y,z))'=S_{0,3}(x,y,z)$.
-5. Complementing all variables changes a to n − a. Ex: $S_{1}(x,y,z)=S_2(x',y',z')$.
-6. n variables have $2^{n+1}$ symmetric functions.
+```verilog
+module seq101(input clk, rst, X, output Z);
+  reg [1:0] state;
+  parameter A = 2'b00, B = 2'b01, C = 2'b10;
+  assign Z = (state == C) & X;
+  always @(posedge clk or posedge rst)
+    if (rst) state <= A;
+    else
+      case (state)
+        A: state <= X ? B : A;
+        B: state <= X ? B : C;
+        C: state <= X ? B : A;
+        default: state <= A;
+      endcase
+endmodule
+```
 
-**Q. Is $F(x,y,z)=\Sigma(0,1,2,4,7)$ symmetric?** (imp)
+(Mealy 101 detector in Verilog.)
 
-**Sol:**
+#### Sequence generator methods
+1. **Direct logic:** output from one FF; FFs: $\max(\text{1s},\text{0s})\le2^{n-1}$. Ex: 1101011 → 5 ≤ $2^{n-1}$ → n = 4.
+2. **Indirect logic:** mod-N counter + combinational circuit. Ex: $f_1$ = 10011000 with mod-8 counter ABC → $f_1=B'C'+A'BC$.
+3. **Shift register:** shift register + feedback logic giving the next bit (Q12).
 
-| Number of 1s | Minterms | Present? |
-|---|---|---|
-| 0 | 0 | yes |
-| 1 | 1, 2, 4 | all yes |
-| 2 | 3, 5, 6 | none |
-| 3 | 7 | yes |
+#### Symmetric functions
+**Def:** A function is **symmetric** if it does not change when its variables are interchanged; its value depends only on the **number of 1s** in the input.
 
-**∴ symmetric, $F=S_{0,1,3}(x,y,z)$.**
+> $S_{a_1,a_2,\dots}(x_1,\dots,x_n)$ $=1$ when the number of 1s is $a_1$ or $a_2$ or ...
 
-**Q. Is $F=\Sigma(0,1,2,4,6,7)$ symmetric?**
-
-**Sol:** m6 is present but m3, m5 (also two 1s) are absent. **∴ not symmetric.**
-
-**Q. Prove that full adder is symmetric.**
-
-**Sol:** Sum = Σ(1,2,4,7), which is 1 when number of 1s is 1 or 3. $C_{out}$ = Σ(3,5,6,7), which is 1 when number of 1s is 2 or 3.
-
-**∴ $S=S_{1,3}(A,B,C)$ and $C_{out}=S_{2,3}(A,B,C)$, both symmetric.**
-
-Note: sum is $S_3(1,3)$, not $S_3(1,2)$.
-
-**Q. Is $F(x,y,z)=\Sigma(0,2,3,4,5,7)$ symmetric?**
-
-**Sol:** With x, y, z it is not (m2, m4 present but m1 absent). Try with z complemented, i.e. x, y, z':
-
-- minterms become 1, 3, 2, 5, 4, 6 (last bit changed).
-- 1, 2, 4 have one 1, and 3, 5, 6 have two 1s. All are present, 0 and 7 are absent.
-
-**∴ symmetric in mixed variables, $F=S_{1,2}(x,y,z')$.**
-
-**Contact network of symmetric function:** go right for x' and go up for x at each variable. The level reached at the end = number of 1s; join the required levels to the output.
+1. Test: group minterms by the number of 1s; each group must be fully present or fully absent.
+2. Ex: Σ(0,1,2,4,7) = $S_{0,1,3}(x,y,z)$. Full adder: $S=S_{1,3}$, $C_{out}=S_{2,3}$.
+3. $S_A+S_B=S_{A\cup B}$, $S_A\cdot S_B=S_{A\cap B}$, complement = remaining a-numbers.
+4. Σ(0,2,3,4,5,7) is symmetric in x, y, z': $S_{1,2}(x,y,z')$.
 
 <img src="images/lst/u5_symmetric_network.png" alt="Contact network of symmetric function" width="380">
 
 *Fig: Contact network for $S_{1,2}(x_1,x_2,x_3)$*
 
-### Unit 5 - 2 marks
-- **FSM?** Sequential circuit whose behaviour is represented by a finite number of states.
-- **Moore vs Mealy output?** Present state only / present state and input.
-- **State diagram / state table?** Pictorial form / tabular form of a sequential circuit.
-- **State assignment?** Giving binary codes to the states.
-- **Equivalent states?** Same output and equivalent next states for every input.
-- **Boxes in ASM chart?** State box, decision box, conditional box.
-- **ASM block?** One state box with its decision and conditional boxes; one clock pulse.
-- **Rule 1 of state assignment?** States with the same next state get adjacent codes.
-- **FFs for sequence 1101011?** 5 ≤ $2^{n-1}$, so n = 4.
-- **States for 4-bit sequence detector?** Mealy 4, Moore 5.
-- **Symmetric function?** Function that does not change when its variables are interchanged.
+### Unit 5 - 2 mark answers
+1. **FSM?** Sequential circuit with a finite number of states, transitions and outputs.
+2. **State diagram?** Graph of states (circles) and transitions (arrows with input/output).
+3. **State table?** Table of present state, next state and output.
+4. **State assignment?** Giving binary codes to the states.
+5. **Mealy vs Moore output?** Present state and input / present state only.
+6. **States for n-bit sequence detector?** Mealy n, Moore n + 1.
+7. **Equivalent states?** Same outputs and equivalent next states for every input.
+8. **Why state reduction?** Fewer states → fewer flip-flops and gates.
+9. **Number of FFs for m states?** Smallest n with $2^n\ge m$.
+10. **Overlapping sequence detection?** The last bits of one sequence are used as the start of the next.
+11. **FFs to generate 110011 (direct logic)?** 3, since $4\le2^{n-1}$.
+12. **ASM chart?** Flowchart of a digital algorithm that also shows timing.
+13. **Three boxes of ASM chart?** State box, decision box, conditional box.
+14. **ASM block?** One state box with its decision and conditional boxes; one clock period.
+15. **Conditional box?** Shows Mealy outputs; it follows a decision box.
+16. **Self-starting circuit?** Unused states return to the main sequence.
+17. **Symmetric function?** Function unchanged by interchanging variables; depends only on number of 1s.
 
-## Important questions
-
-### Unit 3
-- Full adder with universal gates and with 4×1 MUX (imp)
-- BCD to 7-segment decoder (imp)
-- Half adder, full adder, half and full subtractor
-- Ripple carry adder and look-ahead carry adder (imp)
-- 4-bit 2's complement circuit
-- 3-to-8 from 2-to-4, 4-to-16 from 3-to-8 and 2-to-4 decoders
-- 4-bit priority encoder
-- $\Sigma(0,1,3,4,8,9,15)$ using MUX; 2×1 and 4×1 MUX
-- Decoder vs encoder, vs MUX, vs demux
-- Design hierarchy, logic simulation, logic synthesis
-- Verilog / VHDL for FA, decoder, MUX, multiplication
-
-### Unit 4
-- Excitation tables and characteristic equations of SR, JK, D, T (imp)
-- Race-around condition and master-slave JK (imp)
-- JK to SR, JK to D; Verilog for JK flip-flop (imp)
-- Combinational vs sequential, latch vs flip-flop, synchronous vs asynchronous
-- Mod-8 with D and JK, mod-5, mod-6, mod-10, mod-12 counters (imp)
-- Shift registers, four types (imp)
-
-**Q. Explain race-around condition and how to avoid it.**
-
-1. It occurs in **JK flip-flop** when J = K = 1 and the clock stays high for a long time.
-2. If Q = 0, after Δt it becomes 1, after another Δt it becomes 0, and so on. Output keeps on **toggling** because of the feedback.
-3. At the end of the clock pulse **Q is uncertain**. It exists when $t_p\ge\Delta t$.
-4. It can be avoided by keeping $t_p<\Delta t$, but Δt is only a few ns, so not practical.
-5. Best method is **master-slave JK flip-flop**: master works when clock is high, slave works when clock is low, so output changes only once per clock.
-
-### Unit 5
-- FSM, state diagram, state table, state assignment (imp)
-- Mealy vs Moore with diagrams (imp)
-- Design steps of synchronous sequential circuits
-- State table reduction (imp)
-- Mealy 1001, Mealy 101, Moore 101 detectors (imp)
-- Analysis of $D_A=AX+BX$, $D_B=A'X$
-- 110011 pulse generator, 10110 using shift register (imp)
-- Counter 0, 1, 3, 6, 7, 5, 4, 2
-- ASM chart of JK flip-flop and 3-bit counter; notes on ASM (imp)
-- Symmetric functions
-
-### Unit 1
-- Convert $(37.125)_{10}$ to base 2, 8, 16; $(52.4)_8$ to binary and decimal; $(83.423)_{10}$ and $(65.48)_{10}$ to binary
-- Find r: $(365)_r=(194)_{10}$ (imp)
-- DeMorgan's law with proof (imp)
-- $F=xy+x'z$ in SOP and POS (imp)
-- AND, OR, NOT, XNOR using NAND
-- 694 + 835 in BCD; 59F + E46 in hex; (−69) + 28
-- Parity bit, ASCII, Huntington postulates
-
-Ans: $(83.423)_{10}=(1010011.0110110\ldots)_2$, $(65.48)_{10}=(1000001.0111101\ldots)_2$.
-
-### Unit 2
-- K-map questions in the table, SOP and POS (imp)
-- 5-variable K-map (imp)
-- Tabulation method (imp)
-- PI vs EPI
-- $xy+x'y'$ using NAND, $x'y+xy'+z$ using NOR (imp)
-- Parity generator and checker
