@@ -1,8 +1,9 @@
-const CACHE = 'studynotes-v1';
+const CACHE = 'studynotes-v2';
+const ALL = ["/aor.html", "/be.html", "/dm.html", "/ds.html", "/ds_final_notes.html", "/etc.html", "/index.html", "/lab_programs/be_lab_notes.html", "/lab_programs/ds_lab_programs.html", "/lab_programs/dsa_notes.html", "/lab_programs/index.html", "/lab_programs/oopj_lab_internal2.html", "/lab_programs/oopj_lab_viva.html", "/lst.html", "/oopj.html", "/oopj_question_bank.html"];
 const CORE = ['/', '/index.html', '/lab_programs/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => { ALL.forEach(u => c.add(u).catch(() => {})); })).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
