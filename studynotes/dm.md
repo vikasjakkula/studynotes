@@ -1626,17 +1626,6 @@ First one is non-homogeneous ($f(n)=2^n$). Others are homogeneous.
 
 Substitute the relation in itself again and again, find the pattern, then use the initial condition.
 
-**Q. Solve $H_n=2H_{n-1}+1$, $H_1=1$ by substitution.**
-
-**Sol:**
-1. $H_n=2H_{n-1}+1$
-2. $=2(2H_{n-2}+1)+1=2^2H_{n-2}+2+1$
-3. $=2^3H_{n-3}+2^2+2+1$
-4. Continuing, $H_n=2^{n-1}H_1+2^{n-2}+\dots+2+1$
-5. $=2^{n-1}+2^{n-2}+\dots+2+1=\frac{2^n-1}{2-1}$ (sum of G.P.)
-
-**∴ $H_n=2^n-1$**
-
 ### Solving recurrence relation by characteristic roots (imp)
 
 <img src="images/dm/u4_char_roots_r.png" alt="Solving by characteristic roots" width="380">
