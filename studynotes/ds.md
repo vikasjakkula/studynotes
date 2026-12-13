@@ -157,36 +157,6 @@ Def: A function **calling itself** to solve a big problem in terms of smaller on
 
 > $F(n)=F(n-1)+F(n-2),\quad F(0)=0,\ F(1)=1$
 
-### Towers of Hanoi
-
-<img src="images/ds/u1_hanoi.png" alt="Towers of Hanoi with 3 disks (7 moves)" width="380">
-
-*Fig: Towers of Hanoi with 3 disks (7 moves)*
-
-**Definition:** Towers of Hanoi is a recursive problem of moving n disks from a source peg to a destination peg using an auxiliary peg, moving one disk at a time and never placing a larger disk on a smaller one.
-
-Problem: 3 pegs S (source), A (auxiliary), D (destination) and n disks on S, largest at the bottom. Move all to D.
-
-Rules:
-1. Move only **one disk** at a time.
-2. Only the **top disk** of a peg can be moved.
-3. A **larger disk cannot be placed on a smaller disk**.
-
-Steps: move n−1 disks S to A → move nth disk S to D → move n−1 disks A to D.
-
-```c
-void shiftDisk(int n, char s, char a, char d) {
-    if (n == 1) { printf("Disk 1 from %c to %c\n", s, d); return; }
-    shiftDisk(n - 1, s, d, a);
-    printf("Disk %d from %c to %c\n", n, s, d);
-    shiftDisk(n - 1, a, s, d);
-}
-```
-
-> $T(n)=2T(n-1)+1=2^n-1 \text{ moves}$
-
-Time $O(2^n)$, space $O(n)$. For 3 disks: $2^3-1=7$ moves.
-
 ### Arrays ADT
 
 <img src="images/ds/u1_array.png" alt="Array in contiguous memory" width="380">
@@ -352,7 +322,6 @@ Failure value = length of the longest proper prefix which is also a suffix.
 - **Big-O?** $f(n)=O(g(n))$ if $f(n)\le c\,g(n)$ for all $n\ge n_0$. It is the upper bound.
 - **Time complexity of `while(i<n) i=i*2`?** $O(\log n)$.
 - **Base condition?** The condition that stops recursion; without it stack overflows.
-- **Moves in Towers of Hanoi for n disks?** $2^n-1$.
 - **Sparse matrix?** More zeros than non-zeros; stored as triples (row, col, value).
 - **Two ways to store a polynomial?** Coefficient array, array of structures (coeff, exp).
 - **Pattern matching?** Finding a pattern in a text. Brute force $O(mn)$, KMP $O(m+n)$.
@@ -1990,7 +1959,7 @@ Unit 1
 1. Time and space complexity (imp)
 2. Asymptotic notations (imp), Ω(n²) proof
 3. Algorithm and its characteristics (imp)
-4. Recursion: factorial, Towers of Hanoi (imp)
+4. Recursion: factorial, Fibonacci (imp)
 5. Sparse matrix (imp)
 6. Pattern matching (imp), KMP
 7. Array insertion and deletion
