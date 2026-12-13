@@ -1626,11 +1626,7 @@ First one is non-homogeneous ($f(n)=2^n$). Others are homogeneous.
 
 Substitute the relation in itself again and again, find the pattern, then use the initial condition.
 
-**Q. Solve $H_n=2H_{n-1}+1$, $H_1=1$ (Tower of Hanoi).**
-
-<img src="images/dm/u4_hanoi.png" alt="Tower of Hanoi recurrence" width="380">
-
-*Fig: Tower of Hanoi recurrence*
+**Q. Solve $H_n=2H_{n-1}+1$, $H_1=1$ by substitution.**
 
 **Sol:**
 1. $H_n=2H_{n-1}+1$
