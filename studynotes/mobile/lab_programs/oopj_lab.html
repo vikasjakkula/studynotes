@@ -88,7 +88,7 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
 <nav>
   <div class="chips">
     <a href="#pattern">Pattern</a>
-    <a href="#practice">Top 12</a>
+    <a href="#practice">Top 14</a>
     <a href="#m1">1–4 OOP</a>
     <a href="#m5">5 Exception</a>
     <a href="#m6">6–8 Threads</a>
@@ -127,7 +127,7 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
 </section>
 
 <section id="practice">
-  <h2>Most expected 12 programs (AWT, threads, exceptions)</h2>
+  <h2>Most expected programs (AWT, adapter classes, threads, exceptions)</h2>
   <details id="x1"><summary>1. AWT components with setBounds (AwtComponents.java)</summary><div class="in">
 <script type="text/x-java">
 import java.awt.*;
@@ -663,6 +663,90 @@ Balance: 5000.0
 Enter withdrawal amount: 0
 Error: Amount must be greater than zero
 Balance: 5000.0</div>
+  </div></details>
+  <details id="x13"><summary>13. MouseAdapter (predefined adapter class) (MouseAdapterDemo.java)</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class MouseAdapterDemo extends Frame {
+    Label l;
+
+    MouseAdapterDemo() {
+        setLayout(null);
+        l = new Label("Click anywhere in the window");
+        l.setBounds(50, 100, 250, 30);
+        add(l);
+
+        addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                l.setText("Mouse clicked at X = " + e.getX() + ", Y = " + e.getY());
+            }
+        });
+
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+
+        setTitle("MouseAdapter Demo");
+        setSize(350, 250);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new MouseAdapterDemo();
+    }
+}
+</script>
+  <div class="out">Click inside the window:
+Mouse clicked at X = 120, Y = 85
+The X button closes the window (WindowAdapter).</div>
+  <div class="viva"><p class="qq">Q. What is an adapter class?</p><p>A predefined class with empty bodies for all methods of a listener, so we override only the method we need (MouseAdapter, WindowAdapter, KeyAdapter).</p></div>
+  </div></details>
+  <details id="x14"><summary>14. WindowAdapter (predefined adapter class) (WindowAdapterDemo.java)</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+import java.awt.event.*;
+
+public class WindowAdapterDemo extends Frame {
+    WindowAdapterDemo() {
+        setLayout(null);
+        Label l = new Label("Click the X button to close");
+        l.setBounds(60, 100, 200, 30);
+        add(l);
+
+        addWindowListener(new WindowAdapter() {
+            public void windowOpened(WindowEvent e) {
+                System.out.println("Window opened");
+            }
+
+            public void windowClosing(WindowEvent e) {
+                System.out.println("Window closing");
+                dispose();
+            }
+
+            public void windowClosed(WindowEvent e) {
+                System.out.println("Window closed");
+            }
+        });
+
+        setTitle("WindowAdapter Demo");
+        setSize(320, 220);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new WindowAdapterDemo();
+    }
+}
+</script>
+  <div class="out">Window opened
+(click X)
+Window closing
+Window closed</div>
+  <div class="viva"><p class="qq">Q. What is an adapter class?</p><p>A predefined class with empty bodies for all methods of a listener, so we override only the method we need (MouseAdapter, WindowAdapter, KeyAdapter).</p></div>
   </div></details>
 </section>
 
