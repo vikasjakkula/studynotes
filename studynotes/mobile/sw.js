@@ -1,4 +1,4 @@
-const CACHE = 'studynotes-v8';
+const CACHE = 'studynotes-v9';
 const ALL = ["/aor.html", "/be.html", "/dm.html", "/ds.html", "/ds_final_notes.html", "/etc.html", "/index.html", "/lab_programs/be_lab_notes.html", "/lab_programs/ds_lab_programs.html", "/lab_programs/oopj_lab.html", "/lst.html", "/oopj.html", "/oopj_question_bank.html"];
 const CORE = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 

@@ -204,13 +204,15 @@ public class AwtComponents {
   <div class="out">Window with Name, Password (*), Male/Female radio buttons, hobby checkboxes, Branch drop-down, Languages list, Address area, scrollbar and Submit button.
 (Close with Ctrl+C in the terminal.)</div>
   </div></details>
-  <details id="x2"><summary>2. Login form (extends Frame) (LoginForm.java)</summary><div class="in">
+  <details id="x2"><summary>2. Login form (LoginForm.java)</summary><div class="in">
 <script type="text/x-java">
 import java.awt.*;
 
-public class LoginForm extends Frame {
+public class LoginForm {
+    Frame f = new Frame();
+
     LoginForm() {
-        setLayout(null);
+        f.setLayout(null);
 
         Label title = new Label("Login Page");
         title.setBounds(110, 40, 100, 25);
@@ -231,12 +233,12 @@ public class LoginForm extends Frame {
         Button cancel = new Button("Cancel");
         cancel.setBounds(170, 170, 80, 30);
 
-        add(title); add(l1); add(user); add(l2); add(pass);
-        add(login); add(cancel);
+        f.add(title); f.add(l1); f.add(user); f.add(l2); f.add(pass);
+        f.add(login); f.add(cancel);
 
-        setTitle("Login Form");
-        setSize(320, 240);
-        setVisible(true);
+        f.setTitle("Login Form");
+        f.setSize(320, 240);
+        f.setVisible(true);
     }
 
     public static void main(String[] args) {
@@ -669,30 +671,31 @@ Balance: 5000.0</div>
 import java.awt.*;
 import java.awt.event.*;
 
-public class MouseAdapterDemo extends Frame {
+public class MouseAdapterDemo {
+    Frame f = new Frame();
     Label l;
 
     MouseAdapterDemo() {
-        setLayout(null);
+        f.setLayout(null);
         l = new Label("Click anywhere in the window");
         l.setBounds(50, 100, 250, 30);
-        add(l);
+        f.add(l);
 
-        addMouseListener(new MouseAdapter() {
+        f.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 l.setText("Mouse clicked at X = " + e.getX() + ", Y = " + e.getY());
             }
         });
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
 
-        setTitle("MouseAdapter Demo");
-        setSize(350, 250);
-        setVisible(true);
+        f.setTitle("MouseAdapter Demo");
+        f.setSize(350, 250);
+        f.setVisible(true);
     }
 
     public static void main(String[] args) {
@@ -710,21 +713,23 @@ The X button closes the window (WindowAdapter).</div>
 import java.awt.*;
 import java.awt.event.*;
 
-public class WindowAdapterDemo extends Frame {
+public class WindowAdapterDemo {
+    Frame f = new Frame();
+
     WindowAdapterDemo() {
-        setLayout(null);
+        f.setLayout(null);
         Label l = new Label("Click the X button to close");
         l.setBounds(60, 100, 200, 30);
-        add(l);
+        f.add(l);
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowOpened(WindowEvent e) {
                 System.out.println("Window opened");
             }
 
             public void windowClosing(WindowEvent e) {
                 System.out.println("Window closing");
-                dispose();
+                f.dispose();
             }
 
             public void windowClosed(WindowEvent e) {
@@ -732,9 +737,9 @@ public class WindowAdapterDemo extends Frame {
             }
         });
 
-        setTitle("WindowAdapter Demo");
-        setSize(320, 220);
-        setVisible(true);
+        f.setTitle("WindowAdapter Demo");
+        f.setSize(320, 220);
+        f.setVisible(true);
     }
 
     public static void main(String[] args) {
@@ -1451,14 +1456,15 @@ Key: Key pressed: b</div>
 import java.awt.*;
 import java.awt.event.*;
 
-public class Calculator extends Frame implements ActionListener {
+public class Calculator implements ActionListener  {
+    Frame f = new Frame();
     TextField tf = new TextField();
     int first = 0;
     String op = "";
 
     Calculator() {
-        setLayout(new BorderLayout());
-        add(tf, BorderLayout.NORTH);
+        f.setLayout(new BorderLayout());
+        f.add(tf, BorderLayout.NORTH);
         Panel p = new Panel(new GridLayout(4, 4));
         String[] keys = {"7", "8", "9", "+", "4", "5", "6", "-", "1", "2", "3", "*", "C", "0", "=", "%"};
         for (String k : keys) {
@@ -1466,15 +1472,15 @@ public class Calculator extends Frame implements ActionListener {
             b.addActionListener(this);
             p.add(b);
         }
-        add(p, BorderLayout.CENTER);
-        addWindowListener(new WindowAdapter() {
+        f.add(p, BorderLayout.CENTER);
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(250, 250);
-        setTitle("Calculator");
-        setVisible(true);
+        f.setSize(250, 250);
+        f.setTitle("Calculator");
+        f.setVisible(true);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -1772,64 +1778,65 @@ Sita: Sorry, no seats available      (names may come in a different order)</div>
 import java.awt.*;
 import java.awt.event.*;
 
-public class StudentRegistrationForm extends Frame {
+public class StudentRegistrationForm {
+    Frame f = new Frame();
 
     StudentRegistrationForm() {
-        setTitle("Student Registration Form");
-        setLayout(new GridLayout(10, 2, 5, 5));
+        f.setTitle("Student Registration Form");
+        f.setLayout(new GridLayout(10, 2, 5, 5));
 
-        add(new Label("Name:"));
-        add(new TextField(20));
-        add(new Label("Roll Number:"));
-        add(new TextField(20));
-        add(new Label("Email:"));
-        add(new TextField(20));
-        add(new Label("Mobile:"));
-        add(new TextField(20));
+        f.add(new Label("Name:"));
+        f.add(new TextField(20));
+        f.add(new Label("Roll Number:"));
+        f.add(new TextField(20));
+        f.add(new Label("Email:"));
+        f.add(new TextField(20));
+        f.add(new Label("Mobile:"));
+        f.add(new TextField(20));
 
-        add(new Label("Department:"));
+        f.add(new Label("Department:"));
         Choice dept = new Choice();
         dept.add("CSE");
         dept.add("ECE");
         dept.add("EEE");
         dept.add("MECH");
-        add(dept);
+        f.add(dept);
 
-        add(new Label("Gender:"));
+        f.add(new Label("Gender:"));
         Panel genderPanel = new Panel(new FlowLayout(FlowLayout.LEFT));
         CheckboxGroup gender = new CheckboxGroup();
         genderPanel.add(new Checkbox("Male", gender, false));
         genderPanel.add(new Checkbox("Female", gender, false));
-        add(genderPanel);
+        f.add(genderPanel);
 
-        add(new Label("Programming Skills:"));
+        f.add(new Label("Programming Skills:"));
         Panel skillPanel = new Panel(new FlowLayout(FlowLayout.LEFT));
         skillPanel.add(new Checkbox("C"));
         skillPanel.add(new Checkbox("Java"));
         skillPanel.add(new Checkbox("Python"));
-        add(skillPanel);
+        f.add(skillPanel);
 
-        add(new Label("Specialization:"));
+        f.add(new Label("Specialization:"));
         List spec = new List(3, true);
         spec.add("AI & ML");
         spec.add("Data Science");
         spec.add("Cyber Security");
         spec.add("Cloud Computing");
-        add(spec);
+        f.add(spec);
 
-        add(new Label("Address:"));
-        add(new TextArea(3, 20));
+        f.add(new Label("Address:"));
+        f.add(new TextArea(3, 20));
 
-        add(new Button("Submit"));
-        add(new Button("Reset"));
+        f.add(new Button("Submit"));
+        f.add(new Button("Reset"));
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(280, 420);
-        setVisible(true);
+        f.setSize(280, 420);
+        f.setVisible(true);
     }
 
     public static void main(String[] args) {
@@ -2448,25 +2455,26 @@ Consumed: Msg5</div>
 import java.awt.*;
 import java.awt.event.*;
 
-public class SimpleRegistration extends Frame {
+public class SimpleRegistration {
+    Frame f = new Frame();
 
     SimpleRegistration() {
-        setTitle("Student Registration");
-        setLayout(new FlowLayout());
+        f.setTitle("Student Registration");
+        f.setLayout(new FlowLayout());
 
-        add(new Label("Student Name:"));
-        add(new TextField(20));
-        add(new Label("Roll Number:"));
-        add(new TextField(20));
-        add(new Button("Submit"));
+        f.add(new Label("Student Name:"));
+        f.add(new TextField(20));
+        f.add(new Label("Roll Number:"));
+        f.add(new TextField(20));
+        f.add(new Button("Submit"));
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(300, 200);
-        setVisible(true);
+        f.setSize(300, 200);
+        f.setVisible(true);
     }
 
     public static void main(String[] args) {
@@ -2487,14 +2495,15 @@ public class SimpleRegistration extends Frame {
 import java.awt.*;
 import java.awt.event.*;
 
-public class AwtCalculator extends Frame implements ActionListener {
+public class AwtCalculator implements ActionListener  {
+    Frame f = new Frame();
     TextField num1, num2;
     Button addBtn, subBtn;
     Label result;
 
     AwtCalculator() {
-        setTitle("Simple Calculator");
-        setLayout(new FlowLayout());
+        f.setTitle("Simple Calculator");
+        f.setLayout(new FlowLayout());
 
         num1 = new TextField(10);
         num2 = new TextField(10);
@@ -2502,24 +2511,24 @@ public class AwtCalculator extends Frame implements ActionListener {
         subBtn = new Button("Subtract");
         result = new Label("Result:          ");
 
-        add(new Label("Number 1:"));
-        add(num1);
-        add(new Label("Number 2:"));
-        add(num2);
-        add(addBtn);
-        add(subBtn);
-        add(result);
+        f.add(new Label("Number 1:"));
+        f.add(num1);
+        f.add(new Label("Number 2:"));
+        f.add(num2);
+        f.add(addBtn);
+        f.add(subBtn);
+        f.add(result);
 
         addBtn.addActionListener(this);
         subBtn.addActionListener(this);
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(300, 200);
-        setVisible(true);
+        f.setSize(300, 200);
+        f.setVisible(true);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -2551,33 +2560,34 @@ Subtract → Result: 10</div>
 import java.awt.*;
 import java.awt.event.*;
 
-public class CollegeFeedback extends Frame implements ActionListener {
+public class CollegeFeedback implements ActionListener  {
+    Frame f = new Frame();
     TextArea feedback;
     Button submit;
     Label msg;
 
     CollegeFeedback() {
-        setTitle("College Feedback");
-        setLayout(new FlowLayout());
+        f.setTitle("College Feedback");
+        f.setLayout(new FlowLayout());
 
         feedback = new TextArea(5, 30);
         submit = new Button("Submit");
         msg = new Label("                                         ");
 
-        add(new Label("Enter your feedback:"));
-        add(feedback);
-        add(submit);
-        add(msg);
+        f.add(new Label("Enter your feedback:"));
+        f.add(feedback);
+        f.add(submit);
+        f.add(msg);
 
         submit.addActionListener(this);
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(350, 280);
-        setVisible(true);
+        f.setSize(350, 280);
+        f.setVisible(true);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -2602,14 +2612,15 @@ public class CollegeFeedback extends Frame implements ActionListener {
 import java.awt.*;
 import java.awt.event.*;
 
-public class LoginForm extends Frame implements ActionListener {
+public class LoginForm implements ActionListener  {
+    Frame f = new Frame();
     TextField user, pass;
     Button login;
     Label msg;
 
     LoginForm() {
-        setTitle("Login Form");
-        setLayout(new GridLayout(4, 2, 5, 5));
+        f.setTitle("Login Form");
+        f.setLayout(new GridLayout(4, 2, 5, 5));
 
         user = new TextField(15);
         pass = new TextField(15);
@@ -2617,22 +2628,22 @@ public class LoginForm extends Frame implements ActionListener {
         login = new Button("Login");
         msg = new Label("");
 
-        add(new Label("Username:"));
-        add(user);
-        add(new Label("Password:"));
-        add(pass);
-        add(login);
-        add(msg);
+        f.add(new Label("Username:"));
+        f.add(user);
+        f.add(new Label("Password:"));
+        f.add(pass);
+        f.add(login);
+        f.add(msg);
 
         login.addActionListener(this);
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(300, 180);
-        setVisible(true);
+        f.setSize(300, 180);
+        f.setVisible(true);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -2657,14 +2668,15 @@ public class LoginForm extends Frame implements ActionListener {
 import java.awt.*;
 import java.awt.event.*;
 
-public class CourseSelection extends Frame implements ActionListener {
+public class CourseSelection implements ActionListener  {
+    Frame f = new Frame();
     Checkbox java, python, cpp;
     Button submit;
     Label msg;
 
     CourseSelection() {
-        setTitle("Course Selection");
-        setLayout(new FlowLayout());
+        f.setTitle("Course Selection");
+        f.setLayout(new FlowLayout());
 
         java = new Checkbox("Java");
         python = new Checkbox("Python");
@@ -2672,21 +2684,21 @@ public class CourseSelection extends Frame implements ActionListener {
         submit = new Button("Submit");
         msg = new Label("                                        ");
 
-        add(java);
-        add(python);
-        add(cpp);
-        add(submit);
-        add(msg);
+        f.add(java);
+        f.add(python);
+        f.add(cpp);
+        f.add(submit);
+        f.add(msg);
 
         submit.addActionListener(this);
 
-        addWindowListener(new WindowAdapter() {
+        f.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                dispose();
+                f.dispose();
             }
         });
-        setSize(350, 150);
-        setVisible(true);
+        f.setSize(350, 150);
+        f.setVisible(true);
     }
 
     public void actionPerformed(ActionEvent e) {
