@@ -88,6 +88,7 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
 <nav>
   <div class="chips">
     <a href="#pattern">Pattern</a>
+    <a href="#practice">Top 12</a>
     <a href="#m1">1–4 OOP</a>
     <a href="#m5">5 Exception</a>
     <a href="#m6">6–8 Threads</a>
@@ -123,6 +124,546 @@ pre,.out{font-size:.82rem;overflow-wrap:normal}.out{overflow-x:auto}table{overfl
     <li>If the system has a JDK, <b>execute</b> the program; else write it in the answer script.</li>
     <li>Class name must match the file name. Write imports first.</li>
   </ol></div>
+</section>
+
+<section id="practice">
+  <h2>Most expected 12 programs (AWT, threads, exceptions)</h2>
+  <details id="x1"><summary>1. AWT components with setBounds (AwtComponents.java)</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+
+public class AwtComponents {
+    public static void main(String[] args) {
+        Frame f = new Frame("AWT Components");
+        f.setLayout(null);
+
+        Label l1 = new Label("Name:");
+        l1.setBounds(30, 50, 80, 25);
+        TextField t1 = new TextField();
+        t1.setBounds(120, 50, 150, 25);
+
+        Label l2 = new Label("Password:");
+        l2.setBounds(30, 90, 80, 25);
+        TextField t2 = new TextField();
+        t2.setEchoChar('*');
+        t2.setBounds(120, 90, 150, 25);
+
+        Label l3 = new Label("Gender:");
+        l3.setBounds(30, 130, 80, 25);
+        CheckboxGroup cg = new CheckboxGroup();
+        Checkbox male = new Checkbox("Male", cg, true);
+        male.setBounds(120, 130, 60, 25);
+        Checkbox female = new Checkbox("Female", cg, false);
+        female.setBounds(190, 130, 70, 25);
+
+        Label l4 = new Label("Hobbies:");
+        l4.setBounds(30, 170, 80, 25);
+        Checkbox c1 = new Checkbox("Music");
+        c1.setBounds(120, 170, 60, 25);
+        Checkbox c2 = new Checkbox("Sports");
+        c2.setBounds(190, 170, 70, 25);
+
+        Label l5 = new Label("Branch:");
+        l5.setBounds(30, 210, 80, 25);
+        Choice ch = new Choice();
+        ch.add("CSE");
+        ch.add("ECE");
+        ch.add("IT");
+        ch.setBounds(120, 210, 150, 25);
+
+        Label l6 = new Label("Languages:");
+        l6.setBounds(30, 250, 80, 25);
+        List list = new List(3, true);
+        list.add("Java");
+        list.add("Python");
+        list.add("C++");
+        list.setBounds(120, 250, 150, 60);
+
+        Label l7 = new Label("Address:");
+        l7.setBounds(30, 320, 80, 25);
+        TextArea ta = new TextArea();
+        ta.setBounds(120, 320, 200, 60);
+
+        Scrollbar sb = new Scrollbar(Scrollbar.HORIZONTAL, 50, 10, 0, 110);
+        sb.setBounds(120, 390, 150, 20);
+
+        Button b = new Button("Submit");
+        b.setBounds(120, 420, 80, 30);
+
+        f.add(l1); f.add(t1); f.add(l2); f.add(t2);
+        f.add(l3); f.add(male); f.add(female);
+        f.add(l4); f.add(c1); f.add(c2);
+        f.add(l5); f.add(ch); f.add(l6); f.add(list);
+        f.add(l7); f.add(ta); f.add(sb); f.add(b);
+
+        f.setSize(400, 480);
+        f.setVisible(true);
+    }
+}
+</script>
+  <div class="out">Window with Name, Password (*), Male/Female radio buttons, hobby checkboxes, Branch drop-down, Languages list, Address area, scrollbar and Submit button.
+(Close with Ctrl+C in the terminal.)</div>
+  </div></details>
+  <details id="x2"><summary>2. Login form (extends Frame) (LoginForm.java)</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+
+public class LoginForm extends Frame {
+    LoginForm() {
+        setLayout(null);
+
+        Label title = new Label("Login Page");
+        title.setBounds(110, 40, 100, 25);
+
+        Label l1 = new Label("Username:");
+        l1.setBounds(30, 80, 80, 25);
+        TextField user = new TextField();
+        user.setBounds(120, 80, 150, 25);
+
+        Label l2 = new Label("Password:");
+        l2.setBounds(30, 120, 80, 25);
+        TextField pass = new TextField();
+        pass.setEchoChar('*');
+        pass.setBounds(120, 120, 150, 25);
+
+        Button login = new Button("Login");
+        login.setBounds(70, 170, 80, 30);
+        Button cancel = new Button("Cancel");
+        cancel.setBounds(170, 170, 80, 30);
+
+        add(title); add(l1); add(user); add(l2); add(pass);
+        add(login); add(cancel);
+
+        setTitle("Login Form");
+        setSize(320, 240);
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new LoginForm();
+    }
+}
+</script>
+  <div class="out">Login window with Username, Password (shown as *), Login and Cancel buttons.</div>
+  </div></details>
+  <details id="x3"><summary>3. MenuBar, Panel and Canvas (MenuCanvasDemo.java)</summary><div class="in">
+<script type="text/x-java">
+import java.awt.*;
+
+public class MenuCanvasDemo {
+    public static void main(String[] args) {
+        Frame f = new Frame("Menu, Panel and Canvas");
+        f.setLayout(null);
+
+        MenuBar mb = new MenuBar();
+        Menu file = new Menu("File");
+        file.add(new MenuItem("New"));
+        file.add(new MenuItem("Open"));
+        file.add(new MenuItem("Save"));
+        Menu edit = new Menu("Edit");
+        edit.add(new MenuItem("Cut"));
+        edit.add(new MenuItem("Copy"));
+        edit.add(new MenuItem("Paste"));
+        mb.add(file);
+        mb.add(edit);
+        f.setMenuBar(mb);
+
+        Panel p = new Panel();
+        p.setBackground(Color.lightGray);
+        p.setBounds(20, 70, 340, 40);
+        p.add(new Label("Student Details"));
+        p.add(new Button("Save"));
+        p.add(new Button("Cancel"));
+
+        Canvas c = new Canvas() {
+            public void paint(Graphics g) {
+                g.drawString("Java AWT Graphics", 20, 20);
+                g.drawRect(20, 35, 100, 60);
+                g.drawOval(150, 35, 100, 60);
+                g.drawLine(20, 110, 300, 110);
+            }
+        };
+        c.setBackground(Color.white);
+        c.setBounds(20, 130, 340, 130);
+
+        f.add(p);
+        f.add(c);
+        f.setSize(390, 290);
+        f.setVisible(true);
+    }
+}
+</script>
+  <div class="out">File and Edit menus, a grey panel with a label and 2 buttons, and a white canvas with text, rectangle, oval and line.</div>
+  </div></details>
+  <details id="x4"><summary>4. College bell (extends Thread, sleep) (CollegeBell.java)</summary><div class="in">
+<script type="text/x-java">
+class Bell extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Bell rings: " + i);
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class CollegeBell {
+    public static void main(String[] args) {
+        Bell b = new Bell();
+        b.start();
+    }
+}
+</script>
+  <div class="out">Bell rings: 1
+Bell rings: 2
+Bell rings: 3
+Bell rings: 4
+Bell rings: 5</div>
+  </div></details>
+  <details id="x5"><summary>5. Two threads using Runnable and join (RunnableDemo.java)</summary><div class="in">
+<script type="text/x-java">
+class Task implements Runnable {
+    String name;
+
+    Task(String name) {
+        this.name = name;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println(name + " : " + i);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class RunnableDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(new Task("Student A"));
+        Thread t2 = new Thread(new Task("Student B"));
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("Both threads finished");
+    }
+}
+</script>
+  <div class="out">Student A : 1
+Student B : 1
+Student A : 2
+Student B : 2
+Student A : 3
+Student B : 3
+Both threads finished
+(order of A and B may change)</div>
+  </div></details>
+  <details id="x6"><summary>6. Thread methods: setName, priority, isAlive (ThreadMethods.java)</summary><div class="in">
+<script type="text/x-java">
+class MyThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 3; i++)
+            System.out.println(getName() + " priority " + getPriority() + " count " + i);
+    }
+}
+
+public class ThreadMethods {
+    public static void main(String[] args) throws InterruptedException {
+        MyThread t1 = new MyThread();
+        MyThread t2 = new MyThread();
+        t1.setName("First");
+        t2.setName("Second");
+        t1.setPriority(Thread.MAX_PRIORITY);
+        t2.setPriority(Thread.MIN_PRIORITY);
+        t1.start();
+        t1.join();
+        t2.start();
+        t2.join();
+        System.out.println("Is First alive? " + t1.isAlive());
+        System.out.println("Main thread: " + Thread.currentThread().getName());
+    }
+}
+</script>
+  <div class="out">First priority 10 count 1
+First priority 10 count 2
+First priority 10 count 3
+Second priority 1 count 1
+Second priority 1 count 2
+Second priority 1 count 3
+Is First alive? false
+Main thread: main</div>
+  </div></details>
+  <details id="x7"><summary>7. Ticket booking (synchronization) (TicketBooking.java)</summary><div class="in">
+<script type="text/x-java">
+class Theatre {
+    int seats = 5;
+
+    synchronized void book(String name, int n) {
+        if (n <= seats) {
+            System.out.println(name + " booked " + n + " seats");
+            seats = seats - n;
+        } else {
+            System.out.println(name + " : not enough seats");
+        }
+        System.out.println("Seats left: " + seats);
+    }
+}
+
+class Customer extends Thread {
+    Theatre t;
+    String name;
+    int n;
+
+    Customer(Theatre t, String name, int n) {
+        this.t = t;
+        this.name = name;
+        this.n = n;
+    }
+
+    public void run() {
+        t.book(name, n);
+    }
+}
+
+public class TicketBooking {
+    public static void main(String[] args) {
+        Theatre t = new Theatre();
+        new Customer(t, "Ravi", 3).start();
+        new Customer(t, "Anu", 3).start();
+    }
+}
+</script>
+  <div class="out">Ravi booked 3 seats
+Seats left: 2
+Anu : not enough seats
+Seats left: 2
+(Ravi or Anu may come first)</div>
+  </div></details>
+  <details id="x8"><summary>8. Producer consumer (wait and notify) (ProducerConsumer.java)</summary><div class="in">
+<script type="text/x-java">
+class Shared {
+    int item;
+    boolean available = false;
+
+    synchronized void put(int x) throws InterruptedException {
+        while (available)
+            wait();
+        item = x;
+        System.out.println("Produced: " + x);
+        available = true;
+        notify();
+    }
+
+    synchronized void get() throws InterruptedException {
+        while (!available)
+            wait();
+        System.out.println("Consumed: " + item);
+        available = false;
+        notify();
+    }
+}
+
+class Producer extends Thread {
+    Shared s;
+
+    Producer(Shared s) {
+        this.s = s;
+    }
+
+    public void run() {
+        try {
+            for (int i = 1; i <= 5; i++)
+                s.put(i);
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+class Consumer extends Thread {
+    Shared s;
+
+    Consumer(Shared s) {
+        this.s = s;
+    }
+
+    public void run() {
+        try {
+            for (int i = 1; i <= 5; i++)
+                s.get();
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+public class ProducerConsumer {
+    public static void main(String[] args) {
+        Shared s = new Shared();
+        new Producer(s).start();
+        new Consumer(s).start();
+    }
+}
+</script>
+  <div class="out">Produced: 1
+Consumed: 1
+Produced: 2
+Consumed: 2
+Produced: 3
+Consumed: 3
+Produced: 4
+Consumed: 4
+Produced: 5
+Consumed: 5</div>
+  </div></details>
+  <details id="x9"><summary>9. try, catch, finally (TryCatchFinally.java)</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+public class TryCatchFinally {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter two numbers: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        try {
+            int c = a / b;
+            System.out.println("Result = " + c);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: cannot divide by zero");
+        } finally {
+            System.out.println("Program ended");
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter two numbers: 10 0
+Error: cannot divide by zero
+Program ended
+
+Enter two numbers: 10 2
+Result = 5
+Program ended</div>
+  </div></details>
+  <details id="x10"><summary>10. Multiple catch blocks (MultipleCatch.java)</summary><div class="in">
+<script type="text/x-java">
+public class MultipleCatch {
+    public static void main(String[] args) {
+        int[] marks = {80, 90, 70};
+        try {
+            System.out.println("Marks[1] = " + marks[1]);
+            int n = Integer.parseInt("abc");
+            System.out.println(n);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: invalid array position");
+        } catch (NumberFormatException e) {
+            System.out.println("Error: not a valid number");
+        } catch (Exception e) {
+            System.out.println("Other error: " + e);
+        }
+
+        try {
+            System.out.println(marks[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: index 5 does not exist");
+        }
+    }
+}
+</script>
+  <div class="out">Marks[1] = 90
+Error: not a valid number
+Error: index 5 does not exist</div>
+  </div></details>
+  <details id="x11"><summary>11. Custom exception with throw and throws (AgeCheck.java)</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+class InvalidAgeException extends Exception {
+    InvalidAgeException(String msg) {
+        super(msg);
+    }
+}
+
+public class AgeCheck {
+    static void check(int age) throws InvalidAgeException {
+        if (age < 18)
+            throw new InvalidAgeException("Age must be 18 or above");
+        System.out.println("You are eligible to vote");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter age: ");
+        int age = sc.nextInt();
+        try {
+            check(age);
+        } catch (InvalidAgeException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter age: 15
+Error: Age must be 18 or above
+
+Enter age: 20
+You are eligible to vote</div>
+  </div></details>
+  <details id="x12"><summary>12. ATM withdrawal (scenario) (AtmWithdrawal.java)</summary><div class="in">
+<script type="text/x-java">
+import java.util.Scanner;
+
+class InsufficientBalanceException extends Exception {
+    InsufficientBalanceException(String msg) {
+        super(msg);
+    }
+}
+
+public class AtmWithdrawal {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double balance = 5000;
+        System.out.print("Enter withdrawal amount: ");
+        double amount = sc.nextDouble();
+        try {
+            if (amount <= 0)
+                throw new IllegalArgumentException("Amount must be greater than zero");
+            if (amount > balance)
+                throw new InsufficientBalanceException("Insufficient balance");
+            balance = balance - amount;
+            System.out.println("Collect your cash");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Balance: " + balance);
+        }
+        sc.close();
+    }
+}
+</script>
+  <div class="out">Enter withdrawal amount: 2000
+Collect your cash
+Balance: 3000.0
+
+Enter withdrawal amount: 9000
+Error: Insufficient balance
+Balance: 5000.0
+
+Enter withdrawal amount: 0
+Error: Amount must be greater than zero
+Balance: 5000.0</div>
+  </div></details>
 </section>
 
 <section id="manual">
