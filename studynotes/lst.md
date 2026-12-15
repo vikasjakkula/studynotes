@@ -3890,28 +3890,17 @@ Check: X = 0011011100101011 gives Z = 0000010000001010. (Mealy gives Z in the sa
 If two rows have the same next states and the same outputs, they are equivalent: remove one and replace it by the other everywhere. Ex: rows c (c, d / 0, 1) and e (c, d / 0, 1) are equal, so e is replaced by c.
 
 #### More sequence detectors
-1. **Mealy 110 (JK):** a = start, b = "1", c = "11"; c on 1 stays in c. $J_A=BX$, $K_A=X'$, $J_B=A'X$, $K_B=1$, $Y=AX'$.
-2. **Moore 1101 (D):** 5 states a to e (3 FFs). $D_A=BCX$, $D_B=BC'+B'CX+AX$, $D_C=A'B'C'X+BC'X'$, $Y=A$.
-3. Rule: n-bit sequence → Mealy n states, Moore n + 1 states. In overlapping, after detection go to the state of the longest matching suffix.
-
-```verilog
-module seq101(input clk, rst, X, output Z);
-  reg [1:0] state;
-  parameter A = 2'b00, B = 2'b01, C = 2'b10;
-  assign Z = (state == C) & X;
-  always @(posedge clk or posedge rst)
-    if (rst) state <= A;
-    else
-      case (state)
-        A: state <= X ? B : A;
-        B: state <= X ? B : C;
-        C: state <= X ? B : A;
-        default: state <= A;
-      endcase
-endmodule
-```
-
-(Mealy 101 detector in Verilog.)
+- **Mealy 110 (JK):** states a = start, b = got 1, c = got 11. In c, input 1 keeps it in c.
+- Equations: JA = BX, KA = X', JB = A'X, KB = 1, output Y = AX'.
+- **Moore 1101 (D):** 5 states a to e, so 3 flip-flops.
+- Equations: DA = BCX, DB = BC' + B'CX + AX, DC = A'B'C'X + BC'X', output Y = A.
+- **Rule:** an n-bit sequence needs n states in Mealy and n + 1 states in Moore.
+- **Overlapping:** after a detection, go to the state of the longest matching ending part.
+- **Mealy 101 detector (Verilog idea):** 3 states A = reset, B = got 1, C = got 10.
+- From A: X = 1 goes to B, else stays in A.
+- From B: X = 1 stays in B, X = 0 goes to C.
+- From C: X = 1 goes to B and output Z = 1, X = 0 goes back to A.
+- Output: Z = 1 only when the state is C and X = 1.
 
 #### Sequence generator methods
 1. **Direct logic:** output from one FF; FFs: $\max(\text{1s},\text{0s})\le2^{n-1}$. Ex: 1101011 → 5 ≤ $2^{n-1}$ → n = 4.

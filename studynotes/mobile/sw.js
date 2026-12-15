@@ -1,6 +1,6 @@
-const CACHE = 'studynotes-v3';
-const ALL = ["/aor.html", "/be.html", "/dm.html", "/ds.html", "/ds_final_notes.html", "/etc.html", "/index.html", "/lab_programs/be_lab_notes.html", "/lab_programs/ds_lab_programs.html", "/lab_programs/dsa_notes.html", "/lab_programs/index.html", "/lab_programs/oopj_lab_internal2.html", "/lab_programs/oopj_lab_viva.html", "/lst.html", "/oopj.html", "/oopj_question_bank.html"];
-const CORE = ['/', '/index.html', '/lab_programs/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'studynotes-v4';
+const ALL = ["/aor.html", "/be.html", "/dm.html", "/ds.html", "/ds_final_notes.html", "/etc.html", "/index.html", "/lab_programs/be_lab_notes.html", "/lab_programs/ds_lab_programs.html", "/lab_programs/oopj_lab.html", "/lst.html", "/oopj.html", "/oopj_question_bank.html"];
+const CORE = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => { return Promise.allSettled(ALL.map(u => c.add(u))); })).then(() => self.skipWaiting()));
