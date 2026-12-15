@@ -1569,6 +1569,7 @@ public class GeneratedKeys {
   <details id="m21"><summary>21. Simple JList</summary><div class="in">
 <script type="text/x-java">
 import javax.swing.*;
+import javax.swing.event.*;
 
 public class JListDemo {
     public static void main(String[] args) {
@@ -1576,7 +1577,11 @@ public class JListDemo {
         String[] courses = {"Java", "Python", "C", "DBMS", "DS"};
         JList<String> list = new JList<>(courses);
         JLabel l = new JLabel("Select a course");
-        list.addListSelectionListener(e -> l.setText("Selected: " + list.getSelectedValue()));
+        list.addListSelectionListener(new ListSelectionListener() {
+            public void valueChanged(ListSelectionEvent e) {
+                l.setText("Selected: " + list.getSelectedValue());
+            }
+        });
         f.add(new JScrollPane(list), "Center");
         f.add(l, "South");
         f.setSize(250, 200);
