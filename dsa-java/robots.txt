@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dsa-and-deeplearning.vercel.app/sitemap.xml

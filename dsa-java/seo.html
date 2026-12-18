@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO + AI search</title><meta name="description" content="Search Console, sitemap, GEO and AEO for 2027"><link rel="stylesheet" href="/katex/katex.min.css"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#1c2330;line-height:1.55;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:12px 16px 60px}h1{font-size:1.4rem;color:#1b55b5;margin:10px 0 4px}.sub{color:#5b6678;margin:0 0 8px}
+h2{font-size:1.1rem;color:#1b55b5;margin:26px 0 8px;padding-top:6px;border-top:2px solid #1b55b5;scroll-margin-top:56px}h3{font-size:1rem;margin:18px 0 6px}
+ol,ul{padding-left:1.3rem}li{margin:6px 0}code{background:#f2f4f8;padding:1px 4px;border-radius:4px;font-size:.88em}
+pre{background:#f2f4f8;padding:10px;border-radius:8px;overflow-x:auto;font-size:.8rem}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.92rem}th,td{border:1px solid #cfd6e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#e6edfa}
+.note{background:#fff8e6;border-left:4px solid #e0a100;padding:8px 10px;border-radius:4px}
+.flow{display:flex;flex-direction:column;align-items:center;margin:10px 0}.flow div{border:1.5px solid #1b55b5;border-radius:10px;padding:8px 12px;text-align:center;max-width:100%;background:#f7f9fd}
+.flow i{display:block;width:0;height:18px;border-left:2px solid #1b55b5;position:relative;margin-bottom:6px}.flow i::after{content:"";position:absolute;left:-6px;bottom:-6px;border:5px solid transparent;border-top:7px solid #1b55b5}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.02em}.katex-display{margin:.6em 0}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #cfd6e2}.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips a{flex:0 0 auto;text-decoration:none;color:#1c2330;border:1px solid #cfd6e2;padding:5px 11px;border-radius:999px;font-size:.86rem;white-space:nowrap}.chips a.home{background:#1b55b5;color:#fff;border-color:#1b55b5}</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1b55b5"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body><nav><div class="chips"><a class="home" href="/">Home</a><a href="#how">How search works</a><a href="#setup">Day-one setup</a><a href="#onpage">On-page checklist</a><a href="#speed">Core Web Vitals</a><a href="#eeat">What Google rewards</a><a href="#geo">GEO and AEO</a><a href="#pseo">Growth plays</a></div></nav><main><h1>SEO + AI search (2027)</h1>
+<p class="sub">Free traffic forever. Google ranks pages; AI answers cite pages. Do both.</p>
+
+<h2 id="how">1. How search works</h2>
+<div class="flow"><div>Crawl: Googlebot finds your URL (links, sitemap)</div><i></i><div>Render: runs your JavaScript, reads the HTML</div><i></i><div>Index: page stored, can now appear</div><i></i><div>Rank: relevance, quality, links, speed</div><i></i><div>Click: title and description decide it</div></div>
+
+<h2 id="setup">2. Day-one setup (one hour)</h2>
+<ol>
+<li><b>Google Search Console</b>: add a Domain property, verify with a DNS TXT record.</li>
+<li><b>sitemap.xml</b>: list every page; submit it in Search Console, Sitemaps.</li>
+<li><b>robots.txt</b>: allow everything, point to the sitemap.</li>
+<li><b>URL Inspection, Request indexing</b>: for each new important page.</li>
+<li><b>Bing Webmaster Tools</b>: import from Search Console in one click; Bing feeds several AI search tools.</li>
+<li><b>Analytics</b>: Vercel Analytics or GA4, plus Clarity for recordings.</li>
+</ol>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;&lt;loc&gt;https://site.com/&lt;/loc&gt;&lt;lastmod&gt;2026-12-18&lt;/lastmod&gt;&lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+<pre><code>User-agent: *
+Allow: /
+Sitemap: https://site.com/sitemap.xml</code></pre>
+
+<h2 id="onpage">3. On-page checklist</h2>
+<ol>
+<li><b>One keyword, one page</b>: what a real person types, e.g. "dsa notes in java".</li>
+<li><b>Title</b> about 50 to 60 characters, keyword first.</li>
+<li><b>Meta description</b> about 150 characters, a reason to click.</li>
+<li><b>One h1</b>, then h2 and h3 in order.</li>
+<li><b>Answer in the first 2 lines</b>, details below.</li>
+<li><b>Clean URL</b>: <code>/meta-ads-guide</code>, not <code>/page?id=7</code>.</li>
+<li><b>Internal links</b> between your own pages; <b>alt text</b> on images.</li>
+<li><b>Canonical tag</b> to stop duplicate pages fighting.</li>
+<li><b>Schema (JSON-LD)</b>: Organization, Product, Article, BreadcrumbList.</li>
+<li><b>Mobile first</b>: Google indexes the mobile version.</li>
+</ol>
+
+<h2 id="speed">4. Core Web Vitals (good scores)</h2>
+<table><tr><th>Metric</th><th>Means</th><th>Good</th></tr>
+<tr><td>LCP</td><td>main content loads</td><td>under 2.5 s</td></tr>
+<tr><td>INP</td><td>reacts to taps</td><td>under 200 ms</td></tr>
+<tr><td>CLS</td><td>layout does not jump</td><td>under 0.1</td></tr></table>
+<p>Check with PageSpeed Insights. Static sites on Vercel usually pass.</p>
+
+<h2 id="eeat">5. What Google rewards</h2>
+<ol>
+<li><b>E-E-A-T</b>: experience, expertise, authority, trust. Real author, real proof.</li>
+<li><b>Helpful content</b>: written for people, original data, screenshots, results.</li>
+<li><b>Backlinks</b>: links from real sites in your niche (guest posts, tools, open-source, PR).</li>
+<li><b>Topical authority</b>: 20 to 50 pages around one topic beat one huge page.</li>
+<li><b>Freshness</b>: update key pages, change <code>lastmod</code>.</li>
+</ol>
+
+<h2 id="geo">6. GEO and AEO (get cited by AI)</h2>
+<p><b>GEO</b> = generative engine optimization (ChatGPT, Gemini, Perplexity, Claude, AI Overviews). <b>AEO</b> = answer engine optimization (direct answers, voice).</p>
+<ol>
+<li><b>Be indexed</b> in Google and Bing first; AI search reads search indexes.</li>
+<li><b>Question as heading, answer in one sentence</b> right under it.</li>
+<li><b>Numbers, stats, tables, definitions</b>: AI quotes facts, not fluff.</li>
+<li><b>Brand mentions</b> on Reddit, YouTube, LinkedIn, GitHub, forums; AI learns who is known.</li>
+<li><b>Comparison pages</b>: "X vs Y", "best X for Y", alternatives.</li>
+<li><b>Do not block AI crawlers</b> in robots.txt if you want citations.</li>
+<li><b>llms.txt</b>: a proposed (not official) summary file for AI; cheap to add, do not rely on it.</li>
+<li><b>Track</b> visits from chatgpt.com, perplexity.ai, gemini in analytics referrers.</li>
+</ol>
+
+<h2 id="pseo">7. Growth plays</h2>
+<ol>
+<li><b>Programmatic SEO</b>: one template x 1000 data rows = 1000 useful pages (only if each page is truly useful).</li>
+<li><b>Free tools</b>: calculators, converters, generators; earn links and traffic for years.</li>
+<li><b>Content + SEO + social</b>: one idea becomes blog, reel, thread, and short video.</li>
+<li><b>Do not</b>: buy links, stuff keywords, mass-publish thin AI pages. Penalties are real.</li>
+</ol>
+<p class="note">Timeline: new sites take about 3 to 6 months to rank. Start today; ads stop when money stops, SEO compounds.</p>
+</main></body></html>

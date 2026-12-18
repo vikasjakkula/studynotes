@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meta ads</title><meta name="description" content="Facebook and Instagram ads setup that works in 2027"><link rel="stylesheet" href="/katex/katex.min.css"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#1c2330;line-height:1.55;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:12px 16px 60px}h1{font-size:1.4rem;color:#1b55b5;margin:10px 0 4px}.sub{color:#5b6678;margin:0 0 8px}
+h2{font-size:1.1rem;color:#1b55b5;margin:26px 0 8px;padding-top:6px;border-top:2px solid #1b55b5;scroll-margin-top:56px}h3{font-size:1rem;margin:18px 0 6px}
+ol,ul{padding-left:1.3rem}li{margin:6px 0}code{background:#f2f4f8;padding:1px 4px;border-radius:4px;font-size:.88em}
+pre{background:#f2f4f8;padding:10px;border-radius:8px;overflow-x:auto;font-size:.8rem}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.92rem}th,td{border:1px solid #cfd6e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#e6edfa}
+.note{background:#fff8e6;border-left:4px solid #e0a100;padding:8px 10px;border-radius:4px}
+.flow{display:flex;flex-direction:column;align-items:center;margin:10px 0}.flow div{border:1.5px solid #1b55b5;border-radius:10px;padding:8px 12px;text-align:center;max-width:100%;background:#f7f9fd}
+.flow i{display:block;width:0;height:18px;border-left:2px solid #1b55b5;position:relative;margin-bottom:6px}.flow i::after{content:"";position:absolute;left:-6px;bottom:-6px;border:5px solid transparent;border-top:7px solid #1b55b5}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.02em}.katex-display{margin:.6em 0}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #cfd6e2}.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips a{flex:0 0 auto;text-decoration:none;color:#1c2330;border:1px solid #cfd6e2;padding:5px 11px;border-radius:999px;font-size:.86rem;white-space:nowrap}.chips a.home{background:#1b55b5;color:#fff;border-color:#1b55b5}</style><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1b55b5"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});</script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body><nav><div class="chips"><a class="home" href="/">Home</a><a href="#truth">The 2027 truth</a><a href="#setup">Setup</a><a href="#campaign">The campaign</a><a href="#creative">Creative</a><a href="#metrics">Numbers to read</a><a href="#rules">Rules to scale or kill</a><a href="#other">Other channels</a></div></nav><main><h1>Meta ads (Facebook + Instagram)</h1>
+<p class="sub">Most effective setup as of late 2026. Meta changes buttons often; the principles stay.</p>
+
+<h2 id="truth">1. The 2027 truth</h2>
+<ol>
+<li><b>Creative is the targeting</b>: the algorithm finds buyers from who watches your ad.</li>
+<li><b>Broad beats narrow</b>: let Advantage+ audience find people; stop stacking interests.</li>
+<li><b>Data beats tricks</b>: Pixel + Conversions API tell Meta who bought.</li>
+<li><b>Patience beats editing</b>: every big edit restarts learning.</li>
+</ol>
+
+<h2 id="setup">2. Setup (step by step)</h2>
+<ol>
+<li>Create a <b>Facebook Page</b> and connect your <b>Instagram</b> professional account.</li>
+<li>Open <b>Meta Business Suite</b> (business.facebook.com), create a business portfolio.</li>
+<li>Create an <b>ad account</b>: currency, time zone, payment method.</li>
+<li><b>Verify your domain</b> in Business settings, Brand safety, Domains.</li>
+<li>Events Manager: create a <b>Pixel</b> (dataset), add it to your site.</li>
+<li>Add <b>Conversions API</b> (server events). Shopify: built-in app. Next.js: send events from the API route.</li>
+<li>Test events: PageView, ViewContent, AddToCart, Lead, Purchase must fire.</li>
+</ol>
+
+<h2 id="campaign">3. The campaign</h2>
+<div class="flow"><div><b>Campaign</b>: objective (Sales or Leads)</div><i></i><div><b>Ad set</b>: budget, location, audience, placement</div><i></i><div><b>Ads</b>: 3 to 6 creatives</div></div>
+<ol>
+<li><b>Objective</b>: Sales for products, Leads for services. Never "Boost post" for selling.</li>
+<li><b>Advantage+ sales campaign</b> for e-commerce once the pixel has purchase data.</li>
+<li><b>Location</b>: where buyers are and you can deliver.</li>
+<li><b>Audience</b>: broad, age and country only; Advantage+ audience on.</li>
+<li><b>Placements</b>: Advantage+ (all). Reels and Stories are usually cheapest.</li>
+<li><b>Budget</b>: daily budget that gets about 50 results per week per ad set to exit learning.</li>
+<li><b>Special ad category</b>: must select for credit, jobs, housing, politics.</li>
+</ol>
+
+<h2 id="creative">4. Creative (90 percent of results)</h2>
+<ol>
+<li><b>9:16 vertical video</b>, 15 to 30 seconds, captions on (most watch muted).</li>
+<li><b>Hook in the first 2 to 3 seconds</b>: problem, bold claim, or surprising visual.</li>
+<li><b>UGC style</b>: a real person talking to the phone beats polished studio ads.</li>
+<li><b>Structure</b>: hook, problem, product as solution, proof, offer, call to action.</li>
+<li><b>Test 3:2:2</b>: 3 creatives x 2 primary texts x 2 headlines.</li>
+<li><b>Refresh</b> winners every 2 to 4 weeks before fatigue.</li>
+<li><b>Policy</b>: no "get rich quick", no before/after body claims, no fake buttons.</li>
+</ol>
+
+<h2 id="metrics">5. Numbers to read</h2>
+<table><tr><th>Metric</th><th>Formula</th></tr>
+<tr><td>CPM</td><td>cost per 1000 impressions</td></tr>
+<tr><td>CTR (link)</td><td>clicks / impressions</td></tr>
+<tr><td>CPC</td><td>spend / clicks</td></tr>
+<tr><td>CPA</td><td>spend / purchases</td></tr>
+<tr><td>ROAS</td><td>revenue / spend</td></tr>
+<tr><td>Hook rate</td><td>3 s views / impressions</td></tr>
+<tr><td>Frequency</td><td>impressions / reach</td></tr></table>
+<p>Break-even ROAS <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mtext>profit margin</mtext></mfrac></mstyle></mrow><annotation encoding="application/x-tex">=\dfrac{1}{\text{profit margin}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">profit margin</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>. Margin 40 percent, so ROAS must be above 2.5.</p>
+
+<h2 id="rules">6. Rules to scale or kill</h2>
+<ol>
+<li><b>Wait</b> 3 to 7 days before judging an ad set.</li>
+<li><b>Kill</b> an ad that spent 2x your target CPA with no sale.</li>
+<li><b>Scale</b> winners: raise budget about 20 percent every 2 to 3 days, or duplicate.</li>
+<li><b>Low CTR</b>: bad hook. <b>High CTR, no sales</b>: bad landing page or offer.</li>
+<li><b>High frequency, rising CPA</b>: creative fatigue, make new ads.</li>
+<li><b>Start small</b>: a test budget you can afford to lose fully.</li>
+</ol>
+
+<h2 id="other">7. Other channels (same logic)</h2>
+<ol>
+<li><b>Google Search ads</b>: buyers already searching; start with exact-match keywords.</li>
+<li><b>TikTok ads</b>: same creative rules; big for broad, young niches.</li>
+<li><b>Agency path</b>: learn ads on your own money, then run ads for local businesses as a service.</li>
+</ol>
+</main></body></html>
